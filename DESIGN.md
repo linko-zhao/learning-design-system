@@ -15,8 +15,9 @@
 - `bg-page` 是页面底色，`bg-surface` 是独立表面，`bg-subtle` 是次级表面，`bg-hover` 只表示悬停反馈。
 - `text-heading`、`text-primary` 用于标题与正文；`text-secondary` 仅用于页面/白色表面，其他浅底用 `text-secondary-tinted`。`text-disabled` 只用于真正不可操作的控件，不用于必要信息。
 - 教学语义组的 `bg`、`border`、`text` 分别表达内容底色、装饰边界和语义文字。长正文保持中性色；浅装饰边界不得承担唯一状态。
+- `border-default` 用于普通表面分隔，`border-strong` 用于需要强调的单条边界，`border-control` 用于可操作控件的必要边界；不以装饰边界单独表达状态。
 - success（成功）复用 theory，wait（等待）复用 practice，error（错误）复用 warning，running（运行）复用 architecture；unknown（未知）使用中性 subtle 背景和 primary 文字。背景与文字成对使用；状态必须另有文字或符号，颜色不是唯一线索。
-- `action-*` 区分主动作默认、悬停、按下与前景；`link-text` 配下划线；`border-control` 标识必要控件边界；`focus-ring` 只表示可见焦点；`graph-neutral` 是图解的默认中性色。
+- `action-*` 区分主动作默认、悬停、按下与前景；`link-text` 配下划线；`focus-ring` 只表示可见焦点；`graph-neutral` 是图解的默认中性色。
 - 不新增渐变、装饰阴影、高饱和主题色或全局绿色。固定色值不得改变；新增语义角色必须有真实消费者，并验证实际渲染对比度；普通文字至少 4.5:1，必要非文字至少 3:1。
 
 ## 3. Typography
@@ -29,12 +30,14 @@
 - Handout：独立连续文章，保留文章阅读节奏。
 - Support：控件、图注与简短辅助；Meta：版本、编号、日期，不承载必要解释。
 - Code：代码与日志，保留 `pre` 空白；等宽字体和等宽数字用于源码、日志、指标与计时。
+- Weight：regular 用于正文，medium 用于辅助/UI，heading 用于章节层级，page 只用于单一 H1。
+- Leading：body 用于 Reading，article 用于 Handout，heading 用于章节标题，page 用于 H1，ui 用于短标签/控件，code 用于多行源码与日志。按内容角色组合，不按组件独立扩展。
 
-字号使用 rem，行高无单位。正文不 justify；长 ID/URL 可断行。段落、小标题、主章节的间距使用对应语义步长。移动输入/select 至少 16px，避免 iOS 自动缩放。
+字号使用 rem，行高无单位。正文不 justify；长 ID/URL 可断行。移动输入/select 至少 16px，避免 iOS 自动缩放。
 
 ## 4. Spacing、形状、图标
 
-- `space.*` 提供可组合的间距步长；组间留白明显大于组内，不用多层边框替代分组。
+- `space.4` 用于段落间距，`space.8` 用于小节分隔，`space.12` 用于章节分组；留白按层级递增，不以多层边框替代分组。
 - `radius.small`、`radius.control`、`radius.panel` 分别用于小型表面、控件和面板。`border.width` 是基础边界宽度；不使用装饰阴影，嵌套表面先考虑删除边界。
 - `control.min` 是触控尺寸基线；`control.compactMin` 仅是需审查的紧凑候选；`control.font` 是控件文字角色。桌面紧凑控件仍不得低于 WCAG 最小目标尺寸。
 - `icon.sm`、`icon.md`、`icon.lg` 和 `icon.stroke` 定义图标尺寸与线宽。SVG 使用 currentColor；装饰图标隐藏于辅助技术，独立图标按钮有可访问名称。无 emoji 图标和在线图标依赖。
@@ -51,8 +54,8 @@
 
 所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
 
-- `breakpoint.*` 是内容响应阈值。CSS 媒体查询不能直接读取自定义属性；构建时从 Token JSON 注入断点值。
-- 目录在宽屏独立显示、紧凑屏收纳、窄屏重排；阈值由实际内容承压复核，不是设备型号。
+- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏重排。媒体查询不能直接读取自定义属性。
+- 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。
 - 320px 和 200% 缩放无页面级横向滚动。复杂图、表、代码只在有名称、可键盘聚焦的局部区域滚动，并提供可读替代。
 - sticky 顶栏/目录必须设置锚点与焦点偏移；短视口取消或限制 sticky，不遮挡正文。
 
@@ -64,7 +67,7 @@
 
 焦点使用 `focus.width`、`focus.offset` 与 `focus-ring`，邻近背景对比达到 3:1；不移除浏览器焦点而无替代。键盘顺序与 DOM/视觉顺序一致。折叠内容有明显 cue；源码、答案、长附件默认关闭，核心机制可见。无 JS 时正文与原生折叠仍可读。
 
-`motion.feedback`、`motion.state` 与 `motion.ease` 为必要反馈的持续时间和缓动角色；默认静止，reduced-motion 取消非必要运动。
+`motion.feedback` 用于短暂、可逆的交互反馈；`motion.state` 用于语义状态变化；`motion.ease` 是两类过渡共用的缓动。只在运动能解释反馈时使用；reduced-motion 取消非必要运动。
 
 ## 7. Figure / Diagram 契约（R3 实现）
 

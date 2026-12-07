@@ -16,15 +16,48 @@ const css = await readFile(new URL('../styles/tokens.css', import.meta.url), 'ut
 for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must retain its fixed value`);
 assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
-function colorNames(value, path = []) {
+// Keep naming and reference oracles independent from build.mjs to catch generator drift.
+function colorEntries(value, path = []) {
   if (value && typeof value === 'object') {
-    return Object.entries(value).flatMap(([key, child]) => colorNames(child, [...path, key]));
+    return Object.entries(value).flatMap(([key, child]) => colorEntries(child, [...path, key]));
   }
-  return [`--${path.slice(1).map(key => key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()).join('-')}`];
+  return [{ name: `--${path.slice(1).map(key => key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()).join('-')}`, path: path.join('.') }];
 }
-for (const name of colorNames(tokens.color, ['color'])) {
-  assert(showcase.includes(`<code>${name}</code>`), `Showcase must explain ${name}`);
+const colors = colorEntries(tokens.color, ['color']);
+for (const { name } of colors) assert(showcase.includes(`<code>${name}</code>`), `Showcase must explain ${name}`);
+
+// Bind contrast checks to the CSS rules that render each semantic color.
+function assertRule(selector, ...declarations) {
+  const start = showcase.indexOf(`\n${selector} {`);
+  assert(start >= 0, `Showcase must retain the ${selector} rule`);
+  const end = showcase.indexOf('}', start);
+  const rule = showcase.slice(start, end);
+  for (const declaration of declarations) {
+    const match = declaration.match(/^([-\w]+): (.*);$/);
+    const property = match[1], expected = match[2];
+    const actual = rule.match(new RegExp(`(?:^|[;{])\\s*${property}\\s*:\\s*([^;]+);`));
+    assert(actual?.[1].trim() === expected, `${selector} must use ${declaration}`);
+  }
 }
+const renderedRules = [
+  ['body', 'color: var(--text-primary);', 'background: var(--bg-page);'],
+  ['h1, h2, h3, h4', 'color: var(--text-heading);'],
+  ['a', 'color: var(--link-text);'],
+  [':focus-visible', 'outline: var(--focus-width) solid var(--focus-ring);'],
+  ['pre', 'background: var(--bg-subtle);'],
+  ['.lds-meta', 'color: var(--text-secondary-tinted);'],
+  ['.showcase-header', 'background: var(--bg-surface);'],
+  ['.specimen-label', 'color: var(--text-secondary-tinted);'],
+  ['.type-page-title', 'color: var(--text-heading);'],
+  ['.type-section-title, .type-subsection-title, .type-detail-heading', 'color: var(--text-heading);'],
+  ['.swatch', 'background: var(--bg-surface);'],
+  ['.token-card', 'background: var(--bg-surface);'],
+  ['.space-demo', 'background: var(--graph-neutral);'],
+  ['.layout-demo > div', 'background: var(--bg-surface);', 'border-inline: 2px solid var(--graph-neutral);'],
+  ['.radius-demo', 'border: var(--border-width) solid var(--border-control);'],
+  ['.control-sample > span', 'background: var(--bg-surface);', 'border: var(--border-width) solid var(--border-control);']
+];
+for (const [selector, ...declarations] of renderedRules) assertRule(selector, ...declarations);
 
 function luminance(hex) {
   const channels = hex.slice(1).match(/../g).map(v => parseInt(v, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -38,8 +71,19 @@ function value(path) {
   const token = path.split('.').reduce((current, key) => current[key], tokens);
   return token.replace(/^\{([^}]+)\}$/, (_, reference) => value(reference));
 }
+for (const { name, path } of colors) {
+  assert(css.includes(`  ${name}: ${value(path)};`), `Generated CSS must resolve ${name}`);
+  const swatch = `--swatch:var(${name})`;
+  const start = showcase.indexOf(swatch);
+  assert(start >= 0, `Showcase must paint ${name}`);
+  const end = showcase.indexOf('</li>', start);
+  assert(showcase.slice(start, end).includes(`<code>${name}</code><code>${value(path)}</code>`), `Showcase must label the painted ${name} with its resolved value`);
+}
 const tones = ['theory', 'architecture', 'practice', 'warning', 'extension'];
 const toneBackgrounds = tones.map(tone => `color.${tone}.bg`);
+for (const tone of tones) {
+  assertRule(`.lds-callout[data-tone="${tone}"]`, `background: var(--${tone}-bg);`, `border-color: var(--${tone}-text);`);
+}
 const textPairs = [
   ...['heading', 'primary'].flatMap(role => ['color.bg.page', 'color.bg.surface', 'color.bg.subtle', ...toneBackgrounds].map(bg => [`color.text.${role}`, bg])),
   ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.text.secondary', bg]),
@@ -55,7 +99,8 @@ for (const [foreground, background] of textPairs) {
 const nonTextPairs = [
   ...['color.bg.page', 'color.bg.surface'].flatMap(bg => [['color.border.control', bg], ['color.focus.ring', bg]]),
   ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
-  ['color.graph.neutral', 'color.bg.page']
+  ['color.graph.neutral', 'color.bg.page'],
+  ['color.graph.neutral', 'color.bg.surface']
 ];
 for (const [foreground, background] of nonTextPairs) {
   assert(ratio(value(foreground), value(background)) >= 3, `Non-text contrast failed: ${foreground} / ${background}`);
@@ -63,4 +108,4 @@ for (const [foreground, background] of nonTextPairs) {
 assert.equal(tokens.layout.reading, '48rem');
 assert.equal(tokens.layout.handout, '40rem');
 assert.equal(tokens.layout.wide, '70rem');
-console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, layout contract.`);
+console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout contract.`);

@@ -45,7 +45,7 @@ const foundationCss = await readFile(new URL('styles/foundations.css', root), 'u
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
-  .map(({ name }) => `<li class="swatch"><div class="swatch-color" style="--swatch:var(${name})" aria-hidden="true"></div><div class="swatch-label"><code>${name}</code></div></li>`)
+  .map(({ name, value }) => `<li class="swatch"><div class="swatch-color" style="--swatch:var(${name})" aria-hidden="true"></div><div class="swatch-label"><code>${name}</code><code>${resolve(value)}</code></div></li>`)
   .join('\n');
 const standalone = template
   .replace('<!-- @color-swatches -->', colorSwatches)

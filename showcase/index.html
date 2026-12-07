@@ -168,21 +168,23 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 .type-subsection-title { font-size: var(--font-size-subsection); }
 .type-detail-heading { font-size: var(--font-size-detail-heading); }
 .type-support { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
+.specimen-label { color: var(--text-secondary-tinted); font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
 .token-card { background: var(--bg-surface); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-control); padding: var(--space-4); }
 .space-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
 .space-scale > div { display: grid; gap: var(--space-2); }
-.space-demo { inline-size: var(--demo-space); block-size: var(--space-2); background: var(--architecture-bg); border-inline: var(--border-width) solid var(--architecture-text); }
+.space-demo { inline-size: var(--demo-space); block-size: var(--space-2); background: var(--graph-neutral); }
 .radius-scale { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.radius-demo { display: grid; place-items: center; min-inline-size: 6rem; min-block-size: 4rem; border: var(--border-width) solid var(--border-strong); border-radius: var(--demo-radius); }
+.radius-demo { display: grid; place-items: center; min-inline-size: min(6rem, 100%); min-block-size: 4rem; border: var(--border-width) solid var(--border-control); border-radius: var(--demo-radius); }
 .layout-demo { display: grid; gap: var(--space-3); }
-.layout-demo > div { padding: var(--space-2); background: var(--bg-subtle); border-inline: 2px solid var(--border-strong); text-align: center; }
+.layout-demo > div { padding: var(--space-2); background: var(--bg-surface); border-inline: 2px solid var(--graph-neutral); text-align: center; }
 .layout-demo .handout-demo { max-width: var(--layout-handout); }
 .layout-demo .reading-demo { max-width: var(--layout-reading); }
 .control-demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; }
 .control-sample { display: grid; justify-items: center; gap: var(--space-2); }
 .control-sample > span { display: grid; place-items: center; inline-size: var(--demo-control-size); block-size: var(--demo-control-size); border: var(--border-width) solid var(--border-control); border-radius: var(--radius-control); background: var(--bg-surface); font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text); }
-.icon-demo-row { display: flex; align-items: center; gap: var(--space-3); }
+.icon-demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.icon-demo-sample { display: grid; justify-items: center; gap: var(--space-2); }
 .icon-demo { width: var(--demo-icon); height: var(--demo-icon); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
 @media (min-width: 48rem) { .showcase-header > div, .showcase-main { padding-inline: var(--layout-gutter); } }
 </style>
@@ -190,61 +192,61 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 <body>
 <a href="#foundations">跳到基础规范</a>
 <header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
-<main id="foundations" class="showcase-main">
+<main id="foundations" class="showcase-main" tabindex="-1">
 <section class="showcase-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
-<ul class="swatches"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-surface)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-surface</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-subtle)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-subtle</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-hover</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-heading)" aria-hidden="true"></div><div class="swatch-label"><code>--text-heading</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-primary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-primary</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-disabled)" aria-hidden="true"></div><div class="swatch-label"><code>--text-disabled</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary-tinted)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary-tinted</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-default)" aria-hidden="true"></div><div class="swatch-label"><code>--border-default</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-strong)" aria-hidden="true"></div><div class="swatch-label"><code>--border-strong</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-control)" aria-hidden="true"></div><div class="swatch-label"><code>--border-control</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-border)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-border</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-text)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--architecture-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-border)" aria-hidden="true"></div><div class="swatch-label"><code>--architecture-border</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-text)" aria-hidden="true"></div><div class="swatch-label"><code>--architecture-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--practice-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-border)" aria-hidden="true"></div><div class="swatch-label"><code>--practice-border</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-text)" aria-hidden="true"></div><div class="swatch-label"><code>--practice-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--warning-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-border)" aria-hidden="true"></div><div class="swatch-label"><code>--warning-border</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-text)" aria-hidden="true"></div><div class="swatch-label"><code>--warning-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-border)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-border</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-text)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--action-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--action-hover</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-active)" aria-hidden="true"></div><div class="swatch-label"><code>--action-active</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-text)" aria-hidden="true"></div><div class="swatch-label"><code>--action-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--focus-ring)" aria-hidden="true"></div><div class="swatch-label"><code>--focus-ring</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--link-text)" aria-hidden="true"></div><div class="swatch-label"><code>--link-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--graph-neutral)" aria-hidden="true"></div><div class="swatch-label"><code>--graph-neutral</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-success-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-success-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-success-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-success-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-wait-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-wait-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-wait-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-wait-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-error-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-error-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-error-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-error-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-text</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-bg</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-text</code></div></li></ul></section>
+<ul class="swatches"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-surface)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-surface</code><code>#FFFFFF</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-subtle)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-subtle</code><code>#F4F4F4</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-hover</code><code>#EEEEEE</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-heading)" aria-hidden="true"></div><div class="swatch-label"><code>--text-heading</code><code>#383838</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-primary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-primary</code><code>#525252</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary</code><code>#737373</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-disabled)" aria-hidden="true"></div><div class="swatch-label"><code>--text-disabled</code><code>#A3A3A3</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary-tinted)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary-tinted</code><code>#666666</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-default)" aria-hidden="true"></div><div class="swatch-label"><code>--border-default</code><code>#E5E5E5</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-strong)" aria-hidden="true"></div><div class="swatch-label"><code>--border-strong</code><code>#D4D4D4</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-control)" aria-hidden="true"></div><div class="swatch-label"><code>--border-control</code><code>#777777</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-bg</code><code>#EFF2EF</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-border)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-border</code><code>#DCE3DC</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-text)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-text</code><code>#536B58</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--architecture-bg</code><code>#EDF1F4</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-border)" aria-hidden="true"></div><div class="swatch-label"><code>--architecture-border</code><code>#DCE3E9</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-text)" aria-hidden="true"></div><div class="swatch-label"><code>--architecture-text</code><code>#536979</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--practice-bg</code><code>#F3F0EB</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-border)" aria-hidden="true"></div><div class="swatch-label"><code>--practice-border</code><code>#E5DFD5</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-text)" aria-hidden="true"></div><div class="swatch-label"><code>--practice-text</code><code>#77674F</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--warning-bg</code><code>#F4EEEC</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-border)" aria-hidden="true"></div><div class="swatch-label"><code>--warning-border</code><code>#E7DAD6</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-text)" aria-hidden="true"></div><div class="swatch-label"><code>--warning-text</code><code>#8B6159</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-bg</code><code>#F0EDF3</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-border)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-border</code><code>#E2DCE8</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-text)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-text</code><code>#71617F</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--action-bg</code><code>#454545</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--action-hover</code><code>#383838</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-active)" aria-hidden="true"></div><div class="swatch-label"><code>--action-active</code><code>#2F2F2F</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-text)" aria-hidden="true"></div><div class="swatch-label"><code>--action-text</code><code>#FFFFFF</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--focus-ring)" aria-hidden="true"></div><div class="swatch-label"><code>--focus-ring</code><code>#495967</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--link-text)" aria-hidden="true"></div><div class="swatch-label"><code>--link-text</code><code>#405B70</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--graph-neutral)" aria-hidden="true"></div><div class="swatch-label"><code>--graph-neutral</code><code>#666666</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-success-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-success-bg</code><code>#EFF2EF</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-success-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-success-text</code><code>#536B58</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-wait-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-wait-bg</code><code>#F3F0EB</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-wait-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-wait-text</code><code>#77674F</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-error-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-error-bg</code><code>#F4EEEC</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-error-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-error-text</code><code>#8B6159</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-bg</code><code>#F4F4F4</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-text</code><code>#525252</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-bg</code><code>#EDF1F4</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-text</code><code>#536979</code></div></li></ul></section>
 <section class="showcase-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Roles</h2>
-<div class="type-sample"><p class="lds-meta">Page title</p><p class="type-page-title">让机制解释保持连续</p></div>
-<div class="type-sample"><p class="lds-meta">Section</p><p class="type-section-title">从约束推导实现</p></div>
-<div class="type-sample"><p class="lds-meta">Subsection</p><p class="type-subsection-title">对象、状态与异常路径</p></div>
-<div class="type-sample"><p class="lds-meta">Detail heading</p><p class="type-detail-heading">约束与异常</p></div>
-<div class="type-sample"><p class="lds-meta">Reading body</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_id</code> 使用同一阅读轴，代码和数字采用等宽字体与 tabular numerals。</p></div>
-<div class="type-sample"><p class="lds-meta">Handout</p><div class="lds-handout">独立连续讲义保留文章阅读节奏；和 Reading 使用各自语义角色。</div></div>
-<div class="type-sample"><p class="lds-meta">Support</p><p class="type-support">图注、来源与简短辅助信息属于辅助角色，不承载核心机制。</p></div>
-<div class="type-sample"><p class="lds-meta">Code</p><pre><code>id = 42</code></pre></div></section>
+<div class="type-sample"><p class="specimen-label">Page title</p><p class="type-page-title">让机制解释保持连续</p></div>
+<div class="type-sample"><p class="specimen-label">Section</p><p class="type-section-title">从约束推导实现</p></div>
+<div class="type-sample"><p class="specimen-label">Subsection</p><p class="type-subsection-title">对象、状态与异常路径</p></div>
+<div class="type-sample"><p class="specimen-label">Detail heading</p><p class="type-detail-heading">约束与异常</p></div>
+<div class="type-sample"><p class="specimen-label">Reading body</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_id</code> 使用同一阅读轴，代码和数字采用等宽字体与 tabular numerals。</p></div>
+<div class="type-sample"><p class="specimen-label">Handout</p><div class="lds-handout">独立连续讲义保留文章阅读节奏；和 Reading 使用各自语义角色。</div></div>
+<div class="type-sample"><p class="specimen-label">Support</p><p class="type-support">图注、来源与简短辅助信息属于辅助角色，不承载核心机制。</p></div>
+<div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div></section>
 <section class="showcase-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius、控件与图标</h2><div class="token-grid">
 <div class="token-card"><h3>Spacing scale</h3><div class="space-scale">
 <div><code>--space-1</code><span class="space-demo" style="--demo-space:var(--space-1)"></span></div><div><code>--space-2</code><span class="space-demo" style="--demo-space:var(--space-2)"></span></div>
@@ -259,10 +261,10 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 <div class="control-sample"><span style="--demo-control-size:var(--control-min)" aria-hidden="true">Aa</span><code>--control-min</code></div>
 <div class="control-sample"><span style="--demo-control-size:var(--control-compact-min)" aria-hidden="true">Aa</span><code>--control-compact-min</code></div>
 </div><p class="lds-meta">触控基线与紧凑候选；此处展示尺寸 token，不实现控件。</p></div>
-<div class="token-card"><h3>Icon scale</h3><div class="icon-demo-row" aria-hidden="true">
-<svg class="icon-demo" style="--demo-icon:var(--icon-sm)" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg>
-<svg class="icon-demo" style="--demo-icon:var(--icon-md)" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg>
-<svg class="icon-demo" style="--demo-icon:var(--icon-lg)" viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg>
+<div class="token-card"><h3>Icon scale</h3><div class="icon-demo-row">
+<div class="icon-demo-sample"><svg class="icon-demo" style="--demo-icon:var(--icon-sm)" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg><code>--icon-sm</code></div>
+<div class="icon-demo-sample"><svg class="icon-demo" style="--demo-icon:var(--icon-md)" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg><code>--icon-md</code></div>
+<div class="icon-demo-sample"><svg class="icon-demo" style="--demo-icon:var(--icon-lg)" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg><code>--icon-lg</code></div>
 </div><p class="lds-meta">SVG 使用 currentColor 和共享 stroke。</p></div>
 </div></section>
 <section class="showcase-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。Reading、Handout、Wide、Workbench 均为可用宽度内的上限；完整宽度和目录间距只在 Token JSON 定义。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout</div><div class="lds-reading reading-demo">Reading</div><div class="lds-wide">Wide</div><div class="lds-workbench">Workbench</div></div></section>

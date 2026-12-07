@@ -177,18 +177,76 @@
     }
   ],
   "errors": [],
-  "reducedMotion": true,
+  "renderedContrast": {
+    "viewport": 1440,
+    "text": [
+      { "selector": "body", "foreground": "#525252", "background": "#FAFAFA", "ratio": 7.49 },
+      { "selector": "h1", "foreground": "#383838", "background": "#FFFFFF", "ratio": 11.73 },
+      { "selector": "h2", "foreground": "#383838", "background": "#FAFAFA", "ratio": 11.23 },
+      { "selector": ".showcase-header .lds-meta", "foreground": "#666666", "background": "#FFFFFF", "ratio": 5.74 },
+      { "selector": ".specimen-label", "foreground": "#666666", "background": "#FAFAFA", "ratio": 5.50 },
+      { "selector": ".showcase-header > div > p:not(.lds-meta)", "foreground": "#525252", "background": "#FFFFFF", "ratio": 7.81 },
+      { "selector": "a[href]", "foreground": "#405B70", "background": "#FAFAFA", "ratio": 6.82 },
+      { "selector": ".type-support", "foreground": "#525252", "background": "#FAFAFA", "ratio": 7.49 },
+      { "selector": "pre code", "foreground": "#525252", "background": "#F4F4F4", "ratio": 7.10 },
+      { "selector": ".swatch-label code", "foreground": "#525252", "background": "#FFFFFF", "ratio": 7.81 },
+      { "selector": ".lds-callout p", "foreground": "#525252", "background": "#EDF1F4", "ratio": 6.88 },
+      { "selector": ".lds-callout h3", "foreground": "#383838", "background": "#EDF1F4", "ratio": 10.32 },
+      { "selector": ".layout-demo > div", "foreground": "#525252", "background": "#FFFFFF", "ratio": 7.81 }
+    ],
+    "graphics": [
+      { "selector": ".space-demo", "foreground": "#666666", "background": "#FFFFFF", "ratio": 5.74 },
+      { "selector": ".layout-demo > div:border/page", "foreground": "#666666", "background": "#FAFAFA", "ratio": 5.50 },
+      { "selector": ".layout-demo > div:border/surface", "foreground": "#666666", "background": "#FFFFFF", "ratio": 5.74 },
+      { "selector": ".radius-demo:border", "foreground": "#777777", "background": "#FFFFFF", "ratio": 4.48 },
+      { "selector": ".control-sample > span:border", "foreground": "#777777", "background": "#FFFFFF", "ratio": 4.48 },
+      { "selector": "main#foundations:focus-visible", "foreground": "#495967", "background": "#FAFAFA", "ratio": 6.92 },
+      { "selector": ".lds-callout:border/surface", "foreground": "#536979", "background": "#EDF1F4", "ratio": 5.05 },
+      { "selector": ".lds-callout:border/page", "foreground": "#536979", "background": "#FAFAFA", "ratio": 5.49 },
+      { "selector": ".icon-demo:stroke", "foreground": "#525252", "background": "#FFFFFF", "ratio": 7.81 }
+    ]
+  },
+  "reducedMotion": {
+    "noPreferenceMatches": false,
+    "normalTransitionProperty": "all",
+    "reduceMatches": true,
+    "reducedTransitionProperty": "none",
+    "reducedTransitionDuration": "0s"
+  },
   "text200": {
     "viewport": 320,
     "documentWidth": 320,
-    "fontSize": "32px"
+    "bodyWidth": 320,
+    "fontSize": "32px",
+    "iconRow": {
+      "clientWidth": 190,
+      "scrollWidth": 190,
+      "cardClientWidth": 254,
+      "cardScrollWidth": 254,
+      "withinCard": true,
+      "wrapped": true
+    },
+    "overflow": []
+  },
+  "browserZoom200": {
+    "zoomPercent": 200,
+    "viewport": 720,
+    "documentWidth": 720,
+    "bodyWidth": 720,
+    "preClientWidth": 686,
+    "preScrollWidth": 686,
+    "overflow": []
   },
   "keyboard": {
     "tag": "A",
     "text": "跳到基础规范",
+    "href": "#foundations",
     "outline": "solid",
-    "outlineWidth": "2px"
+    "outlineWidth": "2px",
+    "enterHash": "#foundations",
+    "focusDestination": "main#foundations"
   },
+  "offlineProtocol": "file:",
   "externalRequests": [],
   "pass": true
 }
