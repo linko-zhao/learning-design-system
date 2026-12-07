@@ -14,6 +14,17 @@ const fixed = {
 };
 const css = await readFile(new URL('../styles/tokens.css', import.meta.url), 'utf8');
 for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must retain its fixed value`);
+assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
+const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
+function colorNames(value, path = []) {
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([key, child]) => colorNames(child, [...path, key]));
+  }
+  return [`--${path.slice(1).map(key => key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()).join('-')}`];
+}
+for (const name of colorNames(tokens.color, ['color'])) {
+  assert(showcase.includes(`<code>${name}</code>`), `Showcase must explain ${name}`);
+}
 
 function luminance(hex) {
   const channels = hex.slice(1).match(/../g).map(v => parseInt(v, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
@@ -23,14 +34,33 @@ function ratio(a, b) {
   const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (high + .05) / (low + .05);
 }
+function value(path) {
+  const token = path.split('.').reduce((current, key) => current[key], tokens);
+  return token.replace(/^\{([^}]+)\}$/, (_, reference) => value(reference));
+}
+const tones = ['theory', 'architecture', 'practice', 'warning', 'extension'];
+const toneBackgrounds = tones.map(tone => `color.${tone}.bg`);
 const textPairs = [
-  ['#383838', '#FAFAFA'], ['#525252', '#FFFFFF'], ['#737373', '#FAFAFA'], ['#666666', '#F4F4F4'],
-  ['#536B58', '#EFF2EF'], ['#536979', '#EDF1F4'], ['#77674F', '#F3F0EB'], ['#8B6159', '#F4EEEC'], ['#71617F', '#F0EDF3'],
-  ['#FFFFFF', '#454545'], ['#405B70', '#FAFAFA']
+  ...['heading', 'primary'].flatMap(role => ['color.bg.page', 'color.bg.surface', 'color.bg.subtle', ...toneBackgrounds].map(bg => [`color.text.${role}`, bg])),
+  ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.text.secondary', bg]),
+  ...['color.bg.page', 'color.bg.surface', 'color.bg.subtle', ...toneBackgrounds].map(bg => ['color.text.secondaryTinted', bg]),
+  ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
+  ...['color.action.bg', 'color.action.hover', 'color.action.active'].map(bg => ['color.action.text', bg]),
+  ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.link.text', bg]),
+  ...Object.keys(tokens.color.state).map(state => [`color.state.${state}.text`, `color.state.${state}.bg`])
 ];
-for (const pair of textPairs) assert(ratio(...pair) >= 4.5, `Text contrast failed: ${pair.join(' / ')}`);
-for (const pair of [['#777777', '#FFFFFF'], ['#495967', '#FAFAFA']]) assert(ratio(...pair) >= 3, `Non-text contrast failed: ${pair.join(' / ')}`);
+for (const [foreground, background] of textPairs) {
+  assert(ratio(value(foreground), value(background)) >= 4.5, `Text contrast failed: ${foreground} / ${background}`);
+}
+const nonTextPairs = [
+  ...['color.bg.page', 'color.bg.surface'].flatMap(bg => [['color.border.control', bg], ['color.focus.ring', bg]]),
+  ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
+  ['color.graph.neutral', 'color.bg.page']
+];
+for (const [foreground, background] of nonTextPairs) {
+  assert(ratio(value(foreground), value(background)) >= 3, `Non-text contrast failed: ${foreground} / ${background}`);
+}
 assert.equal(tokens.layout.reading, '48rem');
 assert.equal(tokens.layout.handout, '40rem');
 assert.equal(tokens.layout.wide, '70rem');
-console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, 2 non-text pairs, layout contract.`);
+console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, layout contract.`);

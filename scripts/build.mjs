@@ -9,7 +9,7 @@ const kebab = value => value.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(
 function walk(value, path = []) {
   if (value && typeof value === 'object' && !Array.isArray(value)) {
     for (const [key, child] of Object.entries(value)) {
-      if (!key.startsWith('$')) walk(child, [...path, key]);
+      if (!key.startsWith('$') && !(path.length === 0 && ['name', 'version'].includes(key))) walk(child, [...path, key]);
     }
     return;
   }
@@ -43,7 +43,20 @@ async function emit(relative, content, check) {
 const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
-const standalone = template.replace('/* @tokens */', () => tokenCss).replace('/* @foundations */', () => foundationCss);
+const colorSwatches = entries
+  .filter(({ path }) => path.startsWith('color.'))
+  .map(({ name }) => `<li class="swatch"><div class="swatch-color" style="--swatch:var(${name})" aria-hidden="true"></div><div class="swatch-label"><code>${name}</code></div></li>`)
+  .join('\n');
+const standalone = template
+  .replace('<!-- @color-swatches -->', colorSwatches)
+  .replace(/\/\* @token:([\w.]+) \*\//g, (_, path) => {
+    const value = byPath.get(path);
+    if (value === undefined) throw new Error(`Unknown build-time token: ${path}`);
+    return resolve(value);
+  })
+  .replace('/* @tokens */', () => tokenCss)
+  .replace('/* @foundations */', () => foundationCss);
+if (standalone.includes('@token:') || standalone.includes('@color-swatches')) throw new Error('Unresolved Showcase token placeholder');
 await emit('styles/tokens.css', tokenCss, check);
 await emit('showcase/index.html', standalone, check);
 if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);

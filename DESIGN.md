@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R1 初始规范，版本 0.1.0。当前只实现 Foundations；后文组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)，禁止在本文或课程中维护另一份独立 Token 表。
+状态：R1 初始规范，版本 0.1.0。当前只实现 Foundations；后文组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -12,55 +12,47 @@
 
 保留用户给出的 25 个固定色，具体值只读 Token JSON。`bg-*`、`text-*`、`border-*` 是中性角色；theory、architecture、practice、warning、extension 是教学内容语义，不是重要程度。
 
-- 页面为 `bg-page`，独立工作面为 `bg-surface`；普通正文不加底色。
-- 功能块背景/装饰边界/标题用对应三色，长正文仍为 `text-primary`。
-- 成功复用 theory，运行复用 architecture，等待复用 practice，错误复用 warning；状态必须有文本/符号，颜色不是唯一线索。
-- `text-secondary` 只用于 page/surface；其他浅底使用 `text-secondary-tinted`。`text-disabled` 仅用于真正不可操作控件，不用于必要信息。
-- `action-*` 是中性深灰主动作；`link-text` 配下划线；`control-border` 标识必要控件边界；`focus-ring` 只用于焦点。装饰性浅边界不承担唯一状态。
-- 不新增渐变、装饰阴影、高饱和主题色或全局绿色。新增角色必须说明用途、验证实际渲染对比度；普通文字至少 4.5:1，必要非文字至少 3:1。
+- `bg-page` 是页面底色，`bg-surface` 是独立表面，`bg-subtle` 是次级表面，`bg-hover` 只表示悬停反馈。
+- `text-heading`、`text-primary` 用于标题与正文；`text-secondary` 仅用于页面/白色表面，其他浅底用 `text-secondary-tinted`。`text-disabled` 只用于真正不可操作的控件，不用于必要信息。
+- 教学语义组的 `bg`、`border`、`text` 分别表达内容底色、装饰边界和语义文字。长正文保持中性色；浅装饰边界不得承担唯一状态。
+- success（成功）复用 theory，wait（等待）复用 practice，error（错误）复用 warning，running（运行）复用 architecture；unknown（未知）使用中性 subtle 背景和 primary 文字。背景与文字成对使用；状态必须另有文字或符号，颜色不是唯一线索。
+- `action-*` 区分主动作默认、悬停、按下与前景；`link-text` 配下划线；`border-control` 标识必要控件边界；`focus-ring` 只表示可见焦点；`graph-neutral` 是图解的默认中性色。
+- 不新增渐变、装饰阴影、高饱和主题色或全局绿色。固定色值不得改变；新增语义角色必须有真实消费者，并验证实际渲染对比度；普通文字至少 4.5:1，必要非文字至少 3:1。
 
 ## 3. Typography
 
-系统无衬线用于正文和 UI，系统等宽用于代码、日志和变化数值。不加载远程字体，根字号 100%，不禁止缩放。
+系统无衬线用于正文和 UI，系统等宽用于代码、日志和变化数值。不加载远程字体，根字号 100%，不禁止缩放。`font.size.*`、`font.weight.*`、`font.leading.*` 的具体值只在 Token JSON 定义。
 
-| 角色 | Token / 默认根字号 | 字重 | 行高 | 用途 |
-|---|---|---:|---:|---|
-| Page title | 32px | 650 | 1.3 | 单一 H1；不用巨型营销标题 |
-| Section | 24px | 600 | 1.4 | H2 主章节 |
-| Subsection | 20px | 600 | 1.4 | H3 研究问题/机制 |
-| Detail heading | 17px | 600 | 1.4 | H4 局部对象、约束、异常；不与 H3 同级竞争 |
-| Reading body | 16px | 400 | 1.8 | 连续技术正文 |
-| Handout | 17px | 400 | 1.8 | 独立连续文章；窄屏可回退 16px |
-| Support | 14px | 400/500 | 1.5 | 控件、图注、简短辅助 |
-| Meta | 13px | 400 | 1.5 | 版本、编号、日期；不承载必要解释 |
-| Code | 14px | 400 | 1.6 | 代码与日志，保留 pre 空白 |
+- Page title：单一 H1，不用营销式大标题。
+- Section、Subsection、Detail heading：按章节、研究问题/机制、局部对象/约束/异常递进，不相互竞争。
+- Reading body：连续技术正文。
+- Handout：独立连续文章，保留文章阅读节奏。
+- Support：控件、图注与简短辅助；Meta：版本、编号、日期，不承载必要解释。
+- Code：代码与日志，保留 `pre` 空白；等宽字体和等宽数字用于源码、日志、指标与计时。
 
-字号使用 rem，行高无单位。H1 可 -0.01em；正文 letter-spacing 为 0。段落不 justify；标题可 balance，段落可 pretty；长 ID/URL 可断行。正文段间 16px，小标题上 32px，主章节间 48px。移动输入/select 16px，避免 iOS 自动缩放。数字指标、表格数值、计时使用 tabular numerals。
+字号使用 rem，行高无单位。正文不 justify；长 ID/URL 可断行。段落、小标题、主章节的间距使用对应语义步长。移动输入/select 至少 16px，避免 iOS 自动缩放。
 
 ## 4. Spacing、形状、图标
 
-- Spacing：4、8、12、16、24、32、48、64px。组间留白至少明显大于组内；不以多层边框替代分组。
-- Radius：small 6、control 8、panel 12px。边框 1px；不使用装饰阴影。嵌套表面先考虑删除边界。
-- 控件：触控基线 44×44px，组内通常 8px、组间 12–16px；40px 只作为桌面紧凑候选，不能低于 WCAG 24px 要求。
-- 图标：16/20/24px，SVG currentColor，默认 1.5 stroke；装饰图标隐藏于辅助技术，独立图标按钮有可访问名称。无 emoji 图标和在线图标依赖。
+- `space.*` 提供可组合的间距步长；组间留白明显大于组内，不用多层边框替代分组。
+- `radius.small`、`radius.control`、`radius.panel` 分别用于小型表面、控件和面板。`border.width` 是基础边界宽度；不使用装饰阴影，嵌套表面先考虑删除边界。
+- `control.min` 是触控尺寸基线；`control.compactMin` 仅是需审查的紧凑候选；`control.font` 是控件文字角色。桌面紧凑控件仍不得低于 WCAG 最小目标尺寸。
+- `icon.sm`、`icon.md`、`icon.lg` 和 `icon.stroke` 定义图标尺寸与线宽。SVG 使用 currentColor；装饰图标隐藏于辅助技术，独立图标按钮有可访问名称。无 emoji 图标和在线图标依赖。
 
 ## 5. 布局契约
 
 **正文自身始终位于浏览器视口水平中心；目录独立位于左侧。目录展开、收起、恢复不得移动正文中心轴。** 不用目录与正文组合居中，也不把正文居中于目录剩余区域。
 
-| 容器 | 上限 | 用途 |
-|---|---:|---|
-| Reading | 48rem / 768px | 正文、课程讲解、普通图、复习 |
-| Handout | 40rem / 640px | 独立连续文字讲义 |
-| Wide | 70rem / 1120px | 复杂架构图、多图、对比表格 |
-| Workbench | 70rem / 1120px | 局部实验工作台；内部可按可用宽度双栏 |
-| Canvas | 待真实内容校准 | 确实需独立宽幅的运行机制画布；R1 不设虚构实现 |
+- Reading（`layout.reading`）：正文、课程讲解、普通图、复习。
+- Handout（`layout.handout`）：独立连续文字讲义。
+- Wide（`layout.wide`）：复杂架构图、多图、对比表格。
+- Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
+- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距；R1 尚未实现目录。Canvas 需真实内容校准，R1 不设虚构实现。
 
-所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。桌面目录 14.5rem，安全间距至少 2.5rem；超宽屏靠近实际 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
+所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
 
-- 75rem 起可使用独立 sticky 桌面目录；48rem 以下默认紧凑收纳；30rem 处理窄屏重排。断点由实际内容承压复核，不是设备型号。
-- 768–1199px 保持正文居中并收纳目录；1200/1280px 可收窄主区避免碰撞。
-- 页面 gutter 默认 32px，紧凑 24/16px；子项 `min-inline-size:0`，网格轨道使用 `minmax(0,1fr)`。
+- `breakpoint.*` 是内容响应阈值。CSS 媒体查询不能直接读取自定义属性；构建时从 Token JSON 注入断点值。
+- 目录在宽屏独立显示、紧凑屏收纳、窄屏重排；阈值由实际内容承压复核，不是设备型号。
 - 320px 和 200% 缩放无页面级横向滚动。复杂图、表、代码只在有名称、可键盘聚焦的局部区域滚动，并提供可读替代。
 - sticky 顶栏/目录必须设置锚点与焦点偏移；短视口取消或限制 sticky，不遮挡正文。
 
@@ -68,9 +60,11 @@
 
 优先原生 `button`、`a href`、表单控件、`details/summary`。动作是按钮，导航是链接；禁止 clickable div、正 tabindex、无名称图标按钮和 placeholder-only label。
 
-所有控件按实际场景定义 default、hover、active、focus-visible、disabled、loading。hover 只放在 `@media (hover:hover)`；active 不引起布局位移；disabled 使用原生语义并在控件外说明必要原因；loading 保留稳定标签/区域并给状态反馈。
+所有控件按实际场景定义 default、hover、active、focus-visible、disabled、loading。hover 只放在 `(hover:hover)`；active 不引起布局位移；disabled 使用原生语义并在控件外说明必要原因；loading 保留稳定标签/区域并给状态反馈。
 
-焦点使用 2px `focus-ring`、3px offset，邻近色达到 3:1；不移除浏览器焦点而无替代。键盘顺序与 DOM/视觉顺序一致。折叠内容有明显 cue；源码、答案、长附件默认关闭，核心机制可见。无 JS 时正文与原生折叠仍可读。
+焦点使用 `focus.width`、`focus.offset` 与 `focus-ring`，邻近背景对比达到 3:1；不移除浏览器焦点而无替代。键盘顺序与 DOM/视觉顺序一致。折叠内容有明显 cue；源码、答案、长附件默认关闭，核心机制可见。无 JS 时正文与原生折叠仍可读。
+
+`motion.feedback`、`motion.state` 与 `motion.ease` 为必要反馈的持续时间和缓动角色；默认静止，reduced-motion 取消非必要运动。
 
 ## 7. Figure / Diagram 契约（R3 实现）
 

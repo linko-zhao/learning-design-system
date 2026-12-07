@@ -8,5 +8,6 @@ R0/R1 基础建设，未发布正式版本。
 - 保存七档视口几何与桌面/移动截图，建立设计差异矩阵。
 - 确定原生、离线、Release + Vendor + Build-time Inline 架构。
 - 建立唯一 Token JSON、确定性生成和固定色/对比度校验。
+- R1：完整展示颜色角色，扩展语义对比度检查，并从生成 CSS 中排除元数据变量。
 - 编写初始 DESIGN、AGENTS 和最小 Foundations Showcase。
 - R2–R6、正式课程接入和 v1.0.0 均未实施。
