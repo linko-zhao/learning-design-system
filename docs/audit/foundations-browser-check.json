@@ -1,0 +1,159 @@
+{
+  "checks": [
+    {
+      "viewport": 2560,
+      "documentWidth": 2560,
+      "reading": {
+        "x": 896,
+        "width": 768,
+        "center": 1280
+      },
+      "handout": {
+        "x": 960,
+        "width": 640,
+        "center": 1280
+      },
+      "wide": {
+        "x": 752,
+        "width": 1056,
+        "center": 1280
+      },
+      "pass": true
+    },
+    {
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "reading": {
+        "x": 576,
+        "width": 768,
+        "center": 960
+      },
+      "handout": {
+        "x": 640,
+        "width": 640,
+        "center": 960
+      },
+      "wide": {
+        "x": 432,
+        "width": 1056,
+        "center": 960
+      },
+      "pass": true
+    },
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "reading": {
+        "x": 336,
+        "width": 768,
+        "center": 720
+      },
+      "handout": {
+        "x": 400,
+        "width": 640,
+        "center": 720
+      },
+      "wide": {
+        "x": 192,
+        "width": 1056,
+        "center": 720
+      },
+      "pass": true
+    },
+    {
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "reading": {
+        "x": 256,
+        "width": 768,
+        "center": 640
+      },
+      "handout": {
+        "x": 320,
+        "width": 640,
+        "center": 640
+      },
+      "wide": {
+        "x": 112,
+        "width": 1056,
+        "center": 640
+      },
+      "pass": true
+    },
+    {
+      "viewport": 768,
+      "documentWidth": 768,
+      "reading": {
+        "x": 32,
+        "width": 704,
+        "center": 384
+      },
+      "handout": {
+        "x": 64,
+        "width": 640,
+        "center": 384
+      },
+      "wide": {
+        "x": 32,
+        "width": 704,
+        "center": 384
+      },
+      "pass": true
+    },
+    {
+      "viewport": 390,
+      "documentWidth": 390,
+      "reading": {
+        "x": 16,
+        "width": 358,
+        "center": 195
+      },
+      "handout": {
+        "x": 16,
+        "width": 358,
+        "center": 195
+      },
+      "wide": {
+        "x": 16,
+        "width": 358,
+        "center": 195
+      },
+      "pass": true
+    },
+    {
+      "viewport": 320,
+      "documentWidth": 320,
+      "reading": {
+        "x": 16,
+        "width": 288,
+        "center": 160
+      },
+      "handout": {
+        "x": 16,
+        "width": 288,
+        "center": 160
+      },
+      "wide": {
+        "x": 16,
+        "width": 288,
+        "center": 160
+      },
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "reducedMotion": true,
+  "text200": {
+    "viewport": 320,
+    "documentWidth": 320,
+    "fontSize": "32px"
+  },
+  "keyboard": {
+    "tag": "A",
+    "text": "跳到基础规范",
+    "outline": "solid",
+    "outlineWidth": "2px"
+  },
+  "externalRequests": [],
+  "pass": true
+}

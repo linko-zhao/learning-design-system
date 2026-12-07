@@ -1,0 +1,49 @@
+import { readFile, writeFile } from 'node:fs/promises';
+
+const root = new URL('../', import.meta.url);
+const tokens = JSON.parse(await readFile(new URL('tokens/tokens.json', root), 'utf8'));
+const entries = [];
+const byPath = new Map();
+const kebab = value => value.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+
+function walk(value, path = []) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    for (const [key, child] of Object.entries(value)) {
+      if (!key.startsWith('$')) walk(child, [...path, key]);
+    }
+    return;
+  }
+  const cssPath = path[0] === 'color' ? path.slice(1) : path;
+  const name = `--${cssPath.map(kebab).join('-')}`;
+  entries.push({ path: path.join('.'), name, value: String(value) });
+  byPath.set(path.join('.'), String(value));
+}
+walk(tokens);
+
+function resolve(value) {
+  return value.replace(/^\{([^}]+)\}$/, (_, path) => {
+    const target = byPath.get(path);
+    if (target === undefined) throw new Error(`Unknown token reference: ${path}`);
+    return resolve(target);
+  });
+}
+export const tokenCss = `:root {\n  color-scheme: light;\n${entries.map(({ name, value }) => `  ${name}: ${resolve(value)};`).join('\n')}\n}\n`;
+export { entries };
+
+async function emit(relative, content, check) {
+  const url = new URL(relative, root);
+  if (check) {
+    const current = await readFile(url, 'utf8');
+    if (current !== content) throw new Error(`Out of date: ${relative}; run npm run build`);
+  } else {
+    await writeFile(url, content);
+  }
+}
+
+const check = process.argv.includes('--check');
+const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
+const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
+const standalone = template.replace('/* @tokens */', () => tokenCss).replace('/* @foundations */', () => foundationCss);
+await emit('styles/tokens.css', tokenCss, check);
+await emit('showcase/index.html', standalone, check);
+if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);

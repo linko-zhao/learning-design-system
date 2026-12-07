@@ -1,0 +1,27 @@
+# Learning Design System
+
+面向技术学习项目的共享 UI 设计系统。统一视觉与交互，不统一课程内容、专业知识组织或领域运行逻辑。
+
+当前为 **R0/R1 · v0.1.0 基础草稿**，不是 v1.0.0，也尚未接入课程正式课件。
+
+## 查看
+
+直接用浏览器打开 [`showcase/index.html`](showcase/index.html)。页面内嵌全部 CSS，无网络、字体或框架依赖。
+
+```sh
+npm run build   # 从 Token 与源文件重新生成
+npm run check   # 固定色、对比度、布局契约与产物同步
+```
+
+Node.js 22+；无 npm 运行依赖。
+
+## 文档
+
+- [双项目审计与差异矩阵](docs/audit/r0-dual-project-audit.md)
+- [共享设计规范](DESIGN.md)
+- [AI 使用规则](AGENTS.md)
+- [架构](docs/architecture.md) / [ADR 0001](docs/decisions/0001-architecture-and-release.md)
+- [版本集成](docs/integration.md) / [路线](docs/roadmap.md)
+- [变更记录](CHANGELOG.md)
+
+基线：MBI `bc403147`、MAR `991ffbd3`。实际浏览器截图和几何保存在 `docs/audit/`。后续任务通过 GitHub Issues 独立实施，不在创建后自动批量开发。

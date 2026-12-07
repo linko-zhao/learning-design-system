@@ -1,0 +1,392 @@
+{
+  "320": {
+    "viewport": 320,
+    "documentWidth": 320,
+    "main": {
+      "x": 16,
+      "y": 69,
+      "width": 288,
+      "height": 29967.421875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 16,
+      "y": 85,
+      "width": 288,
+      "height": 344.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 16,
+      "y": 85,
+      "width": 288,
+      "height": 344.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "none",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 160,
+    "heroCenter": 160
+  },
+  "390": {
+    "viewport": 390,
+    "documentWidth": 390,
+    "main": {
+      "x": 16,
+      "y": 69,
+      "width": 358,
+      "height": 26731,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 16,
+      "y": 85,
+      "width": 358,
+      "height": 290.890625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 16,
+      "y": 85,
+      "width": 358,
+      "height": 290.890625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "none",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 195,
+    "heroCenter": 195
+  },
+  "768": {
+    "viewport": 768,
+    "documentWidth": 768,
+    "main": {
+      "x": 24,
+      "y": 69,
+      "width": 720,
+      "height": 18869.390625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 24,
+      "y": 85,
+      "width": 720,
+      "height": 198.09375,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 24,
+      "y": 85,
+      "width": 720,
+      "height": 198.09375,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "none",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 384,
+    "heroCenter": 384
+  },
+  "1280": {
+    "viewport": 1280,
+    "documentWidth": 1280,
+    "main": {
+      "x": 304,
+      "y": 69,
+      "width": 672,
+      "height": 18920.796875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 304,
+      "y": 85,
+      "width": 672,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 304,
+      "y": 85,
+      "width": 672,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 32,
+      "y": 69,
+      "width": 232,
+      "height": 431,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 640,
+    "heroCenter": 640
+  },
+  "1440": {
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "main": {
+      "x": 304,
+      "y": 69,
+      "width": 832,
+      "height": 18001.96875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 336,
+      "y": 85,
+      "width": 768,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 336,
+      "y": 85,
+      "width": 768,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 32,
+      "y": 69,
+      "width": 232,
+      "height": 431,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 720,
+    "heroCenter": 720
+  },
+  "1920": {
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "main": {
+      "x": 400,
+      "y": 69,
+      "width": 1120,
+      "height": 17551.640625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 576,
+      "y": 85,
+      "width": 768,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 576,
+      "y": 85,
+      "width": 768,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 128,
+      "y": 69,
+      "width": 232,
+      "height": 431,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 960,
+    "heroCenter": 960
+  },
+  "2560": {
+    "viewport": 2560,
+    "documentWidth": 2560,
+    "main": {
+      "x": 720,
+      "y": 69,
+      "width": 1120,
+      "height": 17551.640625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 896,
+      "y": 85,
+      "width": 768,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 896,
+      "y": 85,
+      "width": 768,
+      "height": 200.6875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 448,
+      "y": 69,
+      "width": 232,
+      "height": 431,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 1280,
+    "heroCenter": 1280
+  },
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "BUTTON",
+      "type": "button",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "14px",
+      "minHeight": "44px",
+      "rect": 44
+    }
+  ],
+  "figures": [
+    {
+      "className": "figure",
+      "svgCount": 1,
+      "visibleSvgs": 1,
+      "caption": "D1 · 同步缓存命中读路径，MySQL 为权威真值，事件链为背景。实线＝同步请求/数据访问；虚线＝异步事件；深线及「当前研究」为选择路径，未选为系统背景，不表示已部署。"
+    },
+    {
+      "className": "figure",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "虚线框＝线程所有权；实线突出当前对象；有等待的槽为虚线粗框且有文字标记。示意正常 H1/H2 路径，证据 E01–E03、E06、E08。"
+    },
+    {
+      "className": "figure",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "图中红棕的异常框、等待虚线和分支文字共同标识状态。未画 preconnect、early data 与全部协议/取消路径；证据 E03–E08。"
+    },
+    {
+      "className": "figure",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "虚线框＝所有权边界；当前对象实线、等待有文字标记。源码确认的简化路径（RE01–RE06），不是所有 Redis 后台任务模型。"
+    },
+    {
+      "className": "figure",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "SPMC：一生产者、多消费者；MPSC：多生产者、一消费者。结构为 V01–V06 的源码简图。与 Redis 的 client list 所有权移交不同。"
+    },
+    {
+      "className": "figure",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "L1 抽象，不是真实 CPU 或 Redis/Envoy 的内部状态机。工作台按当前采样点展示排队与正在服务，图中数字为模型假设。"
+    }
+  ]
+}

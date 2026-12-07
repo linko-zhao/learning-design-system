@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Learning Design System · Foundations</title>
+<style>
+:root {
+  color-scheme: light;
+  --name: Learning Design System;
+  --version: 0.1.0;
+  --bg-page: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F4F4;
+  --bg-hover: #EEEEEE;
+  --text-heading: #383838;
+  --text-primary: #525252;
+  --text-secondary: #737373;
+  --text-disabled: #A3A3A3;
+  --text-secondary-tinted: #666666;
+  --border-default: #E5E5E5;
+  --border-strong: #D4D4D4;
+  --border-control: #777777;
+  --theory-bg: #EFF2EF;
+  --theory-border: #DCE3DC;
+  --theory-text: #536B58;
+  --architecture-bg: #EDF1F4;
+  --architecture-border: #DCE3E9;
+  --architecture-text: #536979;
+  --practice-bg: #F3F0EB;
+  --practice-border: #E5DFD5;
+  --practice-text: #77674F;
+  --warning-bg: #F4EEEC;
+  --warning-border: #E7DAD6;
+  --warning-text: #8B6159;
+  --extension-bg: #F0EDF3;
+  --extension-border: #E2DCE8;
+  --extension-text: #71617F;
+  --action-bg: #454545;
+  --action-hover: #383838;
+  --action-active: #2F2F2F;
+  --action-text: #FFFFFF;
+  --focus-ring: #495967;
+  --link-text: #405B70;
+  --graph-neutral: #666666;
+  --state-success-bg: #EFF2EF;
+  --state-success-text: #536B58;
+  --state-wait-bg: #F3F0EB;
+  --state-wait-text: #77674F;
+  --state-error-bg: #F4EEEC;
+  --state-error-text: #8B6159;
+  --state-unknown-bg: #F4F4F4;
+  --state-unknown-text: #525252;
+  --state-running-bg: #EDF1F4;
+  --state-running-text: #536979;
+  --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --font-size-page-title: 2rem;
+  --font-size-section: 1.5rem;
+  --font-size-subsection: 1.25rem;
+  --font-size-detail-heading: 1.0625rem;
+  --font-size-body: 1rem;
+  --font-size-article: 1.0625rem;
+  --font-size-support: 0.875rem;
+  --font-size-meta: 0.8125rem;
+  --font-size-code: 0.875rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-heading: 600;
+  --font-weight-page: 650;
+  --font-leading-body: 1.8;
+  --font-leading-article: 1.8;
+  --font-leading-heading: 1.4;
+  --font-leading-page: 1.3;
+  --font-leading-ui: 1.5;
+  --font-leading-code: 1.6;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-small: 0.375rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --border-width: 1px;
+  --control-min: 2.75rem;
+  --control-compact-min: 2.5rem;
+  --control-font: 0.875rem;
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-stroke: 1.5;
+  --layout-reading: 48rem;
+  --layout-handout: 40rem;
+  --layout-wide: 70rem;
+  --layout-workbench: 70rem;
+  --layout-toc: 14.5rem;
+  --layout-toc-gap: 2.5rem;
+  --layout-gutter: 2rem;
+  --layout-gutter-compact: 1rem;
+  --breakpoint-wide-navigation: 75rem;
+  --breakpoint-compact-navigation: 48rem;
+  --breakpoint-narrow: 30rem;
+  --motion-feedback: 120ms;
+  --motion-state: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+}
+
+html { font-size: 100%; scroll-behavior: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-body) var(--font-text);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-3); }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h2 { font-size: var(--font-size-section); }
+h3 { font-size: var(--font-size-subsection); }
+h4 { font-size: var(--font-size-detail-heading); }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+a { color: var(--link-text); text-underline-offset: .2em; }
+code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+code { font-size: var(--font-size-code); }
+pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-reading, .lds-handout, .lds-wide, .lds-workbench { width: 100%; margin-inline: auto; min-inline-size: 0; }
+.lds-reading { max-width: var(--layout-reading); }
+.lds-handout { max-width: var(--layout-handout); font-size: var(--font-size-article); }
+.lds-wide { max-width: var(--layout-wide); }
+.lds-workbench { max-width: var(--layout-workbench); }
+.lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+.lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
+.lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
+.lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }
+.lds-callout[data-tone="practice"] { background: var(--practice-bg); border-color: var(--practice-text); }
+.lds-callout[data-tone="warning"] { background: var(--warning-bg); border-color: var(--warning-text); }
+.lds-callout[data-tone="extension"] { background: var(--extension-bg); border-color: var(--extension-text); }
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.showcase-header { border-bottom: 1px solid var(--border-default); background: var(--bg-surface); }
+.showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
+.showcase-header h1 { margin-block: var(--space-2); }
+.showcase-main { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact) var(--space-16); }
+.showcase-section { margin-block: var(--space-12); }
+.showcase-section > p { max-width: var(--layout-reading); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
+.swatch { min-inline-size: 0; border: 1px solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: var(--bg-surface); }
+.swatch-color { min-height: 5rem; background: var(--swatch); border-bottom: 1px solid var(--border-default); }
+.swatch-label { padding: var(--space-3); }
+.swatch-label code { display: block; overflow-wrap: anywhere; }
+.type-sample { border-top: 1px solid var(--border-default); padding-block: var(--space-4); }
+.type-sample > :last-child { margin-bottom: 0; }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
+.token-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-control); padding: var(--space-4); }
+.space-demo { height: var(--demo-space); width: min(100%, 12rem); background: var(--architecture-bg); border-inline: 1px solid var(--architecture-text); }
+.radius-demo { min-height: 4rem; border: 1px solid var(--border-strong); border-radius: var(--demo-radius); display: grid; place-items: center; }
+.layout-demo { display: grid; gap: var(--space-3); }
+.layout-demo > div { padding: var(--space-2); background: var(--bg-subtle); border-inline: 2px solid var(--border-strong); text-align: center; }
+.layout-demo .handout-demo { max-width: var(--layout-handout); }
+.layout-demo .reading-demo { max-width: var(--layout-reading); }
+.control-demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.control-demo span { display: inline-grid; place-items: center; min-width: var(--control-min); min-height: var(--control-min); border: 1px solid var(--border-control); border-radius: var(--radius-control); background: var(--bg-surface); font-size: var(--font-size-support); }
+.icon-demo { width: var(--demo-icon); height: var(--demo-icon); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
+@media (min-width: 48rem) { .showcase-header > div, .showcase-main { padding-inline: var(--layout-gutter); } }
+</style>
+</head>
+<body>
+<a href="#foundations">跳到基础规范</a>
+<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
+<main id="foundations" class="showcase-main">
+<section class="showcase-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值；深色动作、焦点和控件边界用于明确交互。状态必须另有文字或符号，不只依赖颜色。</p>
+<ul class="swatches">
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)"></div><div class="swatch-label"><strong>页面</strong><code>--bg-page</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-heading)"></div><div class="swatch-label"><strong>标题</strong><code>--text-heading</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-bg)"></div><div class="swatch-label"><strong>原理</strong><code>--theory-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-bg)"></div><div class="swatch-label"><strong>结构 / 运行</strong><code>--architecture-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-bg)"></div><div class="swatch-label"><strong>实践 / 等待</strong><code>--practice-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-bg)"></div><div class="swatch-label"><strong>风险 / 错误</strong><code>--warning-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-bg)"></div><div class="swatch-label"><strong>扩展</strong><code>--extension-bg</code></div></li>
+</ul></section>
+<section class="showcase-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Scale</h2><div class="type-sample"><p class="lds-meta">页面标题 · 32 / 650 / 1.3</p><h1>让机制解释保持连续</h1></div><div class="type-sample"><p class="lds-meta">章节标题 · 24 / 600 / 1.4</p><h2>从约束推导实现</h2></div><div class="type-sample"><p class="lds-meta">小节标题 · 20 / 600 / 1.4</p><h3>对象、状态与异常路径</h3></div><div class="type-sample"><p class="lds-meta">正文 · 16 / 400 / 1.8</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_id</code> 使用同一阅读轴，代码和数字采用等宽字体与 tabular numerals。</p></div><div class="type-sample"><p class="lds-meta">辅助文字 · 13 / 400 / 1.5</p><p class="lds-meta">图注、来源与版本信息属于辅助角色，不承载核心机制。</p></div></section>
+<section class="showcase-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius 与控件尺寸</h2><div class="token-grid">
+<div class="token-card"><h3>4 / 8 / 12 / 16</h3><div class="space-demo" style="--demo-space:var(--space-4)"></div><p class="lds-meta">基础间距采用 4px 倍数，长段与章节使用更大的语义步长。</p></div>
+<div class="token-card"><h3>6 / 8 / 12</h3><div class="radius-demo" style="--demo-radius:var(--radius-panel)">局部表面</div><p class="lds-meta">小标签、控件、面板分别使用 small / control / panel。</p></div>
+<div class="token-card"><h3>40 / 44</h3><div class="control-demo"><span>44px</span><svg class="icon-demo" style="--demo-icon:var(--icon-md)" viewBox="0 0 20 20" aria-label="20px 图标示例"><path d="M3 10h14M10 3v14"/></svg></div><p class="lds-meta">44px 为共享触控基线；40px 桌面紧凑值须经具体控件审查。</p></div>
+</div></section>
+<section class="showcase-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录是独立左侧导航。Handout 640px、Reading 768px、Wide / Workbench 1120px 均为上限，不强制固定宽度。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout · 40rem</div><div class="lds-reading reading-demo">Reading · 48rem</div><div class="lds-wide">Wide / Workbench · 70rem</div></div></section>
+<section class="showcase-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画。后续状态反馈使用 120ms / 200ms token，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">断点基线：30rem 窄屏重排、48rem 紧凑目录、75rem 独立桌面目录。断点由内容承压决定，不是设备清单。</p></section>
+</main>
+</body>
+</html>

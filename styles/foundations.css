@@ -1,0 +1,38 @@
+html { font-size: 100%; scroll-behavior: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-body) var(--font-text);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-3); }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h2 { font-size: var(--font-size-section); }
+h3 { font-size: var(--font-size-subsection); }
+h4 { font-size: var(--font-size-detail-heading); }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+a { color: var(--link-text); text-underline-offset: .2em; }
+code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+code { font-size: var(--font-size-code); }
+pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-reading, .lds-handout, .lds-wide, .lds-workbench { width: 100%; margin-inline: auto; min-inline-size: 0; }
+.lds-reading { max-width: var(--layout-reading); }
+.lds-handout { max-width: var(--layout-handout); font-size: var(--font-size-article); }
+.lds-wide { max-width: var(--layout-wide); }
+.lds-workbench { max-width: var(--layout-workbench); }
+.lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+.lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
+.lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
+.lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }
+.lds-callout[data-tone="practice"] { background: var(--practice-bg); border-color: var(--practice-text); }
+.lds-callout[data-tone="warning"] { background: var(--warning-bg); border-color: var(--warning-text); }
+.lds-callout[data-tone="extension"] { background: var(--extension-bg); border-color: var(--extension-text); }
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

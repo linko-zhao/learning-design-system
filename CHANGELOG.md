@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 — 2026-12-07
+
+R0/R1 基础建设，未发布正式版本。
+
+- 审计 MBI 与 MAR 最新 main 的规范、实现、Issues 和实际页面。
+- 保存七档视口几何与桌面/移动截图，建立设计差异矩阵。
+- 确定原生、离线、Release + Vendor + Build-time Inline 架构。
+- 建立唯一 Token JSON、确定性生成和固定色/对比度校验。
+- 编写初始 DESIGN、AGENTS 和最小 Foundations Showcase。
+- R2–R6、正式课程接入和 v1.0.0 均未实施。

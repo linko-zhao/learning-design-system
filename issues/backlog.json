@@ -1,0 +1,98 @@
+[
+  {
+    "title": "[R1][P0] Design Tokens 与基础规范完整性",
+    "priority": "P0",
+    "dependencies": "无；R2 公共前置",
+    "body": "## 背景及问题\nR0 发现两项目 25 色规范一致，但 MAR CSS 只实现子集，MBI 另有 action/link/focus/control 扩展。当前仓库已有 0.1.0 Token JSON、生成 CSS 与基础校验，需要补齐可发布级角色与文档一致性，而非生成新主题。\n\n## 实际依据\n`docs/audit/r0-dual-project-audit.md`；MBI `design.md` 与 token verifier；MAR `DESIGN.md` 和 `docs/course-v2/assets/course.css`。\n\n## 目标及设计方向\n审查 102 个现有 token 的必要性和角色命名；补齐确有消费者的语义，不建立空色阶。保持固定 25 色原值，验证所有实际文本/非文字组合。\n\n## 涉及文件\n`tokens/tokens.json`、`styles/tokens.css`、`styles/foundations.css`、`scripts/build.mjs`、`scripts/check.mjs`、`DESIGN.md`、Foundations Showcase。\n\n## 同步要求\nDESIGN 只解释角色，不复制独立 Token 表；AGENTS 保持唯一来源规则。\n\n## 实施边界\n不改课程仓库，不新增主题/暗色模式，不实施 R2 控件。\n\n## 验收标准\n`npm run check` 通过；重复构建字节一致；所有生成变量被来源和 Showcase/规范解释覆盖；实际 Showcase 七档视口无溢出并保存必要截图。\n\n## 优先级与依赖\nP0；无。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R2][P1] Typography 与 Spacing 角色收敛",
+    "priority": "P1",
+    "dependencies": "依赖 Tokens 任务",
+    "body": "## 背景及问题\nMBI 正文 16/1.8、H1 32；MAR 正文 17/1.85、H1 29–42。MBI 的局部机制标签与图题还存在 H3 层级竞争。\n\n## 实际依据\n差异矩阵 Typography 行；`docs/audit/screenshots/mbi-1440-0-hero.png`、`agent-1440-top.png`；MBI #17。\n\n## 目标及设计方向\n落实 Reading 16/1.8、Handout 17/1.8、32/24/20/17 标题角色；统一 4px 基距、段落/小节/章节间距，保持中英文和代码混排。\n\n## 涉及组件和文件\n基础排版、Section、图题/图注样式；`styles/`、`DESIGN.md`、Showcase Typography/Layout。\n\n## 同步要求\n记录局部 H4 与研究问题 H3 的边界，更新 AI 标题/图注规则。\n\n## 实施边界\n不重写课程内容，不改 SVG 内部布局，不建设全部控件。\n\n## 验收标准\n真实浏览器验证长中文、英文长 ID、标题换行、320px、200% 字体；60–75 英文字符级阅读上限有实际测量；无页面横溢，标题层级与 computed style 一致。\n\n## 优先级与依赖\nP1；依赖 Tokens。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R2][P0] 阅读布局系统与共享中心轴",
+    "priority": "P0",
+    "dependencies": "依赖 Tokens、Typography",
+    "body": "## 背景及问题\nMBI 中心轴正确，MAR 将目录与正文组合居中；1440/1920/2560 下 MAR 主区中心分别偏到 843/1083/1403px。需要共享 Page Shell 与容器，不改教学结构。\n\n## 实际依据\n`docs/audit/agent-browser-audit.json`、`mbi-browser-audit.json` 与七档截图；DESIGN §5。\n\n## 目标及设计方向\n实现 Page Shell、Reading、Handout、Wide、Workbench 的同轴布局；目录独立左置，展开/收起正文不位移；1200/1280 防碰撞，320px 自然重排。\n\n## 涉及文件\n新增实际 layout 实现与测试、Showcase Layout、`DESIGN.md`、`AGENTS.md`。\n\n## 同步要求\n几何契约与容器选择规则同步；Canvas 未有真实需求前不实现。\n\n## 实施边界\n不实现目录跟踪算法、工作台或课程接入。\n\n## 验收标准\n七档视口实测各容器中心为 viewport/2；目录两态几何稳定；320px/200% 无页面横溢；长 ID/表格只在局部滚动；离线独立 Showcase。\n\n## 优先级与依赖\nP0；依赖 Tokens/Typography。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R2][P1] Header、目录展开收起与当前章节",
+    "priority": "P1",
+    "dependencies": "依赖阅读布局",
+    "body": "## 背景及问题\n两项目目录均已支持跟踪，但 MBI 超宽目录离 Hero 216px；MBI 顶栏覆盖式移动目录与 MAR 原生 details 流程不同。不得为统一而回归已验收键盘能力。\n\n## 实际依据\nMBI #17 与 `templates/lesson/scripts/runtime.js`；MAR `lesson-controls.js`；`screenshots/mbi-1920-top.png`、`agent-1440-top.png`。\n\n## 目标及设计方向\n实现轻 Header、Hero、sticky TOC、aria-current、深链接与移动收纳。目录靠近 Reading 左缘但中心轴不变；比较现有两种移动模式后选最简单完整方案。\n\n## 涉及文件\nPage Shell/Header/Sidebar/Responsive TOC、runtime、Showcase Layout、DESIGN/AGENTS。\n\n## 同步要求\n记录展开/收起/恢复、Esc、选择后关闭、焦点返回、history 与 sticky 短视口规则。\n\n## 实施边界\n不规定课程章节，不恢复阅读位置跨会话存储，不接课程正式页。\n\n## 验收标准\n键盘 Tab/Enter/Space/Esc、当前项唯一、反向/快速滚动、deep link、短视口、长目录、320px、200%、reduced-motion；七档两态正文中心轴不变。\n\n## 优先级与依赖\nP1；依赖阅读布局。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R2][P1] 基础 UI 控件及交互状态",
+    "priority": "P1",
+    "dependencies": "依赖 Tokens、Typography",
+    "body": "## 背景及问题\n两项目控件尺寸为 40/44px、字号/圆角/边界策略不同，hover 未按指针能力限定；MBI 移动输入 14px 有 iOS 缩放风险。\n\n## 实际依据\n双项目共享 CSS、`mbi-browser-audit.json` controls、`agent-1440-2-lab.png`。\n\n## 目标及设计方向\n实现 Button、Icon Button、Input、Select、Checkbox、Radio、Segmented、Status、Progress；统一 44px 触控基线、8px 控件圆角、中性主动作与完整状态。\n\n## 涉及文件\n基础控件 CSS/必要原生 JS、Showcase Components、状态测试、DESIGN/AGENTS。\n\n## 同步要求\n每个控件记录 accessible name、label、键盘、disabled/loading 和移动字号规则。\n\n## 实施边界\n不实现无真实教学场景的 Tooltip/复杂表单框架，不接领域实验。\n\n## 验收标准\ndefault/hover/active/focus-visible/disabled/loading 全覆盖；仅键盘可完成操作；窄屏输入/select 16px；目标尺寸和 3:1 必要边界实测；320px 长标签不裁切。\n\n## 优先级与依赖\nP1；依赖 Tokens/Typography。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R2][P1] Disclosure、代码、表格与局部滚动",
+    "priority": "P1",
+    "dependencies": "依赖基础控件、Typography",
+    "body": "## 背景及问题\nMBI details 多层边框与 MAR 轻分隔不同；代码/表格各自有滚动规则，需要保留可读核心内容并统一公共壳。\n\n## 实际依据\nMBI `base.css` details/pre/table-scroll；MAR `course.css` details/pre/table；02A/L01 源码与答案区域。\n\n## 目标及设计方向\n原生 Details/Summary、Code Block、Table、Answer Disclosure；普通折叠优先细分隔，操作/独立面板才加边界。代码复制仅在真实需要时实现并有失败恢复。\n\n## 涉及文件\n组件实现、Showcase Components、键盘/滚动测试、DESIGN/AGENTS。\n\n## 同步要求\n默认关闭只用于源码、答案、长附件；核心解释不隐藏。\n\n## 实施边界\n不复制课程源码或证据，不做通用 Markdown 引擎。\n\n## 验收标准\nEnter/Space、无 JS、焦点、长代码、五列以上表格、390/320/200% 可用；局部滚动有可访问名称和可见 cue，页面无横溢。\n\n## 优先级与依赖\nP1；依赖控件/Typography。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R3][P0] Figure / Diagram 容器与响应式系统",
+    "priority": "P0",
+    "dependencies": "依赖阅读布局、Typography、Disclosure",
+    "body": "## 背景及问题\nMBI 在 <48rem 隐藏唯一 `.map-wide`，390px 只剩图注；MAR 用 min-width 620px 局部滚动。普通图、宽图、图题、编号、图注和多图尚无共同契约。\n\n## 实际依据\nMBI #17、`base.css`、02A D1；MAR knowledge-map；`screenshots/mbi-390-1-figure.png`、`agent-390-1-knowledgemap.png`。\n\n## 目标及设计方向\n实现 Figure 壳、普通/SVG/宽图、多图对照、图题/编号/图注/图例和可访问局部滚动；任何视口不删除唯一教学图。\n\n## 涉及文件\n`diagrams/`、Figure 组件、Showcase Diagrams、浏览器几何/可读性测试、DESIGN/AGENTS。\n\n## 同步要求\n明确普通 Reading 与复杂 Wide 的选择、文字替代和窄版规则。\n\n## 实施边界\n不统一专业绘图算法，不迁移订单或 Agent 拓扑，不先修单课 lane 内部。\n\n## 验收标准\n七档视口均有图或真实等价替代；320px 无页面横溢；局部滚动可键盘进入；图注可读，无拉伸/过小文字/重复边框；截图复核。\n\n## 优先级与依赖\nP0；依赖布局/Typography/Disclosure。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R3][P1] 图解内部视觉语言与极端布局",
+    "priority": "P1",
+    "dependencies": "依赖 Figure 系统",
+    "body": "## 背景及问题\nMBI lane 等宽等高导致短分支大空白，D3 在 1440px 高约 1125px；两项目节点、当前路径、异步和异常线型需要共同语义而非相同算法。\n\n## 实际依据\nMBI #17、02A D2–D5、`base.css` lane/path/resource；MAR flow/knowledge-map/package-map。\n\n## 目标及设计方向\n定义节点、分组、箭头、同步/异步、正常/异常、状态机、时序和生命周期 token/类；提供少量通用 SVG 示例与压力样例。\n\n## 涉及文件\n`diagrams/`、Showcase Diagrams、DESIGN/AGENTS；专业图内容不进共享仓库。\n\n## 同步要求\n图例和文字冗余规则同步，明确教学抽象/真实证据边界。\n\n## 实施边界\n不维护特定中间件或 Agent 状态机，不修改课程图技术含义。\n\n## 验收标准\n简单/分层/状态机/流程/时序/多图/宽图在桌面与窄屏可读；长短分支、超长标签、空/异常状态无重叠和无效空白；非颜色线索存在。\n\n## 优先级与依赖\nP1；依赖 Figure。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R3][P1] 教材专用组件公共表现层",
+    "priority": "P1",
+    "dependencies": "依赖 R2 基础组件、Figure",
+    "body": "## 背景及问题\nMBI 已有 source/evidence/review/handout，MAR 有相近静态结构；共享需求真实，但课程七段语义与 K/L/W 编号不能进入组件。\n\n## 实际依据\nMBI `render.mjs` 与 lesson-spec；MAR L01/L02 和 Learning V2 Plan；差异矩阵教材组件行。\n\n## 目标及设计方向\n实现 Guide、Objectives、Mechanism、Source Anatomy、Evidence、Comparison、Handout、Review、Answer、Lesson Navigation 的视觉与通用交互。\n\n## 涉及文件\n`learning/`、Showcase Components/Reference 骨架、DESIGN/AGENTS、语义测试。\n\n## 同步要求\n组件输入只含通用展示数据，不规定固定章节/编号/证据模型。\n\n## 实施边界\n不建立课程 manifest，不写专业知识，不实现工作台执行逻辑。\n\n## 验收标准\n组件可独立组合，无 JS 正文可读，答案/源码默认关闭，状态/来源文案清楚；320px、长内容、键盘、焦点和语义测试通过。\n\n## 优先级与依赖\nP1；依赖 R2/Figure。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R3][P1] 实验工作台公共表现层与状态矩阵",
+    "priority": "P1",
+    "dependencies": "依赖基础控件、Figure、教材组件",
+    "body": "## 背景及问题\nMBI 工作台多层边框且移动端很长；MAR 回放控制较紧凑。两者共用目标、参数、预测、步进、画布、状态、解释与对照，但模型不能统一。\n\n## 实际依据\n`screenshots/mbi-1440-2-workbench.png`、`agent-1440-2-lab.png`；MBI runtime/model 接口与 MAR scenario playback。\n\n## 目标及设计方向\n抽取 Workbench 公共 DOM/CSS/通用控制，减少边框层级但不删信息；明确初始、执行、暂停、等待、成功、失败、空数据、参数变化和复位。\n\n## 涉及文件\nWorkbench 表现层、Showcase Workbench、状态/键盘/响应式测试、DESIGN/AGENTS。\n\n## 同步要求\n记录状态矩阵、播放/暂停/隐藏页面/reduced-motion、预测与真实证据分离。\n\n## 实施边界\n不构建通用实验执行引擎，不迁移任何领域状态机、算法或真实数据。\n\n## 验收标准\n所有声明状态真实可操作；长/空/极端参数不破裂；320px/200% 无裁切；控制区可达、反馈有文字；七档截图与状态几何保留。\n\n## 优先级与依赖\nP1；依赖控件/Figure/教材组件。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R2–R3][P1] Showcase 组件状态与压力场景",
+    "priority": "P1",
+    "dependencies": "随各组件完成逐步扩展",
+    "body": "## 背景及问题\n当前只有 Foundations。后续组件必须证明状态与边界，不能只做默认漂亮截图。\n\n## 实际依据\n用户 Showcase 规范与审计中的隐藏图、长工作台、目录两态、控件状态差异。\n\n## 目标及设计方向\n扩展 Foundations/Layout/Components/Diagrams/Workbench；每组件显示真实交互状态和极端内容，不制作营销首页或独立视觉主题。\n\n## 涉及文件\n`showcase/`、组件示例数据、状态与压力浏览器测试、验证文档。\n\n## 同步要求\nShowcase 使用同一 tokens/components；示例为明确合成内容，不冒充课程证据。\n\n## 实施边界\n不为覆盖率添加无教学场景组件，不在本任务重复实现所有组件。\n\n## 验收标准\n每组件可达 default/交互/disabled/error/empty/long-content 等适用状态；320px、200%、reduced-motion、无 JS/离线按组件适用验证；状态和截图有索引。\n\n## 优先级与依赖\nP1；随各组件。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R5][P0] 浏览器、视觉与工程回归体系",
+    "priority": "P0",
+    "dependencies": "依赖 R2/R3 核心实现；R5 综合验收前置",
+    "body": "## 背景及问题\n当前只有 Token/确定性校验和临时真实浏览器审计，需要把几何、交互、离线、状态和截图变成可重复测试，同时不把自动化当作完整 AA。\n\n## 实际依据\nMBI V2.1 smoke/acceptance；MAR L01/L02 axe/browser 记录；`docs/audit/foundations-browser-check.json`。\n\n## 目标及设计方向\n用 Playwright 或等价真实 Chromium 建立组件/页面测试：Token、DOM、键盘、焦点、中心轴、溢出、图可读性、200%、reduced-motion、离线、确定性和发布完整性。\n\n## 涉及文件\n`tests/`、测试脚本、截图索引、package scripts、DESIGN 验收章节。\n\n## 同步要求\n测试报告区分通过/失败/不适用/未验证；实体读屏和其他引擎单列。\n\n## 实施边界\n不修改课程领域测试，不以截图相等代替语义，不声称完整 WCAG 认证。\n\n## 验收标准\n测试可从干净 checkout 重复执行；七档视口、关键状态和至少一次离线 file:// 有真实结果；失败会非零退出；截图人工复核记录独立存在。\n\n## 优先级与依赖\nP0；依赖核心实现。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R5][P1] 版本化 Release、Vendor 与完整性验证",
+    "priority": "P1",
+    "dependencies": "依赖浏览器回归；v1.0.0 发布需独立授权",
+    "body": "## 背景及问题\n两课程需要独立升级/回滚且历史 HTML 不变化；不能运行时依赖共享 main/CDN。当前 ADR 已定方向，尚无 Release 实现。\n\n## 实际依据\nADR 0001、MBI 确定性构建器、MAR 本地资源模式。\n\n## 目标及设计方向\n实现固定版本资源打包、SHA-256 清单、vendor 元数据样例与校验；说明 Release 内容、升级和回滚，不统一课程构建器。\n\n## 涉及文件\n发布脚本、集成文档、版本记录、测试 fixture；`docs/integration.md`。\n\n## 同步要求\nAGENTS/DESIGN/README 记录版本选择；课程规范收缩只在正式接入时发生。\n\n## 实施边界\n未经授权不发布 v1.0.0、不修改课程仓库、不自动跟随 main。\n\n## 验收标准\n同一输入 Release 包字节可复现；摘要校验能发现篡改；vendor 后断网构建/运行成功；旧版本可恢复，历史 HTML 不变。\n\n## 优先级与依赖\nP1；依赖回归体系。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R4][P1] Infrastructure 02A 隔离样板接入验证",
+    "priority": "P1",
+    "dependencies": "依赖相关 R2/R3 组件与 Release 候选",
+    "body": "## 背景及问题\n需要用真实 MBI 02A 检验共享系统，而不是合成 Showcase。必须保留教学内容、图解含义、模拟数据、证据和原构建器。\n\n## 实际依据\nMBI 02A source、V2.1 验收、#17；共享差异矩阵。\n\n## 目标及设计方向\n在临时 worktree/独立预览中使用固定共享版本构建 02A，对照 Header/TOC、D1–D6、Workbench、源码/讲义/答案与离线。\n\n## 涉及文件\n仅本仓库集成说明/验证报告；课程改动只允许在隔离预览，不提交正式课。\n\n## 同步要求\n发现共性缺口回共享 Issue；项目专用规则记录扩展，不写回共享核心。\n\n## 实施边界\n不替换正式课件、不改课程模型/证据/索引、不恢复自动任务。\n\n## 验收标准\n保留原场景/证据/模型回归；七档截图和中心轴；D1 窄屏可读；工作台状态、键盘、200%、reduced-motion、file:// 离线通过；前后对比可审查。\n\n## 优先级与依赖\nP1；依赖共享组件与 Release 候选。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R4][P1] Agent Runtime L01 隔离样板接入验证",
+    "priority": "P1",
+    "dependencies": "依赖相关 R2/R3 组件与 Release 候选",
+    "body": "## 背景及问题\nMAR L01 当前组合居中，无独立 Handout/Wide 容器；需用真实教材验证共享系统适配不同教学结构，保留 Go 证据和回放。\n\n## 实际依据\nMAR L01、REVIEW、Learning V2 Plan、course.css；`agent-browser-audit.json`。\n\n## 目标及设计方向\n在临时 worktree/独立预览中固定共享版本，验证页首/目录、机制图、源码、回放、实践与理解验收；不强迫改成 MBI 七段。\n\n## 涉及文件\n本仓库集成说明/验证报告；课程变更仅隔离预览。\n\n## 同步要求\n项目 K/L ID、Agent 拓扑和场景保持专用；共享不足另立任务。\n\n## 实施边界\n不正式发布、不改 Runtime/Go fixture/附件/manifest、不迁移 L02 或恢复自动化。\n\n## 验收标准\n正文在七档视口中心；窄屏图/代码局部可读；四条轨迹、预测、步进/复位、复制/下载、键盘、离线及原 Go 对照不变；保存真实截图。\n\n## 优先级与依赖\nP1；依赖共享组件与 Release 候选。关联总跟踪 #1。"
+  },
+  {
+    "title": "[R5][P0] 双 Reference Pages 与最终独立综合验收",
+    "priority": "P0",
+    "dependencies": "依赖两个 R4 隔离接入和全部关键缺陷关闭",
+    "body": "## 背景及问题\n组件通过不等于完整教材成立。最终需要 Infrastructure 与 Agent Runtime 两种完整 Reference Page 和独立实施后界面审查。\n\n## 实际依据\nR0 差异矩阵、R4 实际报告、用户 R5 验收要求；MBI #17 的综合视觉门槛。\n\n## 目标及设计方向\n建立两个完整样板，执行组件级与页面级视觉审查、独立 interface review、响应式/离线/工程回归，整理集成和版本说明。\n\n## 涉及文件\nShowcase Reference Pages、tests、audit/acceptance、docs/integration.md、roadmap、Release 候选。\n\n## 同步要求\nDESIGN/AGENTS/实现/Showcase 一致；实际/未验证边界逐项列出。\n\n## 实施边界\n不直接正式迁移课程；v1.0.0 发布必须另行明确授权。\n\n## 验收标准\n七档视口、目录两态、Figure、Workbench 全状态、讲义/源码/答案、320px/200%/reduced-motion/离线均实测；独立审查无未解决 HIGH；v1.0.0 仅形成发布准备。\n\n## 优先级与依赖\nP0；依赖全部 R4 与关键任务。关联总跟踪 #1。"
+  }
+]

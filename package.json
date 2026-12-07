@@ -1,0 +1,12 @@
+{
+  "name": "learning-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs && node scripts/build.mjs --check",
+    "test": "npm run check"
+  },
+  "engines": { "node": ">=22" }
+}

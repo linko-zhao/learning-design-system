@@ -1,0 +1,380 @@
+{
+  "320": {
+    "viewport": 320,
+    "documentWidth": 320,
+    "main": {
+      "x": 18,
+      "y": 641.59375,
+      "width": 284,
+      "height": 11442.71875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 18,
+      "y": 24,
+      "width": 284,
+      "height": 554.59375,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 18,
+      "y": 641.59375,
+      "width": 284,
+      "height": 914.796875,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 18,
+      "y": 586.59375,
+      "width": 284,
+      "height": 55,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 160,
+    "heroCenter": 160
+  },
+  "390": {
+    "viewport": 390,
+    "documentWidth": 390,
+    "main": {
+      "x": 18,
+      "y": 603.90625,
+      "width": 354,
+      "height": 9822.015625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "hero": {
+      "x": 18,
+      "y": 24,
+      "width": 354,
+      "height": 516.90625,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "reading": {
+      "x": 18,
+      "y": 603.90625,
+      "width": 354,
+      "height": 805.3125,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "toc": {
+      "x": 18,
+      "y": 548.90625,
+      "width": 354,
+      "height": 55,
+      "display": "block",
+      "fontSize": "16px",
+      "lineHeight": "28.8px"
+    },
+    "mainCenter": 195,
+    "heroCenter": 195
+  },
+  "768": {
+    "viewport": 768,
+    "documentWidth": 768,
+    "main": {
+      "x": 23.03125,
+      "y": 438.859375,
+      "width": 721.9375,
+      "height": 7615.0625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "hero": {
+      "x": 23.03125,
+      "y": 24,
+      "width": 721.9375,
+      "height": 351.109375,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "reading": {
+      "x": 23.03125,
+      "y": 438.859375,
+      "width": 721.9375,
+      "height": 703.640625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "toc": {
+      "x": 23.03125,
+      "y": 383.109375,
+      "width": 721.9375,
+      "height": 55.75,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "mainCenter": 384,
+    "heroCenter": 384
+  },
+  "1280": {
+    "viewport": 1280,
+    "documentWidth": 1280,
+    "main": {
+      "x": 385.390625,
+      "y": 500.875,
+      "width": 755.21875,
+      "height": 7467.5625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "hero": {
+      "x": 385.390625,
+      "y": 54,
+      "width": 755.21875,
+      "height": 446.875,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "reading": {
+      "x": 385.390625,
+      "y": 500.875,
+      "width": 755.21875,
+      "height": 713.328125,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "toc": {
+      "x": 139.390625,
+      "y": 54,
+      "width": 198,
+      "height": 367.140625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "mainCenter": 763,
+    "heroCenter": 763
+  },
+  "1440": {
+    "viewport": 1440,
+    "documentWidth": 1440,
+    "main": {
+      "x": 470.1875,
+      "y": 500.875,
+      "width": 745.625,
+      "height": 7464.765625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "hero": {
+      "x": 470.1875,
+      "y": 54,
+      "width": 745.625,
+      "height": 446.875,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "reading": {
+      "x": 470.1875,
+      "y": 500.875,
+      "width": 745.625,
+      "height": 710.53125,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "toc": {
+      "x": 224.1875,
+      "y": 54,
+      "width": 198,
+      "height": 367.140625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "mainCenter": 843,
+    "heroCenter": 843
+  },
+  "1920": {
+    "viewport": 1920,
+    "documentWidth": 1920,
+    "main": {
+      "x": 711,
+      "y": 500.875,
+      "width": 744,
+      "height": 7464.296875,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "hero": {
+      "x": 711,
+      "y": 54,
+      "width": 744,
+      "height": 446.875,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "reading": {
+      "x": 711,
+      "y": 500.875,
+      "width": 744,
+      "height": 710.0625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "toc": {
+      "x": 465,
+      "y": 54,
+      "width": 198,
+      "height": 367.140625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "mainCenter": 1083,
+    "heroCenter": 1083
+  },
+  "2560": {
+    "viewport": 2560,
+    "documentWidth": 2560,
+    "main": {
+      "x": 1031,
+      "y": 500.875,
+      "width": 744,
+      "height": 7464.296875,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "hero": {
+      "x": 1031,
+      "y": 54,
+      "width": 744,
+      "height": 446.875,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "reading": {
+      "x": 1031,
+      "y": 500.875,
+      "width": 744,
+      "height": 710.0625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "toc": {
+      "x": 785,
+      "y": 54,
+      "width": 198,
+      "height": 367.140625,
+      "display": "block",
+      "fontSize": "17px",
+      "lineHeight": "31.45px"
+    },
+    "mainCenter": 1403,
+    "heroCenter": 1403
+  },
+  "controls": [
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    },
+    {
+      "tag": "SELECT",
+      "type": "select-one",
+      "fontSize": "16px",
+      "minHeight": "44px",
+      "rect": 44
+    }
+  ],
+  "figures": [
+    {
+      "className": "knowledge-map",
+      "svgCount": 1,
+      "visibleSvgs": 1,
+      "caption": "知识关系沿用课程计划中的 K ID。R0 的控制闭环支撑后续扩展；图中规划节点表示学习依赖，Go 包的依赖关系见后面的工程实现章节。知识体系"
+    },
+    {
+      "className": "mechanism",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "工具定义两轮都提供。R0 接纳的工具结果与提案用同一 ID 关联，消息组完整后才能用于下一轮。"
+    },
+    {
+      "className": "mechanism",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "箭头表示 Go 包的导入方向。Model 和 document 各自独立，执行时由 Driver 调用已注入的模型和读取函数。"
+    },
+    {
+      "className": "mechanism",
+      "svgCount": 0,
+      "visibleSvgs": 0,
+      "caption": "收到合法 final 时，Driver 接纳最终消息并退出。失败分支提前返回当前 Result 和错误。"
+    }
+  ]
+}

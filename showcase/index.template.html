@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Learning Design System · Foundations</title>
+<style>
+/* @tokens */
+/* @foundations */
+.showcase-header { border-bottom: 1px solid var(--border-default); background: var(--bg-surface); }
+.showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
+.showcase-header h1 { margin-block: var(--space-2); }
+.showcase-main { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact) var(--space-16); }
+.showcase-section { margin-block: var(--space-12); }
+.showcase-section > p { max-width: var(--layout-reading); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
+.swatch { min-inline-size: 0; border: 1px solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: var(--bg-surface); }
+.swatch-color { min-height: 5rem; background: var(--swatch); border-bottom: 1px solid var(--border-default); }
+.swatch-label { padding: var(--space-3); }
+.swatch-label code { display: block; overflow-wrap: anywhere; }
+.type-sample { border-top: 1px solid var(--border-default); padding-block: var(--space-4); }
+.type-sample > :last-child { margin-bottom: 0; }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
+.token-card { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-control); padding: var(--space-4); }
+.space-demo { height: var(--demo-space); width: min(100%, 12rem); background: var(--architecture-bg); border-inline: 1px solid var(--architecture-text); }
+.radius-demo { min-height: 4rem; border: 1px solid var(--border-strong); border-radius: var(--demo-radius); display: grid; place-items: center; }
+.layout-demo { display: grid; gap: var(--space-3); }
+.layout-demo > div { padding: var(--space-2); background: var(--bg-subtle); border-inline: 2px solid var(--border-strong); text-align: center; }
+.layout-demo .handout-demo { max-width: var(--layout-handout); }
+.layout-demo .reading-demo { max-width: var(--layout-reading); }
+.control-demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.control-demo span { display: inline-grid; place-items: center; min-width: var(--control-min); min-height: var(--control-min); border: 1px solid var(--border-control); border-radius: var(--radius-control); background: var(--bg-surface); font-size: var(--font-size-support); }
+.icon-demo { width: var(--demo-icon); height: var(--demo-icon); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
+@media (min-width: 48rem) { .showcase-header > div, .showcase-main { padding-inline: var(--layout-gutter); } }
+</style>
+</head>
+<body>
+<a href="#foundations">跳到基础规范</a>
+<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
+<main id="foundations" class="showcase-main">
+<section class="showcase-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值；深色动作、焦点和控件边界用于明确交互。状态必须另有文字或符号，不只依赖颜色。</p>
+<ul class="swatches">
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)"></div><div class="swatch-label"><strong>页面</strong><code>--bg-page</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-heading)"></div><div class="swatch-label"><strong>标题</strong><code>--text-heading</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-bg)"></div><div class="swatch-label"><strong>原理</strong><code>--theory-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--architecture-bg)"></div><div class="swatch-label"><strong>结构 / 运行</strong><code>--architecture-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--practice-bg)"></div><div class="swatch-label"><strong>实践 / 等待</strong><code>--practice-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--warning-bg)"></div><div class="swatch-label"><strong>风险 / 错误</strong><code>--warning-bg</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-bg)"></div><div class="swatch-label"><strong>扩展</strong><code>--extension-bg</code></div></li>
+</ul></section>
+<section class="showcase-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Scale</h2><div class="type-sample"><p class="lds-meta">页面标题 · 32 / 650 / 1.3</p><h1>让机制解释保持连续</h1></div><div class="type-sample"><p class="lds-meta">章节标题 · 24 / 600 / 1.4</p><h2>从约束推导实现</h2></div><div class="type-sample"><p class="lds-meta">小节标题 · 20 / 600 / 1.4</p><h3>对象、状态与异常路径</h3></div><div class="type-sample"><p class="lds-meta">正文 · 16 / 400 / 1.8</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_id</code> 使用同一阅读轴，代码和数字采用等宽字体与 tabular numerals。</p></div><div class="type-sample"><p class="lds-meta">辅助文字 · 13 / 400 / 1.5</p><p class="lds-meta">图注、来源与版本信息属于辅助角色，不承载核心机制。</p></div></section>
+<section class="showcase-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius 与控件尺寸</h2><div class="token-grid">
+<div class="token-card"><h3>4 / 8 / 12 / 16</h3><div class="space-demo" style="--demo-space:var(--space-4)"></div><p class="lds-meta">基础间距采用 4px 倍数，长段与章节使用更大的语义步长。</p></div>
+<div class="token-card"><h3>6 / 8 / 12</h3><div class="radius-demo" style="--demo-radius:var(--radius-panel)">局部表面</div><p class="lds-meta">小标签、控件、面板分别使用 small / control / panel。</p></div>
+<div class="token-card"><h3>40 / 44</h3><div class="control-demo"><span>44px</span><svg class="icon-demo" style="--demo-icon:var(--icon-md)" viewBox="0 0 20 20" aria-label="20px 图标示例"><path d="M3 10h14M10 3v14"/></svg></div><p class="lds-meta">44px 为共享触控基线；40px 桌面紧凑值须经具体控件审查。</p></div>
+</div></section>
+<section class="showcase-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录是独立左侧导航。Handout 640px、Reading 768px、Wide / Workbench 1120px 均为上限，不强制固定宽度。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout · 40rem</div><div class="lds-reading reading-demo">Reading · 48rem</div><div class="lds-wide">Wide / Workbench · 70rem</div></div></section>
+<section class="showcase-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画。后续状态反馈使用 120ms / 200ms token，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">断点基线：30rem 窄屏重排、48rem 紧凑目录、75rem 独立桌面目录。断点由内容承压决定，不是设备清单。</p></section>
+</main>
+</body>
+</html>
