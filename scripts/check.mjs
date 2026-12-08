@@ -18,6 +18,7 @@ assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS vari
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
 const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
 const controlsCss = await readFile(new URL('../styles/controls.template.css', import.meta.url), 'utf8');
+const componentsCss = await readFile(new URL('../styles/components.template.css', import.meta.url), 'utf8');
 assert.match(controlsCss, /min-block-size: var\(--control-min\)/, 'Controls must use the 44px target baseline');
 assert.match(controlsCss, /min-inline-size: var\(--control-min\)/, 'Clickable controls must meet the 44px inline baseline');
 assert.match(controlsCss, /calc\(var\(--icon-stroke\) \* 1px\)/, 'Spinner must use the shared icon stroke');
@@ -138,7 +139,7 @@ assert.equal(tokens.layout.workbench, '70rem');
 assert.equal(tokens.layout.toc, '14.5rem');
 assert.equal(tokens.layout.tocGap, '2.5rem');
 assert(/<div class="lds-page-shell">\s*<details class="lds-toc" open>[\s\S]*?<main[^>]+class="showcase-main lds-page-content"/.test(showcase), 'Page Shell must keep TOC independent from page content');
-assert(showcase.includes('class="lds-local-scroll" tabindex="0" role="region" aria-label='), 'Local overflow must be named and keyboard-focusable');
+assert(/class="[^"]*lds-local-scroll[^"]*" tabindex="0" role="region" aria-label=/.test(showcase), 'Local overflow must be named and keyboard-focusable');
 for (const id of ['demo-input', 'demo-select', 'demo-checkbox', 'demo-radio', 'segment-one', 'segment-two', 'demo-progress']) {
   assert(new RegExp(`<label[^>]+for="${id}"`).test(showcase), `${id} must have an explicit label`);
 }
@@ -159,11 +160,15 @@ for (const id of ['demo-progress', 'demo-progress-loading']) {
 for (const id of ['source-disclosure', 'answer-disclosure']) {
   assert(new RegExp(`<details class="lds-disclosure" id="${id}"(?![^>]* open)[^>]*>\\s*<summary>`).test(showcase), `${id} must use a closed native disclosure`);
 }
-assert(showcase.includes('<details class="lds-disclosure" id="core-disclosure" open>'), 'Core explanations may start expanded');
+assert(/<p id="core-explanation">/.test(showcase), 'Core explanations must remain outside disclosures');
 assert(showcase.includes('data-kind="answer"'), 'Showcase must demonstrate Answer Disclosure');
+assert(componentsCss.includes('.lds-table {\n  inline-size: 100%;'), 'Ordinary tables must fit and wrap within their container');
+assert(componentsCss.includes('.lds-table-scroll > .lds-table {\n  inline-size: max-content;'), 'Intrinsic table width must be limited to local scroll wrappers');
+assert(componentsCss.includes('.lds-scroll-cue {') && componentsCss.includes('font-weight: var(--font-weight-medium);'), 'Scroll cues must use Support typography');
+assert(componentsCss.includes('.lds-disclosure summary:active'), 'Disclosure must expose pressed feedback');
 assert(/<pre class="lds-code lds-local-scroll" id="demo-code" tabindex="0" role="region" aria-label="[^"]+" aria-describedby="demo-code-cue">/.test(showcase), 'Code Block must be a named, described, keyboard-focusable scroll region');
 assert(/<div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" tabindex="0" role="region" aria-label="[^"]+" aria-describedby="demo-table-cue">/.test(showcase), 'Table must use a named, described, keyboard-focusable scroll region');
 assert(showcase.includes('id="demo-code-cue"') && showcase.includes('id="demo-table-cue"'), 'Overflow regions must have visible scrolling cues');
-const demoTable = showcase.match(/<table class="lds-table">[\s\S]*?<\/table>/)?.[0] ?? '';
-assert((demoTable.match(/<th scope="col">/g) ?? []).length >= 5, 'Showcase table must exercise at least five columns');
+const demoTables = [...showcase.matchAll(/<table class="lds-table">[\s\S]*?<\/table>/g)].map(match => match[0]);
+assert(demoTables.some(table => (table.match(/<th scope="col">/g) ?? []).length >= 5), 'Showcase table must exercise at least five columns');
 console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);

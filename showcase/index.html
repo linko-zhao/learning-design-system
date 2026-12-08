@@ -352,24 +352,24 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 }
 .lds-disclosure-content { padding-block: 0 var(--space-4); }
 .lds-disclosure-content > :last-child { margin-block-end: 0; }
-.lds-code {
-  max-inline-size: 100%;
-  overscroll-behavior-inline: contain;
-}
 .lds-scroll-cue {
   margin-block: var(--space-2) 0;
   color: var(--text-secondary-tinted);
   font-size: var(--font-size-support);
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-leading-ui);
 }
-.lds-table-scroll { overscroll-behavior-inline: contain; }
+.lds-code, .lds-table-scroll { overscroll-behavior-inline: contain; }
 .lds-table {
-  inline-size: max-content;
-  min-inline-size: 100%;
+  inline-size: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-support);
   line-height: var(--font-leading-ui);
   text-align: start;
+}
+.lds-table-scroll > .lds-table {
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
 .lds-table th, .lds-table td {
   padding: var(--space-2) var(--space-3);
@@ -379,8 +379,9 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 }
 .lds-table th { color: var(--text-heading); font-weight: var(--font-weight-heading); white-space: nowrap; }
 .lds-table thead th { border-block-end-color: var(--border-strong); }
+.lds-disclosure summary:active { background: var(--bg-subtle); }
 @media (hover: hover) {
-  .lds-disclosure summary:hover { color: var(--link-text); }
+  .lds-disclosure summary:hover { background: var(--bg-hover); }
 }
 
 .showcase-hero { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
@@ -409,8 +410,6 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .layout-demo { display: grid; gap: var(--space-3); }
 .layout-demo > div { padding: var(--space-3); background: var(--bg-surface); border-inline: 2px solid var(--graph-neutral); }
 .layout-demo h3 { margin-top: 0; }
-.layout-table { inline-size: 48rem; border-collapse: collapse; }
-.layout-table th, .layout-table td { padding: var(--space-2); border: var(--border-width) solid var(--border-default); text-align: start; }
 .control-demo { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; }
 .component-demo { display: grid; gap: var(--space-6); margin-block-start: var(--space-6); }
 .field-demo { display: grid; gap: var(--space-2); }
@@ -521,8 +520,8 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 </div></section>
 <section class="lds-section" aria-labelledby="layout-title"><div class="lds-reading"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。展开或收起原生目录，以下容器的中心轴和位置保持不变。Reading、Handout、Wide、Workbench 均为可用宽度内的上限。</p></div><div class="layout-demo">
 <div class="lds-handout"><h3>Handout · 连续讲义</h3><p>独立文章使用文章字号和行高，仍与正文共享中心轴。</p></div>
-<div class="lds-reading"><h3>Reading · 技术正文</h3><p>普通课程讲解与图保持舒适行长；长标识符 request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0 只在文本内断行。</p><pre class="lds-local-scroll" tabindex="0" role="region" aria-label="不可断行长标识符"><code>request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0</code></pre></div>
-<div class="lds-wide"><h3>Wide · 局部滚动表格</h3><div class="lds-local-scroll" tabindex="0" role="region" aria-label="容器选择规则对比表"><table class="layout-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">宽度契约</th><th scope="col">中心轴</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>可用范围内的阅读上限</td><td>viewport / 2</td></tr><tr><td>Wide</td><td>复杂图与对比表</td><td>可用范围内的宽内容上限</td><td>viewport / 2</td></tr></tbody></table></div><p class="lds-meta">等价说明：Reading 用于普通正文与图；Wide 用于复杂图与对比表。两者都受可用宽度约束，中心均为 viewport / 2。表格区域有名称、可键盘聚焦并独立滚动，页面本身不横向滚动。</p></div>
+<div class="lds-reading"><h3>Reading · 技术正文</h3><p>普通课程讲解与图保持舒适行长；长标识符 request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0 只在文本内断行。</p><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="不可断行长标识符" aria-describedby="layout-code-cue"><code>request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0</code></pre><p class="lds-scroll-cue" id="layout-code-cue">长代码超出时可横向滚动，聚焦后使用方向键。</p></div>
+<div class="lds-wide"><h3>Wide · 局部滚动表格</h3><div class="lds-table-scroll lds-local-scroll" tabindex="0" role="region" aria-label="容器选择规则对比表" aria-describedby="layout-table-cue"><table class="lds-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">宽度契约</th><th scope="col">中心轴</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>可用范围内的阅读上限</td><td>viewport / 2</td></tr><tr><td>Wide</td><td>复杂图与对比表</td><td>可用范围内的宽内容上限</td><td>viewport / 2</td></tr></tbody></table></div><p class="lds-scroll-cue" id="layout-table-cue">宽表格超出时可横向滚动，聚焦后使用方向键。</p><p class="lds-meta">等价说明：Reading 用于普通正文与图；Wide 用于复杂图与对比表。两者都受可用宽度约束，中心均为 viewport / 2。表格区域有名称、可键盘聚焦并独立滚动，页面本身不横向滚动。</p></div>
 <div class="lds-workbench"><h3>Workbench · 表现层容器</h3><p>这里只验证共享容器几何，不实现课程实验行为。</p></div>
 </div></section>
 <section class="lds-section lds-reading" aria-labelledby="components-title"><h2 id="components-title">基础 UI 控件</h2><p>统一 44px 最小目标、8px 控件圆角和中性主动作。Button、Icon Button、Input、Select、Checkbox、Radio 与 Segmented 使用原生键盘行为；hover 只在支持悬停的指针上启用，焦点始终可见。</p>
@@ -542,12 +541,12 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 <div><h3>Status</h3><div class="control-demo"><span class="lds-status" data-state="success">成功 · 已保存</span><span class="lds-status" data-state="wait">等待 · 待处理</span><span class="lds-status" data-state="error">错误 · 未保存</span><span class="lds-status" data-state="running">运行中 · 正在检查</span><span class="lds-status" data-state="unknown">未知 · 尚未检查</span></div><p class="lds-meta">状态始终包含文字；只有动态非紧急反馈使用 role="status"。</p></div>
 <div class="field-demo"><h3>Progress</h3><div><label id="demo-progress-label" for="demo-progress">复习进度</label><progress class="lds-progress" id="demo-progress" max="100" value="64" aria-labelledby="demo-progress-label">64%</progress><p class="progress-value"><output for="demo-progress">64%</output></p></div><div><label id="demo-progress-loading-label" for="demo-progress-loading">检查进度</label><progress class="lds-progress" id="demo-progress-loading" max="100" aria-labelledby="demo-progress-loading-label">正在检查</progress><p class="lds-meta">未提供 value 时表示不确定进度。</p></div></div>
 </div></section>
-<section class="lds-section lds-reading" aria-labelledby="content-components-title"><h2 id="content-components-title">Disclosure、代码与表格</h2><p>核心解释直接可见；只有源码、答案和长附件默认收起。Disclosure 使用轻分隔，不为嵌套内容重复加边框。</p>
-<details class="lds-disclosure" id="core-disclosure" open><summary>核心约束</summary><div class="lds-disclosure-content"><p>复杂内容留在有名称的局部滚动区域，页面本身不横向滚动。</p></div></details>
+<section class="lds-section" aria-labelledby="content-components-title"><div class="lds-reading"><h2 id="content-components-title">Disclosure、代码与表格</h2><p>核心解释直接可见；只有源码、答案和长附件默认收起。Disclosure 使用轻分隔，不为嵌套内容重复加边框。</p>
+<p id="core-explanation">复杂内容留在有名称的局部滚动区域，页面本身不横向滚动。</p>
 <details class="lds-disclosure" id="source-disclosure"><summary>查看源码</summary><div class="lds-disclosure-content"><pre class="lds-code lds-local-scroll" id="demo-code" tabindex="0" role="region" aria-label="不可断行源码示例" aria-describedby="demo-code-cue"><code>const requestIdentifier = "request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0";
-const preserveSourceWhitespace = true;</code></pre><p class="lds-scroll-cue" id="demo-code-cue">代码保持原始空白；内容超出时可横向滚动，聚焦后使用方向键。</p></div></details>
+const preserveSourceWhitespace = true;</code></pre><p class="lds-scroll-cue" id="demo-code-cue">代码保持原始空白；内容超出时可横向滚动，聚焦后使用方向键。</p><p class="lds-meta">等价说明：第一行声明长请求标识符，第二行声明保留源码空白。</p></div></details>
 <details class="lds-disclosure" id="answer-disclosure" data-kind="answer"><summary>查看参考答案</summary><div class="lds-disclosure-content"><p>先保留核心问题与提示，再由读者主动展开答案。</p></div></details>
-<h3>六列对比表如何保持可读？</h3><div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" tabindex="0" role="region" aria-label="内容容器六列对比表" aria-describedby="demo-table-cue"><table class="lds-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">阅读宽度</th><th scope="col">中心轴</th><th scope="col">溢出策略</th><th scope="col">适用场景</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>阅读上限</td><td>视口中心</td><td>局部滚动</td><td>连续讲解</td></tr><tr><td>Wide</td><td>复杂图与表格</td><td>宽内容上限</td><td>视口中心</td><td>局部滚动</td><td>多列对比</td></tr></tbody></table></div><p class="lds-scroll-cue" id="demo-table-cue">六列内容超出时可横向滚动，聚焦后使用方向键；表头标识每列含义。</p>
+<h3>六列对比表如何保持可读？</h3></div><div class="lds-wide"><div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" tabindex="0" role="region" aria-label="内容容器六列对比表" aria-describedby="demo-table-cue"><table class="lds-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">阅读宽度</th><th scope="col">中心轴</th><th scope="col">溢出策略</th><th scope="col">适用场景</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>阅读上限</td><td>视口中心</td><td>局部滚动</td><td>连续讲解</td></tr><tr><td>Wide</td><td>复杂图与表格</td><td>宽内容上限</td><td>视口中心</td><td>局部滚动</td><td>多列对比</td></tr></tbody></table></div><p class="lds-scroll-cue" id="demo-table-cue">六列内容超出时可横向滚动，聚焦后使用方向键；表头标识每列含义。</p><p class="lds-meta">等价说明：Reading 用于普通正文、图和连续讲解；Wide 用于复杂图、表格和多列对比。两者均以视口为中心，溢出留在局部。</p></div>
 </section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
 </main>

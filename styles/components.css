@@ -11,24 +11,24 @@
 }
 .lds-disclosure-content { padding-block: 0 var(--space-4); }
 .lds-disclosure-content > :last-child { margin-block-end: 0; }
-.lds-code {
-  max-inline-size: 100%;
-  overscroll-behavior-inline: contain;
-}
 .lds-scroll-cue {
   margin-block: var(--space-2) 0;
   color: var(--text-secondary-tinted);
   font-size: var(--font-size-support);
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-leading-ui);
 }
-.lds-table-scroll { overscroll-behavior-inline: contain; }
+.lds-code, .lds-table-scroll { overscroll-behavior-inline: contain; }
 .lds-table {
-  inline-size: max-content;
-  min-inline-size: 100%;
+  inline-size: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-support);
   line-height: var(--font-leading-ui);
   text-align: start;
+}
+.lds-table-scroll > .lds-table {
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
 .lds-table th, .lds-table td {
   padding: var(--space-2) var(--space-3);
@@ -38,6 +38,7 @@
 }
 .lds-table th { color: var(--text-heading); font-weight: var(--font-weight-heading); white-space: nowrap; }
 .lds-table thead th { border-block-end-color: var(--border-strong); }
+.lds-disclosure summary:active { background: var(--bg-subtle); }
 @media (hover: hover) {
-  .lds-disclosure summary:hover { color: var(--link-text); }
+  .lds-disclosure summary:hover { background: var(--bg-hover); }
 }

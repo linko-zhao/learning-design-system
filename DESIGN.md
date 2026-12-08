@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R2 Layout + Basic Controls，版本 0.1.0。当前实现 Foundations、Page Shell/Layout 与基础 UI 控件；后文其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout + UI Components，版本 0.1.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block 与 Table；后文其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -93,7 +93,7 @@
 
 ### 6.2 Disclosure、代码与表格（已实现）
 
-共享源为 `styles/components.template.css`，构建生成 `styles/components.css` 并内嵌 Showcase。`.lds-disclosure` 使用原生 `details/summary` 和轻分隔；`data-kind="answer"` 标识 Answer Disclosure，不增加额外面板边界。源码、答案与长附件默认关闭，核心解释可直接阅读或显式 `open`，原生 Enter/Space、无 JS 和焦点行为不依赖运行时。
+共享源为 `styles/components.template.css`，构建生成 `styles/components.css` 并内嵌 Showcase。`.lds-disclosure` 使用原生 `details/summary` 和轻分隔；`data-kind="answer"` 标识 Answer Disclosure，不增加额外面板边界。源码、答案与长附件默认关闭，核心解释不得放入可收起区域，原生 Enter/Space、无 JS 和焦点行为不依赖运行时。
 
 Code Block 使用 `pre.lds-code.lds-local-scroll`，保留原始空白。五列以上或其他超宽表格使用 `div.lds-table-scroll.lds-local-scroll` 包裹 `table.lds-table`，表头使用 `th scope="col"`。滚动区域必须有 `tabindex="0"`、`role="region"`、可访问名称，并通过 `aria-describedby` 关联可见滚动提示 `.lds-scroll-cue`。只滚动局部区域，不裁切代码、表格或隐藏内容，不添加复制按钮或 Markdown 引擎。
 

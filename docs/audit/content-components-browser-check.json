@@ -4,90 +4,97 @@
   "tableScrollLeft": 40,
   "viewports": [
     {
-      "width": 1440,
-      "pageWidth": 1440,
+      "width": 2560,
+      "pageWidth": 2560,
+      "readingCenterError": 0,
       "codeClient": 638,
       "codeScroll": 884,
-      "tableClient": 640,
-      "tableScroll": 640,
-      "summaryHeight": 44,
-      "codeCue": "14px",
-      "tableCue": "14px"
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 1920,
+      "pageWidth": 1920,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 1440,
+      "pageWidth": 1440,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 1280,
+      "pageWidth": 1280,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
     },
     {
       "width": 768,
       "pageWidth": 768,
+      "readingCenterError": 0,
       "codeClient": 638,
       "codeScroll": 884,
-      "tableClient": 640,
-      "tableScroll": 640,
-      "summaryHeight": 44,
-      "codeCue": "14px",
-      "tableCue": "14px"
+      "tableClient": 704,
+      "tableScroll": 704,
+      "summaryHeight": 44
     },
     {
       "width": 390,
       "pageWidth": 390,
+      "readingCenterError": 0,
       "codeClient": 356,
       "codeScroll": 884,
       "tableClient": 358,
       "tableScroll": 523,
-      "summaryHeight": 44,
-      "codeCue": "14px",
-      "tableCue": "14px"
+      "summaryHeight": 44
     },
     {
       "width": 320,
       "pageWidth": 320,
+      "readingCenterError": 0,
       "codeClient": 286,
       "codeScroll": 884,
       "tableClient": 288,
       "tableScroll": 523,
-      "summaryHeight": 44,
-      "codeCue": "14px",
-      "tableCue": "14px"
+      "summaryHeight": 44
     }
   ],
+  "ordinaryTable": {
+    "pageWidth": 320,
+    "viewport": 320,
+    "tableWidth": 288,
+    "containerWidth": 288
+  },
   "font200": {
     "pageWidth": 320,
     "viewport": 320
   },
-  "zoom200": {
-    "pageWidth": 640,
-    "viewport": 640
+  "browserZoom200": {
+    "pageWidth": 320,
+    "viewport": 320,
+    "devicePixelRatio": 2,
+    "physicalWidth": 640,
+    "compactNavigation": true
   },
-  "noJavaScript": true,
-  "consoleErrors": [],
-  "widths": [
-    {
-      "width": 2560,
-      "pageWidth": 2560
-    },
-    {
-      "width": 1920,
-      "pageWidth": 1920
-    },
-    {
-      "width": 1280,
-      "pageWidth": 1280
-    }
-  ],
-  "focus": {
-    "outline": "rgb(73, 89, 103) solid 2px",
-    "focused": true
+  "reducedMotion": "0s",
+  "noJavaScript": {
+    "answerOpened": true,
+    "coreVisible": true
   },
-  "names": [
-    {
-      "id": "demo-code",
-      "role": "region",
-      "name": "不可断行源码示例",
-      "description": "代码保持原始空白；内容超出时可横向滚动，聚焦后使用方向键。"
-    },
-    {
-      "id": "demo-table-scroll",
-      "role": "region",
-      "name": "内容容器六列对比表",
-      "description": "六列内容超出时可横向滚动，聚焦后使用方向键；表头标识每列含义。"
-    }
-  ]
+  "consoleErrors": []
 }
