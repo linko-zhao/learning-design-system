@@ -1,0 +1,1010 @@
+{
+  "browser": "omp managed Chromium",
+  "protocol": "file:",
+  "checks": [
+    {
+      "open": {
+        "viewport": 2560,
+        "documentWidth": 2560,
+        "containers": {
+          "reading": {
+            "x": 960,
+            "right": 1600,
+            "top": -65.953125,
+            "bottom": 75.640625,
+            "width": 640,
+            "center": 1280
+          },
+          "handout": {
+            "x": 960,
+            "right": 1600,
+            "top": -192.546875,
+            "bottom": -77.953125,
+            "width": 640,
+            "center": 1280
+          },
+          "wide": {
+            "x": 720,
+            "right": 1840,
+            "top": 87.640625,
+            "bottom": 329.53125,
+            "width": 1120,
+            "center": 1280
+          },
+          "workbench": {
+            "x": 720,
+            "right": 1840,
+            "top": 341.53125,
+            "bottom": 454.328125,
+            "width": 1120,
+            "center": 1280
+          }
+        },
+        "toc": {
+          "x": 656,
+          "right": 888,
+          "top": -3413.71875,
+          "bottom": -3240.734375,
+          "width": 232,
+          "center": 772
+        },
+        "main": {
+          "x": 32,
+          "right": 2528,
+          "top": -3224.734375,
+          "bottom": 900.515625,
+          "width": 2496,
+          "center": 1280
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "closed": {
+        "viewport": 2560,
+        "documentWidth": 2560,
+        "containers": {
+          "reading": {
+            "x": 960,
+            "right": 1600,
+            "top": 3469.859375,
+            "bottom": 3611.453125,
+            "width": 640,
+            "center": 1280
+          },
+          "handout": {
+            "x": 960,
+            "right": 1600,
+            "top": 3343.265625,
+            "bottom": 3457.859375,
+            "width": 640,
+            "center": 1280
+          },
+          "wide": {
+            "x": 720,
+            "right": 1840,
+            "top": 3623.453125,
+            "bottom": 3865.34375,
+            "width": 1120,
+            "center": 1280
+          },
+          "workbench": {
+            "x": 720,
+            "right": 1840,
+            "top": 3877.34375,
+            "bottom": 3990.140625,
+            "width": 1120,
+            "center": 1280
+          }
+        },
+        "toc": {
+          "x": 656,
+          "right": 888,
+          "top": 249.28125,
+          "bottom": 295.078125,
+          "width": 232,
+          "center": 772
+        },
+        "main": {
+          "x": 32,
+          "right": 2528,
+          "top": 311.078125,
+          "bottom": 4436.328125,
+          "width": 2496,
+          "center": 1280
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "containers": {
+          "reading": {
+            "x": 640,
+            "right": 1280,
+            "top": 3863.296875,
+            "bottom": 4004.890625,
+            "width": 640,
+            "center": 960
+          },
+          "handout": {
+            "x": 640,
+            "right": 1280,
+            "top": 3736.703125,
+            "bottom": 3851.296875,
+            "width": 640,
+            "center": 960
+          },
+          "wide": {
+            "x": 400,
+            "right": 1520,
+            "top": 4016.890625,
+            "bottom": 4258.78125,
+            "width": 1120,
+            "center": 960
+          },
+          "workbench": {
+            "x": 400,
+            "right": 1520,
+            "top": 4270.78125,
+            "bottom": 4383.578125,
+            "width": 1120,
+            "center": 960
+          }
+        },
+        "toc": {
+          "x": 336,
+          "right": 568,
+          "top": 249.28125,
+          "bottom": 422.265625,
+          "width": 232,
+          "center": 452
+        },
+        "main": {
+          "x": 32,
+          "right": 1888,
+          "top": 438.265625,
+          "bottom": 4829.765625,
+          "width": 1856,
+          "center": 960
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "closed": {
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "containers": {
+          "reading": {
+            "x": 640,
+            "right": 1280,
+            "top": 3736.109375,
+            "bottom": 3877.703125,
+            "width": 640,
+            "center": 960
+          },
+          "handout": {
+            "x": 640,
+            "right": 1280,
+            "top": 3609.515625,
+            "bottom": 3724.109375,
+            "width": 640,
+            "center": 960
+          },
+          "wide": {
+            "x": 400,
+            "right": 1520,
+            "top": 3889.703125,
+            "bottom": 4131.59375,
+            "width": 1120,
+            "center": 960
+          },
+          "workbench": {
+            "x": 400,
+            "right": 1520,
+            "top": 4143.59375,
+            "bottom": 4256.390625,
+            "width": 1120,
+            "center": 960
+          }
+        },
+        "toc": {
+          "x": 336,
+          "right": 568,
+          "top": 249.28125,
+          "bottom": 295.078125,
+          "width": 232,
+          "center": 452
+        },
+        "main": {
+          "x": 32,
+          "right": 1888,
+          "top": 311.078125,
+          "bottom": 4702.578125,
+          "width": 1856,
+          "center": 960
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "containers": {
+          "reading": {
+            "x": 400,
+            "right": 1040,
+            "top": 4031.671875,
+            "bottom": 4173.265625,
+            "width": 640,
+            "center": 720
+          },
+          "handout": {
+            "x": 400,
+            "right": 1040,
+            "top": 3905.078125,
+            "bottom": 4019.671875,
+            "width": 640,
+            "center": 720
+          },
+          "wide": {
+            "x": 160,
+            "right": 1280,
+            "top": 4185.265625,
+            "bottom": 4427.15625,
+            "width": 1120,
+            "center": 720
+          },
+          "workbench": {
+            "x": 160,
+            "right": 1280,
+            "top": 4439.15625,
+            "bottom": 4551.953125,
+            "width": 1120,
+            "center": 720
+          }
+        },
+        "toc": {
+          "x": 96,
+          "right": 328,
+          "top": 249.28125,
+          "bottom": 422.265625,
+          "width": 232,
+          "center": 212
+        },
+        "main": {
+          "x": 32,
+          "right": 1408,
+          "top": 438.265625,
+          "bottom": 4998.140625,
+          "width": 1376,
+          "center": 720
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "closed": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "containers": {
+          "reading": {
+            "x": 400,
+            "right": 1040,
+            "top": 3904.484375,
+            "bottom": 4046.078125,
+            "width": 640,
+            "center": 720
+          },
+          "handout": {
+            "x": 400,
+            "right": 1040,
+            "top": 3777.890625,
+            "bottom": 3892.484375,
+            "width": 640,
+            "center": 720
+          },
+          "wide": {
+            "x": 160,
+            "right": 1280,
+            "top": 4058.078125,
+            "bottom": 4299.96875,
+            "width": 1120,
+            "center": 720
+          },
+          "workbench": {
+            "x": 160,
+            "right": 1280,
+            "top": 4311.96875,
+            "bottom": 4424.765625,
+            "width": 1120,
+            "center": 720
+          }
+        },
+        "toc": {
+          "x": 96,
+          "right": 328,
+          "top": 249.28125,
+          "bottom": 295.078125,
+          "width": 232,
+          "center": 212
+        },
+        "main": {
+          "x": 32,
+          "right": 1408,
+          "top": 311.078125,
+          "bottom": 4870.953125,
+          "width": 1376,
+          "center": 720
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1280,
+        "documentWidth": 1280,
+        "containers": {
+          "reading": {
+            "x": 320,
+            "right": 960,
+            "top": 4437.984375,
+            "bottom": 4579.578125,
+            "width": 640,
+            "center": 640
+          },
+          "handout": {
+            "x": 320,
+            "right": 960,
+            "top": 4311.390625,
+            "bottom": 4425.984375,
+            "width": 640,
+            "center": 640
+          },
+          "wide": {
+            "x": 80,
+            "right": 1200,
+            "top": 4591.578125,
+            "bottom": 4833.46875,
+            "width": 1120,
+            "center": 640
+          },
+          "workbench": {
+            "x": 80,
+            "right": 1200,
+            "top": 4845.46875,
+            "bottom": 4958.265625,
+            "width": 1120,
+            "center": 640
+          }
+        },
+        "toc": {
+          "x": 32,
+          "right": 248,
+          "top": 249.28125,
+          "bottom": 422.265625,
+          "width": 216,
+          "center": 140
+        },
+        "main": {
+          "x": 32,
+          "right": 1248,
+          "top": 438.265625,
+          "bottom": 5404.453125,
+          "width": 1216,
+          "center": 640
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "closed": {
+        "viewport": 1280,
+        "documentWidth": 1280,
+        "containers": {
+          "reading": {
+            "x": 320,
+            "right": 960,
+            "top": 4310.796875,
+            "bottom": 4452.390625,
+            "width": 640,
+            "center": 640
+          },
+          "handout": {
+            "x": 320,
+            "right": 960,
+            "top": 4184.203125,
+            "bottom": 4298.796875,
+            "width": 640,
+            "center": 640
+          },
+          "wide": {
+            "x": 80,
+            "right": 1200,
+            "top": 4464.390625,
+            "bottom": 4706.28125,
+            "width": 1120,
+            "center": 640
+          },
+          "workbench": {
+            "x": 80,
+            "right": 1200,
+            "top": 4718.28125,
+            "bottom": 4831.078125,
+            "width": 1120,
+            "center": 640
+          }
+        },
+        "toc": {
+          "x": 32,
+          "right": 248,
+          "top": 249.28125,
+          "bottom": 295.078125,
+          "width": 216,
+          "center": 140
+        },
+        "main": {
+          "x": 32,
+          "right": 1248,
+          "top": 311.078125,
+          "bottom": 5277.265625,
+          "width": 1216,
+          "center": 640
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1200,
+        "documentWidth": 1200,
+        "containers": {
+          "reading": {
+            "x": 280,
+            "right": 920,
+            "top": 4609.96875,
+            "bottom": 4751.5625,
+            "width": 640,
+            "center": 600
+          },
+          "handout": {
+            "x": 280,
+            "right": 920,
+            "top": 4483.375,
+            "bottom": 4597.96875,
+            "width": 640,
+            "center": 600
+          },
+          "wide": {
+            "x": 40,
+            "right": 1160,
+            "top": 4763.5625,
+            "bottom": 5005.453125,
+            "width": 1120,
+            "center": 600
+          },
+          "workbench": {
+            "x": 40,
+            "right": 1160,
+            "top": 5017.453125,
+            "bottom": 5130.25,
+            "width": 1120,
+            "center": 600
+          }
+        },
+        "toc": {
+          "x": 32,
+          "right": 208,
+          "top": 249.28125,
+          "bottom": 451.0625,
+          "width": 176,
+          "center": 120
+        },
+        "main": {
+          "x": 32,
+          "right": 1168,
+          "top": 467.0625,
+          "bottom": 5576.4375,
+          "width": 1136,
+          "center": 600
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "closed": {
+        "viewport": 1200,
+        "documentWidth": 1200,
+        "containers": {
+          "reading": {
+            "x": 280,
+            "right": 920,
+            "top": 4453.984375,
+            "bottom": 4595.578125,
+            "width": 640,
+            "center": 600
+          },
+          "handout": {
+            "x": 280,
+            "right": 920,
+            "top": 4327.390625,
+            "bottom": 4441.984375,
+            "width": 640,
+            "center": 600
+          },
+          "wide": {
+            "x": 40,
+            "right": 1160,
+            "top": 4607.578125,
+            "bottom": 4849.46875,
+            "width": 1120,
+            "center": 600
+          },
+          "workbench": {
+            "x": 40,
+            "right": 1160,
+            "top": 4861.46875,
+            "bottom": 4974.265625,
+            "width": 1120,
+            "center": 600
+          }
+        },
+        "toc": {
+          "x": 32,
+          "right": 208,
+          "top": 249.28125,
+          "bottom": 295.078125,
+          "width": 176,
+          "center": 120
+        },
+        "main": {
+          "x": 32,
+          "right": 1168,
+          "top": 311.078125,
+          "bottom": 5420.453125,
+          "width": 1136,
+          "center": 600
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 1092,
+          "scrollWidth": 1092
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "containers": {
+          "reading": {
+            "x": 64,
+            "right": 704,
+            "top": 5465.140625,
+            "bottom": 5606.734375,
+            "width": 640,
+            "center": 384
+          },
+          "handout": {
+            "x": 64,
+            "right": 704,
+            "top": 5338.546875,
+            "bottom": 5453.140625,
+            "width": 640,
+            "center": 384
+          },
+          "wide": {
+            "x": 32,
+            "right": 736,
+            "top": 5618.734375,
+            "bottom": 5860.625,
+            "width": 704,
+            "center": 384
+          },
+          "workbench": {
+            "x": 32,
+            "right": 736,
+            "top": 5872.625,
+            "bottom": 5985.421875,
+            "width": 704,
+            "center": 384
+          }
+        },
+        "toc": {
+          "x": 64,
+          "right": 704,
+          "top": 290.875,
+          "bottom": 463.859375,
+          "width": 640,
+          "center": 384
+        },
+        "main": {
+          "x": 32,
+          "right": 736,
+          "top": 479.859375,
+          "bottom": 6431.609375,
+          "width": 704,
+          "center": 384
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 676,
+          "scrollWidth": 768
+        }
+      },
+      "closed": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "containers": {
+          "reading": {
+            "x": 64,
+            "right": 704,
+            "top": 5337.953125,
+            "bottom": 5479.546875,
+            "width": 640,
+            "center": 384
+          },
+          "handout": {
+            "x": 64,
+            "right": 704,
+            "top": 5211.359375,
+            "bottom": 5325.953125,
+            "width": 640,
+            "center": 384
+          },
+          "wide": {
+            "x": 32,
+            "right": 736,
+            "top": 5491.546875,
+            "bottom": 5733.4375,
+            "width": 704,
+            "center": 384
+          },
+          "workbench": {
+            "x": 32,
+            "right": 736,
+            "top": 5745.4375,
+            "bottom": 5858.234375,
+            "width": 704,
+            "center": 384
+          }
+        },
+        "toc": {
+          "x": 64,
+          "right": 704,
+          "top": 290.875,
+          "bottom": 336.671875,
+          "width": 640,
+          "center": 384
+        },
+        "main": {
+          "x": 32,
+          "right": 736,
+          "top": 352.671875,
+          "bottom": 6304.421875,
+          "width": 704,
+          "center": 384
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 676,
+          "scrollWidth": 768
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "right": 374,
+            "top": 8040.234375,
+            "bottom": 8210.625,
+            "width": 358,
+            "center": 195
+          },
+          "handout": {
+            "x": 16,
+            "right": 374,
+            "top": 7883.046875,
+            "bottom": 8028.234375,
+            "width": 358,
+            "center": 195
+          },
+          "wide": {
+            "x": 16,
+            "right": 374,
+            "top": 8222.625,
+            "bottom": 8484.015625,
+            "width": 358,
+            "center": 195
+          },
+          "workbench": {
+            "x": 16,
+            "right": 374,
+            "top": 8496.015625,
+            "bottom": 8637.609375,
+            "width": 358,
+            "center": 195
+          }
+        },
+        "toc": {
+          "x": 16,
+          "right": 374,
+          "top": 473.25,
+          "bottom": 646.234375,
+          "width": 358,
+          "center": 195
+        },
+        "main": {
+          "x": 16,
+          "right": 374,
+          "top": 662.234375,
+          "bottom": 9180.390625,
+          "width": 358,
+          "center": 195
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 330,
+          "scrollWidth": 768
+        }
+      },
+      "closed": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "right": 374,
+            "top": 7867.046875,
+            "bottom": 8037.4375,
+            "width": 358,
+            "center": 195
+          },
+          "handout": {
+            "x": 16,
+            "right": 374,
+            "top": 7709.859375,
+            "bottom": 7855.046875,
+            "width": 358,
+            "center": 195
+          },
+          "wide": {
+            "x": 16,
+            "right": 374,
+            "top": 8049.4375,
+            "bottom": 8310.828125,
+            "width": 358,
+            "center": 195
+          },
+          "workbench": {
+            "x": 16,
+            "right": 374,
+            "top": 8322.828125,
+            "bottom": 8464.421875,
+            "width": 358,
+            "center": 195
+          }
+        },
+        "toc": {
+          "x": 16,
+          "right": 374,
+          "top": 427.25,
+          "bottom": 473.046875,
+          "width": 358,
+          "center": 195
+        },
+        "main": {
+          "x": 16,
+          "right": 374,
+          "top": 489.046875,
+          "bottom": 9007.203125,
+          "width": 358,
+          "center": 195
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 330,
+          "scrollWidth": 768
+        }
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "right": 304,
+            "top": 12158.671875,
+            "bottom": 12386.65625,
+            "width": 288,
+            "center": 160
+          },
+          "handout": {
+            "x": 16,
+            "right": 304,
+            "top": 12001.484375,
+            "bottom": 12146.671875,
+            "width": 288,
+            "center": 160
+          },
+          "wide": {
+            "x": 16,
+            "right": 304,
+            "top": 12398.65625,
+            "bottom": 12660.046875,
+            "width": 288,
+            "center": 160
+          },
+          "workbench": {
+            "x": 16,
+            "right": 304,
+            "top": 12672.046875,
+            "bottom": 12813.640625,
+            "width": 288,
+            "center": 160
+          }
+        },
+        "toc": {
+          "x": 16,
+          "right": 304,
+          "top": 468.84375,
+          "bottom": 641.828125,
+          "width": 288,
+          "center": 160
+        },
+        "main": {
+          "x": 16,
+          "right": 304,
+          "top": 657.828125,
+          "bottom": 13404.71875,
+          "width": 288,
+          "center": 160
+        },
+        "tocOpen": true,
+        "localScroll": {
+          "clientWidth": 260,
+          "scrollWidth": 768
+        }
+      },
+      "closed": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "right": 304,
+            "top": 11990.484375,
+            "bottom": 12218.46875,
+            "width": 288,
+            "center": 160
+          },
+          "handout": {
+            "x": 16,
+            "right": 304,
+            "top": 11833.296875,
+            "bottom": 11978.484375,
+            "width": 288,
+            "center": 160
+          },
+          "wide": {
+            "x": 16,
+            "right": 304,
+            "top": 12230.46875,
+            "bottom": 12491.859375,
+            "width": 288,
+            "center": 160
+          },
+          "workbench": {
+            "x": 16,
+            "right": 304,
+            "top": 12503.859375,
+            "bottom": 12645.453125,
+            "width": 288,
+            "center": 160
+          }
+        },
+        "toc": {
+          "x": 16,
+          "right": 304,
+          "top": 427.84375,
+          "bottom": 473.640625,
+          "width": 288,
+          "center": 160
+        },
+        "main": {
+          "x": 16,
+          "right": 304,
+          "top": 489.640625,
+          "bottom": 13236.53125,
+          "width": 288,
+          "center": 160
+        },
+        "tocOpen": false,
+        "localScroll": {
+          "clientWidth": 260,
+          "scrollWidth": 768
+        }
+      },
+      "pass": true
+    }
+  ],
+  "zoom200Equivalent": {
+    "basis": "1440 physical px at 200% = 720 CSS px",
+    "viewport": 720,
+    "documentWidth": 720,
+    "centers": {
+      "reading": 360,
+      "handout": 360,
+      "wide": 360,
+      "workbench": 360
+    },
+    "localScroll": {
+      "clientWidth": 628,
+      "scrollWidth": 768
+    }
+  },
+  "text200": {
+    "viewport": 320,
+    "documentWidth": 320,
+    "rootFontSize": "32px"
+  },
+  "keyboard": {
+    "before": {
+      "open": true,
+      "outline": "solid",
+      "active": "SUMMARY"
+    },
+    "after": {
+      "open": false,
+      "center": 160
+    },
+    "localScrollLeft": 24,
+    "localFocus": true
+  },
+  "externalRequests": [],
+  "errors": [],
+  "pass": true
+}

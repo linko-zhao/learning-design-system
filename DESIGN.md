@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R1 初始规范，版本 0.1.0。当前只实现 Foundations；后文组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout，版本 0.1.0。当前实现 Foundations 与本节 Page Shell/Layout；后文其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -50,11 +50,13 @@
 - Handout（`layout.handout`）：独立连续文字讲义。
 - Wide（`layout.wide`）：复杂架构图、多图、对比表格。
 - Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
-- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距；R1 尚未实现目录。Canvas 需真实内容校准，R1 不设虚构实现。
+- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；R2 不实现目录跟踪算法。Canvas 需真实内容校准，不设虚构实现。
+
+`styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
 
 所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
 
-- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏重排。媒体查询不能直接读取自定义属性。
+- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏 gutter。媒体查询不能直接读取自定义属性。桌面目录相对定位于 Page Shell 左侧并保留文档流空间，可用宽度不足 Reading 两侧安全区时收窄目录；低于桌面断点时在正文前自然重排，两种目录状态均不参与正文居中计算。
 - 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。
 - 320px 和 200% 缩放无页面级横向滚动。复杂图、表、代码只在有名称、可键盘聚焦的局部区域滚动，并提供可读替代。
 - sticky 顶栏/目录必须设置锚点与焦点偏移；短视口取消或限制 sticky，不遮挡正文。

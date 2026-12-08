@@ -1,11 +1,12 @@
 # 架构
 
-当前 R1 只包含有实际产物的路径：
+当前交付 R1 Foundations 与 R2 Page Shell/Layout：
 
 ```text
 tokens/tokens.json          唯一 Token 来源
 styles/tokens.css           生成产物，不手改
-styles/foundations.css      基础排版、容器、提示与全局可访问性
+styles/foundations.css      基础排版、提示与全局可访问性
+styles/layout.css           Page Shell、独立目录、四类同轴容器与局部滚动
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS 的离线产物
 scripts/build.mjs           确定性生成与 --check
