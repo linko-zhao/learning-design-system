@@ -91,6 +91,12 @@
 
 窄屏断点内 Input/Select 使用 `font.size.body`（16px），其余控件保持 `control.font`；所有标签允许换行且控件以 `min-block-size` 增高。320px 下长标签不裁切，200% 缩放不限制页面缩放。
 
+### 6.2 Disclosure、代码与表格（已实现）
+
+共享源为 `styles/components.template.css`，构建生成 `styles/components.css` 并内嵌 Showcase。`.lds-disclosure` 使用原生 `details/summary` 和轻分隔；`data-kind="answer"` 标识 Answer Disclosure，不增加额外面板边界。源码、答案与长附件默认关闭，核心解释可直接阅读或显式 `open`，原生 Enter/Space、无 JS 和焦点行为不依赖运行时。
+
+Code Block 使用 `pre.lds-code.lds-local-scroll`，保留原始空白。五列以上或其他超宽表格使用 `div.lds-table-scroll.lds-local-scroll` 包裹 `table.lds-table`，表头使用 `th scope="col"`。滚动区域必须有 `tabindex="0"`、`role="region"`、可访问名称，并通过 `aria-describedby` 关联可见滚动提示 `.lds-scroll-cue`。只滚动局部区域，不裁切代码、表格或隐藏内容，不添加复制按钮或 Markdown 引擎。
+
 ## 7. Figure / Diagram 契约（R3 实现）
 
 Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注、必要图例、来源/抽象状态。普通图留在 Reading；只有复杂内容进入 Wide。图题和图注贴近图，不重复边框，不强制图像拉伸铺满。

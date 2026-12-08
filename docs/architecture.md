@@ -1,6 +1,6 @@
 # 架构
 
-当前交付 R1 Foundations、R2 Page Shell/Layout 与 Basic Controls：
+当前交付 R1 Foundations、R2 Page Shell/Layout、Basic Controls 与内容组件：
 
 ```text
 tokens/tokens.json          唯一 Token 来源
@@ -10,6 +10,8 @@ styles/layout.template.css Page Shell 与容器源（构建时 Token 占位）
 styles/layout.css           生成的共享布局 CSS，不手改
 styles/controls.template.css 基础控件与交互状态源
 styles/controls.css         生成的共享控件 CSS，不手改
+styles/components.template.css Disclosure、Code Block 与 Table 源
+styles/components.css       生成的共享内容组件 CSS，不手改
 runtime/page-shell.js       Header/TOC 状态、当前章节与原生深链接
 runtime/controls.js         aria-disabled 激活阻断与 Select 当前值全文同步
 showcase/index.template.html Showcase 源

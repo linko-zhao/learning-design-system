@@ -156,4 +156,14 @@ for (const state of ['success', 'wait', 'error', 'running', 'unknown']) {
 for (const id of ['demo-progress', 'demo-progress-loading']) {
   assert(new RegExp(`id="${id}"[^>]+aria-labelledby="${id}-label"`).test(showcase), `${id} must expose its visible label as its accessible name`);
 }
+for (const id of ['source-disclosure', 'answer-disclosure']) {
+  assert(new RegExp(`<details class="lds-disclosure" id="${id}"(?![^>]* open)[^>]*>\\s*<summary>`).test(showcase), `${id} must use a closed native disclosure`);
+}
+assert(showcase.includes('<details class="lds-disclosure" id="core-disclosure" open>'), 'Core explanations may start expanded');
+assert(showcase.includes('data-kind="answer"'), 'Showcase must demonstrate Answer Disclosure');
+assert(/<pre class="lds-code lds-local-scroll" id="demo-code" tabindex="0" role="region" aria-label="[^"]+" aria-describedby="demo-code-cue">/.test(showcase), 'Code Block must be a named, described, keyboard-focusable scroll region');
+assert(/<div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" tabindex="0" role="region" aria-label="[^"]+" aria-describedby="demo-table-cue">/.test(showcase), 'Table must use a named, described, keyboard-focusable scroll region');
+assert(showcase.includes('id="demo-code-cue"') && showcase.includes('id="demo-table-cue"'), 'Overflow regions must have visible scrolling cues');
+const demoTable = showcase.match(/<table class="lds-table">[\s\S]*?<\/table>/)?.[0] ?? '';
+assert((demoTable.match(/<th scope="col">/g) ?? []).length >= 5, 'Showcase table must exercise at least five columns');
 console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);

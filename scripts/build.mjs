@@ -44,6 +44,7 @@ const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
 const layoutCss = await readFile(new URL('styles/layout.template.css', root), 'utf8');
 const controlsCss = await readFile(new URL('styles/controls.template.css', root), 'utf8');
+const componentsCss = await readFile(new URL('styles/components.template.css', root), 'utf8');
 const pageShellRuntime = await readFile(new URL('runtime/page-shell.js', root), 'utf8');
 const controlsRuntime = await readFile(new URL('runtime/controls.js', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
@@ -58,18 +59,21 @@ const resolveTokenPlaceholders = content => content.replace(/\/\* @token:([\w.]+
 });
 const resolvedLayoutCss = resolveTokenPlaceholders(layoutCss);
 const resolvedControlsCss = resolveTokenPlaceholders(controlsCss);
+const resolvedComponentsCss = resolveTokenPlaceholders(componentsCss);
 const resolvedPageShellRuntime = resolveTokenPlaceholders(pageShellRuntime);
 const standalone = resolveTokenPlaceholders(template
   .replace('/* @layout */', () => resolvedLayoutCss)
   .replace('/* @controls */', () => resolvedControlsCss)
+  .replace('/* @components */', () => resolvedComponentsCss)
   .replace('/* @page-shell */', () => resolvedPageShellRuntime)
   .replace('/* @controls-runtime */', () => controlsRuntime)
   .replace('<!-- @color-swatches -->', colorSwatches))
   .replace('/* @tokens */', () => tokenCss)
   .replace('/* @foundations */', () => foundationCss);
-if (/@(?:tokens|foundations|layout|controls|page-shell|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
+if (/@(?:tokens|foundations|layout|controls|components|page-shell|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
 await emit('styles/tokens.css', tokenCss, check);
 await emit('styles/layout.css', resolvedLayoutCss, check);
 await emit('styles/controls.css', resolvedControlsCss, check);
+await emit('styles/components.css', resolvedComponentsCss, check);
 await emit('showcase/index.html', standalone, check);
 if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);

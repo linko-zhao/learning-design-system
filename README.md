@@ -2,7 +2,7 @@
 
 面向技术学习项目的共享 UI 设计系统。统一视觉与交互，不统一课程内容、专业知识组织或领域运行逻辑。
 
-当前为 **R2 Layout + Basic Controls · v0.1.0**，已交付 Foundations、Page Shell、共享中心轴和九类基础 UI 控件；不是 v1.0.0，也尚未接入课程正式课件。
+当前为 **R2 Layout + UI Components · v0.1.0**，已交付 Foundations、Page Shell、共享中心轴、基础 UI 控件与 Disclosure/Code Block/Table；不是 v1.0.0，也尚未接入课程正式课件。
 
 ## 查看
 
