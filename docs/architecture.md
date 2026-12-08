@@ -11,7 +11,7 @@ styles/layout.css           生成的共享布局 CSS，不手改
 styles/controls.template.css 基础控件与交互状态源
 styles/controls.css         生成的共享控件 CSS，不手改
 runtime/page-shell.js       Header/TOC 状态、当前章节与原生深链接
-runtime/controls.js         aria-disabled 按钮的激活阻断
+runtime/controls.js         aria-disabled 激活阻断与 Select 当前值全文同步
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS/JS 的离线产物
 scripts/build.mjs           确定性生成与 --check

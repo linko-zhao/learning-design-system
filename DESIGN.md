@@ -75,7 +75,7 @@
 
 ### 6.1 基础 UI 控件（已实现）
 
-共享源为 `styles/controls.template.css`，构建生成 `styles/controls.css` 并内嵌 Showcase；`runtime/controls.js` 只阻断 `aria-disabled` 按钮激活。所有可操作控件最小目标为 `control.min`，圆角为 `radius.control`；default、hover、active、focus-visible、disabled 按角色定义，hover 受 `(hover: hover)` 限定。
+共享源为 `styles/controls.template.css`，构建生成 `styles/controls.css` 并内嵌 Showcase；`runtime/controls.js` 阻断 `aria-disabled` 按钮激活，并把标记 `data-value-output` 的原生 Select 当前选项同步到可见全文区域。所有可操作控件最小目标为 `control.min`，圆角为 `radius.control`；default、hover、active、focus-visible、disabled 按角色定义，hover 受 `(hover: hover)` 限定。
 
 | 控件 | Accessible name / label | 键盘 | disabled / loading |
 | --- | --- | --- | --- |
@@ -83,9 +83,9 @@
 | Icon Button | 原生 `button` + 描述动作的 `aria-label`；SVG 隐藏于辅助技术 | Enter / Space | 同 Button |
 | Input | 显式 `label for`；placeholder 不是名称 | 原生编辑与 Tab | 原生 `disabled`；异步校验在关联状态区反馈 |
 | Select | 显式 `label for`，原生 `select` | 原生选择、方向键与 Tab | 原生 `disabled`；异步选项在关联状态区反馈 |
-| Checkbox | 原生 input 与 wrapping `label` | Space、Tab | 原生 `disabled`，标签同步弱化 |
-| Radio | 同名原生 radio、分组 `fieldset/legend` 与独立 label | 方向键切换、Tab 进出组 | 原生 `disabled`，标签同步弱化 |
-| Segmented | radio group 实现；`fieldset/legend` 命名，选项用独立 label | 方向键切换、Tab 进出组 | 原生 `disabled`；选中另有下划线，不只靠颜色 |
+| Checkbox | 原生 input 与 wrapping `label` | Space、Tab | 原生 `disabled`，标签同步弱化；不内置 loading，异步状态在外部状态区反馈 |
+| Radio | 同名原生 radio、分组 `fieldset/legend` 与独立 label | 方向键切换、Tab 进出组 | 原生 `disabled`，标签同步弱化；不内置 loading，异步状态在外部状态区反馈 |
+| Segmented | radio group 实现；`fieldset/legend` 命名，选项用独立 label | 方向键切换、Tab 进出组 | 原生 `disabled`；不内置 loading，异步状态在外部状态区反馈；选中另有下划线，不只靠颜色 |
 | Status | 状态文字提供名称与第二线索；仅动态非紧急更新用 `role="status"` | 不进入 Tab 顺序 | 非操作控件，不定义 disabled/loading；等待用 `data-state="wait"` |
 | Progress | 显式 label 以 `aria-labelledby` 关联原生 `progress`，可见数值用 output | 不进入 Tab 顺序 | 非操作控件；无 `value` 表示不确定进度 |
 

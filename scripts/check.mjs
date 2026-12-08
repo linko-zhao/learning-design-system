@@ -19,6 +19,9 @@ const showcase = await readFile(new URL('../showcase/index.html', import.meta.ur
 const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
 const controlsCss = await readFile(new URL('../styles/controls.template.css', import.meta.url), 'utf8');
 assert.match(controlsCss, /min-block-size: var\(--control-min\)/, 'Controls must use the 44px target baseline');
+assert.match(controlsCss, /min-inline-size: var\(--control-min\)/, 'Clickable controls must meet the 44px inline baseline');
+assert.match(controlsCss, /calc\(var\(--icon-stroke\) \* 1px\)/, 'Spinner must use the shared icon stroke');
+assert.match(controlsCss, /\.lds-segmented input:not\(:disabled\) \+ label:active/, 'Segmented labels must expose pressed feedback');
 assert.match(controlsCss, /:focus-visible/, 'Controls must expose keyboard focus');
 assert.match(controlsCss, /:disabled/, 'Controls must style native disabled state');
 assert.match(controlsCss, /\[aria-busy="true"\]/, 'Controls must expose loading state');
@@ -145,6 +148,8 @@ for (const className of ['lds-button', 'lds-icon-button', 'lds-input', 'lds-sele
 assert(/<button[^>]+class="lds-icon-button"[^>]+aria-label="[^"]+"/.test(showcase), 'Icon button must have an accessible name');
 assert(/<button[^>]+aria-disabled="true"[^>]+aria-busy="true"/.test(showcase), 'Loading button must remain focusable and expose its state');
 assert(/<button[^>]+disabled>/.test(showcase), 'Showcase must demonstrate native disabled state');
+assert(showcase.includes('data-value-output="demo-select-value"'), 'Long select values must have a visible full-text equivalent');
+assert(!/<span class="lds-status"[^>]+role="status"/.test(showcase), 'Static status specimens must not be live regions');
 for (const state of ['success', 'wait', 'error', 'running', 'unknown']) {
   assert(showcase.includes(`class="lds-status" data-state="${state}"`), `Showcase must demonstrate ${state} status with text`);
 }

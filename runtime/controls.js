@@ -5,3 +5,9 @@ document.addEventListener('click', event => {
     event.stopImmediatePropagation();
   }
 }, true);
+
+document.addEventListener('change', event => {
+  const select = event.target.closest('select[data-value-output]');
+  if (!select) return;
+  document.getElementById(select.dataset.valueOutput).textContent = select.selectedOptions[0].textContent;
+});

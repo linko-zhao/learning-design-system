@@ -1,5 +1,6 @@
 .lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label {
   min-block-size: var(--control-min);
+  min-inline-size: var(--control-min);
   max-inline-size: 100%;
   border: var(--border-width) solid var(--border-control);
   border-radius: var(--radius-control);
@@ -35,8 +36,6 @@
 }
 .lds-select { padding-inline-end: var(--space-8); }
 .lds-input::placeholder { color: var(--text-secondary-tinted); opacity: 1; }
-.lds-button:active:not(:disabled):not([aria-disabled="true"]) { background: var(--action-active); border-color: var(--action-active); }
-.lds-icon-button:active:not(:disabled):not([aria-disabled="true"]) { background: var(--bg-hover); }
 .lds-button:disabled, .lds-icon-button:disabled, .lds-input:disabled, .lds-select:disabled,
 .lds-button[aria-disabled="true"], .lds-icon-button[aria-disabled="true"] {
   background: var(--bg-subtle);
@@ -49,11 +48,11 @@
   inline-size: var(--icon-sm);
   block-size: var(--icon-sm);
   flex: none;
-  border: 2px solid currentColor;
+  border: calc(var(--icon-stroke) * 1px) solid currentColor;
   border-inline-end-color: transparent;
   border-radius: 50%;
 }
-.lds-choice { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-block-size: var(--control-min); padding-block: var(--space-2); cursor: pointer; }
+.lds-choice { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-block-size: var(--control-min); min-inline-size: var(--control-min); padding-block: var(--space-2); cursor: pointer; }
 .lds-choice input { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; margin: 0; accent-color: var(--action-bg); cursor: pointer; }
 .lds-choice:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .lds-choice input:disabled { cursor: not-allowed; }
@@ -74,8 +73,12 @@
   .lds-button:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--action-hover); border-color: var(--action-hover); }
   .lds-icon-button:hover:not(:disabled):not([aria-disabled="true"]),
   .lds-segmented input:not(:checked):not(:disabled) + label:hover { background: var(--bg-hover); }
+  .lds-segmented input:checked:not(:disabled) + label:hover { background: var(--action-hover); border-color: var(--action-hover); }
   .lds-input:hover:not(:disabled), .lds-select:hover:not(:disabled) { border-color: var(--text-heading); }
 }
+.lds-button:active:not(:disabled):not([aria-disabled="true"]),
+.lds-icon-button:active:not(:disabled):not([aria-disabled="true"]),
+.lds-segmented input:not(:disabled) + label:active { background: var(--action-active); border-color: var(--action-active); color: var(--action-text); }
 @media (max-width: 30rem) {
   .lds-input, .lds-select { font-size: var(--font-size-body); }
 }
