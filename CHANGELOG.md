@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- R2：实现轻 Header、Hero、sticky/响应式原生目录、唯一当前章节、深链接和移动键盘交互；短视口取消 sticky，目录两态保持正文中心轴。
 - R2：实现 Page Shell、独立原生目录与 Reading/Handout/Wide/Workbench 同轴容器；目录两态不移动正文，长表格使用有名称的局部滚动区域。
 - R2：收敛 Reading/Handout、标题、段落与章节间距，增加共享 Section 和图注样式；Reading 英文行长收敛至 60–75 字符级。
 

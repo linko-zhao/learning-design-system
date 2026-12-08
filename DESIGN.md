@@ -50,13 +50,15 @@
 - Handout（`layout.handout`）：独立连续文字讲义。
 - Wide（`layout.wide`）：复杂架构图、多图、对比表格。
 - Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
-- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；R2 不实现目录跟踪算法。Canvas 需真实内容校准，不设虚构实现。
+- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；`runtime/page-shell.js` 提供唯一 `aria-current="location"`、反向/快速滚动跟踪与深链接同步。Canvas 需真实内容校准，不设虚构实现。
+- 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，Hero 保留单一 H1。桌面目录与正文同网格区域并 sticky，紧凑视口在正文前原生重排；初始桌面展开、紧凑收起，跨断点恢复对应默认状态，不保存跨会话状态。Esc 关闭目录并把焦点返回 `summary`；紧凑视口选择链接后关闭，链接保留原生 hash/history，目标标题可编程聚焦。
+- 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时 Header 取消 sticky、目录取消 sticky 和高度限制，避免遮挡正文。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
 
-所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
+所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠；sticky 目录启用时 Wide/Workbench 另受 Reading 加两侧 `tocGap` 的安全上限约束，紧凑视口不施加该上限。
 
-- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏 gutter。媒体查询不能直接读取自定义属性。桌面目录绝对定位于 Page Shell 左侧并与正文旁置，可用宽度不足 Reading 两侧安全区时收窄目录；低于桌面断点时在正文前自然重排，两种目录状态均不参与正文居中计算。
+- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏 gutter。媒体查询不能直接读取自定义属性。桌面目录在 Page Shell 同网格区域左侧 sticky 旁置，可用宽度不足 Reading 两侧安全区时收窄目录；短视口退回绝对定位。低于桌面断点时在正文前自然重排，两种目录状态均不参与正文居中计算。
 - 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。
 - 320px 和 200% 缩放无页面级横向滚动。复杂图、表、代码只在有名称、可键盘聚焦的局部区域滚动，并提供可读替代。
 - sticky 顶栏/目录必须设置锚点与焦点偏移；短视口取消或限制 sticky，不遮挡正文。

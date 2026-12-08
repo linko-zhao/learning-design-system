@@ -8,8 +8,9 @@ styles/tokens.css           生成产物，不手改
 styles/foundations.css      基础排版、提示与全局可访问性
 styles/layout.template.css Page Shell 与容器源（构建时 Token 占位）
 styles/layout.css           生成的共享布局 CSS，不手改
+runtime/page-shell.js       Header/TOC 状态、当前章节与原生深链接
 showcase/index.template.html Showcase 源
-showcase/index.html         内嵌 Token/CSS 的离线产物
+showcase/index.html         内嵌 Token/CSS/JS 的离线产物
 scripts/build.mjs           确定性生成与 --check
 scripts/check.mjs           固定色、对比度和布局契约
 docs/audit/                 审计、真实截图和几何
@@ -17,7 +18,7 @@ docs/decisions/             架构决策
 issues/                     后续 Issue 的本地索引
 ```
 
-后续 R2–R4 才按实现增加 `components/`、`learning/`、`diagrams/`、`runtime/` 与浏览器测试。没有空组件目录、占位资源或通用课程执行引擎。
+后续 R2–R4 才按实现增加 `components/`、`learning/`、`diagrams/` 与浏览器测试。没有空组件目录、占位资源或通用课程执行引擎。
 
 ## 数据流
 

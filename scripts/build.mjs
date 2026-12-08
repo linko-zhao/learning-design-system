@@ -43,6 +43,7 @@ async function emit(relative, content, check) {
 const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
 const layoutCss = await readFile(new URL('styles/layout.template.css', root), 'utf8');
+const pageShellRuntime = await readFile(new URL('runtime/page-shell.js', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
@@ -54,12 +55,14 @@ const resolveTokenPlaceholders = content => content.replace(/\/\* @token:([\w.]+
   return resolve(value);
 });
 const resolvedLayoutCss = resolveTokenPlaceholders(layoutCss);
+const resolvedPageShellRuntime = resolveTokenPlaceholders(pageShellRuntime);
 const standalone = resolveTokenPlaceholders(template
   .replace('/* @layout */', () => resolvedLayoutCss)
+  .replace('/* @page-shell */', () => resolvedPageShellRuntime)
   .replace('<!-- @color-swatches -->', colorSwatches))
   .replace('/* @tokens */', () => tokenCss)
   .replace('/* @foundations */', () => foundationCss);
-if (/@(?:tokens|foundations|layout|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
+if (/@(?:tokens|foundations|layout|page-shell|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
 await emit('styles/tokens.css', tokenCss, check);
 await emit('styles/layout.css', resolvedLayoutCss, check);
 await emit('showcase/index.html', standalone, check);

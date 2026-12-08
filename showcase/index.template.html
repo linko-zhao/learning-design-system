@@ -9,9 +9,9 @@
 /* @tokens */
 /* @foundations */
 /* @layout */
-.showcase-header { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
-.showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter); }
-.showcase-header h1 { margin-block: var(--space-2); }
+.showcase-hero { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
+.showcase-hero > div { max-width: var(--layout-reading); margin-inline: auto; padding: var(--space-8) var(--layout-gutter); }
+.showcase-hero h1 { margin-block: var(--space-2); }
 .showcase-main { padding-block: var(--space-6) var(--space-16); }
 .lds-section > p { max-width: var(--layout-reading); }
 .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); margin-block-start: var(--space-6); padding: 0; list-style: none; }
@@ -43,12 +43,13 @@
 .icon-demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .icon-demo-sample { display: grid; justify-items: center; gap: var(--space-2); }
 .icon-demo { width: var(--demo-icon); height: var(--demo-icon); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
-@media (max-width: /* @token:breakpoint.narrow */) { .showcase-header > div { padding-inline: var(--layout-gutter-compact); } }
+@media (max-width: /* @token:breakpoint.narrow */) { .showcase-hero > div { padding-inline: var(--layout-gutter-compact); } }
 </style>
 </head>
 <body>
-<a href="#foundations">跳到基础规范</a>
-<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations 与 Layout，不展示尚未实现的组件。</p></div></header>
+<a class="lds-skip-link" href="#foundations">跳到基础规范</a>
+<header class="lds-page-header"><div class="lds-header-inner"><a href="#foundations">Learning Design System</a><span class="lds-meta">v0.1.0 · Layout</span></div></header>
+<section class="showcase-hero" aria-labelledby="page-title"><div><p class="lds-meta">Foundations · Page Shell · Responsive TOC</p><h1 id="page-title">技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、Layout、目录跟踪与深链接，不展示尚未实现的组件。</p></div></section>
 <div class="lds-page-shell">
 <details class="lds-toc" open>
 <summary>页面目录</summary>
@@ -61,7 +62,7 @@
 </details>
 <main id="foundations" class="showcase-main lds-page-content" tabindex="-1">
 <section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
-<ul class="swatches"><!-- @color-swatches --></ul></section>
+<ul class="swatches lds-wide"><!-- @color-swatches --></ul></section>
 <section class="lds-section lds-reading" aria-labelledby="section-sample-title"><h2 id="section-sample-title">Section · 从约束推导实现，并保持章节标题清晰换行</h2><p>H2 是独立章节标题，不与 Typography Roles 的 H3/H4 示例争夺层级。</p></section>
 <section class="lds-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Roles</h2>
 <div class="type-sample"><p class="specimen-label">Page title</p><p class="type-page-title">让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</p></div>
@@ -73,7 +74,7 @@
 <div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div>
 <div class="type-sample"><figure><h3>研究问题：请求为什么会等待？</h3><h4>局部对象：队列约束</h4><p>H3 提出研究问题，H4 只标记局部对象；图注不占用标题层级。</p><pre tabindex="0" role="region" aria-label="请求等待伪代码"><code>queue.push(request)
 request.wait()</code></pre><figcaption>图注：请求进入队列后等待；此处只展示排版与图注角色，不表达课程运行机制。</figcaption></figure></div></section>
-<section class="lds-section" aria-labelledby="space-title"><div class="lds-reading"><h2 id="space-title">Spacing、Radius、控件与图标</h2></div><div class="token-grid">
+<section class="lds-section" aria-labelledby="space-title"><div class="lds-reading"><h2 id="space-title">Spacing、Radius、控件与图标</h2></div><div class="token-grid lds-wide">
 <div class="token-card"><h3>Spacing scale</h3><div class="space-scale">
 <div><code>--space-1</code><span class="space-demo" style="--demo-space:var(--space-1)"></span></div><div><code>--space-2</code><span class="space-demo" style="--demo-space:var(--space-2)"></span></div>
 <div><code>--space-3</code><span class="space-demo" style="--demo-space:var(--space-3)"></span></div><div><code>--space-4</code><span class="space-demo" style="--demo-space:var(--space-4)"></span></div>
@@ -102,5 +103,6 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
 </main>
 </div>
+<script>/* @page-shell */</script>
 </body>
 </html>

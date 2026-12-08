@@ -149,18 +149,47 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+.lds-page-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--bg-surface);
+}
+.lds-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 4rem;
+  max-inline-size: var(--layout-wide);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+.lds-page-header a { color: var(--text-heading); font-weight: var(--font-weight-medium); text-decoration: none; }
+.lds-skip-link {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 3;
+  padding: var(--space-2);
+  background: var(--bg-surface);
+  transform: translateY(-200%);
+}
+.lds-skip-link:focus { transform: none; }
 .lds-page-shell {
   position: relative;
   min-inline-size: 0;
   padding-inline: var(--layout-gutter);
 }
-.lds-page-content { min-inline-size: 0; }
+.lds-page-content { min-inline-size: 0; grid-area: 1 / 1; }
 .lds-local-scroll { max-inline-size: 100%; overflow: auto; }
 .lds-toc {
   inline-size: 100%;
   min-inline-size: 0;
   margin: 0 auto var(--space-4);
   border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--bg-page);
 }
 .lds-toc summary {
   min-block-size: var(--control-min);
@@ -170,19 +199,36 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   cursor: pointer;
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
-.lds-toc ul { margin: 0; padding-inline-start: var(--space-6); }
+.lds-toc ul { margin: 0; padding: 0; list-style: none; }
+.lds-toc li + li { margin-block-start: var(--space-1); }
+.lds-toc a { display: block; padding: var(--space-1) var(--space-2); border-inline-start: 2px solid transparent; }
+.lds-toc a[aria-current="location"] { border-color: var(--text-heading); color: var(--text-heading); font-weight: var(--font-weight-heading); text-decoration-thickness: 2px; }
+.lds-page-content [id] { scroll-margin-block-start: calc(4rem + var(--space-4)); }
 @media (min-width: 48rem) and (max-width: calc(75rem - 0.02px)) {
   .lds-toc { max-inline-size: var(--layout-reading); }
 }
 @media (min-width: 75rem) {
+  .lds-page-shell { display: grid; }
+  .lds-page-shell .lds-wide, .lds-page-shell .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
   .lds-toc {
     --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
-    position: absolute;
-    inset-block-start: var(--space-6);
-    inset-inline-start: max(var(--layout-gutter), calc(var(--toc-available-width) + var(--layout-gutter) - var(--layout-toc)));
+    position: sticky;
+    inset-block-start: calc(4rem + var(--space-4));
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
     inline-size: min(var(--layout-toc), var(--toc-available-width));
-    margin: 0;
+    max-block-size: calc(100vh - 4rem - var(--space-8));
+    margin: var(--space-6) 0 0 max(0px, calc(var(--toc-available-width) - var(--layout-toc)));
+    overflow: auto;
+    overscroll-behavior: contain;
   }
+}
+@media (max-height: 40rem) {
+  .lds-page-header { position: static; }
+}
+@media (min-width: 75rem) and (max-height: 40rem) {
+  .lds-toc { position: absolute; inset-block-start: var(--space-6); max-block-size: none; margin-block-start: 0; overflow: visible; }
 }
 .lds-reading, .lds-handout, .lds-wide, .lds-workbench {
   inline-size: 100%;
@@ -199,12 +245,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-wide { --container-max: var(--layout-wide); }
 .lds-workbench { --container-max: var(--layout-workbench); }
 @media (max-width: 30rem) {
-  .lds-page-shell { padding-inline: var(--layout-gutter-compact); }
+  .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
 }
 
-.showcase-header { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
-.showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter); }
-.showcase-header h1 { margin-block: var(--space-2); }
+.showcase-hero { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
+.showcase-hero > div { max-width: var(--layout-reading); margin-inline: auto; padding: var(--space-8) var(--layout-gutter); }
+.showcase-hero h1 { margin-block: var(--space-2); }
 .showcase-main { padding-block: var(--space-6) var(--space-16); }
 .lds-section > p { max-width: var(--layout-reading); }
 .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); margin-block-start: var(--space-6); padding: 0; list-style: none; }
@@ -236,12 +282,13 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .icon-demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .icon-demo-sample { display: grid; justify-items: center; gap: var(--space-2); }
 .icon-demo { width: var(--demo-icon); height: var(--demo-icon); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
-@media (max-width: 30rem) { .showcase-header > div { padding-inline: var(--layout-gutter-compact); } }
+@media (max-width: 30rem) { .showcase-hero > div { padding-inline: var(--layout-gutter-compact); } }
 </style>
 </head>
 <body>
-<a href="#foundations">跳到基础规范</a>
-<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations 与 Layout，不展示尚未实现的组件。</p></div></header>
+<a class="lds-skip-link" href="#foundations">跳到基础规范</a>
+<header class="lds-page-header"><div class="lds-header-inner"><a href="#foundations">Learning Design System</a><span class="lds-meta">v0.1.0 · Layout</span></div></header>
+<section class="showcase-hero" aria-labelledby="page-title"><div><p class="lds-meta">Foundations · Page Shell · Responsive TOC</p><h1 id="page-title">技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、Layout、目录跟踪与深链接，不展示尚未实现的组件。</p></div></section>
 <div class="lds-page-shell">
 <details class="lds-toc" open>
 <summary>页面目录</summary>
@@ -254,7 +301,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 </details>
 <main id="foundations" class="showcase-main lds-page-content" tabindex="-1">
 <section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
-<ul class="swatches"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
+<ul class="swatches lds-wide"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-surface)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-surface</code><code>#FFFFFF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-subtle)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-subtle</code><code>#F4F4F4</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-hover</code><code>#EEEEEE</code></div></li>
@@ -309,7 +356,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 <div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div>
 <div class="type-sample"><figure><h3>研究问题：请求为什么会等待？</h3><h4>局部对象：队列约束</h4><p>H3 提出研究问题，H4 只标记局部对象；图注不占用标题层级。</p><pre tabindex="0" role="region" aria-label="请求等待伪代码"><code>queue.push(request)
 request.wait()</code></pre><figcaption>图注：请求进入队列后等待；此处只展示排版与图注角色，不表达课程运行机制。</figcaption></figure></div></section>
-<section class="lds-section" aria-labelledby="space-title"><div class="lds-reading"><h2 id="space-title">Spacing、Radius、控件与图标</h2></div><div class="token-grid">
+<section class="lds-section" aria-labelledby="space-title"><div class="lds-reading"><h2 id="space-title">Spacing、Radius、控件与图标</h2></div><div class="token-grid lds-wide">
 <div class="token-card"><h3>Spacing scale</h3><div class="space-scale">
 <div><code>--space-1</code><span class="space-demo" style="--demo-space:var(--space-1)"></span></div><div><code>--space-2</code><span class="space-demo" style="--demo-space:var(--space-2)"></span></div>
 <div><code>--space-3</code><span class="space-demo" style="--demo-space:var(--space-3)"></span></div><div><code>--space-4</code><span class="space-demo" style="--demo-space:var(--space-4)"></span></div>
@@ -338,5 +385,75 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
 </main>
 </div>
+<script>(() => {
+  const toc = document.querySelector('.lds-toc');
+  if (!toc) return;
+
+  const summary = toc.querySelector('summary');
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(({ target }) => target);
+  for (const { target } of entries) target.tabIndex = -1;
+  const desktop = matchMedia('(min-width: 75rem)');
+  const header = document.querySelector('.lds-page-header');
+  let frame = 0;
+  let currentId;
+
+  function setCurrent(id) {
+    if (id === currentId) return;
+    currentId = id;
+    for (const { link, target } of entries) {
+      if (target.id === id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function updateCurrent() {
+    frame = 0;
+    const threshold = (header?.getBoundingClientRect().height || 0) + 24;
+    let current = entries[0]?.target;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+      current = entries.at(-1)?.target;
+    } else {
+      for (const { target } of entries) {
+        if (target.getBoundingClientRect().top <= threshold) current = target;
+        else break;
+      }
+    }
+    if (current) setCurrent(current.id);
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateCurrent);
+  }
+
+  toc.open = desktop.matches;
+  desktop.addEventListener('change', event => {
+    toc.open = event.matches;
+    scheduleUpdate();
+  });
+  toc.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !toc.open) return;
+    event.preventDefault();
+    toc.open = false;
+    summary.focus();
+  });
+  for (const { link, target } of entries) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setCurrent(target.id);
+      if (!desktop.matches) toc.open = false;
+      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) setCurrent(target.id);
+    scheduleUpdate();
+  });
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  updateCurrent();
+})();
+</script>
 </body>
 </html>
