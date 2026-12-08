@@ -33,7 +33,7 @@
 - Weight：regular 用于正文，medium 用于辅助/UI，heading 用于章节层级，page 只用于单一 H1。
 - Leading：body 用于 Reading，article 用于 Handout，heading 用于章节标题，page 用于 H1，ui 用于短标签/控件，code 用于多行源码与日志。按内容角色组合，不按组件独立扩展。
 
-字号使用 rem，行高无单位。正文不 justify；长 ID/URL 可断行。移动输入/select 至少 16px，避免 iOS 自动缩放。
+字号使用 rem，行高无单位。SVG 外框需要随根字号整体缩放时使用 rem；内部 `font.size.diagram` 与 `font.size.diagramMeta` 是 viewBox 坐标单位，因此使用 px，避免文字在固定节点内二次放大。正文不 justify；长 ID/URL 可断行。移动输入/select 至少 16px，避免 iOS 自动缩放。
 
 ## 4. Spacing、形状、图标
 
@@ -76,8 +76,10 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 实现入口为 `diagrams/figure.css`：`figure.lds-figure` 是共享壳，`.lds-figure-media` 容纳普通图，`.lds-figure-scroll` 只在内容需要时提供局部滚动，`.lds-figure-grid` 组织多图对照。滚动容器必须在 HTML 提供 `tabindex="0"`、`role="region"` 和具体 `aria-label`；宽图用文字等价的原生 `details` 提供完整替代。
 
 - 默认节点中性；当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
-- 实线/虚线区分同步/异步或当前/背景，但具体含义必须在图例中说明；箭头表达明确关系，未核实关系不画成事实。
-- 多图、lane 和状态轨迹按内容自然分组，避免无意义等高、巨大空白、过小文字和嵌套面板。
+- `diagrams/figure.css` 的内部类以 `.lds-diagram-node[data-state]` 表达 current/success/wait/error/empty，以 `.lds-diagram-group` 表达分组，以 `.lds-diagram-flow`、`.lds-diagram-current`、`.lds-diagram-async`、`.lds-diagram-error` 组合关系线；时序生命线使用 `.lds-diagram-lifeline`，箭头标记使用对应 marker 类。状态机和生命周期复用状态节点，不另建领域状态类。
+- 实线/虚线区分同步/异步或当前/背景，但具体含义必须在图例中说明；异常同时有点线和 `×`/“异常”文字，空状态同时有虚线框和“空”文字。箭头表达明确关系，未核实关系不画成事实。
+- 多图、lane 和状态轨迹按内容自然分组；lane 高度由本分支内容决定，不与最长分支强制等高。长标签在 SVG 内主动分行并保留节点内边距；空/异常状态显示明确文字，不用空白或颜色代替解释。
+- 示例必须标注“教学抽象”或真实来源；教学抽象不得伪装为实测证据。真实证据的名称、数值与关系由课程提供，共享 Showcase 不推断专业事实。
 - 窄屏不得 `display:none` 删除唯一图解。选择可读缩放、真实窄版、局部横向滚动或等价静态替代；不能只留一句“桌面可见”。
 - 共享视觉 token 和 Figure 壳；订单拓扑、Agent 生命周期、专业状态机与绘制算法由课程项目负责。
 
