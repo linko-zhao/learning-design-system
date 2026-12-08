@@ -49,7 +49,7 @@ const renderedRules = [
   ['.showcase-header', 'background: var(--bg-surface);'],
   ['.specimen-label', 'color: var(--text-secondary-tinted);'],
   ['.type-page-title', 'color: var(--text-heading);'],
-  ['figcaption', 'color: var(--text-secondary-tinted);'],
+  ['figcaption', 'color: var(--text-secondary-tinted);', 'font-weight: var(--font-weight-medium);'],
   ['.swatch', 'background: var(--bg-surface);'],
   ['.token-card', 'background: var(--bg-surface);'],
   ['.space-demo', 'background: var(--graph-neutral);'],

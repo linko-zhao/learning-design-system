@@ -12,7 +12,6 @@
 .showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
 .showcase-header h1 { margin-block: var(--space-2); }
 .showcase-main { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact) var(--space-16); }
-.lds-section { margin-block: var(--space-12); }
 .lds-section > p { max-width: var(--layout-reading); }
 .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
 .swatch { min-inline-size: 0; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: var(--bg-surface); }
@@ -22,7 +21,7 @@
 .type-sample { border-top: var(--border-width) solid var(--border-default); padding-block: var(--space-4); }
 .type-sample > :last-child { margin-bottom: 0; }
 .type-page-title { color: var(--text-heading); font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
-.type-sample > h2, .type-sample > h3, .type-sample > h4 { margin-top: 0; }
+.token-card > h3 { margin-top: 0; }
 .type-support { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
 .specimen-label { color: var(--text-secondary-tinted); font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
@@ -47,20 +46,20 @@
 </head>
 <body>
 <a href="#foundations">跳到基础规范</a>
-<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
+<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
 <main id="foundations" class="showcase-main" tabindex="-1">
 <section class="lds-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
 <ul class="swatches"><!-- @color-swatches --></ul></section>
+<section class="lds-section lds-reading" aria-labelledby="section-sample-title"><h2 id="section-sample-title">Section · 从约束推导实现，并保持章节标题清晰换行</h2><p>H2 是独立章节标题，不与 Typography Roles 的 H3/H4 示例争夺层级。</p></section>
 <section class="lds-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Roles</h2>
 <div class="type-sample"><p class="specimen-label">Page title</p><p class="type-page-title">让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</p></div>
-<div class="type-sample"><p class="specimen-label">Section · H2</p><h2>从约束推导实现，并保持章节标题清晰换行</h2></div>
 <div class="type-sample"><p class="specimen-label">Subsection · H3</p><h3>研究问题：对象、状态与异常路径如何相互作用？</h3></div>
 <div class="type-sample"><p class="specimen-label">Detail heading · H4</p><h4>局部对象：约束与异常</h4></div>
-<div class="type-sample"><p class="specimen-label">Reading body · 16/1.8</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0</code> 使用同一阅读轴，长标识符不会撑宽页面。</p><p id="reading-measure" lang="en">Reading explains how a system behaves under pressure and why each constraint matters. The measure stays within a comfortable English reading range while mixed typography remains readable.</p></div>
-<div class="type-sample"><p class="specimen-label">Handout · 17/1.8</p><div class="lds-handout"><p>独立连续讲义保留文章阅读节奏；和 Reading 使用各自语义角色，长段落仍保持相同中心轴。</p></div></div>
+<div class="type-sample"><p class="specimen-label">Reading body</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0</code> 使用同一阅读轴，长标识符不会撑宽页面。</p><p id="reading-measure" lang="en">Reading explains how a system behaves under pressure and why each constraint matters. The measure stays within a comfortable English reading range while mixed typography remains readable.</p></div>
+<div class="type-sample"><p class="specimen-label">Handout</p><div class="lds-handout"><p>独立连续讲义保留文章阅读节奏；和 Reading 使用各自语义角色，长段落仍保持相同中心轴。</p></div></div>
 <div class="type-sample"><p class="specimen-label">Support</p><p class="type-support">图注、来源与简短辅助信息属于辅助角色，不承载核心机制。</p></div>
 <div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div>
-<div class="type-sample"><h3>研究问题：请求为什么会等待？</h3><h4>局部对象：队列约束</h4><p>H3 提出研究问题，H4 只标记局部对象；图注不占用标题层级。</p><figure><pre><code>queue.push(request)
+<div class="type-sample"><figure><h3>研究问题：请求为什么会等待？</h3><h4>局部对象：队列约束</h4><p>H3 提出研究问题，H4 只标记局部对象；图注不占用标题层级。</p><pre tabindex="0" role="region" aria-label="请求等待伪代码"><code>queue.push(request)
 request.wait()</code></pre><figcaption>图注：请求进入队列后等待；此处只展示排版与图注角色，不表达课程运行机制。</figcaption></figure></div></section>
 <section class="lds-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius、控件与图标</h2><div class="token-grid">
 <div class="token-card"><h3>Spacing scale</h3><div class="space-scale">

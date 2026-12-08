@@ -12,14 +12,15 @@ h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page
 h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
 h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
 h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
-h2:first-child, h3:first-child, h4:first-child { margin-top: 0; }
+.lds-section > h2:first-child { margin-top: 0; }
 p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 a { color: var(--link-text); text-underline-offset: .2em; }
 code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
 code { font-size: var(--font-size-code); }
 pre { overflow: auto; margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
 figure { margin: var(--space-8) 0; }
-figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
+figure pre { margin-bottom: 0; }
+figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .lds-section { margin-block: var(--space-12); }
 .lds-reading, .lds-handout, .lds-wide, .lds-workbench { width: 100%; margin-inline: auto; min-inline-size: 0; }
