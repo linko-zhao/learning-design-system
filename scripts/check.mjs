@@ -17,6 +17,13 @@ for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}:
 assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
 const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
+const controlsCss = await readFile(new URL('../styles/controls.template.css', import.meta.url), 'utf8');
+assert.match(controlsCss, /min-block-size: var\(--control-min\)/, 'Controls must use the 44px target baseline');
+assert.match(controlsCss, /:focus-visible/, 'Controls must expose keyboard focus');
+assert.match(controlsCss, /:disabled/, 'Controls must style native disabled state');
+assert.match(controlsCss, /\[aria-busy="true"\]/, 'Controls must expose loading state');
+assert.match(controlsCss, /@media \(hover: hover\)[\s\S]*?:hover/, 'Hover feedback must require a hover-capable pointer');
+assert.match(controlsCss, /@media \(max-width: \/\* @token:breakpoint\.narrow \*\/\)[\s\S]*?font-size: var\(--font-size-body\)/, 'Narrow inputs and selects must use at least 16px');
 assert(!layoutCss.includes('@token:'), 'Shared layout CSS must resolve build-time breakpoints');
 assert(layoutCss.includes('@media (min-width: 75rem)'), 'Shared layout CSS must include desktop navigation');
 // Keep naming and reference oracles independent from build.mjs to catch generator drift.
@@ -59,7 +66,8 @@ const renderedRules = [
   ['.space-demo', 'background: var(--graph-neutral);'],
   ['.layout-demo > div', 'background: var(--bg-surface);', 'border-inline: 2px solid var(--graph-neutral);'],
   ['.radius-demo', 'border: var(--border-width) solid var(--border-control);'],
-  ['.control-sample > span', 'background: var(--bg-surface);', 'border: var(--border-width) solid var(--border-control);']
+  ['.control-sample > span', 'background: var(--bg-surface);', 'border: var(--border-width) solid var(--border-control);'],
+  ['.lds-button[aria-busy="true"], .lds-icon-button[aria-busy="true"]', 'color: var(--text-primary);', 'border-color: var(--border-control);']
 ];
 for (const [selector, ...declarations] of renderedRules) assertRule(selector, ...declarations);
 
@@ -128,4 +136,19 @@ assert.equal(tokens.layout.toc, '14.5rem');
 assert.equal(tokens.layout.tocGap, '2.5rem');
 assert(/<div class="lds-page-shell">\s*<details class="lds-toc" open>[\s\S]*?<main[^>]+class="showcase-main lds-page-content"/.test(showcase), 'Page Shell must keep TOC independent from page content');
 assert(showcase.includes('class="lds-local-scroll" tabindex="0" role="region" aria-label='), 'Local overflow must be named and keyboard-focusable');
-console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout contract.`);
+for (const id of ['demo-input', 'demo-select', 'demo-checkbox', 'demo-radio', 'segment-one', 'segment-two', 'demo-progress']) {
+  assert(new RegExp(`<label[^>]+for="${id}"`).test(showcase), `${id} must have an explicit label`);
+}
+for (const className of ['lds-button', 'lds-icon-button', 'lds-input', 'lds-select', 'lds-choice', 'lds-segmented', 'lds-status', 'lds-progress']) {
+  assert(showcase.includes(className), `Showcase must demonstrate ${className}`);
+}
+assert(/<button[^>]+class="lds-icon-button"[^>]+aria-label="[^"]+"/.test(showcase), 'Icon button must have an accessible name');
+assert(/<button[^>]+aria-disabled="true"[^>]+aria-busy="true"/.test(showcase), 'Loading button must remain focusable and expose its state');
+assert(/<button[^>]+disabled>/.test(showcase), 'Showcase must demonstrate native disabled state');
+for (const state of ['success', 'wait', 'error', 'running', 'unknown']) {
+  assert(showcase.includes(`class="lds-status" data-state="${state}"`), `Showcase must demonstrate ${state} status with text`);
+}
+for (const id of ['demo-progress', 'demo-progress-loading']) {
+  assert(new RegExp(`id="${id}"[^>]+aria-labelledby="${id}-label"`).test(showcase), `${id} must expose its visible label as its accessible name`);
+}
+console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);
