@@ -1,0 +1,18 @@
+.lds-figure { min-inline-size: 0; }
+.lds-figure-header { margin-bottom: var(--space-3); }
+.lds-figure-header h3 { margin: 0; }
+.lds-figure-number { margin-bottom: var(--space-1); }
+.lds-figure-media { min-inline-size: 0; text-align: center; }
+.lds-figure-media > img,
+.lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll > img,
+.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
+.lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+.lds-figure-alternative { margin-top: var(--space-3); font-size: var(--font-size-support); line-height: var(--font-leading-body); }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure-source { margin: var(--space-2) 0 0; }
+.lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-figure-grid .lds-figure { margin: 0; }

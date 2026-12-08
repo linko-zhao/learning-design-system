@@ -1,21 +1,23 @@
 # 架构
 
-当前 R1 只包含有实际产物的路径：
+当前仓库包含有实际产物的路径：
 
 ```text
 tokens/tokens.json          唯一 Token 来源
 styles/tokens.css           生成产物，不手改
 styles/foundations.css      基础排版、容器、提示与全局可访问性
+diagrams/figure.css         Figure 壳、局部滚动、图例与多图布局
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS 的离线产物
 scripts/build.mjs           确定性生成与 --check
 scripts/check.mjs           固定色、对比度和布局契约
+tests/figure.browser.mjs    Chromium 几何、可读性与键盘测试
 docs/audit/                 审计、真实截图和几何
 docs/decisions/             架构决策
 issues/                     后续 Issue 的本地索引
 ```
 
-后续 R2–R4 才按实现增加 `components/`、`learning/`、`diagrams/`、`runtime/` 与浏览器测试。没有空组件目录、占位资源或通用课程执行引擎。
+后续 `components/`、`learning/`、`runtime/` 与其他 workbench 实现仍按实际交付增加。没有空组件目录、占位资源或通用课程执行引擎。
 
 ## 数据流
 

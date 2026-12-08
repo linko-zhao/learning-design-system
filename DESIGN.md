@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R1 初始规范，版本 0.1.0。当前只实现 Foundations；后文组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R3 Figure 容器已实现，版本 0.1.0。当前实现 Foundations 与 Figure；后文其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -72,6 +72,8 @@
 ## 7. Figure / Diagram 契约（R3 实现）
 
 Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注、必要图例、来源/抽象状态。普通图留在 Reading；只有复杂内容进入 Wide。图题和图注贴近图，不重复边框，不强制图像拉伸铺满。
+
+实现入口为 `diagrams/figure.css`：`figure.lds-figure` 是共享壳，`.lds-figure-media` 容纳普通图，`.lds-figure-scroll` 只在内容需要时提供局部滚动，`.lds-figure-grid` 组织多图对照。滚动容器必须在 HTML 提供 `tabindex="0"`、`role="region"` 和具体 `aria-label`；宽图用文字等价的原生 `details` 提供完整替代。
 
 - 默认节点中性；当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
 - 实线/虚线区分同步/异步或当前/背景，但具体含义必须在图例中说明；箭头表达明确关系，未核实关系不画成事实。

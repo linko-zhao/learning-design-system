@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Learning Design System · Foundations</title>
+<title>Learning Design System · Foundations + Figure</title>
 <style>
 :root {
   color-scheme: light;
@@ -154,6 +154,25 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+.lds-figure { min-inline-size: 0; }
+.lds-figure-header { margin-bottom: var(--space-3); }
+.lds-figure-header h3 { margin: 0; }
+.lds-figure-number { margin-bottom: var(--space-1); }
+.lds-figure-media { min-inline-size: 0; text-align: center; }
+.lds-figure-media > img,
+.lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll > img,
+.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
+.lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+.lds-figure-alternative { margin-top: var(--space-3); font-size: var(--font-size-support); line-height: var(--font-leading-body); }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure-source { margin: var(--space-2) 0 0; }
+.lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-figure-grid .lds-figure { margin: 0; }
+
 .showcase-header { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
 .showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
 .showcase-header h1 { margin-block: var(--space-2); }
@@ -192,7 +211,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 </head>
 <body>
 <a href="#foundations">跳到基础规范</a>
-<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
+<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations 与 Figure 容器，不展示尚未实现的组件。</p></div></header>
 <main id="foundations" class="showcase-main" tabindex="-1">
 <section class="lds-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
@@ -271,6 +290,41 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 </div><p class="lds-meta">SVG 使用 currentColor 和共享 stroke。</p></div>
 </div></section>
 <section class="lds-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。Reading、Handout、Wide、Workbench 均为可用宽度内的上限；完整宽度和目录间距只在 Token JSON 定义。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout</div><div class="lds-reading reading-demo">Reading</div><div class="lds-wide">Wide</div><div class="lds-workbench">Workbench</div></div></section>
+<section id="diagrams" class="lds-section lds-wide" aria-labelledby="diagrams-title"><h2 id="diagrams-title">Figures / Diagrams</h2><p class="lds-reading">Figure 壳统一研究问题、可选编号、图本体、图注、图例与来源。普通图留在 Reading；只有复杂宽图进入 Wide。以下均为通用教学抽象，不表示课程专业机制。</p>
+<figure id="figure-ordinary" class="lds-figure lds-reading" aria-labelledby="figure-ordinary-title" aria-describedby="figure-ordinary-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · Reading</p><h3 id="figure-ordinary-title">研究问题：抽象输入如何经过明确转换成为输出？</h3></header>
+<div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="普通图：抽象输入、转换与输出"><svg width="560" height="180" viewBox="0 0 560 180" role="img" aria-labelledby="ordinary-svg-title ordinary-svg-desc">
+<title id="ordinary-svg-title">输入、转换与输出</title><desc id="ordinary-svg-desc">抽象输入通过实线箭头进入共享转换，再进入抽象输出。</desc>
+<defs><marker id="ordinary-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--graph-neutral)"/></marker></defs>
+<rect x="20" y="55" width="140" height="64" rx="6" fill="var(--bg-subtle)" stroke="var(--graph-neutral)"/><rect x="370" y="55" width="170" height="64" rx="6" fill="var(--architecture-bg)" stroke="var(--architecture-text)"/>
+<line x1="160" y1="87" x2="360" y2="87" stroke="var(--graph-neutral)" stroke-width="2" marker-end="url(#ordinary-arrow)"/>
+<g fill="var(--text-primary)" font-family="var(--font-text)" font-size="var(--font-size-body)" text-anchor="middle"><text x="90" y="94">抽象输入</text><text x="265" y="60">共享转换</text><text x="455" y="94">抽象输出</text></g>
+</svg></div>
+<ul class="lds-figure-legend" aria-label="图例"><li><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="22" y2="12" stroke="var(--graph-neutral)" stroke-width="2"/></svg>实线：明确关系</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="var(--architecture-bg)" stroke="var(--architecture-text)"/></svg>architecture：当前输出</li></ul>
+<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象，非真实部署。</p><figcaption id="figure-ordinary-caption">普通图与 Reading 同轴；空间不足时保留原始文字尺寸并局部滚动。图注说明抽象关系，不进入标题层级。</figcaption>
+</figure>
+<figure id="figure-wide" class="lds-figure" aria-labelledby="figure-wide-title" aria-describedby="figure-wide-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 2 · Wide</p><h3 id="figure-wide-title">研究问题：宽图中的当前路径与背景关系如何同时保持可读？</h3></header>
+<div class="lds-figure-scroll" tabindex="0" role="region" aria-label="宽图：抽象转换的完整路径"><svg width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="wide-svg-title wide-svg-desc">
+<title id="wide-svg-title">抽象转换的完整路径</title><desc id="wide-svg-desc">输入经过第一步和第二步到达输出；从输入指向输出的虚线表示背景关系。</desc>
+<defs><marker id="wide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--graph-neutral)"/></marker></defs>
+<g stroke="var(--graph-neutral)" stroke-width="2" fill="none"><line x1="130" y1="105" x2="190" y2="105" marker-end="url(#wide-arrow)"/><line x1="310" y1="105" x2="370" y2="105" marker-end="url(#wide-arrow)"/><line x1="490" y1="105" x2="550" y2="105" marker-end="url(#wide-arrow)"/><path d="M75 55 V25 H625 V55" stroke-dasharray="6 5" marker-end="url(#wide-arrow)"/></g>
+<g stroke-width="1.5"><rect x="20" y="55" width="110" height="100" rx="6" fill="var(--bg-subtle)" stroke="var(--graph-neutral)"/><rect x="200" y="55" width="110" height="100" rx="6" fill="var(--architecture-bg)" stroke="var(--architecture-text)"/><rect x="380" y="55" width="110" height="100" rx="6" fill="var(--architecture-bg)" stroke="var(--architecture-text)"/><rect x="560" y="55" width="130" height="100" rx="6" fill="var(--theory-bg)" stroke="var(--theory-text)"/></g>
+<g fill="var(--text-primary)" font-family="var(--font-text)" font-size="var(--font-size-body)" text-anchor="middle"><text x="75" y="100">抽象输入</text><text x="75" y="126">起点</text><text x="255" y="100">第一步</text><text x="255" y="126">当前</text><text x="435" y="100">第二步</text><text x="435" y="126">当前</text><text x="625" y="100">抽象输出</text><text x="625" y="126">完成</text><text x="350" y="190">实线：当前路径；虚线：背景关系</text></g>
+</svg></div>
+<ul class="lds-figure-legend" aria-label="图例"><li><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="22" y2="12" stroke="var(--graph-neutral)" stroke-width="2"/></svg>实线：当前路径</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="22" y2="12" stroke="var(--graph-neutral)" stroke-width="2" stroke-dasharray="5 4"/></svg>虚线：背景关系</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="var(--theory-bg)" stroke="var(--theory-text)"/></svg>完成：文字与 success 色共同表达</li></ul>
+<details class="lds-figure-alternative"><summary>阅读完整文字替代</summary><ol><li>抽象输入通过当前路径进入第一步。</li><li>第二步承接第一步，再进入抽象输出。</li><li>一条背景关系从抽象输入指向抽象输出；它不属于当前路径。</li></ol></details>
+<p class="lds-figure-source lds-meta">来源：共享系统压力示例 · 教学抽象，非真实部署。</p><figcaption id="figure-wide-caption">复杂宽图进入 Wide；窄屏保留原始文字尺寸，只在有名称、可聚焦的局部区域横向滚动，并提供完整文字替代。</figcaption>
+</figure>
+<figure id="figure-comparison" class="lds-figure" aria-labelledby="figure-comparison-title" aria-describedby="figure-comparison-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 3 · 多图对照</p><h3 id="figure-comparison-title">研究问题：两个抽象路径的差异如何并列呈现而不产生嵌套面板？</h3></header>
+<div class="lds-figure-grid">
+<figure class="lds-figure" aria-labelledby="comparison-a-title"><header class="lds-figure-header"><h4 id="comparison-a-title">路径 A：直接转换</h4></header><div class="lds-figure-media"><svg width="320" height="140" viewBox="0 0 320 140" role="img" aria-labelledby="comparison-a-svg-title"><title id="comparison-a-svg-title">输入直接到达输出</title><rect x="16" y="42" width="86" height="56" rx="6" fill="var(--bg-subtle)" stroke="var(--graph-neutral)"/><rect x="218" y="42" width="86" height="56" rx="6" fill="var(--bg-subtle)" stroke="var(--graph-neutral)"/><line x1="102" y1="70" x2="218" y2="70" stroke="var(--graph-neutral)" stroke-width="2"/><g fill="var(--text-primary)" font-family="var(--font-text)" font-size="var(--font-size-body)" text-anchor="middle"><text x="59" y="76">输入</text><text x="160" y="55">直接</text><text x="261" y="76">输出</text></g></svg></div><figcaption>路径 A：一次明确转换，标签直接表达关系。</figcaption></figure>
+<figure class="lds-figure" aria-labelledby="comparison-b-title"><header class="lds-figure-header"><h4 id="comparison-b-title">路径 B：等待后转换</h4></header><div class="lds-figure-media"><svg width="320" height="140" viewBox="0 0 320 140" role="img" aria-labelledby="comparison-b-svg-title"><title id="comparison-b-svg-title">输入经过等待状态到达输出</title><rect x="16" y="42" width="76" height="56" rx="6" fill="var(--bg-subtle)" stroke="var(--graph-neutral)"/><rect x="122" y="42" width="76" height="56" rx="6" fill="var(--practice-bg)" stroke="var(--practice-text)"/><rect x="228" y="42" width="76" height="56" rx="6" fill="var(--bg-subtle)" stroke="var(--graph-neutral)"/><g stroke="var(--graph-neutral)" stroke-width="2"><line x1="92" y1="70" x2="122" y2="70"/><line x1="198" y1="70" x2="228" y2="70"/></g><g fill="var(--text-primary)" font-family="var(--font-text)" font-size="var(--font-size-body)" text-anchor="middle"><text x="54" y="76">输入</text><text x="160" y="76">等待</text><text x="266" y="76">输出</text></g></svg></div><figcaption>路径 B：等待同时使用文字和 practice 色表达。</figcaption></figure>
+</div>
+<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象。</p><figcaption id="figure-comparison-caption">多图按内容自然分组；空间不足时改为单列，子图不增加重复边框，也不强制等高。</figcaption>
+</figure>
+</section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
 </main>
 </body>
