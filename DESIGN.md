@@ -25,10 +25,10 @@
 系统无衬线用于正文和 UI，系统等宽用于代码、日志和变化数值。不加载远程字体，根字号 100%，不禁止缩放。`font.size.*`、`font.weight.*`、`font.leading.*` 的具体值只在 Token JSON 定义。
 
 - Page title：单一 H1，不用营销式大标题。
-- Section、Subsection、Detail heading：按章节、研究问题/机制、局部对象/约束/异常递进，不相互竞争。
-- Reading body：连续技术正文。
+- Section、Subsection、Detail heading：H2 表示章节，H3 表示研究问题/机制，H4 只表示局部对象/约束/异常；局部机制标签不得升为 H3 与研究问题竞争。
+- Reading body：连续技术正文；英文行长上限为 60–75 字符级，以真实字体实测为准。
 - Handout：独立连续文章，保留文章阅读节奏。
-- Support：控件、图注与简短辅助；Meta：版本、编号、日期，不承载必要解释。
+- Support：控件、图注与简短辅助；图注使用 `figcaption`，不进入标题层级。Meta：版本、编号、日期，不承载必要解释。
 - Code：代码与日志，保留 `pre` 空白；等宽字体和等宽数字用于源码、日志、指标与计时。
 - Weight：regular 用于正文，medium 用于辅助/UI，heading 用于章节层级，page 只用于单一 H1。
 - Leading：body 用于 Reading，article 用于 Handout，heading 用于章节标题，page 用于 H1，ui 用于短标签/控件，code 用于多行源码与日志。按内容角色组合，不按组件独立扩展。

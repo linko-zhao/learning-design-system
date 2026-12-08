@@ -49,7 +49,7 @@ const renderedRules = [
   ['.showcase-header', 'background: var(--bg-surface);'],
   ['.specimen-label', 'color: var(--text-secondary-tinted);'],
   ['.type-page-title', 'color: var(--text-heading);'],
-  ['.type-section-title, .type-subsection-title, .type-detail-heading', 'color: var(--text-heading);'],
+  ['figcaption', 'color: var(--text-secondary-tinted);'],
   ['.swatch', 'background: var(--bg-surface);'],
   ['.token-card', 'background: var(--bg-surface);'],
   ['.space-demo', 'background: var(--graph-neutral);'],
@@ -105,7 +105,18 @@ const nonTextPairs = [
 for (const [foreground, background] of nonTextPairs) {
   assert(ratio(value(foreground), value(background)) >= 3, `Non-text contrast failed: ${foreground} / ${background}`);
 }
-assert.equal(tokens.layout.reading, '48rem');
+assert.equal(tokens.font.size.pageTitle, '2rem');
+assert.equal(tokens.font.size.section, '1.5rem');
+assert.equal(tokens.font.size.subsection, '1.25rem');
+assert.equal(tokens.font.size.detailHeading, '1.0625rem');
+assert.equal(tokens.font.size.body, '1rem');
+assert.equal(tokens.font.size.article, '1.0625rem');
+assert.equal(tokens.font.leading.body, 1.8);
+assert.equal(tokens.font.leading.article, 1.8);
+assert.equal(tokens.space['4'], '1rem');
+assert.equal(tokens.space['8'], '2rem');
+assert.equal(tokens.space['12'], '3rem');
+assert.equal(tokens.layout.reading, '40rem');
 assert.equal(tokens.layout.handout, '40rem');
 assert.equal(tokens.layout.wide, '70rem');
 console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout contract.`);
