@@ -1,0 +1,52 @@
+.lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
+.lds-workbench-panel > h3:first-child { margin-top: 0; }
+.lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-workbench-section > h4 { margin-top: 0; }
+.lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-workbench-field input, .lds-workbench-field select {
+  min-inline-size: 0;
+  min-block-size: var(--control-min);
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
+}
+.lds-workbench-prediction { padding: var(--space-4); border-inline-start: 3px solid var(--practice-text); background: var(--practice-bg); }
+.lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.lds-workbench-controls button {
+  min-block-size: var(--control-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
+  cursor: pointer;
+}
+.lds-workbench-controls button[data-workbench-play] { background: var(--action-bg); color: var(--action-text); }
+.lds-workbench-controls button:disabled { border-color: var(--border-default); background: var(--bg-subtle); color: var(--text-disabled); cursor: not-allowed; }
+@media (hover: hover) {
+  .lds-workbench-controls button:not(:disabled):hover { background: var(--bg-hover); }
+  .lds-workbench-controls button[data-workbench-play]:not(:disabled):hover { background: var(--action-hover); }
+}
+.lds-workbench-controls button:active:not(:disabled) { background: var(--action-active); color: var(--action-text); }
+.lds-workbench-status { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; margin-block: var(--space-3); }
+.lds-workbench-status [data-workbench-status] { font-weight: var(--font-weight-heading); }
+.lds-workbench-panel[data-state="running"] [data-workbench-status] { color: var(--state-running-text); }
+.lds-workbench-panel[data-state="wait"] [data-workbench-status] { color: var(--state-wait-text); }
+.lds-workbench-panel[data-state="success"] [data-workbench-status] { color: var(--state-success-text); }
+.lds-workbench-panel[data-state="error"] [data-workbench-status] { color: var(--state-error-text); }
+.lds-workbench-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); }
+.lds-workbench-canvas, .lds-workbench-metrics { min-inline-size: 0; margin: 0; }
+.lds-workbench-canvas { padding: var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--bg-surface); }
+.lds-workbench-metrics div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); }
+.lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lds-workbench-explanation { margin-block: var(--space-4) 0; }
+.lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
+.lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; }

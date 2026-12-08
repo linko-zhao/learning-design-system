@@ -7,8 +7,8 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs && node scripts/build.mjs --check",
     "test": "npm run check && npm run test:browser",
-    "test:browser": "node --test tests/figure.browser.mjs tests/learning.browser.mjs",
-    "test:browser:update": "npm run check && FIGURE_UPDATE_ARTIFACTS=1 LEARNING_UPDATE_ARTIFACTS=1 node --test tests/figure.browser.mjs tests/learning.browser.mjs"
+    "test:browser": "node --test tests/figure.browser.mjs tests/learning.browser.mjs tests/workbench.browser.mjs",
+    "test:browser:update": "npm run check && FIGURE_UPDATE_ARTIFACTS=1 LEARNING_UPDATE_ARTIFACTS=1 WORKBENCH_UPDATE_ARTIFACTS=1 node --test tests/figure.browser.mjs tests/learning.browser.mjs tests/workbench.browser.mjs"
   },
   "engines": {
     "node": ">=22"

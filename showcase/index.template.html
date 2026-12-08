@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Learning Design System · Foundations + Learning</title>
+<title>Learning Design System · Foundations + Learning + Workbench</title>
 <style>
 /* @tokens */
 /* @foundations */
 /* @figure */
 /* @learning */
+/* @workbench */
 .showcase-header { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
 .showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
 .showcase-header h1 { margin-block: var(--space-2); }
@@ -48,7 +49,7 @@
 </head>
 <body>
 <a href="#foundations">跳到基础规范</a>
-<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、教材组件、Reference 组合、Figure 容器与通用图解内部语言，不展示课程专业机制。</p></div></header>
+<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、教材组件、Workbench 公共表现层、Reference 组合、Figure 容器与通用图解内部语言，不展示课程专业机制。</p></div></header>
 <main id="foundations" class="showcase-main" tabindex="-1">
 <section class="lds-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
 <ul class="swatches"><!-- @color-swatches --></ul></section>
@@ -95,6 +96,15 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <article id="learning-handout" class="lds-handout lds-handout-article" aria-labelledby="learning-handout-title"><h3 id="learning-handout-title">Handout · 连续讲义</h3><p>讲义保持独立文章节奏，不把每个段落包装成卡片。读者可以连续阅读抽象概念、约束与总结。</p><p>讲义中的 long_technical_identifier_that_should_wrap_without_moving_or_widening_the_shared_reading_axis 仍位于同一中心轴。</p></article>
 <section id="learning-review" class="lds-review lds-reading" aria-labelledby="learning-review-title"><h3 id="learning-review-title">Review · 理解检查</h3><ol><li><p>为什么核心解释不能默认折叠？</p><details id="learning-answer" class="lds-answer"><summary>Answer · 查看参考答案</summary><p>核心解释是阅读路径的一部分；只有答案、源码与长附件默认关闭。</p></details></li></ol></section>
 <nav id="lesson-navigation" class="lds-lesson-nav lds-reading" aria-label="示例课程导航"><a rel="prev" href="#learning-guide"><span class="lds-meta">上一课</span><span>通用准备</span></a><a rel="next" href="#learning-review"><span class="lds-meta">下一课</span><span>继续复习</span></a></nav>
+</section>
+<section id="workbench" class="lds-section lds-workbench" aria-labelledby="workbench-title"><h2 id="workbench-title">Workbench · 公共表现层</h2><p class="lds-reading">共享层提供目标、参数、预测、控制、画布、状态、解释与对照的 DOM/CSS 和播放控制；课程提供快照与领域画布。以下内容是教学抽象，不是实测证据。</p>
+<section id="workbench-demo" class="lds-workbench-panel" aria-labelledby="workbench-demo-title" data-state="initial"><h3 id="workbench-demo-title">研究问题：参数变化如何影响抽象轨迹？</h3><p>先记录预测，再步进或播放。共享控制器不计算课程数据，只呈现课程提供的快照。</p>
+<form class="lds-workbench-section" data-workbench-parameters><h4>场景与参数</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="workbench-scenario">抽象轨迹</label><select id="workbench-scenario" name="scenario"><option value="complete">等待后成功</option><option value="failure">失败路径</option><option value="empty">空数据路径</option></select></div><div class="lds-workbench-field"><label for="workbench-size">输入规模（0–100000）</label><input id="workbench-size" name="size" type="number" min="0" max="100000" value="3"></div></div></form>
+<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="workbench-prediction">最终状态预测</label><select id="workbench-prediction" name="prediction"><option value="">暂不作答</option><option value="success">成功</option><option value="error">失败</option></select></div></form>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="实验播放控制"><button type="button" data-workbench-previous>上一步</button><button type="button" data-workbench-next>下一步</button><button type="button" data-workbench-play>播放</button><button type="button" data-workbench-reset>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step>0 / 3 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
+<div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>运行画布 · 教学模拟</h4><ol data-workbench-canvas><li>尚未执行；当前没有结果。</li></ol><figcaption>轨迹由示例快照提供，不是课程真实证据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="教学模拟指标"><div><dt>已处理</dt><dd data-workbench-processed>0</dd></div><div><dt>待处理</dt><dd data-workbench-pending>3</dd></div></dl></div>
+<div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始状态。先预测，再逐步观察。</p></div></section>
+<section class="lds-workbench-section" aria-labelledby="workbench-matrix-title"><h4 id="workbench-matrix-title">状态矩阵与控制语义</h4><table class="lds-workbench-matrix"><thead><tr><th scope="col">状态</th><th scope="col">进入方式</th><th scope="col">文字反馈与控制</th></tr></thead><tbody><tr><td>初始 / 复位</td><td>载入、复位</td><td>回到第 0 步；保留参数，清空预测与轨迹。</td></tr><tr><td>执行 / 暂停</td><td>播放、暂停</td><td>按钮切换；页面隐藏时自动暂停。</td></tr><tr><td>等待 / 成功 / 失败 / 空</td><td>课程快照</td><td>文字、符号与语义色共同表达；不推断结果。</td></tr><tr><td>参数变化</td><td>修改参数</td><td>停止播放，回到第 0 步并清空预测与轨迹。</td></tr><tr><td>减少动态效果</td><td>系统偏好</td><td>禁用自动播放，保留下一步与全部内容。</td></tr></tbody></table></section>
 </section>
 <section id="learning-reference" class="lds-section lds-reading" aria-labelledby="learning-reference-title"><h2 id="learning-reference-title">Reference · 自由组合骨架</h2><p>同一组件可脱离固定顺序使用；此处仅演示 Guide、Mechanism、Handout、Review 与导航的组合，不是课程模板。</p><aside class="lds-guide"><h3>阅读提示</h3><p>先读机制，再读讲义。</p></aside><section class="lds-mechanism" aria-labelledby="reference-mechanism-title"><h3 id="reference-mechanism-title">研究问题：组件如何保持独立？</h3><p>每个区域拥有自己的标题与通用内容，不依赖页面脚本。</p></section><article class="lds-handout"><h3>补充讲义</h3><p>讲义可接在任意机制说明之后。</p></article><section class="lds-review"><h3>复习</h3><ol><li>用自己的话说明组件边界。</li></ol></section><nav class="lds-lesson-nav" aria-label="参考页导航"><a href="#learning-components">返回组件示例</a></nav></section>
 <section id="diagrams" class="lds-section lds-wide" aria-labelledby="diagrams-title"><h2 id="diagrams-title">Figures / Diagrams</h2><p class="lds-reading">Figure 壳统一研究问题、可选编号、图本体、图注、图例与来源。普通图留在 Reading；只有复杂宽图进入 Wide。以下均为通用教学抽象，不表示课程专业机制。</p>
@@ -170,5 +180,44 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 </section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
 </main>
+<script>
+/* @workbench-script */
+(() => {
+  const scenarios = {
+    complete: [
+      { status: 'initial', explanation: '初始状态。先预测，再逐步观察。', processed: 0, pending: 3, items: ['尚未执行；当前没有结果。'] },
+      { status: 'wait', explanation: '第一项已处理，其余输入正在等待。', processed: 1, pending: 2, items: ['第一项：已处理', '其余输入：等待'] },
+      { status: 'wait', explanation: '第二项已处理，最后一项仍在等待。', processed: 2, pending: 1, items: ['第一项：已处理', '第二项：已处理', '最后一项：等待'] },
+      { status: 'success', explanation: '全部抽象输入已处理，轨迹成功结束。', processed: 3, pending: 0, items: ['第一项：已处理', '第二项：已处理', '第三项：已处理'] },
+    ],
+    failure: [
+      { status: 'initial', explanation: '失败路径尚未执行。', processed: 0, pending: 1, items: ['尚未执行；当前没有结果。'] },
+      { status: 'error', explanation: '抽象输入处理失败；此快照不代表真实错误数据。', processed: 0, pending: 0, items: ['× 失败：示例输入未通过抽象约束。'] },
+    ],
+    empty: [
+      { status: 'initial', explanation: '空数据路径尚未执行。', processed: 0, pending: 0, items: ['尚未执行；当前没有结果。'] },
+      { status: 'empty', explanation: '输入集合为空，没有可展示的结果。', processed: 0, pending: 0, items: ['○ 空：没有可展示的结果。'] },
+    ],
+  };
+  let steps = scenarios.complete;
+  const root = document.querySelector('#workbench-demo');
+  const controller = window.LearningWorkbench.create(root, {
+    steps,
+    onChange(snapshot) {
+      root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
+      root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
+      const canvas = root.querySelector('[data-workbench-canvas]');
+      canvas.replaceChildren(...snapshot.items.map(text => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      }));
+    },
+  });
+  root.querySelector('#workbench-scenario').addEventListener('change', event => {
+    controller.replaceSteps(scenarios[event.target.value]);
+  });
+})();
+</script>
 </body>
 </html>

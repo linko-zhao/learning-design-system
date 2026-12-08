@@ -44,6 +44,8 @@ const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
 const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
 const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
+const workbenchCss = await readFile(new URL('workbench/workbench.css', root), 'utf8');
+const workbenchJs = await readFile(new URL('workbench/workbench.js', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
@@ -59,7 +61,9 @@ const standalone = template
   .replace('/* @tokens */', () => tokenCss)
   .replace('/* @foundations */', () => foundationCss)
   .replace('/* @figure */', () => figureCss)
-  .replace('/* @learning */', () => learningCss);
+  .replace('/* @learning */', () => learningCss)
+  .replace('/* @workbench */', () => workbenchCss)
+  .replace('/* @workbench-script */', () => workbenchJs);
 if (standalone.includes('@token:') || standalone.includes('@color-swatches')) throw new Error('Unresolved Showcase token placeholder');
 await emit('styles/tokens.css', tokenCss, check);
 await emit('showcase/index.html', standalone, check);

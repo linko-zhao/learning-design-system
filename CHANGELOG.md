@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- R3：实现 Workbench 公共 DOM/CSS 与快照播放控制，覆盖初始、执行、暂停、等待、成功、失败、空数据、参数变化和复位；预测与教学模拟结果分离。
+- 增加页面隐藏自动暂停、reduced-motion 步进替代、七档视口、键盘、长内容、极端参数和 200% 文本测试及截图。
+
 - R3：实现 Guide、Objectives、Mechanism、Source Anatomy、Evidence、Comparison、Handout、Review、Answer Disclosure 与 Lesson Navigation 的共享 HTML/CSS 表现层及 Reference 组合骨架；源码和答案使用无 JS 原生折叠。
 - 增加教材组件七档视口、中心轴、长内容、键盘、焦点、200% 根字号、离线和 reduced-motion 测试及截图。
 - R3：定义图解节点、分组、关系线、状态机、时序与生命周期的共享视觉类；增加长短分支、长标签、空/异常和同步/异步压力示例。

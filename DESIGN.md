@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R3 教材组件与 Figure 容器已实现，版本 0.1.0。当前实现 Foundations、Figure 与 Learning 公共表现层；Workbench 等其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R3 教材组件、Figure 容器与 Workbench 公共表现层已实现，版本 0.1.0。当前实现 Foundations、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -83,7 +83,7 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 - 窄屏不得 `display:none` 删除唯一图解。选择可读缩放、真实窄版、局部横向滚动或等价静态替代；不能只留一句“桌面可见”。
 - 共享视觉 token 和 Figure 壳；订单拓扑、Agent 生命周期、专业状态机与绘制算法由课程项目负责。
 
-## 8. 教材与 Workbench 边界（Learning 已实现）
+## 8. 教材与 Workbench 边界（Learning / Workbench 已实现）
 
 实现入口为 `learning/learning.css`，组合原生 HTML 与 Foundations，不需要 JavaScript。组件可独立使用，不规定章节顺序、课程 ID、知识编号或固定证据字段。
 
@@ -94,6 +94,13 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 - Lesson Navigation 使用有名称的 `nav` 和真实 `a href`；`rel=prev/next` 可选，不实现路由、历史存储或课程 manifest。
 
 Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
+
+实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, onChange })` 提供有序快照和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
+
+- 状态使用 `initial/running/paused/wait/success/error/empty/changed/unknown`，状态文字与符号始终可见；预测表单与执行结果分区，教学模拟不得标为真实证据。
+- 修改参数停止播放、回到第 0 步并清空预测；课程在场景变化时调用 `replaceSteps` 提供新快照。复位保留参数、清空预测与轨迹。
+- 页面隐藏自动暂停；reduced-motion 禁用自动播放但保留步进。反馈通过 live region 表达，按钮保持原生键盘操作和可见焦点。
+- 表现层用分隔线分组，只给必要画布保留单层边界；参数和指标自然重排，320px 与 200% 文本不得产生页面横溢。
 
 ## 9. Showcase 与验收
 

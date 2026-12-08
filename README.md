@@ -2,7 +2,7 @@
 
 面向技术学习项目的共享 UI 设计系统。统一视觉与交互，不统一课程内容、专业知识组织或领域运行逻辑。
 
-当前为 **v0.1.0 · Foundations + Figure + Learning 草稿**，不是 v1.0.0，也尚未接入课程正式课件。
+当前为 **v0.1.0 · Foundations + Figure + Learning + Workbench 草稿**，不是 v1.0.0，也尚未接入课程正式课件。
 
 ## 查看
 
@@ -12,7 +12,7 @@
 npm run build   # 从 Token 与源文件重新生成
 npm run check   # 固定色、对比度、布局契约与产物同步
 npx playwright install chromium  # 首次运行浏览器测试前
-npm test        # 静态检查与 Figure/Learning 真实 Chromium 测试
+npm test        # 静态检查与 Figure/Learning/Workbench 真实 Chromium 测试
 npm run test:browser:update  # 全量检查并显式更新截图与几何证据
 ```
 

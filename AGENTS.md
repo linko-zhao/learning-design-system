@@ -6,7 +6,7 @@
 
 1. 按内容选容器：普通正文/图 `Reading`；连续讲义 `Handout`；复杂图/对比表 `Wide`；局部实验 `Workbench`。只有真实复杂运行机制才提出 Canvas。
 2. 查找现有 foundations、layout、UI、Figure、learning 和 workbench 实现，按现有 HTML/CSS/JS 约定组合。禁止为单课复制整套 CSS、创造新控件、改基础 token 或写固定课程章节。
-3. 当前 0.1.0 实现 Foundations、Figure 容器与 learning 公共表现层；Workbench 等方向尚未交付。不得引用尚不存在的组件或把规范方向当成已交付 API。
+3. 当前 0.1.0 实现 Foundations、Figure、Learning 与 Workbench 公共表现层；Workbench 只提供通用 DOM/CSS 和快照播放控制，不提供通用实验执行引擎。不得引用尚不存在的组件或把规范方向当成已交付 API。
 4. 新需求先判断是否跨课程通用：通用则提出共享组件 Issue；项目专用则在课程仓库声明有边界的扩展。不得把临时样式静默塞入单课。
 
 ## 2. Token 与内容
