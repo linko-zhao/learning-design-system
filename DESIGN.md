@@ -56,7 +56,7 @@
 
 所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
 
-- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏 gutter。媒体查询不能直接读取自定义属性。桌面目录相对定位于 Page Shell 左侧并保留文档流空间，可用宽度不足 Reading 两侧安全区时收窄目录；低于桌面断点时在正文前自然重排，两种目录状态均不参与正文居中计算。
+- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏 gutter。媒体查询不能直接读取自定义属性。桌面目录绝对定位于 Page Shell 左侧并与正文旁置，可用宽度不足 Reading 两侧安全区时收窄目录；低于桌面断点时在正文前自然重排，两种目录状态均不参与正文居中计算。
 - 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。
 - 320px 和 200% 缩放无页面级横向滚动。复杂图、表、代码只在有名称、可键盘聚焦的局部区域滚动，并提供可读替代。
 - sticky 顶栏/目录必须设置锚点与焦点偏移；短视口取消或限制 sticky，不遮挡正文。

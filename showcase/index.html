@@ -176,10 +176,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 }
 @media (min-width: 75rem) {
   .lds-toc {
-    position: relative;
-    inset-inline-start: max(0px, calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-toc) - var(--layout-gutter)));
-    inline-size: min(var(--layout-toc), calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter)));
-    margin: 0 0 var(--space-4);
+    --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
+    position: absolute;
+    inset-block-start: var(--space-6);
+    inset-inline-start: max(var(--layout-gutter), calc(var(--toc-available-width) + var(--layout-gutter) - var(--layout-toc)));
+    inline-size: min(var(--layout-toc), var(--toc-available-width));
+    margin: 0;
   }
 }
 .lds-reading, .lds-handout, .lds-wide, .lds-workbench {
@@ -205,7 +207,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .showcase-header h1 { margin-block: var(--space-2); }
 .showcase-main { padding-block: var(--space-6) var(--space-16); }
 .lds-section > p { max-width: var(--layout-reading); }
-.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); margin-block-start: var(--space-6); padding: 0; list-style: none; }
 .swatch { min-inline-size: 0; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: var(--bg-surface); }
 .swatch-color { min-height: 5rem; background: var(--swatch); border-bottom: var(--border-width) solid var(--border-default); }
 .swatch-label { padding: var(--space-3); }
@@ -251,7 +253,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 </ul></nav>
 </details>
 <main id="foundations" class="showcase-main lds-page-content" tabindex="-1">
-<section class="lds-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
+<section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-surface)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-surface</code><code>#FFFFFF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-subtle)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-subtle</code><code>#F4F4F4</code></div></li>
@@ -307,7 +309,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 <div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div>
 <div class="type-sample"><figure><h3>研究问题：请求为什么会等待？</h3><h4>局部对象：队列约束</h4><p>H3 提出研究问题，H4 只标记局部对象；图注不占用标题层级。</p><pre tabindex="0" role="region" aria-label="请求等待伪代码"><code>queue.push(request)
 request.wait()</code></pre><figcaption>图注：请求进入队列后等待；此处只展示排版与图注角色，不表达课程运行机制。</figcaption></figure></div></section>
-<section class="lds-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius、控件与图标</h2><div class="token-grid">
+<section class="lds-section" aria-labelledby="space-title"><div class="lds-reading"><h2 id="space-title">Spacing、Radius、控件与图标</h2></div><div class="token-grid">
 <div class="token-card"><h3>Spacing scale</h3><div class="space-scale">
 <div><code>--space-1</code><span class="space-demo" style="--demo-space:var(--space-1)"></span></div><div><code>--space-2</code><span class="space-demo" style="--demo-space:var(--space-2)"></span></div>
 <div><code>--space-3</code><span class="space-demo" style="--demo-space:var(--space-3)"></span></div><div><code>--space-4</code><span class="space-demo" style="--demo-space:var(--space-4)"></span></div>
@@ -327,10 +329,10 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 <div class="icon-demo-sample"><svg class="icon-demo" style="--demo-icon:var(--icon-lg)" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg><code>--icon-lg</code></div>
 </div><p class="lds-meta">SVG 使用 currentColor 和共享 stroke。</p></div>
 </div></section>
-<section class="lds-section" aria-labelledby="layout-title"><div class="lds-reading"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。展开或收起上方原生目录，以下容器的中心轴保持不变。Reading、Handout、Wide、Workbench 均为可用宽度内的上限。</p></div><div class="layout-demo">
+<section class="lds-section" aria-labelledby="layout-title"><div class="lds-reading"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。展开或收起原生目录，以下容器的中心轴和位置保持不变。Reading、Handout、Wide、Workbench 均为可用宽度内的上限。</p></div><div class="layout-demo">
 <div class="lds-handout"><h3>Handout · 连续讲义</h3><p>独立文章使用文章字号和行高，仍与正文共享中心轴。</p></div>
-<div class="lds-reading"><h3>Reading · 技术正文</h3><p>普通课程讲解与图保持舒适行长；长标识符 request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0 只在文本内断行。</p></div>
-<div class="lds-wide"><h3>Wide · 局部滚动表格</h3><div class="lds-local-scroll" tabindex="0" role="region" aria-label="容器选择规则对比表"><table class="layout-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">宽度契约</th><th scope="col">中心轴</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>可用范围内的阅读上限</td><td>viewport / 2</td></tr><tr><td>Wide</td><td>复杂图与对比表</td><td>可用范围内的宽内容上限</td><td>viewport / 2</td></tr></tbody></table></div><p class="lds-meta">表格只在有名称、可键盘聚焦的局部区域滚动；页面本身不横向滚动。</p></div>
+<div class="lds-reading"><h3>Reading · 技术正文</h3><p>普通课程讲解与图保持舒适行长；长标识符 request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0 只在文本内断行。</p><pre class="lds-local-scroll" tabindex="0" role="region" aria-label="不可断行长标识符"><code>request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0</code></pre></div>
+<div class="lds-wide"><h3>Wide · 局部滚动表格</h3><div class="lds-local-scroll" tabindex="0" role="region" aria-label="容器选择规则对比表"><table class="layout-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">宽度契约</th><th scope="col">中心轴</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>可用范围内的阅读上限</td><td>viewport / 2</td></tr><tr><td>Wide</td><td>复杂图与对比表</td><td>可用范围内的宽内容上限</td><td>viewport / 2</td></tr></tbody></table></div><p class="lds-meta">等价说明：Reading 用于普通正文与图；Wide 用于复杂图与对比表。两者都受可用宽度约束，中心均为 viewport / 2。表格区域有名称、可键盘聚焦并独立滚动，页面本身不横向滚动。</p></div>
 <div class="lds-workbench"><h3>Workbench · 表现层容器</h3><p>这里只验证共享容器几何，不实现课程实验行为。</p></div>
 </div></section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>

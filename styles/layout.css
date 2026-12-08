@@ -20,15 +20,17 @@
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
 .lds-toc ul { margin: 0; padding-inline-start: var(--space-6); }
-@media (min-width: /* @token:breakpoint.compactNavigation */) and (max-width: calc(/* @token:breakpoint.wideNavigation */ - 0.02px)) {
+@media (min-width: 48rem) and (max-width: calc(75rem - 0.02px)) {
   .lds-toc { max-inline-size: var(--layout-reading); }
 }
-@media (min-width: /* @token:breakpoint.wideNavigation */) {
+@media (min-width: 75rem) {
   .lds-toc {
-    position: relative;
-    inset-inline-start: max(0px, calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-toc) - var(--layout-gutter)));
-    inline-size: min(var(--layout-toc), calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter)));
-    margin: 0 0 var(--space-4);
+    --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
+    position: absolute;
+    inset-block-start: var(--space-6);
+    inset-inline-start: max(var(--layout-gutter), calc(var(--toc-available-width) + var(--layout-gutter) - var(--layout-toc)));
+    inline-size: min(var(--layout-toc), var(--toc-available-width));
+    margin: 0;
   }
 }
 .lds-reading, .lds-handout, .lds-wide, .lds-workbench {
@@ -45,6 +47,6 @@
 }
 .lds-wide { --container-max: var(--layout-wide); }
 .lds-workbench { --container-max: var(--layout-workbench); }
-@media (max-width: /* @token:breakpoint.narrow */) {
+@media (max-width: 30rem) {
   .lds-page-shell { padding-inline: var(--layout-gutter-compact); }
 }

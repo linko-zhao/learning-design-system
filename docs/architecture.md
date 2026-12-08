@@ -6,7 +6,8 @@
 tokens/tokens.json          唯一 Token 来源
 styles/tokens.css           生成产物，不手改
 styles/foundations.css      基础排版、提示与全局可访问性
-styles/layout.css           Page Shell、独立目录、四类同轴容器与局部滚动
+styles/layout.template.css Page Shell 与容器源（构建时 Token 占位）
+styles/layout.css           生成的共享布局 CSS，不手改
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS 的离线产物
 scripts/build.mjs           确定性生成与 --check

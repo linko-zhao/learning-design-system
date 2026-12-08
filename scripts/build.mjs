@@ -42,23 +42,25 @@ async function emit(relative, content, check) {
 
 const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
-const layoutCss = await readFile(new URL('styles/layout.css', root), 'utf8');
+const layoutCss = await readFile(new URL('styles/layout.template.css', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
   .map(({ name, value }) => `<li class="swatch"><div class="swatch-color" style="--swatch:var(${name})" aria-hidden="true"></div><div class="swatch-label"><code>${name}</code><code>${resolve(value)}</code></div></li>`)
   .join('\n');
-const standalone = template
-  .replace('/* @layout */', () => layoutCss)
-  .replace('<!-- @color-swatches -->', colorSwatches)
-  .replace(/\/\* @token:([\w.]+) \*\//g, (_, path) => {
-    const value = byPath.get(path);
-    if (value === undefined) throw new Error(`Unknown build-time token: ${path}`);
-    return resolve(value);
-  })
+const resolveTokenPlaceholders = content => content.replace(/\/\* @token:([\w.]+) \*\//g, (_, path) => {
+  const value = byPath.get(path);
+  if (value === undefined) throw new Error(`Unknown build-time token: ${path}`);
+  return resolve(value);
+});
+const resolvedLayoutCss = resolveTokenPlaceholders(layoutCss);
+const standalone = resolveTokenPlaceholders(template
+  .replace('/* @layout */', () => resolvedLayoutCss)
+  .replace('<!-- @color-swatches -->', colorSwatches))
   .replace('/* @tokens */', () => tokenCss)
   .replace('/* @foundations */', () => foundationCss);
 if (/@(?:tokens|foundations|layout|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
 await emit('styles/tokens.css', tokenCss, check);
+await emit('styles/layout.css', resolvedLayoutCss, check);
 await emit('showcase/index.html', standalone, check);
 if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);

@@ -16,6 +16,9 @@ const css = await readFile(new URL('../styles/tokens.css', import.meta.url), 'ut
 for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must retain its fixed value`);
 assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
+const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
+assert(!layoutCss.includes('@token:'), 'Shared layout CSS must resolve build-time breakpoints');
+assert(layoutCss.includes('@media (min-width: 75rem)'), 'Shared layout CSS must include desktop navigation');
 // Keep naming and reference oracles independent from build.mjs to catch generator drift.
 function colorEntries(value, path = []) {
   if (value && typeof value === 'object') {
