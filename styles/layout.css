@@ -1,3 +1,4 @@
+:root { --lds-header-height: 4rem; }
 .lds-page-header {
   position: sticky;
   inset-block-start: 0;
@@ -15,7 +16,6 @@
   margin-inline: auto;
   padding-inline: var(--layout-gutter);
 }
-.lds-page-header a { color: var(--text-heading); font-weight: var(--font-weight-medium); text-decoration: none; }
 .lds-skip-link {
   position: fixed;
   inset-block-start: var(--space-2);
@@ -52,22 +52,22 @@
 .lds-toc li + li { margin-block-start: var(--space-1); }
 .lds-toc a { display: block; padding: var(--space-1) var(--space-2); border-inline-start: 2px solid transparent; }
 .lds-toc a[aria-current="location"] { border-color: var(--text-heading); color: var(--text-heading); font-weight: var(--font-weight-heading); text-decoration-thickness: 2px; }
-.lds-page-content [id] { scroll-margin-block-start: calc(4rem + var(--space-4)); }
+.lds-page-content, .lds-page-content [id] { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
 @media (min-width: 48rem) and (max-width: calc(75rem - 0.02px)) {
   .lds-toc { max-inline-size: var(--layout-reading); }
 }
 @media (min-width: 75rem) {
   .lds-page-shell { display: grid; }
-  .lds-page-shell .lds-wide, .lds-page-shell .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
+  .lds-page-shell:has(> .lds-toc) .lds-wide, .lds-page-shell:has(> .lds-toc) .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
   .lds-toc {
     --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
     position: sticky;
-    inset-block-start: calc(4rem + var(--space-4));
+    inset-block-start: calc(var(--lds-header-height) + var(--space-4));
     grid-area: 1 / 1;
     align-self: start;
     justify-self: start;
     inline-size: min(var(--layout-toc), var(--toc-available-width));
-    max-block-size: calc(100vh - 4rem - var(--space-8));
+    max-block-size: calc(100vh - var(--lds-header-height) - var(--space-8));
     margin: var(--space-6) 0 0 max(0px, calc(var(--toc-available-width) - var(--layout-toc)));
     overflow: auto;
     overscroll-behavior: contain;

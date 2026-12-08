@@ -149,6 +149,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+:root { --lds-header-height: 4rem; }
 .lds-page-header {
   position: sticky;
   inset-block-start: 0;
@@ -166,7 +167,6 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   margin-inline: auto;
   padding-inline: var(--layout-gutter);
 }
-.lds-page-header a { color: var(--text-heading); font-weight: var(--font-weight-medium); text-decoration: none; }
 .lds-skip-link {
   position: fixed;
   inset-block-start: var(--space-2);
@@ -203,22 +203,22 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-toc li + li { margin-block-start: var(--space-1); }
 .lds-toc a { display: block; padding: var(--space-1) var(--space-2); border-inline-start: 2px solid transparent; }
 .lds-toc a[aria-current="location"] { border-color: var(--text-heading); color: var(--text-heading); font-weight: var(--font-weight-heading); text-decoration-thickness: 2px; }
-.lds-page-content [id] { scroll-margin-block-start: calc(4rem + var(--space-4)); }
+.lds-page-content, .lds-page-content [id] { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
 @media (min-width: 48rem) and (max-width: calc(75rem - 0.02px)) {
   .lds-toc { max-inline-size: var(--layout-reading); }
 }
 @media (min-width: 75rem) {
   .lds-page-shell { display: grid; }
-  .lds-page-shell .lds-wide, .lds-page-shell .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
+  .lds-page-shell:has(> .lds-toc) .lds-wide, .lds-page-shell:has(> .lds-toc) .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
   .lds-toc {
     --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
     position: sticky;
-    inset-block-start: calc(4rem + var(--space-4));
+    inset-block-start: calc(var(--lds-header-height) + var(--space-4));
     grid-area: 1 / 1;
     align-self: start;
     justify-self: start;
     inline-size: min(var(--layout-toc), var(--toc-available-width));
-    max-block-size: calc(100vh - 4rem - var(--space-8));
+    max-block-size: calc(100vh - var(--lds-header-height) - var(--space-8));
     margin: var(--space-6) 0 0 max(0px, calc(var(--toc-available-width) - var(--layout-toc)));
     overflow: auto;
     overscroll-behavior: contain;
@@ -395,7 +395,7 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
   for (const { target } of entries) target.tabIndex = -1;
   const desktop = matchMedia('(min-width: 75rem)');
   const header = document.querySelector('.lds-page-header');
-  let frame = 0;
+  let pendingFrameId = 0;
   let currentId;
 
   function setCurrent(id) {
@@ -408,14 +408,15 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
   }
 
   function updateCurrent() {
-    frame = 0;
-    const threshold = (header?.getBoundingClientRect().height || 0) + 24;
+    pendingFrameId = 0;
+    const threshold = entries[0] ? parseFloat(getComputedStyle(entries[0].target).scrollMarginBlockStart) : 0;
     let current = entries[0]?.target;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+    const page = document.documentElement;
+    if (page.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= page.scrollHeight - 2) {
       current = entries.at(-1)?.target;
     } else {
       for (const { target } of entries) {
-        if (target.getBoundingClientRect().top <= threshold) current = target;
+        if (target.getBoundingClientRect().top <= threshold + 1) current = target;
         else break;
       }
     }
@@ -423,12 +424,19 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
   }
 
   function scheduleUpdate() {
-    if (!frame) frame = requestAnimationFrame(updateCurrent);
+    if (!pendingFrameId) pendingFrameId = requestAnimationFrame(updateCurrent);
+  }
+
+  function updateHeaderHeight() {
+    if (header) document.documentElement.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+    scheduleUpdate();
   }
 
   toc.open = desktop.matches;
   desktop.addEventListener('change', event => {
+    const hadFocus = toc.contains(document.activeElement);
     toc.open = event.matches;
+    if (!event.matches && hadFocus) summary.focus();
     scheduleUpdate();
   });
   toc.addEventListener('keydown', event => {
@@ -446,12 +454,14 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
     });
   }
   window.addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target) setCurrent(target.id);
+    const entry = entries.find(({ target }) => target.id === location.hash.slice(1));
+    if (entry) setCurrent(entry.target.id);
     scheduleUpdate();
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
+  if (header) new ResizeObserver(updateHeaderHeight).observe(header);
+  updateHeaderHeight();
   updateCurrent();
 })();
 </script>

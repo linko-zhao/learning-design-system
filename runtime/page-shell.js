@@ -8,7 +8,7 @@
   for (const { target } of entries) target.tabIndex = -1;
   const desktop = matchMedia('(min-width: /* @token:breakpoint.wideNavigation */)');
   const header = document.querySelector('.lds-page-header');
-  let frame = 0;
+  let pendingFrameId = 0;
   let currentId;
 
   function setCurrent(id) {
@@ -21,14 +21,15 @@
   }
 
   function updateCurrent() {
-    frame = 0;
-    const threshold = (header?.getBoundingClientRect().height || 0) + 24;
+    pendingFrameId = 0;
+    const threshold = entries[0] ? parseFloat(getComputedStyle(entries[0].target).scrollMarginBlockStart) : 0;
     let current = entries[0]?.target;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+    const page = document.documentElement;
+    if (page.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= page.scrollHeight - 2) {
       current = entries.at(-1)?.target;
     } else {
       for (const { target } of entries) {
-        if (target.getBoundingClientRect().top <= threshold) current = target;
+        if (target.getBoundingClientRect().top <= threshold + 1) current = target;
         else break;
       }
     }
@@ -36,12 +37,19 @@
   }
 
   function scheduleUpdate() {
-    if (!frame) frame = requestAnimationFrame(updateCurrent);
+    if (!pendingFrameId) pendingFrameId = requestAnimationFrame(updateCurrent);
+  }
+
+  function updateHeaderHeight() {
+    if (header) document.documentElement.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+    scheduleUpdate();
   }
 
   toc.open = desktop.matches;
   desktop.addEventListener('change', event => {
+    const hadFocus = toc.contains(document.activeElement);
     toc.open = event.matches;
+    if (!event.matches && hadFocus) summary.focus();
     scheduleUpdate();
   });
   toc.addEventListener('keydown', event => {
@@ -59,11 +67,13 @@
     });
   }
   window.addEventListener('hashchange', () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target) setCurrent(target.id);
+    const entry = entries.find(({ target }) => target.id === location.hash.slice(1));
+    if (entry) setCurrent(entry.target.id);
     scheduleUpdate();
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
+  if (header) new ResizeObserver(updateHeaderHeight).observe(header);
+  updateHeaderHeight();
   updateCurrent();
 })();
