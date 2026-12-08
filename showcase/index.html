@@ -92,7 +92,7 @@
   --icon-md: 1.25rem;
   --icon-lg: 1.5rem;
   --icon-stroke: 1.5;
-  --layout-reading: 48rem;
+  --layout-reading: 40rem;
   --layout-handout: 40rem;
   --layout-wide: 70rem;
   --layout-workbench: 70rem;
@@ -119,17 +119,21 @@ body {
   font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-body) var(--font-text);
   overflow-wrap: break-word;
 }
-h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-3); }
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
 h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
-h2 { font-size: var(--font-size-section); }
-h3 { font-size: var(--font-size-subsection); }
-h4 { font-size: var(--font-size-detail-heading); }
+h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
+h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
+h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
+h2:first-child, h3:first-child, h4:first-child { margin-top: 0; }
 p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 a { color: var(--link-text); text-underline-offset: .2em; }
 code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
 code { font-size: var(--font-size-code); }
-pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+pre { overflow: auto; margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+figure { margin: var(--space-8) 0; }
+figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-section { margin-block: var(--space-12); }
 .lds-reading, .lds-handout, .lds-wide, .lds-workbench { width: 100%; margin-inline: auto; min-inline-size: 0; }
 .lds-reading { max-width: var(--layout-reading); }
 .lds-handout { max-width: var(--layout-handout); font-size: var(--font-size-article); line-height: var(--font-leading-article); }
@@ -153,8 +157,8 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 .showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
 .showcase-header h1 { margin-block: var(--space-2); }
 .showcase-main { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact) var(--space-16); }
-.showcase-section { margin-block: var(--space-12); }
-.showcase-section > p { max-width: var(--layout-reading); }
+.lds-section { margin-block: var(--space-12); }
+.lds-section > p { max-width: var(--layout-reading); }
 .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
 .swatch { min-inline-size: 0; border: var(--border-width) solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: var(--bg-surface); }
 .swatch-color { min-height: 5rem; background: var(--swatch); border-bottom: var(--border-width) solid var(--border-default); }
@@ -163,10 +167,7 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 .type-sample { border-top: var(--border-width) solid var(--border-default); padding-block: var(--space-4); }
 .type-sample > :last-child { margin-bottom: 0; }
 .type-page-title { color: var(--text-heading); font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
-.type-section-title, .type-subsection-title, .type-detail-heading { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); }
-.type-section-title { font-size: var(--font-size-section); }
-.type-subsection-title { font-size: var(--font-size-subsection); }
-.type-detail-heading { font-size: var(--font-size-detail-heading); }
+.type-sample > h2, .type-sample > h3, .type-sample > h4 { margin-top: 0; }
 .type-support { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
 .specimen-label { color: var(--text-secondary-tinted); font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
@@ -193,7 +194,7 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 <a href="#foundations">跳到基础规范</a>
 <header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言</h1><p>灰度主导、阅读优先、离线可用。此页只验证 Foundations，不展示尚未实现的组件。</p></div></header>
 <main id="foundations" class="showcase-main" tabindex="-1">
-<section class="showcase-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
+<section class="lds-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
 <ul class="swatches"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-surface)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-surface</code><code>#FFFFFF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-subtle)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-subtle</code><code>#F4F4F4</code></div></li>
@@ -238,22 +239,24 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-text</code><code>#525252</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-bg</code><code>#EDF1F4</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-text</code><code>#536979</code></div></li></ul></section>
-<section class="showcase-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Roles</h2>
-<div class="type-sample"><p class="specimen-label">Page title</p><p class="type-page-title">让机制解释保持连续</p></div>
-<div class="type-sample"><p class="specimen-label">Section</p><p class="type-section-title">从约束推导实现</p></div>
-<div class="type-sample"><p class="specimen-label">Subsection</p><p class="type-subsection-title">对象、状态与异常路径</p></div>
-<div class="type-sample"><p class="specimen-label">Detail heading</p><p class="type-detail-heading">约束与异常</p></div>
-<div class="type-sample"><p class="specimen-label">Reading body</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_id</code> 使用同一阅读轴，代码和数字采用等宽字体与 tabular numerals。</p></div>
-<div class="type-sample"><p class="specimen-label">Handout</p><div class="lds-handout">独立连续讲义保留文章阅读节奏；和 Reading 使用各自语义角色。</div></div>
+<section class="lds-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Roles</h2>
+<div class="type-sample"><p class="specimen-label">Page title</p><p class="type-page-title">让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</p></div>
+<div class="type-sample"><p class="specimen-label">Section · H2</p><h2>从约束推导实现，并保持章节标题清晰换行</h2></div>
+<div class="type-sample"><p class="specimen-label">Subsection · H3</p><h3>研究问题：对象、状态与异常路径如何相互作用？</h3></div>
+<div class="type-sample"><p class="specimen-label">Detail heading · H4</p><h4>局部对象：约束与异常</h4></div>
+<div class="type-sample"><p class="specimen-label">Reading body · 16/1.8</p><p>技术正文保持自然换行。中文解释、English terms 与 <code>request_01J5Z8K0N3V6Q8M2R4T7W9Y1C4E6H8P0</code> 使用同一阅读轴，长标识符不会撑宽页面。</p><p id="reading-measure" lang="en">Reading explains how a system behaves under pressure and why each constraint matters. The measure stays within a comfortable English reading range while mixed typography remains readable.</p></div>
+<div class="type-sample"><p class="specimen-label">Handout · 17/1.8</p><div class="lds-handout"><p>独立连续讲义保留文章阅读节奏；和 Reading 使用各自语义角色，长段落仍保持相同中心轴。</p></div></div>
 <div class="type-sample"><p class="specimen-label">Support</p><p class="type-support">图注、来源与简短辅助信息属于辅助角色，不承载核心机制。</p></div>
-<div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div></section>
-<section class="showcase-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius、控件与图标</h2><div class="token-grid">
+<div class="type-sample"><p class="specimen-label">Code</p><pre><code>id = 42</code></pre></div>
+<div class="type-sample"><h3>研究问题：请求为什么会等待？</h3><h4>局部对象：队列约束</h4><p>H3 提出研究问题，H4 只标记局部对象；图注不占用标题层级。</p><figure><pre><code>queue.push(request)
+request.wait()</code></pre><figcaption>图注：请求进入队列后等待；此处只展示排版与图注角色，不表达课程运行机制。</figcaption></figure></div></section>
+<section class="lds-section" aria-labelledby="space-title"><h2 id="space-title">Spacing、Radius、控件与图标</h2><div class="token-grid">
 <div class="token-card"><h3>Spacing scale</h3><div class="space-scale">
 <div><code>--space-1</code><span class="space-demo" style="--demo-space:var(--space-1)"></span></div><div><code>--space-2</code><span class="space-demo" style="--demo-space:var(--space-2)"></span></div>
 <div><code>--space-3</code><span class="space-demo" style="--demo-space:var(--space-3)"></span></div><div><code>--space-4</code><span class="space-demo" style="--demo-space:var(--space-4)"></span></div>
 <div><code>--space-6</code><span class="space-demo" style="--demo-space:var(--space-6)"></span></div><div><code>--space-8</code><span class="space-demo" style="--demo-space:var(--space-8)"></span></div>
 <div><code>--space-12</code><span class="space-demo" style="--demo-space:var(--space-12)"></span></div><div><code>--space-16</code><span class="space-demo" style="--demo-space:var(--space-16)"></span></div>
-</div><p class="lds-meta">间距以语义步长组合，组间留白大于组内留白。</p></div>
+</div><p class="lds-meta">4px 为基距；段落 16px、小节 32px、章节 48px，组间留白大于组内留白。</p></div>
 <div class="token-card"><h3>Radius roles</h3><div class="radius-scale">
 <div class="radius-demo" style="--demo-radius:var(--radius-small)">small</div><div class="radius-demo" style="--demo-radius:var(--radius-control)">control</div><div class="radius-demo" style="--demo-radius:var(--radius-panel)">panel</div>
 </div></div>
@@ -267,8 +270,8 @@ pre { overflow: auto; padding: var(--space-3); background: var(--bg-subtle); bor
 <div class="icon-demo-sample"><svg class="icon-demo" style="--demo-icon:var(--icon-lg)" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg><code>--icon-lg</code></div>
 </div><p class="lds-meta">SVG 使用 currentColor 和共享 stroke。</p></div>
 </div></section>
-<section class="showcase-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。Reading、Handout、Wide、Workbench 均为可用宽度内的上限；完整宽度和目录间距只在 Token JSON 定义。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout</div><div class="lds-reading reading-demo">Reading</div><div class="lds-wide">Wide</div><div class="lds-workbench">Workbench</div></div></section>
-<section class="showcase-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
+<section class="lds-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。Reading、Handout、Wide、Workbench 均为可用宽度内的上限；完整宽度和目录间距只在 Token JSON 定义。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout</div><div class="lds-reading reading-demo">Reading</div><div class="lds-wide">Wide</div><div class="lds-workbench">Workbench</div></div></section>
+<section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
 </main>
 </body>
 </html>
