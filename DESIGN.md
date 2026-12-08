@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R3 Figure 容器已实现，版本 0.1.0。当前实现 Foundations 与 Figure；后文其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R3 教材组件与 Figure 容器已实现，版本 0.1.0。当前实现 Foundations、Figure 与 Learning 公共表现层；Workbench 等其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -83,15 +83,21 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 - 窄屏不得 `display:none` 删除唯一图解。选择可读缩放、真实窄版、局部横向滚动或等价静态替代；不能只留一句“桌面可见”。
 - 共享视觉 token 和 Figure 壳；订单拓扑、Agent 生命周期、专业状态机与绘制算法由课程项目负责。
 
-## 8. 教材与 Workbench 边界（R2/R3 实现）
+## 8. 教材与 Workbench 边界（Learning 已实现）
 
-共享教材组件只提供视觉和通用交互：Guide、Objectives、Mechanism、Figure、Source、Evidence、Comparison、State Track、Handout、Review、Answer Disclosure、Lesson Navigation。章节名、课程 ID、固定七段或六段结构均不写入共享系统。
+实现入口为 `learning/learning.css`，组合原生 HTML 与 Foundations，不需要 JavaScript。组件可独立使用，不规定章节顺序、课程 ID、知识编号或固定证据字段。
+
+- Guide 使用有标题的 `aside` 提供阅读提示；Objectives 使用列表；Mechanism 的核心解释直接可见，研究问题与局部对象分别使用 H3/H4。
+- Source Anatomy 与 Answer Disclosure 使用原生 `details/summary`，默认关闭；Summary 保留触控尺寸和可见焦点。长源码只在有名称、可聚焦的 `pre` 区域局部滚动。
+- Evidence 使用 `figure`、`figcaption` 与课程提供的通用标签/值，状态与来源直接可见；不得把教学抽象写成实测证据。
+- Comparison 使用自然重排的网格，复杂对照进入 Wide；Handout 使用 `article.lds-handout` 保持连续文章节奏；Review 使用列表组织问题，不与 Answer 强绑定固定数量。
+- Lesson Navigation 使用有名称的 `nav` 和真实 `a href`；`rel=prev/next` 可选，不实现路由、历史存储或课程 manifest。
 
 Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
 
 ## 9. Showcase 与验收
 
-Showcase 本身使用共享系统，不做营销首页。R1 为 Foundations；后续补 Layout、组件全状态、Diagrams、Workbench 状态及两个 Reference Pages。
+Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Learning Components、Reference 自由组合骨架与 Diagrams；后续补 Layout、Workbench 状态和两个完整 Reference Pages。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 

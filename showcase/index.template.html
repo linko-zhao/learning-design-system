@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Learning Design System · Foundations + Figure</title>
+<title>Learning Design System · Foundations + Learning</title>
 <style>
 /* @tokens */
 /* @foundations */
 /* @figure */
+/* @learning */
 .showcase-header { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
 .showcase-header > div { max-width: var(--layout-wide); margin-inline: auto; padding: var(--space-6) var(--layout-gutter-compact); }
 .showcase-header h1 { margin-block: var(--space-2); }
@@ -47,7 +48,7 @@
 </head>
 <body>
 <a href="#foundations">跳到基础规范</a>
-<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、Figure 容器与通用图解内部语言，不展示课程专业机制。</p></div></header>
+<header class="showcase-header"><div><p class="lds-meta">Learning Design System · v0.1.0</p><h1>技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、教材组件、Reference 组合、Figure 容器与通用图解内部语言，不展示课程专业机制。</p></div></header>
 <main id="foundations" class="showcase-main" tabindex="-1">
 <section class="lds-section" aria-labelledby="color-title"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p>
 <ul class="swatches"><!-- @color-swatches --></ul></section>
@@ -83,6 +84,19 @@ request.wait()</code></pre><figcaption>图注：请求进入队列后等待；�
 </div><p class="lds-meta">SVG 使用 currentColor 和共享 stroke。</p></div>
 </div></section>
 <section class="lds-section" aria-labelledby="layout-title"><h2 id="layout-title">共享中心轴与布局宽度</h2><p>正文自身相对视口居中；目录独立位于左侧。Reading、Handout、Wide、Workbench 均为可用宽度内的上限；完整宽度和目录间距只在 Token JSON 定义。</p><div class="layout-demo"><div class="layout-demo lds-handout handout-demo">Handout</div><div class="lds-reading reading-demo">Reading</div><div class="lds-wide">Wide</div><div class="lds-workbench">Workbench</div></div></section>
+<section id="learning-components" class="lds-section lds-wide" aria-labelledby="learning-components-title"><h2 id="learning-components-title">Learning Components</h2><p class="lds-reading">各组件只接收通用展示内容，可独立组合；示例均为教学抽象，不规定课程章节、知识编号或证据模型。</p>
+<aside id="learning-guide" class="lds-guide lds-reading" aria-labelledby="learning-guide-title"><h3 id="learning-guide-title">Guide · 阅读路径</h3><p>先阅读可见机制，再按需展开源码，最后使用复习问题检查理解。</p></aside>
+<section id="learning-objectives" class="lds-objectives lds-reading" aria-labelledby="learning-objectives-title"><h3 id="learning-objectives-title">Objectives · 学习目标</h3><ul><li>说出示例输入与输出之间的关系。</li><li>区分可见解释、支持材料与自我检查。</li></ul></section>
+<section id="learning-mechanism" class="lds-mechanism lds-reading" aria-labelledby="learning-mechanism-title"><h3 id="learning-mechanism-title">Mechanism · 示例转换为何保持可读？</h3><p>核心解释始终直接可见。这里只描述抽象输入经过明确规则形成输出，不表示任何专业机制。</p><h4>局部约束</h4><p>长标识符与混合语言内容沿用正文断行规则。</p></section>
+<details id="learning-source" class="lds-source lds-reading"><summary>Source Anatomy · 查看示例源码</summary><p>标注连接表达式与等价解释；默认折叠，不影响正文阅读。</p><ol class="lds-source-annotations"><li><code>input</code>：保存一个抽象示例字符串。</li><li><code>transform(input)</code>：转换该字符串，并把结果保存为 <code>output</code>。</li></ol><pre tabindex="0" role="region" aria-label="示例源码，可横向滚动"><code>const input = "example_with_a_very_long_identifier_that_must_not_force_the_page_to_scroll_horizontally";
+const output = transform(input);</code></pre><p class="lds-meta">来源：共享系统通用示例 · 教学抽象。</p></details>
+<figure id="learning-evidence" class="lds-evidence lds-reading" aria-labelledby="learning-evidence-title"><h3 id="learning-evidence-title">Evidence · 支持材料</h3><p>示例陈述与其抽象来源同时呈现，不把合成内容写成实测结果。</p><dl class="lds-evidence-meta"><div><dt>状态</dt><dd>说明性示例</dd></div><div><dt>来源</dt><dd>教学抽象</dd></div></dl><figcaption>证据的标签与来源由课程提供；共享层不限定字段集合。</figcaption></figure>
+<section id="learning-comparison" class="lds-comparison lds-reading" aria-labelledby="learning-comparison-title"><h3 id="learning-comparison-title">Comparison · 两种抽象路径</h3><div class="lds-comparison-grid"><section aria-labelledby="comparison-path-a"><h4 id="comparison-path-a">路径 A</h4><p>直接显示解释，适合较短内容。</p></section><section aria-labelledby="comparison-path-b"><h4 id="comparison-path-b">路径 B</h4><p>解释后提供默认关闭的补充材料，适合较长内容。</p></section></div></section>
+<article id="learning-handout" class="lds-handout lds-handout-article" aria-labelledby="learning-handout-title"><h3 id="learning-handout-title">Handout · 连续讲义</h3><p>讲义保持独立文章节奏，不把每个段落包装成卡片。读者可以连续阅读抽象概念、约束与总结。</p><p>讲义中的 long_technical_identifier_that_should_wrap_without_moving_or_widening_the_shared_reading_axis 仍位于同一中心轴。</p></article>
+<section id="learning-review" class="lds-review lds-reading" aria-labelledby="learning-review-title"><h3 id="learning-review-title">Review · 理解检查</h3><ol><li><p>为什么核心解释不能默认折叠？</p><details id="learning-answer" class="lds-answer"><summary>Answer · 查看参考答案</summary><p>核心解释是阅读路径的一部分；只有答案、源码与长附件默认关闭。</p></details></li></ol></section>
+<nav id="lesson-navigation" class="lds-lesson-nav lds-reading" aria-label="示例课程导航"><a rel="prev" href="#learning-guide"><span class="lds-meta">上一课</span><span>通用准备</span></a><a rel="next" href="#learning-review"><span class="lds-meta">下一课</span><span>继续复习</span></a></nav>
+</section>
+<section id="learning-reference" class="lds-section lds-reading" aria-labelledby="learning-reference-title"><h2 id="learning-reference-title">Reference · 自由组合骨架</h2><p>同一组件可脱离固定顺序使用；此处仅演示 Guide、Mechanism、Handout、Review 与导航的组合，不是课程模板。</p><aside class="lds-guide"><h3>阅读提示</h3><p>先读机制，再读讲义。</p></aside><section class="lds-mechanism" aria-labelledby="reference-mechanism-title"><h3 id="reference-mechanism-title">研究问题：组件如何保持独立？</h3><p>每个区域拥有自己的标题与通用内容，不依赖页面脚本。</p></section><article class="lds-handout"><h3>补充讲义</h3><p>讲义可接在任意机制说明之后。</p></article><section class="lds-review"><h3>复习</h3><ol><li>用自己的话说明组件边界。</li></ol></section><nav class="lds-lesson-nav" aria-label="参考页导航"><a href="#learning-components">返回组件示例</a></nav></section>
 <section id="diagrams" class="lds-section lds-wide" aria-labelledby="diagrams-title"><h2 id="diagrams-title">Figures / Diagrams</h2><p class="lds-reading">Figure 壳统一研究问题、可选编号、图本体、图注、图例与来源。普通图留在 Reading；只有复杂宽图进入 Wide。以下均为通用教学抽象，不表示课程专业机制。</p>
 <figure id="figure-ordinary" class="lds-figure lds-reading" aria-labelledby="figure-ordinary-title" aria-describedby="figure-ordinary-caption">
 <header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · Reading</p><h3 id="figure-ordinary-title">研究问题：抽象输入如何经过明确转换成为输出？</h3></header>

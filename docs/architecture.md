@@ -7,11 +7,13 @@ tokens/tokens.json          唯一 Token 来源
 styles/tokens.css           生成产物，不手改
 styles/foundations.css      基础排版、容器、提示与全局可访问性
 diagrams/figure.css         Figure 壳、局部滚动、图例与多图布局
+learning/learning.css       教材组件、折叠、对照与课程导航表现层
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS 的离线产物
 scripts/build.mjs           确定性生成与 --check
 scripts/check.mjs           固定色、对比度和布局契约
 tests/figure.browser.mjs    Chromium 几何、可读性与键盘测试
+tests/learning.browser.mjs  教材语义、响应式、键盘与离线测试
 docs/audit/                 审计、真实截图和几何
 docs/decisions/             架构决策
 issues/                     后续 Issue 的本地索引

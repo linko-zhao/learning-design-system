@@ -1,0 +1,39 @@
+.lds-guide, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
+  min-inline-size: 0;
+  margin-block: var(--space-8);
+}
+.lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
+.lds-guide {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+.lds-guide > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
+.lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
+.lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
+.lds-source > summary, .lds-answer > summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+.lds-source[open], .lds-answer[open] { padding-block-end: var(--space-4); }
+.lds-source > p:last-child, .lds-answer > p:last-child { margin-bottom: 0; }
+.lds-evidence {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-surface);
+}
+.lds-evidence-meta { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-block: var(--space-4); }
+.lds-evidence-meta div { min-inline-size: 0; }
+.lds-evidence-meta dt { color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-evidence-meta dd { margin: 0; }
+.lds-comparison > h3 { margin: 0; }
+.lds-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-comparison-grid > section { min-inline-size: 0; padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-strong); }
+.lds-comparison-grid > section > h4 { margin-top: 0; }
+.lds-handout-article { padding-block: var(--space-4); border-block: var(--border-width) solid var(--border-default); }
+.lds-review li + li { margin-block-start: var(--space-4); }
+.lds-answer { margin-block: var(--space-3); }
+.lds-lesson-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-lesson-nav a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }

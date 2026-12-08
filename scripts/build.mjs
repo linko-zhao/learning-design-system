@@ -43,6 +43,7 @@ async function emit(relative, content, check) {
 const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
 const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
+const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
@@ -57,7 +58,8 @@ const standalone = template
   })
   .replace('/* @tokens */', () => tokenCss)
   .replace('/* @foundations */', () => foundationCss)
-  .replace('/* @figure */', () => figureCss);
+  .replace('/* @figure */', () => figureCss)
+  .replace('/* @learning */', () => learningCss);
 if (standalone.includes('@token:') || standalone.includes('@color-swatches')) throw new Error('Unresolved Showcase token placeholder');
 await emit('styles/tokens.css', tokenCss, check);
 await emit('showcase/index.html', standalone, check);

@@ -1,0 +1,291 @@
+{
+  "layout": [
+    {
+      "width": 2560,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 640,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 960,
+          "y": 5792.28125,
+          "width": 308
+        },
+        {
+          "x": 1292,
+          "y": 5792.28125,
+          "width": 308
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 638,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    },
+    {
+      "width": 1920,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 640,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 640,
+          "y": 5792.28125,
+          "width": 308
+        },
+        {
+          "x": 972,
+          "y": 5792.28125,
+          "width": 308
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 638,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    },
+    {
+      "width": 1440,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 640,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 400,
+          "y": 5792.28125,
+          "width": 308
+        },
+        {
+          "x": 732,
+          "y": 5792.28125,
+          "width": 308
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 638,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    },
+    {
+      "width": 1280,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 640,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 320,
+          "y": 5792.28125,
+          "width": 308
+        },
+        {
+          "x": 652,
+          "y": 5792.28125,
+          "width": 308
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 638,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    },
+    {
+      "width": 768,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 640,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 64,
+          "y": 6635.171875,
+          "width": 308
+        },
+        {
+          "x": 396,
+          "y": 6635.171875,
+          "width": 308
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 638,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    },
+    {
+      "width": 390,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 358,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 16,
+          "y": 9295.0625,
+          "width": 358
+        },
+        {
+          "x": 16,
+          "y": 9400.65625,
+          "width": 358
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 356,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    },
+    {
+      "width": 320,
+      "axisOffsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "comparisonDisplay": "grid",
+      "comparisonWidth": 288,
+      "comparisonGap": 24,
+      "paths": [
+        {
+          "x": 16,
+          "y": 13665.078125,
+          "width": 288
+        },
+        {
+          "x": 16,
+          "y": 13770.671875,
+          "width": 288
+        }
+      ],
+      "pageOverflow": false,
+      "sourceClientWidth": 286,
+      "sourceScrollWidth": 898,
+      "summaryHeights": [
+        52.796875,
+        52.796875
+      ]
+    }
+  ],
+  "longLessonTitle": {
+    "clientWidth": 288,
+    "scrollWidth": 288,
+    "pageOverflow": false
+  },
+  "keyboard": {
+    "sourceFocus": {
+      "style": "solid",
+      "width": 2
+    },
+    "answerSpace": true,
+    "localCodeScroll": true,
+    "lessonLink": true
+  },
+  "accessibility": {
+    "offline": true,
+    "javaScript": false,
+    "reducedMotion": true,
+    "textZoom": 200,
+    "handoutFontSize": 34,
+    "noMotion": true,
+    "pageOverflow": false,
+    "sourceScrollsLocally": true,
+    "summaryHeights": [
+      105.59375,
+      105.59375
+    ]
+  }
+}

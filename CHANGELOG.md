@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- R3：实现 Guide、Objectives、Mechanism、Source Anatomy、Evidence、Comparison、Handout、Review、Answer Disclosure 与 Lesson Navigation 的共享 HTML/CSS 表现层及 Reference 组合骨架；源码和答案使用无 JS 原生折叠。
+- 增加教材组件七档视口、中心轴、长内容、键盘、焦点、200% 根字号、离线和 reduced-motion 测试及截图。
 - R3：定义图解节点、分组、关系线、状态机、时序与生命周期的共享视觉类；增加长短分支、长标签、空/异常和同步/异步压力示例。
 - R3：实现 Figure 壳、普通/SVG/宽图、多图对照、图例与文字替代；窄屏保留图和原始文字尺寸，局部滚动支持键盘与可见焦点。
 - 增加七档视口 Chromium 几何、SVG 字号、页面溢出、局部滚动、键盘和图注测试及截图。
