@@ -95,7 +95,7 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 
 Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
 
-实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, onChange })` 提供有序快照和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
+实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, feedback, onChange })` 提供有序快照、默认反馈和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
 
 - 状态使用 `initial/running/paused/wait/success/error/empty/changed/unknown`，状态文字与符号始终可见；预测表单与执行结果分区，教学模拟不得标为真实证据。
 - 修改参数停止播放、回到第 0 步并清空预测；课程在场景变化时调用 `replaceSteps` 提供新快照。复位保留参数、清空预测与轨迹。
@@ -104,7 +104,7 @@ Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 �
 
 ## 9. Showcase 与验收
 
-Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Learning Components、Reference 自由组合骨架与 Diagrams；后续补 Layout、Workbench 状态和两个完整 Reference Pages。
+Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；后续补 Layout 和两个完整 Reference Pages。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 

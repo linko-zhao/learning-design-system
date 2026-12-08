@@ -99,9 +99,9 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 </section>
 <section id="workbench" class="lds-section lds-workbench" aria-labelledby="workbench-title"><h2 id="workbench-title">Workbench · 公共表现层</h2><p class="lds-reading">共享层提供目标、参数、预测、控制、画布、状态、解释与对照的 DOM/CSS 和播放控制；课程提供快照与领域画布。以下内容是教学抽象，不是实测证据。</p>
 <section id="workbench-demo" class="lds-workbench-panel" aria-labelledby="workbench-demo-title" data-state="initial"><h3 id="workbench-demo-title">研究问题：参数变化如何影响抽象轨迹？</h3><p>先记录预测，再步进或播放。共享控制器不计算课程数据，只呈现课程提供的快照。</p>
-<form class="lds-workbench-section" data-workbench-parameters><h4>场景与参数</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="workbench-scenario">抽象轨迹</label><select id="workbench-scenario" name="scenario"><option value="complete">等待后成功</option><option value="failure">失败路径</option><option value="empty">空数据路径</option></select></div><div class="lds-workbench-field"><label for="workbench-size">输入规模（0–100000）</label><input id="workbench-size" name="size" type="number" min="0" max="100000" value="3"></div></div></form>
+<form class="lds-workbench-section" data-workbench-parameters><h4>场景与参数</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="workbench-scenario">抽象轨迹</label><select id="workbench-scenario" name="scenario"><option value="complete">等待后成功</option><option value="failure">失败路径</option><option value="empty">空数据路径</option></select></div><div class="lds-workbench-field"><label for="workbench-size">输入规模（0–100000）</label><input id="workbench-size" name="size" type="number" min="0" max="100000" value="3" aria-describedby="workbench-size-hint"><span id="workbench-size-hint" class="lds-meta">仅“等待后成功”轨迹适用。</span></div></div></form>
 <form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="workbench-prediction">最终状态预测</label><select id="workbench-prediction" name="prediction"><option value="">暂不作答</option><option value="success">成功</option><option value="error">失败</option></select></div></form>
-<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="实验播放控制"><button type="button" data-workbench-previous>上一步</button><button type="button" data-workbench-next>下一步</button><button type="button" data-workbench-play>播放</button><button type="button" data-workbench-reset>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step>0 / 3 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="实验播放控制"><button type="button" data-workbench-previous>上一步</button><button type="button" data-workbench-next>下一步</button><button type="button" data-workbench-play>播放</button><button type="button" data-workbench-reset>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 3 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
 <div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>运行画布 · 教学模拟</h4><ol data-workbench-canvas><li>尚未执行；当前没有结果。</li></ol><figcaption>轨迹由示例快照提供，不是课程真实证据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="教学模拟指标"><div><dt>已处理</dt><dd data-workbench-processed>0</dd></div><div><dt>待处理</dt><dd data-workbench-pending>3</dd></div></dl></div>
 <div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始状态。先预测，再逐步观察。</p></div></section>
 <section class="lds-workbench-section" aria-labelledby="workbench-matrix-title"><h4 id="workbench-matrix-title">状态矩阵与控制语义</h4><table class="lds-workbench-matrix"><thead><tr><th scope="col">状态</th><th scope="col">进入方式</th><th scope="col">文字反馈与控制</th></tr></thead><tbody><tr><td>初始 / 复位</td><td>载入、复位</td><td>回到第 0 步；保留参数，清空预测与轨迹。</td></tr><tr><td>执行 / 暂停</td><td>播放、暂停</td><td>按钮切换；页面隐藏时自动暂停。</td></tr><tr><td>等待 / 成功 / 失败 / 空</td><td>课程快照</td><td>文字、符号与语义色共同表达；不推断结果。</td></tr><tr><td>参数变化</td><td>修改参数</td><td>停止播放，回到第 0 步并清空预测与轨迹。</td></tr><tr><td>减少动态效果</td><td>系统偏好</td><td>禁用自动播放，保留下一步与全部内容。</td></tr></tbody></table></section>
@@ -199,10 +199,23 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
       { status: 'empty', explanation: '输入集合为空，没有可展示的结果。', processed: 0, pending: 0, items: ['○ 空：没有可展示的结果。'] },
     ],
   };
-  let steps = scenarios.complete;
+  function currentSteps() {
+    const scenario = root.querySelector('#workbench-scenario').value;
+    if (scenario !== 'complete') return scenarios[scenario];
+    const size = Number(root.querySelector('#workbench-size').value);
+    if (size === 0) return scenarios.empty;
+    const complete = [
+      { status: 'initial', explanation: `初始状态。${size} 项抽象输入等待执行。`, processed: 0, pending: size, items: ['尚未执行；当前没有结果。'] },
+    ];
+    if (size > 1) complete.push({ status: 'wait', explanation: '首批输入已处理，其余输入正在等待。', processed: 1, pending: size - 1, items: ['首批：已处理', '其余输入：等待'] });
+    if (size > 2) complete.push({ status: 'wait', explanation: '第二批输入已处理，其余输入仍在等待。', processed: 2, pending: size - 2, items: ['首批：已处理', '第二批：已处理', '其余输入：等待'] });
+    complete.push({ status: 'success', explanation: `全部 ${size} 项抽象输入已处理，轨迹成功结束。`, processed: size, pending: 0, items: [`✓ 成功：已处理 ${size} 项抽象输入。`] });
+    return complete;
+  }
   const root = document.querySelector('#workbench-demo');
   const controller = window.LearningWorkbench.create(root, {
-    steps,
+    steps: currentSteps(),
+    feedback: '教学模拟；预测不代表真实证据。',
     onChange(snapshot) {
       root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
       root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
@@ -214,9 +227,16 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
       }));
     },
   });
-  root.querySelector('#workbench-scenario').addEventListener('change', event => {
-    controller.replaceSteps(scenarios[event.target.value]);
-  });
+  const scenario = root.querySelector('#workbench-scenario');
+  const size = root.querySelector('#workbench-size');
+  for (const control of [scenario, size]) {
+    control.addEventListener('change', event => {
+      event.stopPropagation();
+      if (!control.form.checkValidity()) return control.form.reportValidity();
+      size.disabled = scenario.value !== 'complete';
+      controller.replaceSteps(currentSteps());
+    });
+  }
 })();
 </script>
 </body>

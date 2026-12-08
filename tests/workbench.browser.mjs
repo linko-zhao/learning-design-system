@@ -27,7 +27,13 @@ after(async () => {
         path: fileURLToPath(new URL(`../docs/audit/screenshots/workbench-${width}.png`, import.meta.url)),
       });
     }
-    await writeFile(fileURLToPath(new URL('../docs/audit/workbench-browser-check.json', import.meta.url)), `${JSON.stringify(audit, null, 2)}\n`);
+    await writeFile(fileURLToPath(new URL('../docs/audit/workbench-browser-check.json', import.meta.url)), `${JSON.stringify({
+      verification: {
+        executed: 'Headless Chromium; offline file://; keyboard; seven viewports; 320px with 200% root text; reduced-motion.',
+        unverified: 'Safari, Firefox, physical screen readers, full WCAG conformance and course-domain regressions.',
+      },
+      ...audit,
+    }, null, 2)}\n`);
   }
   await browser?.close();
 });
@@ -48,7 +54,7 @@ test('workbench steps, plays, pauses and resets through native controls', async 
   assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '1 / 3 步');
 
   await workbench.getByRole('button', { name: '播放' }).click();
-  assert.equal((await status.textContent()).trim(), '● 执行中');
+  assert.equal((await status.textContent()).trim(), '● 执行中 · ◷ 等待');
   await workbench.getByRole('button', { name: '暂停' }).click();
   assert.equal((await status.textContent()).trim(), 'Ⅱ 已暂停');
   const pausedStep = await workbench.locator('[data-workbench-step]').textContent();
@@ -77,6 +83,7 @@ test('all result states and parameter changes are operable and keep predictions 
   assert((await workbench.locator('[data-workbench-canvas]').textContent()).includes('尚未执行'));
 
   await workbench.getByLabel('抽象轨迹').selectOption('failure');
+  assert(await size.isDisabled(), 'input size must be disabled when it does not apply');
   await workbench.getByRole('button', { name: '下一步' }).click();
   assert.equal((await status.textContent()).trim(), '× 失败');
   assert((await workbench.locator('[data-workbench-explanation]').textContent()).includes('失败'));
@@ -89,6 +96,7 @@ test('all result states and parameter changes are operable and keep predictions 
   await workbench.getByLabel('抽象轨迹').selectOption('complete');
   for (let index = 0; index < 3; index += 1) await workbench.getByRole('button', { name: '下一步' }).click();
   assert.equal((await status.textContent()).trim(), '✓ 成功');
+  assert.equal(await workbench.locator('[data-workbench-processed]').textContent(), '100000', 'input size must affect the resulting snapshot');
   assert(await workbench.getByRole('button', { name: '播放' }).isDisabled(), 'completed playback cannot restart implicitly');
 });
 
@@ -145,7 +153,7 @@ test('workbench keeps its axis and controls usable at seven widths', async () =>
 });
 
 test('long content, extreme parameters and 200% text stay inside the workbench', async () => {
-  await page.setViewportSize({ width: 640, height: 900 });
+  await page.setViewportSize({ width: 320, height: 900 });
   await page.goto(showcaseUrl);
   const workbench = page.locator('#workbench-demo');
   await workbench.getByLabel('输入规模（0–100000）').fill('100000');
@@ -169,4 +177,71 @@ test('long content, extreme parameters and 200% text stay inside the workbench',
   assert(result.explanationScrollWidth <= result.explanationClientWidth + 1, 'long explanation must wrap locally');
   assert(result.controlHeights.every(height => height >= 44), '200% text must preserve control targets');
   audit.extremeContent = result;
+});
+
+test('Enter applies a parameter without submitting or reloading', async () => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(showcaseUrl);
+  const size = page.getByLabel('输入规模（0–100000）');
+  await page.evaluate(() => {
+    window.parameterStatuses = [];
+    const status = document.querySelector('[data-workbench-status]');
+    new MutationObserver(() => window.parameterStatuses.push(status.textContent)).observe(status, { childList: true });
+  });
+  await size.fill('2');
+  await size.press('Enter');
+  assert.equal(new URL(page.url()).hash, '', 'Enter must not navigate or reload the Showcase');
+  assert.equal(await size.inputValue(), '2');
+  await size.press('Tab');
+  assert.equal((await page.locator('[data-workbench-status]').textContent()).trim(), '↺ 参数已变化');
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+  assert.deepEqual(await page.evaluate(() => window.parameterStatuses), ['↺ 参数已变化'], 'one edit must produce one parameter transition');
+  await page.getByRole('button', { name: '下一步' }).click();
+  await page.getByRole('button', { name: '下一步' }).click();
+  assert.equal(await page.locator('[data-workbench-processed]').textContent(), '2');
+
+  await size.fill('1');
+  await size.press('Tab');
+  await page.getByRole('button', { name: '下一步' }).click();
+  assert.equal((await page.locator('[data-workbench-status]').textContent()).trim(), '✓ 成功', 'one input must finish without an empty wait');
+  assert.equal(await page.locator('[data-workbench-processed]').textContent(), '1');
+
+  await size.fill('-1');
+  await size.press('Tab');
+  assert.equal((await page.locator('[data-workbench-status]').textContent()).trim(), '✓ 成功', 'invalid input must not reset valid results');
+  assert.equal(await page.locator('[data-workbench-pending]').textContent(), '0', 'invalid input must not create negative metrics');
+});
+
+test('narrow 200% state geometry remains visible and unclipped', async () => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto(showcaseUrl);
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  const workbench = page.locator('#workbench-demo');
+  const states = [];
+  const capture = async name => {
+    const geometry = await workbench.evaluate(element => {
+      const status = element.querySelector('[data-workbench-status]').getBoundingClientRect();
+      const controls = [...element.querySelectorAll('button:not(:disabled), input, select')].map(control => control.getBoundingClientRect());
+      return {
+        status: element.querySelector('[data-workbench-status]').textContent,
+        statusVisible: status.width > 0 && status.height > 0,
+        controlsInside: controls.every(rect => rect.left >= 0 && rect.right <= innerWidth),
+        pageOverflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    assert(geometry.statusVisible && geometry.controlsInside && !geometry.pageOverflow, `${name}: state geometry must remain visible at 320px and 200% text`);
+    states.push({ name, ...geometry });
+  };
+  await workbench.getByRole('button', { name: '下一步' }).click();
+  await capture('wait');
+  await workbench.getByRole('button', { name: '下一步' }).click();
+  await workbench.getByRole('button', { name: '下一步' }).click();
+  await capture('success');
+  await workbench.getByLabel('抽象轨迹').selectOption('failure');
+  await workbench.getByRole('button', { name: '下一步' }).click();
+  await capture('failure');
+  await workbench.getByLabel('抽象轨迹').selectOption('empty');
+  await workbench.getByRole('button', { name: '下一步' }).click();
+  await capture('empty');
+  audit.stateGeometry = { width: 320, textZoom: 200, states };
 });

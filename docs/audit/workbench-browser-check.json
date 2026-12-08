@@ -1,4 +1,8 @@
 {
+  "verification": {
+    "executed": "Headless Chromium; offline file://; keyboard; seven viewports; 320px with 200% root text; reduced-motion.",
+    "unverified": "Safari, Firefox, physical screen readers, full WCAG conformance and course-domain regressions."
+  },
   "layout": [
     {
       "width": 2560,
@@ -299,13 +303,47 @@
     "pageOverflow": false,
     "statusVisible": true,
     "emptyVisible": true,
-    "explanationClientWidth": 576,
-    "explanationScrollWidth": 576,
+    "explanationClientWidth": 256,
+    "explanationScrollWidth": 256,
     "controlHeights": [
       88,
       88,
       88,
       88
+    ]
+  },
+  "stateGeometry": {
+    "width": 320,
+    "textZoom": 200,
+    "states": [
+      {
+        "name": "wait",
+        "status": "◷ 等待",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      },
+      {
+        "name": "success",
+        "status": "✓ 成功",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      },
+      {
+        "name": "failure",
+        "status": "× 失败",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      },
+      {
+        "name": "empty",
+        "status": "○ 空数据",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      }
     ]
   }
 }
