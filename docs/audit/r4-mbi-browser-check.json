@@ -11,6 +11,12 @@
           "center": 1280,
           "width": 768
         },
+        "body": {
+          "center": 1280,
+          "width": 768
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 1280,
           "width": 1120
@@ -24,6 +30,12 @@
           "center": 1280,
           "width": 640
         },
+        "body": {
+          "center": 1280,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 1280,
           "width": 720
@@ -37,6 +49,12 @@
           "center": 1280,
           "width": 640
         },
+        "body": {
+          "center": 1280,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 1280,
           "width": 720
@@ -54,6 +72,12 @@
           "center": 960,
           "width": 768
         },
+        "body": {
+          "center": 960,
+          "width": 768
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 960,
           "width": 1120
@@ -67,6 +91,12 @@
           "center": 960,
           "width": 640
         },
+        "body": {
+          "center": 960,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 960,
           "width": 720
@@ -80,6 +110,12 @@
           "center": 960,
           "width": 640
         },
+        "body": {
+          "center": 960,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 960,
           "width": 720
@@ -97,6 +133,12 @@
           "center": 720,
           "width": 768
         },
+        "body": {
+          "center": 720,
+          "width": 768
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 720,
           "width": 832
@@ -110,6 +152,12 @@
           "center": 720,
           "width": 640
         },
+        "body": {
+          "center": 720,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 720,
           "width": 720
@@ -123,6 +171,12 @@
           "center": 720,
           "width": 640
         },
+        "body": {
+          "center": 720,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 720,
           "width": 720
@@ -140,6 +194,12 @@
           "center": 640,
           "width": 672
         },
+        "body": {
+          "center": 640,
+          "width": 672
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 640,
           "width": 672
@@ -153,6 +213,12 @@
           "center": 640,
           "width": 640
         },
+        "body": {
+          "center": 640,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 640,
           "width": 720
@@ -166,6 +232,12 @@
           "center": 640,
           "width": 640
         },
+        "body": {
+          "center": 640,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 640,
           "width": 720
@@ -183,6 +255,12 @@
           "center": 384,
           "width": 720
         },
+        "body": {
+          "center": 384,
+          "width": 720
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 384,
           "width": 720
@@ -196,6 +274,12 @@
           "center": 384,
           "width": 640
         },
+        "body": {
+          "center": 384,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 384,
           "width": 704
@@ -209,6 +293,12 @@
           "center": 384,
           "width": 640
         },
+        "body": {
+          "center": 384,
+          "width": 640
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 384,
           "width": 704
@@ -226,6 +316,12 @@
           "center": 195,
           "width": 358
         },
+        "body": {
+          "center": 195,
+          "width": 358
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 195,
           "width": 358
@@ -239,6 +335,12 @@
           "center": 195,
           "width": 358
         },
+        "body": {
+          "center": 195,
+          "width": 358
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 195,
           "width": 358
@@ -252,6 +354,12 @@
           "center": 195,
           "width": 358
         },
+        "body": {
+          "center": 195,
+          "width": 358
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 195,
           "width": 358
@@ -269,6 +377,12 @@
           "center": 160,
           "width": 288
         },
+        "body": {
+          "center": 160,
+          "width": 288
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 160,
           "width": 288
@@ -282,6 +396,12 @@
           "center": 160,
           "width": 288
         },
+        "body": {
+          "center": 160,
+          "width": 288
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 160,
           "width": 288
@@ -295,6 +415,12 @@
           "center": 160,
           "width": 288
         },
+        "body": {
+          "center": 160,
+          "width": 288
+        },
+        "readingCount": 28,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 160,
           "width": 288
@@ -312,6 +438,12 @@
           "center": 1280,
           "width": 768
         },
+        "body": {
+          "center": 1280,
+          "width": 768
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 1280,
           "width": 1120
@@ -325,6 +457,12 @@
           "center": 1280,
           "width": 640
         },
+        "body": {
+          "center": 1280,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 1280,
           "width": 720
@@ -338,6 +476,12 @@
           "center": 1280,
           "width": 640
         },
+        "body": {
+          "center": 1280,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 1280,
           "width": 720
@@ -355,6 +499,12 @@
           "center": 960,
           "width": 768
         },
+        "body": {
+          "center": 960,
+          "width": 768
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 960,
           "width": 1120
@@ -368,6 +518,12 @@
           "center": 960,
           "width": 640
         },
+        "body": {
+          "center": 960,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 960,
           "width": 720
@@ -381,6 +537,12 @@
           "center": 960,
           "width": 640
         },
+        "body": {
+          "center": 960,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 960,
           "width": 720
@@ -398,6 +560,12 @@
           "center": 720,
           "width": 768
         },
+        "body": {
+          "center": 720,
+          "width": 768
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 720,
           "width": 832
@@ -411,6 +579,12 @@
           "center": 720,
           "width": 640
         },
+        "body": {
+          "center": 720,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 720,
           "width": 720
@@ -424,6 +598,12 @@
           "center": 720,
           "width": 640
         },
+        "body": {
+          "center": 720,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 720,
           "width": 720
@@ -441,6 +621,12 @@
           "center": 640,
           "width": 672
         },
+        "body": {
+          "center": 640,
+          "width": 672
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 640,
           "width": 672
@@ -454,6 +640,12 @@
           "center": 640,
           "width": 640
         },
+        "body": {
+          "center": 640,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 640,
           "width": 720
@@ -467,6 +659,12 @@
           "center": 640,
           "width": 640
         },
+        "body": {
+          "center": 640,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 640,
           "width": 720
@@ -484,6 +682,12 @@
           "center": 384,
           "width": 720
         },
+        "body": {
+          "center": 384,
+          "width": 720
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 384,
           "width": 720
@@ -497,6 +701,12 @@
           "center": 384,
           "width": 640
         },
+        "body": {
+          "center": 384,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 384,
           "width": 704
@@ -510,6 +720,12 @@
           "center": 384,
           "width": 640
         },
+        "body": {
+          "center": 384,
+          "width": 640
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 384,
           "width": 704
@@ -527,6 +743,12 @@
           "center": 195,
           "width": 358
         },
+        "body": {
+          "center": 195,
+          "width": 358
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 195,
           "width": 358
@@ -540,6 +762,12 @@
           "center": 195,
           "width": 358
         },
+        "body": {
+          "center": 195,
+          "width": 358
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 195,
           "width": 358
@@ -553,6 +781,12 @@
           "center": 195,
           "width": 358
         },
+        "body": {
+          "center": 195,
+          "width": 358
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 195,
           "width": 358
@@ -570,6 +804,12 @@
           "center": 160,
           "width": 288
         },
+        "body": {
+          "center": 160,
+          "width": 288
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 160,
           "width": 288
@@ -583,6 +823,12 @@
           "center": 160,
           "width": 288
         },
+        "body": {
+          "center": 160,
+          "width": 288
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 160,
           "width": 288
@@ -596,6 +842,12 @@
           "center": 160,
           "width": 288
         },
+        "body": {
+          "center": 160,
+          "width": 288
+        },
+        "readingCount": 11,
+        "readingMaxCenterError": 0,
         "bench": {
           "center": 160,
           "width": 288
@@ -605,17 +857,6 @@
     }
   ],
   "details": {
-    "nativeZoom": {
-      "before": {
-        "width": 640,
-        "dpr": 1
-      },
-      "after": {
-        "width": 320,
-        "dpr": 2
-      },
-      "zoom": 2
-    },
     "fragmentResize": {
       "02a": [
         {
@@ -705,6 +946,17 @@
           "current": "#experiment"
         }
       ]
+    },
+    "nativeZoom": {
+      "before": {
+        "width": 640,
+        "dpr": 1
+      },
+      "after": {
+        "width": 320,
+        "dpr": 2
+      },
+      "zoom": 2
     }
   }
 }
