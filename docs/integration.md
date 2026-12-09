@@ -4,7 +4,7 @@
 
 ## 生成本地候选包
 
-先运行 `npm test`，再执行 `npm run release:pack -- <空输出目录>`。命令校验生成产物以及 `package.json`、`package-lock.json`、Token 的版本一致性，不打 Tag、不上传文件。
+安装 `unzip` 后运行 `npm test`，再执行 `npm run release:pack -- <空输出目录>`。命令校验生成产物以及 `package.json`、`package-lock.json`、Token 的版本一致性，不打 Tag、不上传文件。
 
 - `learning-design-system-<version>.zip`：Token、生成后的 CSS、运行时 JS、独立 Showcase、设计和版本说明、校验脚本、构建与浏览器验收记录。无需共享仓库源码或模板即可消费。
 - `learning-design-system-<version>.zip.sha256`：ZIP 的 SHA-256 清单；可在输出目录执行 `sha256sum -c learning-design-system-<version>.zip.sha256`。

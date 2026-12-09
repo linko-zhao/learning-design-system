@@ -53,11 +53,15 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
   assert.equal(lock.releaseUrl, `https://github.com/linko-zhao/learning-design-system/releases/tag/v${version}`);
   assert.deepEqual(await readFile(join(dir, 'second', lockName)), await readFile(lockPath));
   const zipPath = join(dir, 'first', filename);
-  runNode(root, 'scripts/verify-vendor.mjs', lockPath, zipPath);
+  const files = unzipSync(archive);
+  const verifier = 'verify-vendor.mjs';
+  assert(files[`scripts/${verifier}`], 'missing packaged vendor verifier');
+  await writeFile(join(dir, verifier), files[`scripts/${verifier}`]);
+  runNode(dir, verifier, lockPath, zipPath);
   const invalidLockPath = join(dir, 'bad-lock.json');
   const verify = (metadata, zip) => spawnSync(process.execPath, [
-    join(root, 'scripts/verify-vendor.mjs'), metadata, zip,
-  ], { encoding: 'utf8' });
+    join(dir, verifier), metadata, zip,
+  ], { cwd: dir, encoding: 'utf8' });
   function rejects(metadata, zip, reason) {
     const result = verify(metadata, zip);
     assert.equal(result.status, 1, result.error?.message ?? result.stderr);
@@ -73,9 +77,8 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
   tampered[0] ^= 1;
   await writeFile(tamperedPath, tampered);
   rejects(lockPath, tamperedPath, /SHA-256 mismatch/);
-  const files = unzipSync(archive);
   for (const path of [
-    'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
+    'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
     'diagrams/figure.css', 'learning/learning.css', 'runtime/controls.js', 'runtime/page-shell.js',
     'showcase/index.html', 'styles/components.css', 'styles/controls.css', 'styles/foundations.css',
     'styles/layout.css', 'styles/tokens.css', 'tokens/tokens.json', 'workbench/workbench.css', 'workbench/workbench.js',
@@ -91,7 +94,7 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
 
   const activeLock = join(dir, 'vendor-lock.json');
   const buildCourse = async (zip, name) => {
-    runNode(root, 'scripts/verify-vendor.mjs', activeLock, zip);
+    runNode(dir, verifier, activeLock, zip);
     const assets = await mkdtemp(join(dir, 'assets-'));
     execFileSync('unzip', ['-q', zip, '-d', assets]);
     const html = join(dir, `${name}.html`);

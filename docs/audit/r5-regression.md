@@ -2,6 +2,8 @@
 
 ## 干净检出复现
 
+先安装 Node.js 22+ 和 `unzip`（发布回归解包用）。
+
 ```sh
 npm ci
 npx playwright install chromium
@@ -17,6 +19,8 @@ npm test
 2026-12-09，Linux x64、Node.js 26.8.1、Playwright 1.65.2。从不含 `.git` 和 `node_modules` 的检出副本执行上述命令：静态检查通过；发布 2 项、Chromium 23 项通过，失败 0 项。
 
 审查修正后复跑 `npm run check`、`npm run test:release`（2 项）和 `node --test tests/showcase.browser.mjs`（6 项），均通过。候选包的 `sha256sum -c` 和 `unzip -tq` 通过。
+
+Issue #14 的发布回归可在支持用户和网络命名空间的 Linux 上断网复现：安装依赖后运行 `unshare -Urn npm run test:release`。断网范围包括校验、解包、构建及 Chromium `file://` 运行；用例同时比对跨时区的 ZIP 字节、检测篡改，并断言回滚恢复旧输出且历史 HTML 不变。
 
 | 范围 | 可重复证据 | 结果 |
 | --- | --- | --- |
