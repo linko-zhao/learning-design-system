@@ -15,10 +15,12 @@ npm run check   # 固定色、对比度、布局契约与产物同步
 npx playwright install chromium  # 首次运行浏览器测试前
 npm test        # 静态、构建、候选包完整性和 Chromium 回归
 npm run test:browser:update  # 全量检查并显式更新截图与几何证据
-npm run release:pack -- /path/to/fresh-output  # 仅生成本地 ZIP 与 SHA-256
+npm run release:pack -- /path/to/fresh-output  # 本地 ZIP、SHA-256 与 vendor 锁文件样例
 ```
 
-Node.js 22+；无 npm 运行依赖。
+Node.js 22+；发布回归另需 `unzip`。无 npm 运行依赖。
+
+课程通过 [固定 Tag、ZIP 与摘要](docs/integration.md) 选择共享版本，校验后内嵌，不跟随 `main` 或 `latest`。
 
 ## 文档
 

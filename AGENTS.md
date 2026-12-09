@@ -38,4 +38,4 @@ Workbench 只组合共享表现层和课程提供的领域行为。不得在共�
 
 一个 Issue 只做一个内聚组件域，同步 DESIGN、实现、Showcase 和测试。清理被替换的旧规则与调用方，不保留双套规范。课程正式接入只能在 R4 隔离预览验证后，由课程仓库另行授权执行。
 
-采用固定 Release + Vendor + Build-time Inline；不跟随 main，不自动更新历史课件。版本、来源、摘要和升级/回滚记录见 `docs/integration.md`。v1.0.0、正式发布、课程迁移和自动课程任务恢复均需独立授权。
+按 [`docs/integration.md`](docs/integration.md) 选固定 Tag，校验锁定 ZIP 后再在构建时内嵌。升级或回滚同时切换 ZIP 和锁文件，不重建历史课件。v1.0.0、正式发布、课程迁移和自动课程任务恢复均需独立授权。

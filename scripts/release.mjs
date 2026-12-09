@@ -20,7 +20,7 @@ for (const [path, value] of [['tokens/tokens.json', tokens.version], ['package-l
 execFileSync(process.execPath, [fileURLToPath(new URL('scripts/build.mjs', root)), '--check'], { stdio: 'inherit' });
 
 const files = [
-  'DESIGN.md', 'docs/integration.md',
+  'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'scripts/verify-vendor.mjs',
   ...[
     'r5-regression.md', 'r5-visual-review.md', 'showcase-verification.md',
     'r2-controls-verification.md', 'r2-content-components-verification.md',
@@ -43,7 +43,14 @@ const archive = zipSync(Object.fromEntries(await Promise.all(files.sort().map(as
   mtime: new Date(2000, 0, 1),
 });
 const filename = `${name}-${version}.zip`;
+const sha256 = createHash('sha256').update(archive).digest('hex');
+const vendorLock = {
+  version,
+  releaseUrl: `https://github.com/linko-zhao/learning-design-system/releases/tag/v${version}`,
+  sha256,
+};
 await mkdir(output, { recursive: true });
 await writeFile(join(output, filename), archive, { flag: 'wx' });
-await writeFile(join(output, `${filename}.sha256`), `${createHash('sha256').update(archive).digest('hex')}  ${filename}\n`, { flag: 'wx' });
+await writeFile(join(output, `${filename}.sha256`), `${sha256}  ${filename}\n`, { flag: 'wx' });
+await writeFile(join(output, `${name}-${version}.vendor-lock.json`), `${JSON.stringify(vendorLock, null, 2)}\n`, { flag: 'wx' });
 console.log(`Packed ${files.length} assets: ${join(output, filename)}`);

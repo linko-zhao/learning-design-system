@@ -8,6 +8,8 @@
 
 规范优先级：用户明确约束 → 本文与固定版本共享实现 → 有记录的项目扩展 → 单课必要展示配置。单课不得覆盖全局基础 UI。
 
+课程从固定 Tag Release 选择共享版本，依据 [版本集成契约](docs/integration.md) 记录并校验 ZIP 摘要，构建时内嵌，不跟随 `main` 或 `latest`。升级或回滚不得重写历史 HTML。
+
 ## 2. 色彩
 
 保留用户给出的 25 个固定色，具体值只读 Token JSON。`bg-*`、`text-*`、`border-*` 是中性角色；theory、architecture、practice、warning、extension 是教学内容语义，不是重要程度。

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, posix, relative } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { unzipSync } from 'fflate';
+import { unzipSync, zipSync } from 'fflate';
 import { chromium } from 'playwright';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -33,15 +33,46 @@ test('a fresh build recreates the committed vendor assets byte for byte and reje
   assert.match(check.stderr, /Out of date: styles\/tokens\.css/);
 });
 
-test('the versioned vendor ZIP has a reproducible checksum and all public assets', async t => {
+test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and rollback', async t => {
   const dir = await sandbox(t);
   const { version } = JSON.parse(await read('tokens/tokens.json'));
   const filename = `learning-design-system-${version}.zip`;
-  for (const subdir of ['first', 'second']) runNode(root, 'scripts/release.mjs', join(dir, subdir));
+  for (const [subdir, TZ] of [['first', 'UTC'], ['second', 'Pacific/Auckland']]) {
+    execFileSync(process.execPath, [join(root, 'scripts/release.mjs'), join(dir, subdir)], {
+      cwd: root, env: { ...process.env, TZ },
+    });
+  }
   const archive = await readFile(join(dir, 'first', filename));
   const checksum = await readFile(join(dir, 'first', `${filename}.sha256`), 'utf8');
   assert.equal(checksum, `${createHash('sha256').update(archive).digest('hex')}  ${filename}\n`);
   assert.deepEqual(await readFile(join(dir, 'second', filename)), archive);
+  const lockName = `learning-design-system-${version}.vendor-lock.json`;
+  const lockPath = join(dir, 'first', lockName);
+  const lock = JSON.parse(await readFile(lockPath, 'utf8'));
+  assert.equal(lock.version, version);
+  assert.equal(lock.releaseUrl, `https://github.com/linko-zhao/learning-design-system/releases/tag/v${version}`);
+  assert.deepEqual(await readFile(join(dir, 'second', lockName)), await readFile(lockPath));
+  const zipPath = join(dir, 'first', filename);
+  runNode(root, 'scripts/verify-vendor.mjs', lockPath, zipPath);
+  const invalidLockPath = join(dir, 'bad-lock.json');
+  const verify = (metadata, zip) => spawnSync(process.execPath, [
+    join(root, 'scripts/verify-vendor.mjs'), metadata, zip,
+  ], { encoding: 'utf8' });
+  function rejects(metadata, zip, reason) {
+    const result = verify(metadata, zip);
+    assert.equal(result.status, 1, result.error?.message ?? result.stderr);
+    assert.match(result.stderr, reason);
+  }
+  await writeFile(invalidLockPath, JSON.stringify({ ...lock, releaseUrl: lock.releaseUrl.replace(`/tag/v${version}`, '/latest') }));
+  rejects(invalidLockPath, zipPath, /Invalid Release URL/);
+  await writeFile(invalidLockPath, JSON.stringify({ ...lock, sha256: '' }));
+  rejects(invalidLockPath, zipPath, /Invalid SHA-256/);
+  rejects(lockPath, join(dir, 'other.zip'), /Expected archive name/);
+  const tamperedPath = join(dir, 'second', filename);
+  const tampered = Buffer.from(archive);
+  tampered[0] ^= 1;
+  await writeFile(tamperedPath, tampered);
+  rejects(lockPath, tamperedPath, /SHA-256 mismatch/);
   const files = unzipSync(archive);
   for (const path of [
     'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
@@ -58,15 +89,51 @@ test('the versioned vendor ZIP has a reproducible checksum and all public assets
     }
   }
 
-  // A vendor page embeds the archived runtime, not the prebuilt Showcase.
-  await writeFile(join(dir, 'vendor.html'), `<!doctype html>
-    <details class="lds-toc"><summary>Directory</summary><nav><a href="#topic">Topic</a></nav></details>
-    <main><h1 id="topic">Topic</h1></main>
-    <script>${Buffer.from(files['runtime/page-shell.js'])}</script>`);
+  const activeLock = join(dir, 'vendor-lock.json');
+  const buildCourse = async (zip, name) => {
+    runNode(root, 'scripts/verify-vendor.mjs', activeLock, zip);
+    const assets = await mkdtemp(join(dir, 'assets-'));
+    execFileSync('unzip', ['-q', zip, '-d', assets]);
+    const html = join(dir, `${name}.html`);
+    runNode(root, 'tests/fixtures/vendor-course.mjs', assets, html);
+    await rm(assets, { recursive: true });
+    return html;
+  };
+  await writeFile(activeLock, await readFile(lockPath));
+  const historical = await buildCourse(zipPath, 'historical');
+  const original = await readFile(historical);
+
+  // A second fixture version changes a visible style without changing real release assets.
+  const nextVersion = `${Number(version.split('.')[0]) + 1}.0.0-fixture`;
+  const nextZipPath = join(dir, `learning-design-system-${nextVersion}.zip`);
+  const nextColor = 'rgb(1, 2, 3)';
+  files['styles/foundations.css'] = Buffer.concat([
+    files['styles/foundations.css'], Buffer.from(`\nbody { background-color: ${nextColor}; }\n`),
+  ]);
+  const nextTokens = JSON.parse(Buffer.from(files['tokens/tokens.json']).toString());
+  files['tokens/tokens.json'] = Buffer.from(JSON.stringify({ ...nextTokens, version: nextVersion }));
+  const nextZip = zipSync(files);
+  await writeFile(nextZipPath, nextZip);
+  await writeFile(activeLock, JSON.stringify({
+    version: nextVersion,
+    releaseUrl: lock.releaseUrl.replace(`/v${version}`, `/v${nextVersion}`),
+    sha256: createHash('sha256').update(nextZip).digest('hex'),
+  }));
+  rejects(activeLock, zipPath, /Expected archive name/);
+  const upgraded = await buildCourse(nextZipPath, 'upgraded');
+  assert.deepEqual(await readFile(historical), original, 'the upgrade must not change historical HTML');
+  await writeFile(activeLock, await readFile(lockPath));
+  const restored = await buildCourse(zipPath, 'restored');
+  assert.deepEqual(await readFile(restored), original, 'the previous pin must reproduce the previous HTML');
+  assert.deepEqual(await readFile(historical), original, 'the rollback must not change historical HTML');
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ offline: true, viewport: { width: 1440, height: 900 } });
-    await page.goto(pathToFileURL(join(dir, 'vendor.html')).href);
+    await page.goto(pathToFileURL(upgraded).href);
+    const background = () => page.locator('body').evaluate(body => getComputedStyle(body).backgroundColor);
+    assert.equal(await background(), nextColor, 'the upgrade must use the new CSS');
+    await page.goto(pathToFileURL(restored).href);
+    assert.notEqual(await background(), nextColor, 'the restored page must use the old CSS');
     const link = page.getByRole('link', { name: 'Topic' });
     assert(await link.isVisible(), 'desktop directory must start open');
     await link.press('Enter');

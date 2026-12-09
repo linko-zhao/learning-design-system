@@ -2,15 +2,34 @@
 
 本阶段不修改课程仓库。正式接入前按以下契约实施和验证。
 
-## 版本固定
+## 生成本地候选包
 
-1. 共享仓库发布带 Tag 的 Release；附 `learning-design-system-<version>.zip`、SHA-256 清单、Token 构建与浏览器验收记录。
-2. 课程仓库保存 vendor 包或必要发布资源，并在设计文档记录共享版本、Release URL 和摘要。不得直接跟随 main。
-3. 各项目自己的构建器读取 vendor 资源并在构建时内嵌 CSS/JS/SVG；产物运行时不请求共享仓库、CDN、字体或图标服务。
-4. 升级是课程仓库中的显式变更：更新固定版本、重建授权样板、运行课程回归与视觉对比。回滚只恢复上一固定版本。
-5. 不统一课程 manifest、知识组织、专业模型接口或发布流程。历史独立 HTML 保持不变。
+先运行 `npm test`，再执行 `npm run release:pack -- <空输出目录>`。命令校验生成产物以及 `package.json`、`package-lock.json`、Token 的版本一致性，不打 Tag、不上传文件。
 
-本地候选包：先运行 `npm test`，再执行 `npm run release:pack -- <空输出目录>`。在输出目录执行 `sha256sum -c learning-design-system-<version>.zip.sha256`。打包不发布 Release、不打 Tag，也不接入课程仓库。
+- `learning-design-system-<version>.zip`：Token、生成后的 CSS、运行时 JS、独立 Showcase、设计和版本说明、校验脚本、构建与浏览器验收记录。无需共享仓库源码或模板即可消费。
+- `learning-design-system-<version>.zip.sha256`：ZIP 的 SHA-256 清单；可在输出目录执行 `sha256sum -c learning-design-system-<version>.zip.sha256`。
+- `learning-design-system-<version>.vendor-lock.json`：可直接保存为课程的 `vendor-lock.json` 的元数据样例，包含 `version`、`releaseUrl`（预定的 `v<version>` Tag 页面）及 ZIP 的 `sha256`。本地候选包生成该 URL 不代表对应 Release 已发布。
+
+经单独授权发布时，将同一组产物附到匹配 `v<version>` 的 Release。已发布版本不重新打包或替换资产；内容变化使用新版本。
+
+## 固定版本与离线构建
+
+1. 从选定的固定 Tag Release 取得 ZIP、清单和锁文件样例，通过可信来源核对 SHA-256。课程仓库一并保存 ZIP 与 `vendor-lock.json`，保留上一个可用版本（或确保其 ZIP 与锁文件仍能从课程仓库的历史检出）。不跟随 `main` 或 `latest`。
+2. 将审阅过的 `scripts/verify-vendor.mjs` 随课程构建工具保存。构建前从锁定版本取本地 ZIP，校验通过后才能解包；校验器无需下载或安装依赖：
+
+   ```sh
+   node tools/verify-vendor.mjs vendor/vendor-lock.json "$archive" &&
+     unzip -q "$archive" -d "$fresh_assets_dir"
+   ```
+
+   `archive` 是锁文件版本对应的本地 ZIP，`fresh_assets_dir` 是本次构建专用的空目录。非零退出时停止构建，不使用旧缓存或部分解包资源。锁文件是从可信发布渠道取得的固定摘要；若 ZIP 与锁文件一起被替换，单靠 SHA-256 不能证明发布者身份。
+3. 各项目自己的构建器只从该目录读取所需资源，在构建时内嵌 CSS、JS、SVG；课件运行时不访问共享仓库、CDN、字体或图标服务。不统一课程 manifest、知识组织、专业模型接口或发布流程。
+
+## 升级与回滚
+
+- **升级**：在隔离预览同时更新 ZIP 和锁文件，只把获授权的样板构建至新输出位置，验证离线、视觉和课程回归。记录旧／新版本、Release URL、摘要及预览结果。
+- **回滚**：同时恢复上一版本的 ZIP 和锁文件，重新校验并构建同一批预览。不能只改版本号或在原解包目录覆盖文件。
+- 已发布的独立历史 HTML 不重新生成、不覆盖；它们不引用可随升级变动的 vendor 路径。
 
 ## 项目规范收缩
 
