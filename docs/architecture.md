@@ -12,7 +12,8 @@ styles/controls.template.css 基础控件与交互状态源
 styles/controls.css         生成的共享控件 CSS，不手改
 styles/components.template.css Disclosure、Code Block 与 Table 源
 styles/components.css       生成的共享内容组件 CSS，不手改
-runtime/page-shell.js       Header/TOC 状态、当前章节与原生深链接
+runtime/page-shell.template.js Header/TOC 源（构建时 Token 占位）
+runtime/page-shell.js       生成的共享 Header/TOC JS，不手改
 runtime/controls.js         aria-disabled 激活阻断与 Select 当前值全文同步
 diagrams/figure.css         Figure 壳、局部滚动、图例与多图布局
 learning/learning.css       教材组件、折叠、对照与课程导航表现层

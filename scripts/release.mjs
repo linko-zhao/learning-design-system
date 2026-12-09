@@ -20,10 +20,21 @@ for (const [path, value] of [['tokens/tokens.json', tokens.version], ['package-l
 execFileSync(process.execPath, [fileURLToPath(new URL('scripts/build.mjs', root)), '--check'], { stdio: 'inherit' });
 
 const files = [
-  'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
+  'DESIGN.md', 'docs/integration.md',
+  ...[
+    'r5-regression.md', 'r5-visual-review.md', 'showcase-verification.md',
+    'r2-controls-verification.md', 'r2-content-components-verification.md',
+    'r3-figure-verification.md', 'r3-learning-verification.md', 'workbench-browser-check.json',
+    ...[
+      'foundations-320', 'typography-320', 'controls-1440', 'controls-320', 'content-components-320',
+      'content-components-1440', 'workbench-320', 'showcase-controls-error-320-text200',
+      'showcase-directory-1440-open', 'showcase-directory-1440-closed',
+      'showcase-directory-320-open', 'showcase-directory-320-closed', 'showcase-workbench-long-320-text200',
+      ...[2560, 1920, 1440, 1280, 768, 390, 320].flatMap(width => [`figure-${width}`, `learning-${width}`]),
+    ].map(name => `screenshots/${name}.png`),
+    'figure-browser-check.json', 'learning-browser-check.json', 'content-components-browser-check.json',
+  ].map(path => `docs/audit/${path}`),
   'tokens/tokens.json', 'styles/tokens.css', 'styles/foundations.css', 'styles/layout.css',
-  'docs/audit/screenshots/figure-320.png', 'docs/audit/screenshots/showcase-controls-error-320-text200.png',
-  'docs/audit/screenshots/showcase-directory-1440-open.png', 'docs/audit/screenshots/showcase-workbench-long-320-text200.png',
   'styles/controls.css', 'styles/components.css', 'runtime/page-shell.js', 'runtime/controls.js',
   'diagrams/figure.css', 'learning/learning.css', 'workbench/workbench.css', 'workbench/workbench.js',
   'showcase/index.html',

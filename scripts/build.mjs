@@ -45,7 +45,7 @@ const foundationCss = await readFile(new URL('styles/foundations.css', root), 'u
 const layoutCss = await readFile(new URL('styles/layout.template.css', root), 'utf8');
 const controlsCss = await readFile(new URL('styles/controls.template.css', root), 'utf8');
 const componentsCss = await readFile(new URL('styles/components.template.css', root), 'utf8');
-const pageShellRuntime = await readFile(new URL('runtime/page-shell.js', root), 'utf8');
+const pageShellRuntime = await readFile(new URL('runtime/page-shell.template.js', root), 'utf8');
 const controlsRuntime = await readFile(new URL('runtime/controls.js', root), 'utf8');
 const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
 const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
@@ -83,5 +83,6 @@ await emit('styles/tokens.css', tokenCss, check);
 await emit('styles/layout.css', resolvedLayoutCss, check);
 await emit('styles/controls.css', resolvedControlsCss, check);
 await emit('styles/components.css', resolvedComponentsCss, check);
+await emit('runtime/page-shell.js', resolvedPageShellRuntime, check);
 await emit('showcase/index.html', standalone, check);
 if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);

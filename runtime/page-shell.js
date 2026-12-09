@@ -6,7 +6,7 @@
   const links = [...toc.querySelectorAll('a[href^="#"]')];
   const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(({ target }) => target);
   for (const { target } of entries) target.tabIndex = -1;
-  const desktop = matchMedia('(min-width: /* @token:breakpoint.wideNavigation */)');
+  const desktop = matchMedia('(min-width: 75rem)');
   const header = document.querySelector('.lds-page-header');
   let pendingFrameId = 0;
   let currentId;

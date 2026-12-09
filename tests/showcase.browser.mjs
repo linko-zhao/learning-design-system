@@ -31,6 +31,15 @@ async function assertReflow(tab) {
   assert(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'page must not scroll horizontally');
 }
 
+test('Foundations tokens reach rendered text and background', async () => {
+  await open(390);
+  const colors = await page.locator('body').evaluate(element => {
+    const { backgroundColor, color } = getComputedStyle(element);
+    return [backgroundColor, color];
+  });
+  assert.deepEqual(colors, ['rgb(250, 250, 250)', 'rgb(82, 82, 82)']);
+});
+
 test('buttons and input expose a recoverable empty submission at 320px and 200% text', async () => {
   await open(320, 600);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -148,7 +157,10 @@ test('offline without scripting keeps native reading paths and explains unavaila
     assert(await staticPage.getByRole('navigation', { name: 'Showcase 章节' }).isVisible());
     await staticPage.getByText('查看源码', { exact: true }).press('Enter');
     assert(await staticPage.getByRole('region', { name: '不可断行源码示例' }).isVisible());
-    assert(await staticPage.getByRole('region', { name: '内容容器六列对比表' }).isVisible());
+    const table = staticPage.getByRole('region', { name: '内容容器六列对比表' });
+    assert(await table.isVisible());
+    await table.press('ArrowRight');
+    await staticPage.waitForFunction(() => document.querySelector('#demo-table-scroll').scrollLeft > 0);
     assert(await staticPage.locator('#diagrams svg[role="img"]').first().isVisible());
     assert(await staticPage.getByRole('button', { name: '下一步' }).isDisabled());
     assert(await staticPage.getByText(/关闭 JavaScript 时无法运行模拟/).isVisible());
