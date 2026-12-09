@@ -145,6 +145,17 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
     assert(await link.isVisible(), 'desktop navigation must keep the directory open');
     await page.setViewportSize({ width: 390, height: 900 });
     await link.waitFor({ state: 'hidden' });
+
+    const extracted = join(dir, 'showcase-candidate');
+    execFileSync('unzip', ['-q', zipPath, 'showcase/*', '-d', extracted]);
+    const entry = pathToFileURL(join(extracted, 'showcase/index.html')).href;
+    for (const slug of ['infrastructure', 'agent-runtime']) {
+      await page.goto(entry);
+      await page.locator(`a[href="${slug}.html"]`).press('Enter');
+      await page.waitForURL(new URL(`${slug}.html`, entry).href);
+      await page.getByRole('button', { name: '下一步', exact: true }).press('Enter');
+      assert.match(await page.locator('[data-workbench-status]').innerText(), /等待/);
+    }
   } finally {
     await browser.close();
   }

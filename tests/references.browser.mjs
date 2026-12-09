@@ -92,6 +92,10 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   await prediction.selectOption({ index: 1 });
   await next.press('Enter');
   assert.match(await status.innerText(), /等待/);
+  if (slug === 'infrastructure') {
+    const metrics = page.getByRole('term').filter({ hasText: /^剩余输入$/ });
+    assert.equal(await metrics.locator('xpath=following-sibling::dd[1]').innerText(), '0', 'an admitted request is no longer incoming');
+  }
   assert(await prediction.inputValue());
   await previous.press('Enter');
   assert.match(await status.innerText(), /初始/);

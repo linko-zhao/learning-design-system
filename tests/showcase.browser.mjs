@@ -168,6 +168,7 @@ test('an active deep link survives breakpoint reflow without restoring a stale h
   const distance = await page.locator('#workbench').evaluate(target =>
     Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginBlockStart)));
   assert(distance > 16, 'reflow must not restore a deep link after reading elsewhere');
+  assert.notEqual(await page.locator('.lds-toc [aria-current="location"]').getAttribute('href'), '#workbench');
   assert.equal(new URL(page.url()).hash, '#workbench');
 
   // A host can control history scroll restoration; the page shell must not override it.
@@ -176,9 +177,12 @@ test('an active deep link survives breakpoint reflow without restoring a stale h
     history.pushState(null, '', '#diagrams');
     return scrollY;
   });
-  await page.goBack();
-  await page.waitForURL(`${url}#workbench`);
-  await page.waitForFunction(y => Math.abs(scrollY - y) <= 2, leftAt, { timeout: 2000 });
+  const restored = await page.evaluate(() => new Promise(resolve => {
+    addEventListener('hashchange', () => requestAnimationFrame(() => requestAnimationFrame(() => resolve(scrollY))), { once: true });
+    history.back();
+  }));
+  assert.equal(new URL(page.url()).hash, '#workbench');
+  assert(Math.abs(restored - leftAt) <= 2);
 });
 
 test('offline without scripting keeps native reading paths and explains unavailable actions', async () => {

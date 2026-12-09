@@ -48,7 +48,7 @@ else:
   const tracks = {
     success: [
       { status: 'initial', explanation: '队列占用 2 / 3 个位置；一个新请求尚未到达。', processed: 2, pending: 1, items: ['初始：队列占用 2 / 3 个位置；新请求尚未到达。'] },
-      { status: 'wait', explanation: '新请求已被接纳，队列占用 3 / 3 个位置；它在队列中等待服务。', processed: 3, pending: 1, items: ['队列：3 / 3 个位置已占用。', '新请求：已入队，等待服务。'] },
+      { status: 'wait', explanation: '新请求已被接纳，队列占用 3 / 3 个位置；它在队列中等待服务。', processed: 3, pending: 0, items: ['队列：3 / 3 个位置已占用。', '新请求：已入队，等待服务。'] },
       { status: 'success', explanation: '服务已完成已入队请求（包括新请求）；本次快照中的队列已清空。', processed: 0, pending: 0, items: ['✓ 成功：已入队请求（包括新请求）完成服务。'] },
     ],
     error: [
