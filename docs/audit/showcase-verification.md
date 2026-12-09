@@ -19,5 +19,6 @@
 - `npm run check`：固定色、对比度、共享契约及生成产物同步。
 - `npm test`：运行 Chromium 浏览器用例，直接加载离线 `file://`；目录两态在 2560/1920/1440/1280/768/390/320px 对齐且页面无横溢。320px + 200% 根字号覆盖控件反馈、无脚本原生阅读路径和长工作台；减少动态效果保留步进、取消加载旋转。Figure、Learning、Workbench 的组件用例覆盖更多状态，详见各组验证记录。
 - `SHOWCASE_UPDATE_ARTIFACTS=1 node --test tests/showcase.browser.mjs`：只更新本索引新增的 Chromium 截图。旧图是对应组件当时的专项记录。
+- 原生页面缩放：Chromium 159 离线 `file://`，浏览器标签通过 `chrome.tabs.setZoom(2)` 设置并回读 200%（不是 CSS 或根字号模拟）。640 CSS px、DPR 1 变为 320 CSS px、DPR 2；实测空标题错误与修正、最长选项、未知预测和 12 项轨迹，无页面横溢。可用 Chromium 菜单调整页面缩放后执行上表操作复现。
 
-未验证：浏览器菜单原生 200% 缩放、Safari/Firefox 实机、实体读屏、完整 WCAG 认证及课程领域回归。静态组件不硬造交互、禁用、错误或空态。
+未验证：Safari/Firefox 实机、实体读屏、完整 WCAG 认证及课程领域回归。静态组件不硬造交互、禁用、错误或空态。

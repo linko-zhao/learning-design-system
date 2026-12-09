@@ -21,7 +21,10 @@ async function open(width, height = 900) {
 }
 
 async function capture(locator, state) {
-  if (update) await locator.screenshot({ path: fileURLToPath(new URL(`../docs/audit/screenshots/showcase-${state}.png`, import.meta.url)) });
+  if (update) await locator.screenshot({
+    path: fileURLToPath(new URL(`../docs/audit/screenshots/showcase-${state}.png`, import.meta.url)),
+    style: '.lds-skip-link:not(:focus) { visibility: hidden; }',
+  });
 }
 
 async function assertReflow(tab) {
@@ -38,6 +41,9 @@ test('buttons and input expose a recoverable empty submission at 320px and 200% 
   const icon = section.getByRole('button', { name: '用图标按钮检查标题' });
   const feedback = section.getByRole('form').getByRole('status');
   try {
+    const scope = section.getByRole('combobox', { name: '复习范围', exact: true });
+    await scope.selectOption({ label: '包含一个很长选项标签的完整复习范围' });
+    assert(await section.getByText('完整当前选项：包含一个很长选项标签的完整复习范围').isVisible());
     await title.focus();
     await page.keyboard.press('Tab');
     assert(await submit.evaluate(element => element === document.activeElement && element.matches(':focus-visible') && getComputedStyle(element).outlineStyle === 'solid'));
@@ -65,9 +71,6 @@ test('buttons and input expose a recoverable empty submission at 320px and 200% 
     assert.equal(await title.getAttribute('aria-invalid'), null);
     assert.match(await feedback.innerText(), /标题有效/);
     assert(await section.getByRole('button', { name: '暂不可保存' }).isDisabled());
-    const scope = section.getByRole('combobox', { name: '复习范围', exact: true });
-    await scope.selectOption({ label: '包含一个很长选项标签的完整复习范围' });
-    assert(await section.getByText('完整当前选项：包含一个很长选项标签的完整复习范围').isVisible());
     const checkbox = section.getByRole('checkbox', { name: /包含课堂笔记/ });
     await checkbox.press('Space');
     assert(!(await checkbox.isChecked()));
@@ -137,7 +140,14 @@ test('the long workbench snapshot is reachable by keyboard at 320px and 200% tex
   try {
     await page.addStyleTag({ content: 'html { font-size: 200%; }' });
     const workbench = page.getByRole('region', { name: 'Workbench · 公共表现层' });
-    await workbench.getByLabel('抽象轨迹', { exact: true }).selectOption({ label: '长轨迹与未知状态' });
+    const scenario = workbench.getByRole('combobox', { name: '抽象轨迹', exact: true });
+    const size = workbench.getByRole('spinbutton', { name: /输入规模/ });
+    await size.fill('-1');
+    await size.press('Tab');
+    await scenario.selectOption({ label: '长轨迹与未知状态' });
+    assert(await workbench.getByText('当前轨迹：长轨迹与未知状态').isVisible());
+    const prediction = workbench.getByRole('combobox', { name: '最终状态预测' });
+    await prediction.selectOption('unknown');
     assert(await workbench.getByRole('button', { name: '播放' }).isDisabled());
     await workbench.getByRole('button', { name: '下一步' }).press('Enter');
     const canvas = workbench.getByRole('figure').filter({ has: page.getByText('运行画布 · 教学模拟') });
@@ -151,8 +161,20 @@ test('the long workbench snapshot is reachable by keyboard at 320px and 200% tex
       return [...range.getClientRects()].every(rect => rect.left >= left - 1 && rect.right <= right + 1);
     }), 'the final long identifier must wrap inside the canvas');
     assert(await workbench.getByText('? 未知', { exact: true }).isVisible());
+    assert.equal(await workbench.locator('[data-workbench-pending]').innerText(), '未知');
+    assert.equal(await prediction.inputValue(), 'unknown', 'stepping must preserve the learner prediction');
     await assertReflow(page);
     await capture(workbench.locator('#workbench-demo'), 'workbench-long-320-text200');
+    await scenario.selectOption({ label: '等待后成功' });
+    assert.equal(await size.inputValue(), '3', 'an invalid edit must not replace the last valid size');
+    await size.fill('');
+    await size.press('Tab');
+    assert(await size.evaluate(element => element.validity.valueMissing), 'clearing the required size must not silently become zero');
+    await size.fill('0');
+    await size.press('Tab');
+    await prediction.selectOption('empty');
+    await workbench.getByRole('button', { name: '下一步' }).press('Enter');
+    assert(await workbench.getByText('○ 空数据', { exact: true }).isVisible(), 'explicit zero must reach the empty snapshot');
   } finally {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   }

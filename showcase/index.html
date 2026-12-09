@@ -717,8 +717,8 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <section id="workbench" class="lds-section lds-workbench" aria-labelledby="workbench-title"><h2 id="workbench-title">Workbench · 公共表现层</h2><p class="lds-reading">共享层提供目标、参数、预测、控制、画布、状态、解释与对照的 DOM/CSS 和播放控制；课程提供快照与领域画布。以下内容是教学抽象，不是实测证据。</p>
 <section id="workbench-demo" class="lds-workbench-panel" aria-labelledby="workbench-demo-title" data-state="initial"><h3 id="workbench-demo-title">研究问题：参数变化如何影响抽象轨迹？</h3><p>先记录预测，再步进或播放。共享控制器不计算课程数据，只呈现课程提供的快照。</p>
 <noscript><p>关闭 JavaScript 时无法运行模拟。下方保留初始画布和状态矩阵，可直接阅读。</p></noscript>
-<form class="lds-workbench-section" data-workbench-parameters><h4>场景与参数</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="workbench-scenario">抽象轨迹</label><select id="workbench-scenario" name="scenario" disabled><option value="complete">等待后成功</option><option value="failure">失败路径</option><option value="empty">空数据路径</option><option value="long">长轨迹与未知状态</option></select></div><div class="lds-workbench-field"><label for="workbench-size">输入规模（0–100000）</label><input id="workbench-size" name="size" type="number" min="0" max="100000" value="3" aria-describedby="workbench-size-hint" disabled><span id="workbench-size-hint" class="lds-meta">仅“等待后成功”轨迹适用。</span></div></div></form>
-<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="workbench-prediction">最终状态预测</label><select id="workbench-prediction" name="prediction" disabled><option value="">暂不作答</option><option value="success">成功</option><option value="error">失败</option></select></div></form>
+<form class="lds-workbench-section" data-workbench-parameters><h4>场景与参数</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="workbench-scenario">抽象轨迹</label><select id="workbench-scenario" name="scenario" aria-describedby="workbench-scenario-full" disabled><option value="complete">等待后成功</option><option value="failure">失败路径</option><option value="empty">空数据路径</option><option value="long">长轨迹与未知状态</option></select><span id="workbench-scenario-full" class="lds-meta">当前轨迹：<span id="workbench-scenario-value">等待后成功</span></span></div><div class="lds-workbench-field"><label for="workbench-size">输入规模（0–100000）</label><input id="workbench-size" name="size" type="number" min="0" max="100000" value="3" aria-describedby="workbench-size-hint" required disabled><span id="workbench-size-hint" class="lds-meta">仅“等待后成功”轨迹适用。</span></div></div></form>
+<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="workbench-prediction">最终状态预测</label><select id="workbench-prediction" name="prediction" disabled><option value="">暂不作答</option><option value="success">成功</option><option value="error">失败</option><option value="empty">空数据</option><option value="unknown">未知</option></select></div></form>
 <div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="实验播放控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 3 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
 <div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>运行画布 · 教学模拟</h4><ol data-workbench-canvas><li>尚未执行；当前没有结果。</li></ol><figcaption>轨迹由示例快照提供，不是课程真实证据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="教学模拟指标"><div><dt>已处理</dt><dd data-workbench-processed>0</dd></div><div><dt>待处理</dt><dd data-workbench-pending>3</dd></div></dl></div>
 <div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始状态。先预测，再逐步观察。</p></div></section>
@@ -939,7 +939,7 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
   const scenarios = {
     long: [
       { status: 'initial', explanation: '长轨迹尚未执行。', processed: 0, pending: 12, items: ['尚未执行；当前没有结果。'] },
-      { status: 'unknown', explanation: '长轨迹包含 12 项合成记录。最后一项没有提供结果，不能判断是否完成。', processed: 11, pending: 1,
+      { status: 'unknown', explanation: '长轨迹包含 12 项合成记录。最后一项没有提供结果，不能判断是否完成。', processed: 11, pending: '未知',
         items: Array.from({ length: 12 }, (_, i) => i === 11
           ? '第 12 项：未知 · synthetic_snapshot_without_a_reported_outcome_for_the_last_item'
           : `第 ${i + 1} 项：已处理`) },
@@ -986,9 +986,15 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
   const size = root.querySelector('#workbench-size');
   for (const control of [scenario, size]) {
     control.addEventListener('change', event => {
+      // The shared parameter handler must not reset the same snapshot twice.
       event.stopPropagation();
-      if (!control.form.checkValidity()) return control.form.reportValidity();
-      size.disabled = scenario.value !== 'complete';
+      if (control === scenario) {
+        root.querySelector('#workbench-scenario-value').textContent = scenario.selectedOptions[0].textContent;
+        if (!size.validity.valid) size.value = size.defaultValue;
+        size.disabled = scenario.value !== 'complete';
+      }
+      if (!control.form.reportValidity()) return;
+      if (!size.disabled) size.defaultValue = size.value;
       controller.replaceSteps(currentSteps());
     });
   }
