@@ -1,0 +1,159 @@
+import assert from 'node:assert/strict';
+import { test, before, after } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const url = new URL('../showcase/index.html', import.meta.url).href;
+const widths = [2560, 1920, 1440, 1280, 768, 390, 320];
+const update = process.env.SHOWCASE_UPDATE_ARTIFACTS === '1';
+let browser;
+let page;
+
+before(async () => {
+  browser = await chromium.launch();
+  page = await browser.newPage({ offline: true });
+});
+after(async () => { await browser?.close(); });
+
+async function open(width, height = 900) {
+  await page.setViewportSize({ width, height });
+  await page.goto(url);
+}
+
+async function capture(locator, state) {
+  if (update) await locator.screenshot({ path: fileURLToPath(new URL(`../docs/audit/screenshots/showcase-${state}.png`, import.meta.url)) });
+}
+
+async function assertReflow(tab) {
+  assert(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'page must not scroll horizontally');
+}
+
+test('buttons and input expose a recoverable empty submission at 320px and 200% text', async () => {
+  await open(320, 600);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const section = page.getByRole('region', { name: '基础 UI 控件' });
+  const title = section.getByRole('textbox', { name: '笔记标题', exact: true });
+  const submit = section.getByRole('button', { name: '检查标题', exact: true });
+  const icon = section.getByRole('button', { name: '用图标按钮检查标题' });
+  const feedback = section.getByRole('form').getByRole('status');
+  try {
+    await title.focus();
+    await page.keyboard.press('Tab');
+    assert(await submit.evaluate(element => element === document.activeElement && element.matches(':focus-visible') && getComputedStyle(element).outlineStyle === 'solid'));
+    await page.keyboard.press('Enter');
+    assert.equal(await title.getAttribute('aria-invalid'), 'true');
+    assert(await title.evaluate(element => element === document.activeElement));
+    assert.match(await feedback.innerText(), /输入笔记标题/);
+    await assertReflow(page);
+    await capture(section, 'controls-error-320-text200');
+
+    await title.fill('   ');
+    await submit.press('Enter');
+    assert.equal(await title.getAttribute('aria-invalid'), 'true', 'whitespace is not a title');
+
+    await title.fill('example_' + 'long_identifier_'.repeat(12));
+    for (const name of ['正在保存', '正在添加笔记']) {
+      const loading = section.getByRole('button', { name });
+      await loading.click({ force: true });
+      for (const key of ['Enter', 'Space']) await loading.press(key);
+      assert.equal(await feedback.innerText(), '尚未检查标题', `${name}: loading must not submit`);
+      assert.equal(await loading.evaluate(element => getComputedStyle(element).transitionDuration), '0s');
+      assert.equal(await loading.locator('span').evaluate(element => getComputedStyle(element).animationName), 'none');
+    }
+    await icon.press('Space');
+    assert.equal(await title.getAttribute('aria-invalid'), null);
+    assert.match(await feedback.innerText(), /标题有效/);
+    assert(await section.getByRole('button', { name: '暂不可保存' }).isDisabled());
+    const scope = section.getByRole('combobox', { name: '复习范围', exact: true });
+    await scope.selectOption({ label: '包含一个很长选项标签的完整复习范围' });
+    assert(await section.getByText('完整当前选项：包含一个很长选项标签的完整复习范围').isVisible());
+    const checkbox = section.getByRole('checkbox', { name: /包含课堂笔记/ });
+    await checkbox.press('Space');
+    assert(!(await checkbox.isChecked()));
+    for (const [first, second] of [['按节复习', '按章复习'], ['连续阅读', /包含长标签的大纲视图/]]) {
+      await section.getByRole('radio', { name: first }).press('ArrowRight');
+      assert(await section.getByRole('radio', { name: second }).isChecked());
+    }
+    await assertReflow(page);
+  } finally {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+});
+
+test('the native directory does not shift the four container axes in either state', async () => {
+  for (const width of widths) {
+    await open(width);
+    const summary = page.locator('.lds-toc summary');
+    const nav = page.getByRole('navigation', { name: 'Showcase 章节' });
+    const initiallyOpen = width >= 1200;
+    for (const open of [initiallyOpen, !initiallyOpen]) {
+      assert.equal(await nav.isVisible(), open, `${width}px: directory state`);
+      await assertReflow(page);
+      const geometry = await page.locator('.layout-demo > div').evaluateAll(containers => containers.map(element => {
+        const { left, right } = element.getBoundingClientRect();
+        return { left, center: (left + right) / 2, viewportCenter: document.documentElement.clientWidth / 2 };
+      }));
+      assert.equal(geometry.length, 4);
+      assert(geometry.every(({ center, viewportCenter }) => Math.abs(center - viewportCenter) <= 1), `${width}px: each container must stay centered`);
+      if (width === 1440 || width === 320) await capture(page.locator('.lds-toc'), `directory-${width}-${open ? 'open' : 'closed'}`);
+      if (open === initiallyOpen) await summary.press('Space');
+    }
+    if (width === 320) {
+      await nav.getByRole('link', { name: '反馈与边界' }).press('Enter');
+      await page.waitForFunction(() => document.activeElement === document.getElementById('motion-title'));
+      assert.equal(new URL(page.url()).hash, '#motion-title');
+      assert(!(await nav.isVisible()));
+      assert.equal(await page.getByRole('heading', { name: '反馈与边界' }).count(), 1);
+    }
+  }
+});
+
+test('offline without scripting keeps native reading paths and explains unavailable actions', async () => {
+  const staticPage = await browser.newPage({ offline: true, javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 320, height: 900 } });
+  try {
+    const external = [];
+    staticPage.on('request', request => { if (/^https?:/.test(request.url())) external.push(request.url()); });
+    await staticPage.goto(url);
+    await staticPage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    assert(await staticPage.getByRole('navigation', { name: 'Showcase 章节' }).isVisible());
+    await staticPage.getByText('查看源码', { exact: true }).press('Enter');
+    assert(await staticPage.getByRole('region', { name: '不可断行源码示例' }).isVisible());
+    assert(await staticPage.getByRole('region', { name: '内容容器六列对比表' }).isVisible());
+    assert(await staticPage.locator('#diagrams svg[role="img"]').first().isVisible());
+    assert(await staticPage.getByRole('button', { name: '下一步' }).isDisabled());
+    assert(await staticPage.getByText(/关闭 JavaScript 时无法运行模拟/).isVisible());
+    assert(!(await staticPage.getByText('完整当前选项：本节').isVisible()), 'current option text must not go stale when scripting is off');
+    await assertReflow(staticPage);
+    assert.deepEqual(external, []);
+  } finally {
+    await staticPage.close();
+  }
+});
+
+test('the long workbench snapshot is reachable by keyboard at 320px and 200% text', async () => {
+  await open(320, 600);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    const workbench = page.getByRole('region', { name: 'Workbench · 公共表现层' });
+    await workbench.getByLabel('抽象轨迹', { exact: true }).selectOption({ label: '长轨迹与未知状态' });
+    assert(await workbench.getByRole('button', { name: '播放' }).isDisabled());
+    await workbench.getByRole('button', { name: '下一步' }).press('Enter');
+    const canvas = workbench.getByRole('figure').filter({ has: page.getByText('运行画布 · 教学模拟') });
+    assert.equal(await canvas.getByRole('listitem').count(), 12);
+    const last = canvas.getByText(/第 12 项/);
+    await last.scrollIntoViewIfNeeded();
+    assert(await last.evaluate(element => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const { left, right } = element.getBoundingClientRect();
+      return [...range.getClientRects()].every(rect => rect.left >= left - 1 && rect.right <= right + 1);
+    }), 'the final long identifier must wrap inside the canvas');
+    assert(await workbench.getByText('? 未知', { exact: true }).isVisible());
+    await assertReflow(page);
+    await capture(workbench.locator('#workbench-demo'), 'workbench-long-320-text200');
+  } finally {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+});

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Showcase：补齐可操作的标题检查、无脚本说明与长轨迹，新增状态、压力验证和截图索引。
+
 - R2：实现原生 Disclosure/Answer Disclosure、Code Block、Table 与局部滚动提示；源码和答案默认关闭，代码与五列以上表格使用有名称、可键盘聚焦的独立滚动区域。
 - R2：实现 Button、Icon Button、Input、Select、Checkbox、Radio、Segmented、Status 与 Progress；统一 44px 目标、完整状态、原生键盘交互、loading 激活阻断和窄屏 16px 输入字号。
 

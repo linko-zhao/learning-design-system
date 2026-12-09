@@ -132,7 +132,7 @@ Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 �
 
 ## 9. Showcase 与验收
 
-Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；后续补 Layout 和两个完整 Reference Pages。
+Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Layout、基础 UI 与内容组件、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；两个完整 Reference Pages 不在此范围。实际可达状态、适用的无 JS 行为、验证与截图见 [Showcase 状态与压力索引](docs/audit/showcase-verification.md)。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 
