@@ -42,6 +42,11 @@ async function emit(relative, content, check) {
 
 const check = process.argv.includes('--check');
 const foundationCss = await readFile(new URL('styles/foundations.css', root), 'utf8');
+const layoutCss = await readFile(new URL('styles/layout.template.css', root), 'utf8');
+const controlsCss = await readFile(new URL('styles/controls.template.css', root), 'utf8');
+const componentsCss = await readFile(new URL('styles/components.template.css', root), 'utf8');
+const pageShellRuntime = await readFile(new URL('runtime/page-shell.template.js', root), 'utf8');
+const controlsRuntime = await readFile(new URL('runtime/controls.js', root), 'utf8');
 const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
 const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
 const workbenchCss = await readFile(new URL('workbench/workbench.css', root), 'utf8');
@@ -51,20 +56,33 @@ const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
   .map(({ name, value }) => `<li class="swatch"><div class="swatch-color" style="--swatch:var(${name})" aria-hidden="true"></div><div class="swatch-label"><code>${name}</code><code>${resolve(value)}</code></div></li>`)
   .join('\n');
-const standalone = template
-  .replace('<!-- @color-swatches -->', colorSwatches)
-  .replace(/\/\* @token:([\w.]+) \*\//g, (_, path) => {
-    const value = byPath.get(path);
-    if (value === undefined) throw new Error(`Unknown build-time token: ${path}`);
-    return resolve(value);
-  })
+const resolveTokenPlaceholders = content => content.replace(/\/\* @token:([\w.]+) \*\//g, (_, path) => {
+  const value = byPath.get(path);
+  if (value === undefined) throw new Error(`Unknown build-time token: ${path}`);
+  return resolve(value);
+});
+const resolvedLayoutCss = resolveTokenPlaceholders(layoutCss);
+const resolvedControlsCss = resolveTokenPlaceholders(controlsCss);
+const resolvedComponentsCss = resolveTokenPlaceholders(componentsCss);
+const resolvedPageShellRuntime = resolveTokenPlaceholders(pageShellRuntime);
+const standalone = resolveTokenPlaceholders(template
+  .replace('/* @layout */', () => resolvedLayoutCss)
+  .replace('/* @controls */', () => resolvedControlsCss)
+  .replace('/* @components */', () => resolvedComponentsCss)
+  .replace('/* @page-shell */', () => resolvedPageShellRuntime)
+  .replace('/* @controls-runtime */', () => controlsRuntime)
+  .replace('<!-- @color-swatches -->', colorSwatches))
   .replace('/* @tokens */', () => tokenCss)
   .replace('/* @foundations */', () => foundationCss)
   .replace('/* @figure */', () => figureCss)
   .replace('/* @learning */', () => learningCss)
   .replace('/* @workbench */', () => workbenchCss)
   .replace('/* @workbench-script */', () => workbenchJs);
-if (standalone.includes('@token:') || standalone.includes('@color-swatches')) throw new Error('Unresolved Showcase token placeholder');
+if (/@(?:tokens|foundations|layout|controls|components|page-shell|controls-runtime|figure|learning|workbench|workbench-script|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
 await emit('styles/tokens.css', tokenCss, check);
+await emit('styles/layout.css', resolvedLayoutCss, check);
+await emit('styles/controls.css', resolvedControlsCss, check);
+await emit('styles/components.css', resolvedComponentsCss, check);
+await emit('runtime/page-shell.js', resolvedPageShellRuntime, check);
 await emit('showcase/index.html', standalone, check);
 if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);

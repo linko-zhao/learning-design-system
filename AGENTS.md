@@ -6,7 +6,7 @@
 
 1. 按内容选容器：普通正文/图 `Reading`；连续讲义 `Handout`；复杂图/对比表 `Wide`；局部实验 `Workbench`。只有真实复杂运行机制才提出 Canvas。
 2. 查找现有 foundations、layout、UI、Figure、learning 和 workbench 实现，按现有 HTML/CSS/JS 约定组合。禁止为单课复制整套 CSS、创造新控件、改基础 token 或写固定课程章节。
-3. 当前 0.1.0 实现 Foundations、Figure、Learning 与 Workbench 公共表现层；Workbench 只提供通用 DOM/CSS 和快照播放控制，不提供通用实验执行引擎。不得引用尚不存在的组件或把规范方向当成已交付 API。
+3. 当前 0.1.0 实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench 公共表现层；Workbench 只提供通用 DOM/CSS 和快照播放控制，不提供通用实验执行引擎。不得引用尚不存在的组件或把规范方向当成已交付 API。
 4. 新需求先判断是否跨课程通用：通用则提出共享组件 Issue；项目专用则在课程仓库声明有边界的扩展。不得把临时样式静默塞入单课。
 
 ## 2. Token 与内容
@@ -38,4 +38,4 @@ Workbench 只组合共享表现层和课程提供的领域行为。不得在共�
 
 一个 Issue 只做一个内聚组件域，同步 DESIGN、实现、Showcase 和测试。清理被替换的旧规则与调用方，不保留双套规范。课程正式接入只能在 R4 隔离预览验证后，由课程仓库另行授权执行。
 
-采用固定 Release + Vendor + Build-time Inline；不跟随 main，不自动更新历史课件。版本、来源、摘要和升级/回滚记录见 `docs/integration.md`。v1.0.0、正式发布、课程迁移和自动课程任务恢复均需独立授权。
+按 [`docs/integration.md`](docs/integration.md) 选固定 Tag，校验锁定 ZIP 后再在构建时内嵌。升级或回滚同时切换 ZIP 和锁文件，不重建历史课件。v1.0.0、正式发布、课程迁移和自动课程任务恢复均需独立授权。

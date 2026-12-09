@@ -16,6 +16,20 @@ const css = await readFile(new URL('../styles/tokens.css', import.meta.url), 'ut
 for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must retain its fixed value`);
 assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
+const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
+const controlsCss = await readFile(new URL('../styles/controls.template.css', import.meta.url), 'utf8');
+const componentsCss = await readFile(new URL('../styles/components.template.css', import.meta.url), 'utf8');
+assert.match(controlsCss, /min-block-size: var\(--control-min\)/, 'Controls must use the 44px target baseline');
+assert.match(controlsCss, /min-inline-size: var\(--control-min\)/, 'Clickable controls must meet the 44px inline baseline');
+assert.match(controlsCss, /calc\(var\(--icon-stroke\) \* 1px\)/, 'Spinner must use the shared icon stroke');
+assert.match(controlsCss, /\.lds-segmented input:not\(:disabled\) \+ label:active/, 'Segmented labels must expose pressed feedback');
+assert.match(controlsCss, /:focus-visible/, 'Controls must expose keyboard focus');
+assert.match(controlsCss, /:disabled/, 'Controls must style native disabled state');
+assert.match(controlsCss, /\[aria-busy="true"\]/, 'Controls must expose loading state');
+assert.match(controlsCss, /@media \(hover: hover\)[\s\S]*?:hover/, 'Hover feedback must require a hover-capable pointer');
+assert.match(controlsCss, /@media \(max-width: \/\* @token:breakpoint\.narrow \*\/\)[\s\S]*?font-size: var\(--font-size-body\)/, 'Narrow inputs and selects must use at least 16px');
+assert(!layoutCss.includes('@token:'), 'Shared layout CSS must resolve build-time breakpoints');
+assert(layoutCss.includes('@media (min-width: 75rem)'), 'Shared layout CSS must include desktop navigation');
 // Keep naming and reference oracles independent from build.mjs to catch generator drift.
 function colorEntries(value, path = []) {
   if (value && typeof value === 'object') {
@@ -46,7 +60,8 @@ const renderedRules = [
   [':focus-visible', 'outline: var(--focus-width) solid var(--focus-ring);'],
   ['pre', 'background: var(--bg-subtle);'],
   ['.lds-meta', 'color: var(--text-secondary-tinted);'],
-  ['.showcase-header', 'background: var(--bg-surface);'],
+  ['.lds-page-header', 'background: var(--bg-surface);'],
+  ['.showcase-hero', 'background: var(--bg-surface);'],
   ['.specimen-label', 'color: var(--text-secondary-tinted);'],
   ['.type-page-title', 'color: var(--text-heading);'],
   ['figcaption', 'color: var(--text-secondary-tinted);', 'font-weight: var(--font-weight-medium);'],
@@ -55,7 +70,8 @@ const renderedRules = [
   ['.space-demo', 'background: var(--graph-neutral);'],
   ['.layout-demo > div', 'background: var(--bg-surface);', 'border-inline: 2px solid var(--graph-neutral);'],
   ['.radius-demo', 'border: var(--border-width) solid var(--border-control);'],
-  ['.control-sample > span', 'background: var(--bg-surface);', 'border: var(--border-width) solid var(--border-control);']
+  ['.control-sample > span', 'background: var(--bg-surface);', 'border: var(--border-width) solid var(--border-control);'],
+  ['.lds-button[aria-busy="true"], .lds-icon-button[aria-busy="true"]', 'color: var(--text-primary);', 'border-color: var(--border-control);']
 ];
 for (const [selector, ...declarations] of renderedRules) assertRule(selector, ...declarations);
 
@@ -119,4 +135,40 @@ assert.equal(tokens.space['12'], '3rem');
 assert.equal(tokens.layout.reading, '40rem');
 assert.equal(tokens.layout.handout, '40rem');
 assert.equal(tokens.layout.wide, '70rem');
-console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout contract.`);
+assert.equal(tokens.layout.workbench, '70rem');
+assert.equal(tokens.layout.toc, '14.5rem');
+assert.equal(tokens.layout.tocGap, '2.5rem');
+assert(/<div class="lds-page-shell">\s*<details class="lds-toc" open>[\s\S]*?<main[^>]+class="showcase-main lds-page-content"/.test(showcase), 'Page Shell must keep TOC independent from page content');
+assert(/class="[^"]*lds-local-scroll[^"]*" tabindex="0" role="region" aria-label=/.test(showcase), 'Local overflow must be named and keyboard-focusable');
+for (const id of ['demo-input', 'demo-select', 'demo-checkbox', 'demo-radio', 'segment-one', 'segment-two', 'demo-progress']) {
+  assert(new RegExp(`<label[^>]+for="${id}"`).test(showcase), `${id} must have an explicit label`);
+}
+for (const className of ['lds-button', 'lds-icon-button', 'lds-input', 'lds-select', 'lds-choice', 'lds-segmented', 'lds-status', 'lds-progress']) {
+  assert(showcase.includes(className), `Showcase must demonstrate ${className}`);
+}
+assert(/<button[^>]+class="lds-icon-button"[^>]+aria-label="[^"]+"/.test(showcase), 'Icon button must have an accessible name');
+assert(/<button[^>]+aria-disabled="true"[^>]+aria-busy="true"/.test(showcase), 'Loading button must remain focusable and expose its state');
+assert(/<button[^>]+disabled>/.test(showcase), 'Showcase must demonstrate native disabled state');
+assert(showcase.includes('data-value-output="demo-select-value"'), 'Long select values must have a visible full-text equivalent');
+assert(!/<span class="lds-status"[^>]+role="status"/.test(showcase), 'Static status specimens must not be live regions');
+for (const state of ['success', 'wait', 'error', 'running', 'unknown']) {
+  assert(showcase.includes(`class="lds-status" data-state="${state}"`), `Showcase must demonstrate ${state} status with text`);
+}
+for (const id of ['demo-progress', 'demo-progress-loading']) {
+  assert(new RegExp(`id="${id}"[^>]+aria-labelledby="${id}-label"`).test(showcase), `${id} must expose its visible label as its accessible name`);
+}
+for (const id of ['source-disclosure', 'answer-disclosure']) {
+  assert(new RegExp(`<details class="lds-disclosure" id="${id}"(?![^>]* open)[^>]*>\\s*<summary>`).test(showcase), `${id} must use a closed native disclosure`);
+}
+assert(/<p id="core-explanation">/.test(showcase), 'Core explanations must remain outside disclosures');
+assert(showcase.includes('data-kind="answer"'), 'Showcase must demonstrate Answer Disclosure');
+assert(componentsCss.includes('.lds-table {\n  inline-size: 100%;'), 'Ordinary tables must fit and wrap within their container');
+assert(componentsCss.includes('.lds-table-scroll > .lds-table {\n  inline-size: max-content;'), 'Intrinsic table width must be limited to local scroll wrappers');
+assert(componentsCss.includes('.lds-scroll-cue {') && componentsCss.includes('font-weight: var(--font-weight-medium);'), 'Scroll cues must use Support typography');
+assert(componentsCss.includes('.lds-disclosure summary:active'), 'Disclosure must expose pressed feedback');
+assert(/<pre class="lds-code lds-local-scroll" id="demo-code" tabindex="0" role="region" aria-label="[^"]+" aria-describedby="demo-code-cue">/.test(showcase), 'Code Block must be a named, described, keyboard-focusable scroll region');
+assert(/<div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" tabindex="0" role="region" aria-label="[^"]+" aria-describedby="demo-table-cue">/.test(showcase), 'Table must use a named, described, keyboard-focusable scroll region');
+assert(showcase.includes('id="demo-code-cue"') && showcase.includes('id="demo-table-cue"'), 'Overflow regions must have visible scrolling cues');
+const demoTables = [...showcase.matchAll(/<table class="lds-table">[\s\S]*?<\/table>/g)].map(match => match[0]);
+assert(demoTables.some(table => (table.match(/<th scope="col">/g) ?? []).length >= 5), 'Showcase table must exercise at least five columns');
+console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);

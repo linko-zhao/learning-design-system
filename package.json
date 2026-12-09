@@ -6,14 +6,17 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs && node scripts/build.mjs --check",
-    "test": "npm run check && npm run test:browser",
-    "test:browser": "node --test tests/figure.browser.mjs tests/learning.browser.mjs tests/workbench.browser.mjs",
-    "test:browser:update": "npm run check && FIGURE_UPDATE_ARTIFACTS=1 LEARNING_UPDATE_ARTIFACTS=1 WORKBENCH_UPDATE_ARTIFACTS=1 node --test tests/figure.browser.mjs tests/learning.browser.mjs tests/workbench.browser.mjs"
+    "test": "npm run check && npm run test:release && npm run test:browser",
+    "test:release": "node --test tests/release.test.mjs",
+    "test:browser": "node --test \"tests/*.browser.mjs\"",
+    "release:pack": "node scripts/release.mjs",
+    "test:browser:update": "npm run check && FIGURE_UPDATE_ARTIFACTS=1 LEARNING_UPDATE_ARTIFACTS=1 SHOWCASE_UPDATE_ARTIFACTS=1 WORKBENCH_UPDATE_ARTIFACTS=1 npm run test:browser"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "fflate": "0.8.2",
     "playwright": "^1.65.2"
   }
 }

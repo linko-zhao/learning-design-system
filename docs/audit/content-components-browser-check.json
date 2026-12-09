@@ -1,0 +1,100 @@
+{
+  "keyboard": "Answer Disclosure: Enter opens, Space closes",
+  "codeScrollLeft": 40,
+  "tableScrollLeft": 40,
+  "viewports": [
+    {
+      "width": 2560,
+      "pageWidth": 2560,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 1920,
+      "pageWidth": 1920,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 1440,
+      "pageWidth": 1440,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 1280,
+      "pageWidth": 1280,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 720,
+      "tableScroll": 720,
+      "summaryHeight": 44
+    },
+    {
+      "width": 768,
+      "pageWidth": 768,
+      "readingCenterError": 0,
+      "codeClient": 638,
+      "codeScroll": 884,
+      "tableClient": 704,
+      "tableScroll": 704,
+      "summaryHeight": 44
+    },
+    {
+      "width": 390,
+      "pageWidth": 390,
+      "readingCenterError": 0,
+      "codeClient": 356,
+      "codeScroll": 884,
+      "tableClient": 358,
+      "tableScroll": 523,
+      "summaryHeight": 44
+    },
+    {
+      "width": 320,
+      "pageWidth": 320,
+      "readingCenterError": 0,
+      "codeClient": 286,
+      "codeScroll": 884,
+      "tableClient": 288,
+      "tableScroll": 523,
+      "summaryHeight": 44
+    }
+  ],
+  "ordinaryTable": {
+    "pageWidth": 320,
+    "viewport": 320,
+    "tableWidth": 288,
+    "containerWidth": 288
+  },
+  "font200": {
+    "pageWidth": 320,
+    "viewport": 320
+  },
+  "browserZoom200": {
+    "pageWidth": 320,
+    "viewport": 320,
+    "devicePixelRatio": 2,
+    "physicalWidth": 640,
+    "compactNavigation": true
+  },
+  "reducedMotion": "0s",
+  "noJavaScript": {
+    "answerOpened": true,
+    "coreVisible": true
+  },
+  "consoleErrors": []
+}

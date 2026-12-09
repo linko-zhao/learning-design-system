@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- R5：候选 ZIP 生成 Vendor 锁文件样例；课程可离线验证固定 Release 的摘要，在不改写历史 HTML 的情况下升级或回滚。
+
+- R5：将原生 200% 页面缩放、目录焦点恢复、干净构建与候选 ZIP/SHA-256 纳入可重复回归；独立记录截图复核与未验证范围。
+
+- Showcase：补齐可操作的标题检查、无脚本说明与长轨迹，新增状态、压力验证和截图索引。
+
+- R2：实现原生 Disclosure/Answer Disclosure、Code Block、Table 与局部滚动提示；源码和答案默认关闭，代码与五列以上表格使用有名称、可键盘聚焦的独立滚动区域。
+- R2：实现 Button、Icon Button、Input、Select、Checkbox、Radio、Segmented、Status 与 Progress；统一 44px 目标、完整状态、原生键盘交互、loading 激活阻断和窄屏 16px 输入字号。
+
+- R2：实现轻 Header、Hero、sticky/响应式原生目录、唯一当前章节、深链接和移动键盘交互；短视口取消 sticky，目录两态保持正文中心轴。
+- R2：实现 Page Shell、独立原生目录与 Reading/Handout/Wide/Workbench 同轴容器；目录两态不移动正文，长表格使用有名称的局部滚动区域。
 - R3：实现 Workbench 公共 DOM/CSS 与快照播放控制，覆盖初始、执行、暂停、等待、成功、失败、空数据、参数变化和复位；预测与教学模拟结果分离。
 - 增加页面隐藏自动暂停、reduced-motion 步进替代、七档视口、键盘、长内容、极端参数和 200% 文本测试及截图。
 

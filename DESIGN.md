@@ -1,12 +1,14 @@
 # Learning Design System · DESIGN
 
-状态：R3 教材组件、Figure 容器与 Workbench 公共表现层已实现，版本 0.1.0。当前实现 Foundations、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.1.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
 现代技术教材，不是 Dashboard、监控台、营销页或组件库宣传页。阅读优先；近白背景、灰度主导、低饱和、扁平、适度留白、稳定中心轴。通过标题、行长、字重和留白组织知识，不通过减少内容或逐段套卡减轻阅读。
 
 规范优先级：用户明确约束 → 本文与固定版本共享实现 → 有记录的项目扩展 → 单课必要展示配置。单课不得覆盖全局基础 UI。
+
+课程从固定 Tag Release 选择共享版本，依据 [版本集成契约](docs/integration.md) 记录并校验 ZIP 摘要，构建时内嵌，不跟随 `main` 或 `latest`。升级或回滚不得重写历史 HTML。
 
 ## 2. 色彩
 
@@ -50,11 +52,15 @@
 - Handout（`layout.handout`）：独立连续文字讲义。
 - Wide（`layout.wide`）：复杂架构图、多图、对比表格。
 - Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
-- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距；R1 尚未实现目录。Canvas 需真实内容校准，R1 不设虚构实现。
+- `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；`runtime/page-shell.js` 提供唯一 `aria-current="location"`、反向/快速滚动跟踪与深链接同步。Canvas 需真实内容校准，不设虚构实现。
+- 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，Hero 保留单一 H1。移动模式采用 MAR 式原生 `details`，不采用 MBI 覆盖式面板：前者无需遮罩、焦点圈禁和额外面板状态即可保留 Enter/Space、无 JS 阅读与焦点返回，是本共享场景的最简单完整方案。桌面目录与正文同网格区域并 sticky，紧凑视口在正文前原生重排；初始桌面展开、紧凑收起，跨断点恢复对应默认状态，不保存跨会话状态。Esc 关闭目录并把焦点返回 `summary`；断点收起若隐藏目录内焦点，也返回 `summary`。紧凑视口选择链接后关闭，链接保留原生 hash/history，目标标题可编程聚焦。
+- 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时 Header 取消 sticky、目录取消 sticky 和高度限制，避免遮挡正文。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
 
-所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠。
+`styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
 
-- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏重排。媒体查询不能直接读取自定义属性。
+所有容器同轴、宽度为可用范围内的上限，不强制子内容铺满。`layout.gutter`、`layout.gutterCompact` 控制页面留白。桌面目录靠近 Reading 左缘而不是漂在外框尽头，碰撞时优先保持中心轴与内容不重叠；sticky 目录启用时 Wide/Workbench 另受 Reading 加两侧 `tocGap` 的安全上限约束，紧凑视口不施加该上限。
+
+- `breakpoint.compactNavigation` 控制紧凑目录并由构建注入 Showcase 媒体查询；`breakpoint.wideNavigation` 控制桌面独立目录；`breakpoint.narrow` 控制窄屏 gutter。媒体查询不能直接读取自定义属性。桌面目录在 Page Shell 同网格区域左侧 sticky 旁置，可用宽度不足 Reading 两侧安全区时收窄目录；短视口退回绝对定位。低于桌面断点时在正文前自然重排，两种目录状态均不参与正文居中计算。
 - 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。
 - 320px 和 200% 缩放无页面级横向滚动。复杂图、表、代码只在有名称、可键盘聚焦的局部区域滚动，并提供可读替代。
 - sticky 顶栏/目录必须设置锚点与焦点偏移；短视口取消或限制 sticky，不遮挡正文。
@@ -68,6 +74,30 @@
 焦点使用 `focus.width`、`focus.offset` 与 `focus-ring`，邻近背景对比达到 3:1；不移除浏览器焦点而无替代。键盘顺序与 DOM/视觉顺序一致。折叠内容有明显 cue；源码、答案、长附件默认关闭，核心机制可见。无 JS 时正文与原生折叠仍可读。
 
 `motion.feedback` 用于短暂、可逆的交互反馈；`motion.state` 用于语义状态变化；`motion.ease` 是两类过渡共用的缓动。只在运动能解释反馈时使用；reduced-motion 取消非必要运动。
+
+### 6.1 基础 UI 控件（已实现）
+
+共享源为 `styles/controls.template.css`，构建生成 `styles/controls.css` 并内嵌 Showcase；`runtime/controls.js` 阻断 `aria-disabled` 按钮激活，并把标记 `data-value-output` 的原生 Select 当前选项同步到可见全文区域。所有可操作控件最小目标为 `control.min`，圆角为 `radius.control`；default、hover、active、focus-visible、disabled 按角色定义，hover 受 `(hover: hover)` 限定。
+
+| 控件 | Accessible name / label | 键盘 | disabled / loading |
+| --- | --- | --- | --- |
+| Button | 可见文本即名称，使用原生 `button` | Enter / Space | 原生 `disabled`；loading 用 `aria-disabled="true"` + `aria-busy="true"` 保持焦点并阻断激活 |
+| Icon Button | 原生 `button` + 描述动作的 `aria-label`；SVG 隐藏于辅助技术 | Enter / Space | 同 Button |
+| Input | 显式 `label for`；placeholder 不是名称 | 原生编辑与 Tab | 原生 `disabled`；异步校验在关联状态区反馈 |
+| Select | 显式 `label for`，原生 `select` | 原生选择、方向键与 Tab | 原生 `disabled`；异步选项在关联状态区反馈 |
+| Checkbox | 原生 input 与 wrapping `label` | Space、Tab | 原生 `disabled`，标签同步弱化；不内置 loading，异步状态在外部状态区反馈 |
+| Radio | 同名原生 radio、分组 `fieldset/legend` 与独立 label | 方向键切换、Tab 进出组 | 原生 `disabled`，标签同步弱化；不内置 loading，异步状态在外部状态区反馈 |
+| Segmented | radio group 实现；`fieldset/legend` 命名，选项用独立 label | 方向键切换、Tab 进出组 | 原生 `disabled`；不内置 loading，异步状态在外部状态区反馈；选中另有下划线，不只靠颜色 |
+| Status | 状态文字提供名称与第二线索；仅动态非紧急更新用 `role="status"` | 不进入 Tab 顺序 | 非操作控件，不定义 disabled/loading；等待用 `data-state="wait"` |
+| Progress | 显式 label 以 `aria-labelledby` 关联原生 `progress`，可见数值用 output | 不进入 Tab 顺序 | 非操作控件；无 `value` 表示不确定进度 |
+
+窄屏断点内 Input/Select 使用 `font.size.body`（16px），其余控件保持 `control.font`；所有标签允许换行且控件以 `min-block-size` 增高。320px 下长标签不裁切，200% 缩放不限制页面缩放。
+
+### 6.2 Disclosure、代码与表格（已实现）
+
+共享源为 `styles/components.template.css`，构建生成 `styles/components.css` 并内嵌 Showcase。`.lds-disclosure` 使用原生 `details/summary` 和轻分隔；`data-kind="answer"` 标识 Answer Disclosure，不增加额外面板边界。源码、答案与长附件默认关闭，核心解释不得放入可收起区域，原生 Enter/Space、无 JS 和焦点行为不依赖运行时。
+
+Code Block 使用 `pre.lds-code.lds-local-scroll`，保留原始空白。五列以上或其他超宽表格使用 `div.lds-table-scroll.lds-local-scroll` 包裹 `table.lds-table`，表头使用 `th scope="col"`。滚动区域必须有 `tabindex="0"`、`role="region"`、可访问名称，并通过 `aria-describedby` 关联可见滚动提示 `.lds-scroll-cue`。只滚动局部区域，不裁切代码、表格或隐藏内容，不添加复制按钮或 Markdown 引擎。
 
 ## 7. Figure / Diagram 契约（R3 实现）
 
@@ -104,8 +134,8 @@ Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 �
 
 ## 9. Showcase 与验收
 
-Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；后续补 Layout 和两个完整 Reference Pages。
+Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Layout、基础 UI 与内容组件、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；两个完整 Reference Pages 不在此范围。实际可达状态、适用的无 JS 行为、验证与截图见 [Showcase 状态与压力索引](docs/audit/showcase-verification.md)。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 
-实际执行、失败、不适用和未验证分别记录。正式发布 v1.0.0 需独立授权，不在 R1 宣称。
+准备好 `unzip` 后，从干净检出执行 `npm ci`、`npx playwright install chromium` 和 `npm test`。自动验收覆盖七档视口、离线 `file://`、真实 Chromium 页面缩放与独立的 200% 文本重排；工程验收重建生成产物并校验本地候选 ZIP 和 SHA-256。不用截图相等代替语义或操作。结果按通过、失败、不适用、未验证记录，实体读屏和其他引擎单列。详见 [R5 回归记录](docs/audit/r5-regression.md) 和 [独立截图复核](docs/audit/r5-visual-review.md)。正式发布 v1.0.0 需独立授权。

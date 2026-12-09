@@ -1,0 +1,219 @@
+import assert from 'node:assert/strict';
+import { test, before, after } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const url = new URL('../showcase/index.html', import.meta.url).href;
+const widths = [2560, 1920, 1440, 1280, 768, 390, 320];
+const update = process.env.SHOWCASE_UPDATE_ARTIFACTS === '1';
+let browser;
+let page;
+
+before(async () => {
+  browser = await chromium.launch();
+  page = await browser.newPage({ offline: true });
+});
+after(async () => { await browser?.close(); });
+
+async function open(width, height = 900) {
+  await page.setViewportSize({ width, height });
+  await page.goto(url);
+}
+
+async function capture(locator, state) {
+  if (update) await locator.screenshot({
+    path: fileURLToPath(new URL(`../docs/audit/screenshots/showcase-${state}.png`, import.meta.url)),
+    style: '.lds-skip-link:not(:focus) { visibility: hidden; }',
+  });
+}
+
+async function assertReflow(tab) {
+  assert(await tab.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'page must not scroll horizontally');
+}
+
+test('Foundations tokens reach rendered text and background', async () => {
+  await open(390);
+  const colors = await page.locator('body').evaluate(element => {
+    const { backgroundColor, color } = getComputedStyle(element);
+    return [backgroundColor, color];
+  });
+  assert.deepEqual(colors, ['rgb(250, 250, 250)', 'rgb(82, 82, 82)']);
+});
+
+test('buttons and input expose a recoverable empty submission at 320px and 200% text', async () => {
+  await open(320, 600);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  const section = page.getByRole('region', { name: '基础 UI 控件' });
+  const title = section.getByRole('textbox', { name: '笔记标题', exact: true });
+  const submit = section.getByRole('button', { name: '检查标题', exact: true });
+  const icon = section.getByRole('button', { name: '用图标按钮检查标题' });
+  const feedback = section.getByRole('form').getByRole('status');
+  try {
+    const scope = section.getByRole('combobox', { name: '复习范围', exact: true });
+    await scope.selectOption({ label: '包含一个很长选项标签的完整复习范围' });
+    assert(await section.getByText('完整当前选项：包含一个很长选项标签的完整复习范围').isVisible());
+    await title.focus();
+    await page.keyboard.press('Tab');
+    assert(await submit.evaluate(element => element === document.activeElement && element.matches(':focus-visible') && getComputedStyle(element).outlineStyle === 'solid'));
+    await page.keyboard.press('Enter');
+    assert.equal(await title.getAttribute('aria-invalid'), 'true');
+    assert(await title.evaluate(element => element === document.activeElement));
+    assert.match(await feedback.innerText(), /输入笔记标题/);
+    await assertReflow(page);
+    await capture(section, 'controls-error-320-text200');
+
+    await title.fill('   ');
+    await submit.press('Enter');
+    assert.equal(await title.getAttribute('aria-invalid'), 'true', 'whitespace is not a title');
+
+    await title.fill('example_' + 'long_identifier_'.repeat(12));
+    for (const name of ['正在保存', '正在添加笔记']) {
+      const loading = section.getByRole('button', { name });
+      await loading.click({ force: true });
+      for (const key of ['Enter', 'Space']) await loading.press(key);
+      assert.equal(await feedback.innerText(), '尚未检查标题', `${name}: loading must not submit`);
+      assert.equal(await loading.evaluate(element => getComputedStyle(element).transitionDuration), '0s');
+      assert.equal(await loading.locator('span').evaluate(element => getComputedStyle(element).animationName), 'none');
+    }
+    await icon.press('Space');
+    assert.equal(await title.getAttribute('aria-invalid'), null);
+    assert.match(await feedback.innerText(), /标题有效/);
+    assert(await section.getByRole('button', { name: '暂不可保存' }).isDisabled());
+    const checkbox = section.getByRole('checkbox', { name: /包含课堂笔记/ });
+    await checkbox.press('Space');
+    assert(!(await checkbox.isChecked()));
+    for (const [first, second] of [['按节复习', '按章复习'], ['连续阅读', /包含长标签的大纲视图/]]) {
+      await section.getByRole('radio', { name: first }).press('ArrowRight');
+      assert(await section.getByRole('radio', { name: second }).isChecked());
+    }
+    await assertReflow(page);
+  } finally {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+});
+
+test('the native directory does not shift the four container axes in either state', async () => {
+  for (const width of widths) {
+    await open(width);
+    const summary = page.locator('.lds-toc summary');
+    const nav = page.getByRole('navigation', { name: 'Showcase 章节' });
+    const initiallyOpen = width >= 1200;
+    for (const open of [initiallyOpen, !initiallyOpen]) {
+      assert.equal(await nav.isVisible(), open, `${width}px: directory state`);
+      await assertReflow(page);
+      const geometry = await page.locator('.layout-demo > div').evaluateAll(containers => containers.map(element => {
+        const { left, right } = element.getBoundingClientRect();
+        return { left, center: (left + right) / 2, viewportCenter: document.documentElement.clientWidth / 2 };
+      }));
+      assert.equal(geometry.length, 4);
+      assert(geometry.every(({ center, viewportCenter }) => Math.abs(center - viewportCenter) <= 1), `${width}px: each container must stay centered`);
+      if (width === 1440 || width === 320) await capture(page.locator('.lds-toc'), `directory-${width}-${open ? 'open' : 'closed'}`);
+      if (open === initiallyOpen) await summary.press('Space');
+    }
+    if (width === 320) {
+      await nav.getByRole('link', { name: '反馈与边界' }).press('Enter');
+      await page.waitForFunction(() => document.activeElement === document.getElementById('motion-title'));
+      assert.equal(new URL(page.url()).hash, '#motion-title');
+      assert(!(await nav.isVisible()));
+      assert.equal(await page.getByRole('heading', { name: '反馈与边界' }).count(), 1);
+    }
+  }
+});
+
+test('the directory tracks deep links and restores keyboard focus when closed or collapsed', async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${url}#layout-title`);
+  const nav = page.getByRole('navigation', { name: 'Showcase 章节' });
+  const summary = page.locator('.lds-toc summary');
+  const layout = nav.getByRole('link', { name: '共享中心轴与布局宽度' });
+  const current = nav.locator('[aria-current="location"]');
+  await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#layout-title');
+  assert.equal(await current.count(), 1);
+  const heading = page.getByRole('heading', { name: '共享中心轴与布局宽度' });
+  assert((await heading.boundingBox()).y >= (await page.getByRole('banner').boundingBox()).height, 'sticky header must not cover a deep link');
+
+  await layout.press('Escape');
+  assert(!(await nav.isVisible()));
+  assert(await summary.evaluate(element => element === document.activeElement && element.matches(':focus-visible')));
+  await summary.press('Space');
+  await layout.focus();
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.waitForFunction(() => document.activeElement === document.querySelector('.lds-toc summary'));
+  assert(!(await nav.isVisible()));
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await nav.waitFor();
+  assert.equal(await page.getByRole('banner').evaluate(element => getComputedStyle(element).position), 'static');
+  assert.notEqual(await page.locator('.lds-toc').evaluate(element => getComputedStyle(element).position), 'sticky');
+});
+
+test('offline without scripting keeps native reading paths and explains unavailable actions', async () => {
+  const staticPage = await browser.newPage({ offline: true, javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 320, height: 900 } });
+  try {
+    const external = [];
+    staticPage.on('request', request => { if (/^https?:/.test(request.url())) external.push(request.url()); });
+    await staticPage.goto(url);
+    await staticPage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    assert(await staticPage.getByRole('navigation', { name: 'Showcase 章节' }).isVisible());
+    await staticPage.getByText('查看源码', { exact: true }).press('Enter');
+    assert(await staticPage.getByRole('region', { name: '不可断行源码示例' }).isVisible());
+    const table = staticPage.getByRole('region', { name: '内容容器六列对比表' });
+    assert(await table.isVisible());
+    await table.press('ArrowRight');
+    await staticPage.waitForFunction(() => document.querySelector('#demo-table-scroll').scrollLeft > 0);
+    assert(await staticPage.locator('#diagrams svg[role="img"]').first().isVisible());
+    assert(await staticPage.getByRole('button', { name: '下一步' }).isDisabled());
+    assert(await staticPage.getByText(/关闭 JavaScript 时无法运行模拟/).isVisible());
+    assert(!(await staticPage.getByText('完整当前选项：本节').isVisible()), 'current option text must not go stale when scripting is off');
+    await assertReflow(staticPage);
+    assert.deepEqual(external, []);
+  } finally {
+    await staticPage.close();
+  }
+});
+
+test('the long workbench snapshot is reachable by keyboard at 320px and 200% text', async () => {
+  await open(320, 600);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  try {
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    const workbench = page.getByRole('region', { name: 'Workbench · 公共表现层' });
+    const scenario = workbench.getByRole('combobox', { name: '抽象轨迹', exact: true });
+    const size = workbench.getByRole('spinbutton', { name: /输入规模/ });
+    await size.fill('-1');
+    await size.press('Tab');
+    await scenario.selectOption({ label: '长轨迹与未知状态' });
+    assert(await workbench.getByText('当前轨迹：长轨迹与未知状态').isVisible());
+    const prediction = workbench.getByRole('combobox', { name: '最终状态预测' });
+    await prediction.selectOption('unknown');
+    assert(await workbench.getByRole('button', { name: '播放' }).isDisabled());
+    await workbench.getByRole('button', { name: '下一步' }).press('Enter');
+    const canvas = workbench.getByRole('figure').filter({ has: page.getByText('运行画布 · 教学模拟') });
+    assert.equal(await canvas.getByRole('listitem').count(), 12);
+    const last = canvas.getByText(/第 12 项/);
+    await last.scrollIntoViewIfNeeded();
+    assert(await last.evaluate(element => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const { left, right } = element.getBoundingClientRect();
+      return [...range.getClientRects()].every(rect => rect.left >= left - 1 && rect.right <= right + 1);
+    }), 'the final long identifier must wrap inside the canvas');
+    assert(await workbench.getByText('? 未知', { exact: true }).isVisible());
+    assert.equal(await workbench.locator('[data-workbench-pending]').innerText(), '未知');
+    assert.equal(await prediction.inputValue(), 'unknown', 'stepping must preserve the learner prediction');
+    await assertReflow(page);
+    await capture(workbench.locator('#workbench-demo'), 'workbench-long-320-text200');
+    await scenario.selectOption({ label: '等待后成功' });
+    assert.equal(await size.inputValue(), '3', 'an invalid edit must not replace the last valid size');
+    await size.fill('');
+    await size.press('Tab');
+    assert(await size.evaluate(element => element.validity.valueMissing), 'clearing the required size must not silently become zero');
+    await size.fill('0');
+    await size.press('Tab');
+    await prediction.selectOption('empty');
+    await workbench.getByRole('button', { name: '下一步' }).press('Enter');
+    assert(await workbench.getByText('○ 空数据', { exact: true }).isVisible(), 'explicit zero must reach the empty snapshot');
+  } finally {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
+});

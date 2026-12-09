@@ -23,11 +23,6 @@ figure pre { margin-bottom: 0; }
 figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .lds-section { margin-block: var(--space-12); }
-.lds-reading, .lds-handout, .lds-wide, .lds-workbench { width: 100%; margin-inline: auto; min-inline-size: 0; }
-.lds-reading { max-width: var(--layout-reading); }
-.lds-handout { max-width: var(--layout-handout); font-size: var(--font-size-article); line-height: var(--font-leading-article); }
-.lds-wide { max-width: var(--layout-wide); }
-.lds-workbench { max-width: var(--layout-workbench); }
 .lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
 .lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
 .lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }

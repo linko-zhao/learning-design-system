@@ -1,0 +1,1530 @@
+{
+  "browser": "omp managed Chromium",
+  "protocol": "file:",
+  "checks": [
+    {
+      "open": {
+        "viewport": 2560,
+        "documentWidth": 2560,
+        "containers": {
+          "reading": {
+            "x": 960,
+            "y": 3416.0625,
+            "right": 1600,
+            "bottom": 3625.25,
+            "width": 640,
+            "height": 209.1875,
+            "center": 1280
+          },
+          "handout": {
+            "x": 960,
+            "y": 3289.46875,
+            "right": 1600,
+            "bottom": 3404.0625,
+            "width": 640,
+            "height": 114.59375,
+            "center": 1280
+          },
+          "wide": {
+            "x": 720,
+            "y": 3637.25,
+            "right": 1840,
+            "bottom": 3879.140625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 1280
+          },
+          "workbench": {
+            "x": 720,
+            "y": 3891.140625,
+            "right": 1840,
+            "bottom": 4003.9375,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 1280
+          }
+        },
+        "toc": {
+          "x": 688,
+          "y": 273.28125,
+          "right": 920,
+          "bottom": 446.265625,
+          "width": 232,
+          "height": 172.984375,
+          "center": 804
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 2528,
+          "bottom": 4450.125,
+          "width": 2496,
+          "height": 4200.84375,
+          "center": 1280
+        },
+        "intro": {
+          "x": 960,
+          "y": 321.28125,
+          "right": 1600,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 1280
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 2528,
+          "bottom": 1214.71875,
+          "width": 2496,
+          "height": 762.25,
+          "center": 1280
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 2560,
+        "documentWidth": 2560,
+        "containers": {
+          "reading": {
+            "x": 960,
+            "y": 3416.0625,
+            "right": 1600,
+            "bottom": 3625.25,
+            "width": 640,
+            "height": 209.1875,
+            "center": 1280
+          },
+          "handout": {
+            "x": 960,
+            "y": 3289.46875,
+            "right": 1600,
+            "bottom": 3404.0625,
+            "width": 640,
+            "height": 114.59375,
+            "center": 1280
+          },
+          "wide": {
+            "x": 720,
+            "y": 3637.25,
+            "right": 1840,
+            "bottom": 3879.140625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 1280
+          },
+          "workbench": {
+            "x": 720,
+            "y": 3891.140625,
+            "right": 1840,
+            "bottom": 4003.9375,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 1280
+          }
+        },
+        "toc": {
+          "x": 688,
+          "y": 273.28125,
+          "right": 920,
+          "bottom": 319.078125,
+          "width": 232,
+          "height": 45.796875,
+          "center": 804
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 2528,
+          "bottom": 4450.125,
+          "width": 2496,
+          "height": 4200.84375,
+          "center": 1280
+        },
+        "intro": {
+          "x": 960,
+          "y": 321.28125,
+          "right": 1600,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 1280
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 2528,
+          "bottom": 1214.71875,
+          "width": 2496,
+          "height": 762.25,
+          "center": 1280
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "containers": {
+          "reading": {
+            "x": 640,
+            "y": 3682.3125,
+            "right": 1280,
+            "bottom": 3891.5,
+            "width": 640,
+            "height": 209.1875,
+            "center": 960
+          },
+          "handout": {
+            "x": 640,
+            "y": 3555.71875,
+            "right": 1280,
+            "bottom": 3670.3125,
+            "width": 640,
+            "height": 114.59375,
+            "center": 960
+          },
+          "wide": {
+            "x": 400,
+            "y": 3903.5,
+            "right": 1520,
+            "bottom": 4145.390625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 960
+          },
+          "workbench": {
+            "x": 400,
+            "y": 4157.390625,
+            "right": 1520,
+            "bottom": 4270.1875,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 960
+          }
+        },
+        "toc": {
+          "x": 368,
+          "y": 273.28125,
+          "right": 600,
+          "bottom": 446.265625,
+          "width": 232,
+          "height": 172.984375,
+          "center": 484
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1888,
+          "bottom": 4716.375,
+          "width": 1856,
+          "height": 4467.09375,
+          "center": 960
+        },
+        "intro": {
+          "x": 640,
+          "y": 321.28125,
+          "right": 1280,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 960
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1888,
+          "bottom": 1408.28125,
+          "width": 1856,
+          "height": 955.8125,
+          "center": 960
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "containers": {
+          "reading": {
+            "x": 640,
+            "y": 3682.3125,
+            "right": 1280,
+            "bottom": 3891.5,
+            "width": 640,
+            "height": 209.1875,
+            "center": 960
+          },
+          "handout": {
+            "x": 640,
+            "y": 3555.71875,
+            "right": 1280,
+            "bottom": 3670.3125,
+            "width": 640,
+            "height": 114.59375,
+            "center": 960
+          },
+          "wide": {
+            "x": 400,
+            "y": 3903.5,
+            "right": 1520,
+            "bottom": 4145.390625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 960
+          },
+          "workbench": {
+            "x": 400,
+            "y": 4157.390625,
+            "right": 1520,
+            "bottom": 4270.1875,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 960
+          }
+        },
+        "toc": {
+          "x": 368,
+          "y": 273.28125,
+          "right": 600,
+          "bottom": 319.078125,
+          "width": 232,
+          "height": 45.796875,
+          "center": 484
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1888,
+          "bottom": 4716.375,
+          "width": 1856,
+          "height": 4467.09375,
+          "center": 960
+        },
+        "intro": {
+          "x": 640,
+          "y": 321.28125,
+          "right": 1280,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 960
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1888,
+          "bottom": 1408.28125,
+          "width": 1856,
+          "height": 955.8125,
+          "center": 960
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "containers": {
+          "reading": {
+            "x": 400,
+            "y": 3850.6875,
+            "right": 1040,
+            "bottom": 4059.875,
+            "width": 640,
+            "height": 209.1875,
+            "center": 720
+          },
+          "handout": {
+            "x": 400,
+            "y": 3724.09375,
+            "right": 1040,
+            "bottom": 3838.6875,
+            "width": 640,
+            "height": 114.59375,
+            "center": 720
+          },
+          "wide": {
+            "x": 160,
+            "y": 4071.875,
+            "right": 1280,
+            "bottom": 4313.765625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 720
+          },
+          "workbench": {
+            "x": 160,
+            "y": 4325.765625,
+            "right": 1280,
+            "bottom": 4438.5625,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 720
+          }
+        },
+        "toc": {
+          "x": 128,
+          "y": 273.28125,
+          "right": 360,
+          "bottom": 446.265625,
+          "width": 232,
+          "height": 172.984375,
+          "center": 244
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1408,
+          "bottom": 4884.75,
+          "width": 1376,
+          "height": 4635.46875,
+          "center": 720
+        },
+        "intro": {
+          "x": 400,
+          "y": 321.28125,
+          "right": 1040,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 720
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1408,
+          "bottom": 1576.65625,
+          "width": 1376,
+          "height": 1124.1875,
+          "center": 720
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "containers": {
+          "reading": {
+            "x": 400,
+            "y": 3850.6875,
+            "right": 1040,
+            "bottom": 4059.875,
+            "width": 640,
+            "height": 209.1875,
+            "center": 720
+          },
+          "handout": {
+            "x": 400,
+            "y": 3724.09375,
+            "right": 1040,
+            "bottom": 3838.6875,
+            "width": 640,
+            "height": 114.59375,
+            "center": 720
+          },
+          "wide": {
+            "x": 160,
+            "y": 4071.875,
+            "right": 1280,
+            "bottom": 4313.765625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 720
+          },
+          "workbench": {
+            "x": 160,
+            "y": 4325.765625,
+            "right": 1280,
+            "bottom": 4438.5625,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 720
+          }
+        },
+        "toc": {
+          "x": 128,
+          "y": 273.28125,
+          "right": 360,
+          "bottom": 319.078125,
+          "width": 232,
+          "height": 45.796875,
+          "center": 244
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1408,
+          "bottom": 4884.75,
+          "width": 1376,
+          "height": 4635.46875,
+          "center": 720
+        },
+        "intro": {
+          "x": 400,
+          "y": 321.28125,
+          "right": 1040,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 720
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1408,
+          "bottom": 1576.65625,
+          "width": 1376,
+          "height": 1124.1875,
+          "center": 720
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1280,
+        "documentWidth": 1280,
+        "containers": {
+          "reading": {
+            "x": 320,
+            "y": 4257,
+            "right": 960,
+            "bottom": 4466.1875,
+            "width": 640,
+            "height": 209.1875,
+            "center": 640
+          },
+          "handout": {
+            "x": 320,
+            "y": 4130.40625,
+            "right": 960,
+            "bottom": 4245,
+            "width": 640,
+            "height": 114.59375,
+            "center": 640
+          },
+          "wide": {
+            "x": 80,
+            "y": 4478.1875,
+            "right": 1200,
+            "bottom": 4720.078125,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 640
+          },
+          "workbench": {
+            "x": 80,
+            "y": 4732.078125,
+            "right": 1200,
+            "bottom": 4844.875,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 640
+          }
+        },
+        "toc": {
+          "x": 48,
+          "y": 273.28125,
+          "right": 280,
+          "bottom": 446.265625,
+          "width": 232,
+          "height": 172.984375,
+          "center": 164
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1248,
+          "bottom": 5291.0625,
+          "width": 1216,
+          "height": 5041.78125,
+          "center": 640
+        },
+        "intro": {
+          "x": 320,
+          "y": 321.28125,
+          "right": 960,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 640
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1248,
+          "bottom": 1770.21875,
+          "width": 1216,
+          "height": 1317.75,
+          "center": 640
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 1280,
+        "documentWidth": 1280,
+        "containers": {
+          "reading": {
+            "x": 320,
+            "y": 4257,
+            "right": 960,
+            "bottom": 4466.1875,
+            "width": 640,
+            "height": 209.1875,
+            "center": 640
+          },
+          "handout": {
+            "x": 320,
+            "y": 4130.40625,
+            "right": 960,
+            "bottom": 4245,
+            "width": 640,
+            "height": 114.59375,
+            "center": 640
+          },
+          "wide": {
+            "x": 80,
+            "y": 4478.1875,
+            "right": 1200,
+            "bottom": 4720.078125,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 640
+          },
+          "workbench": {
+            "x": 80,
+            "y": 4732.078125,
+            "right": 1200,
+            "bottom": 4844.875,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 640
+          }
+        },
+        "toc": {
+          "x": 48,
+          "y": 273.28125,
+          "right": 280,
+          "bottom": 319.078125,
+          "width": 232,
+          "height": 45.796875,
+          "center": 164
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1248,
+          "bottom": 5291.0625,
+          "width": 1216,
+          "height": 5041.78125,
+          "center": 640
+        },
+        "intro": {
+          "x": 320,
+          "y": 321.28125,
+          "right": 960,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 640
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1248,
+          "bottom": 1770.21875,
+          "width": 1216,
+          "height": 1317.75,
+          "center": 640
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 1200,
+        "documentWidth": 1200,
+        "containers": {
+          "reading": {
+            "x": 280,
+            "y": 4400.1875,
+            "right": 920,
+            "bottom": 4609.375,
+            "width": 640,
+            "height": 209.1875,
+            "center": 600
+          },
+          "handout": {
+            "x": 280,
+            "y": 4273.59375,
+            "right": 920,
+            "bottom": 4388.1875,
+            "width": 640,
+            "height": 114.59375,
+            "center": 600
+          },
+          "wide": {
+            "x": 40,
+            "y": 4621.375,
+            "right": 1160,
+            "bottom": 4863.265625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 600
+          },
+          "workbench": {
+            "x": 40,
+            "y": 4875.265625,
+            "right": 1160,
+            "bottom": 4988.0625,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 600
+          }
+        },
+        "toc": {
+          "x": 32,
+          "y": 273.28125,
+          "right": 240,
+          "bottom": 446.265625,
+          "width": 208,
+          "height": 172.984375,
+          "center": 136
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1168,
+          "bottom": 5434.25,
+          "width": 1136,
+          "height": 5184.96875,
+          "center": 600
+        },
+        "intro": {
+          "x": 280,
+          "y": 321.28125,
+          "right": 920,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 600
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1168,
+          "bottom": 1913.40625,
+          "width": 1136,
+          "height": 1460.9375,
+          "center": 600
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 1200,
+        "documentWidth": 1200,
+        "containers": {
+          "reading": {
+            "x": 280,
+            "y": 4400.1875,
+            "right": 920,
+            "bottom": 4609.375,
+            "width": 640,
+            "height": 209.1875,
+            "center": 600
+          },
+          "handout": {
+            "x": 280,
+            "y": 4273.59375,
+            "right": 920,
+            "bottom": 4388.1875,
+            "width": 640,
+            "height": 114.59375,
+            "center": 600
+          },
+          "wide": {
+            "x": 40,
+            "y": 4621.375,
+            "right": 1160,
+            "bottom": 4863.265625,
+            "width": 1120,
+            "height": 241.890625,
+            "center": 600
+          },
+          "workbench": {
+            "x": 40,
+            "y": 4875.265625,
+            "right": 1160,
+            "bottom": 4988.0625,
+            "width": 1120,
+            "height": 112.796875,
+            "center": 600
+          }
+        },
+        "toc": {
+          "x": 32,
+          "y": 273.28125,
+          "right": 240,
+          "bottom": 319.078125,
+          "width": 208,
+          "height": 45.796875,
+          "center": 136
+        },
+        "main": {
+          "x": 32,
+          "y": 249.28125,
+          "right": 1168,
+          "bottom": 5434.25,
+          "width": 1136,
+          "height": 5184.96875,
+          "center": 600
+        },
+        "intro": {
+          "x": 280,
+          "y": 321.28125,
+          "right": 920,
+          "bottom": 428.46875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 600
+        },
+        "swatches": {
+          "x": 32,
+          "y": 452.46875,
+          "right": 1168,
+          "bottom": 1913.40625,
+          "width": 1136,
+          "height": 1460.9375,
+          "center": 600
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 1092,
+            "scrollWidth": 1092
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "containers": {
+          "reading": {
+            "x": 64,
+            "y": 5473.140625,
+            "right": 704,
+            "bottom": 5682.328125,
+            "width": 640,
+            "height": 209.1875,
+            "center": 384
+          },
+          "handout": {
+            "x": 64,
+            "y": 5346.546875,
+            "right": 704,
+            "bottom": 5461.140625,
+            "width": 640,
+            "height": 114.59375,
+            "center": 384
+          },
+          "wide": {
+            "x": 32,
+            "y": 5694.328125,
+            "right": 736,
+            "bottom": 5955.71875,
+            "width": 704,
+            "height": 261.390625,
+            "center": 384
+          },
+          "workbench": {
+            "x": 32,
+            "y": 5967.71875,
+            "right": 736,
+            "bottom": 6080.515625,
+            "width": 704,
+            "height": 112.796875,
+            "center": 384
+          }
+        },
+        "toc": {
+          "x": 64,
+          "y": 290.875,
+          "right": 704,
+          "bottom": 463.859375,
+          "width": 640,
+          "height": 172.984375,
+          "center": 384
+        },
+        "main": {
+          "x": 32,
+          "y": 479.859375,
+          "right": 736,
+          "bottom": 6526.703125,
+          "width": 704,
+          "height": 6046.84375,
+          "center": 384
+        },
+        "intro": {
+          "x": 64,
+          "y": 551.859375,
+          "right": 704,
+          "bottom": 659.046875,
+          "width": 640,
+          "height": 107.1875,
+          "center": 384
+        },
+        "swatches": {
+          "x": 32,
+          "y": 683.046875,
+          "right": 736,
+          "bottom": 2699.484375,
+          "width": 704,
+          "height": 2016.4375,
+          "center": 384
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 676,
+            "scrollWidth": 768
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 768,
+        "documentWidth": 768,
+        "containers": {
+          "reading": {
+            "x": 64,
+            "y": 5345.953125,
+            "right": 704,
+            "bottom": 5555.140625,
+            "width": 640,
+            "height": 209.1875,
+            "center": 384
+          },
+          "handout": {
+            "x": 64,
+            "y": 5219.359375,
+            "right": 704,
+            "bottom": 5333.953125,
+            "width": 640,
+            "height": 114.59375,
+            "center": 384
+          },
+          "wide": {
+            "x": 32,
+            "y": 5567.140625,
+            "right": 736,
+            "bottom": 5828.53125,
+            "width": 704,
+            "height": 261.390625,
+            "center": 384
+          },
+          "workbench": {
+            "x": 32,
+            "y": 5840.53125,
+            "right": 736,
+            "bottom": 5953.328125,
+            "width": 704,
+            "height": 112.796875,
+            "center": 384
+          }
+        },
+        "toc": {
+          "x": 64,
+          "y": 290.875,
+          "right": 704,
+          "bottom": 336.671875,
+          "width": 640,
+          "height": 45.796875,
+          "center": 384
+        },
+        "main": {
+          "x": 32,
+          "y": 352.671875,
+          "right": 736,
+          "bottom": 6399.515625,
+          "width": 704,
+          "height": 6046.84375,
+          "center": 384
+        },
+        "intro": {
+          "x": 64,
+          "y": 424.671875,
+          "right": 704,
+          "bottom": 531.859375,
+          "width": 640,
+          "height": 107.1875,
+          "center": 384
+        },
+        "swatches": {
+          "x": 32,
+          "y": 555.859375,
+          "right": 736,
+          "bottom": 2572.296875,
+          "width": 704,
+          "height": 2016.4375,
+          "center": 384
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 610,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 676,
+            "scrollWidth": 768
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "y": 8048.234375,
+            "right": 374,
+            "bottom": 8286.21875,
+            "width": 358,
+            "height": 237.984375,
+            "center": 195
+          },
+          "handout": {
+            "x": 16,
+            "y": 7891.046875,
+            "right": 374,
+            "bottom": 8036.234375,
+            "width": 358,
+            "height": 145.1875,
+            "center": 195
+          },
+          "wide": {
+            "x": 16,
+            "y": 8298.21875,
+            "right": 374,
+            "bottom": 8598.609375,
+            "width": 358,
+            "height": 300.390625,
+            "center": 195
+          },
+          "workbench": {
+            "x": 16,
+            "y": 8610.609375,
+            "right": 374,
+            "bottom": 8752.203125,
+            "width": 358,
+            "height": 141.59375,
+            "center": 195
+          }
+        },
+        "toc": {
+          "x": 16,
+          "y": 473.25,
+          "right": 374,
+          "bottom": 646.234375,
+          "width": 358,
+          "height": 172.984375,
+          "center": 195
+        },
+        "main": {
+          "x": 16,
+          "y": 662.234375,
+          "right": 374,
+          "bottom": 9294.984375,
+          "width": 358,
+          "height": 8632.75,
+          "center": 195
+        },
+        "intro": {
+          "x": 16,
+          "y": 734.234375,
+          "right": 374,
+          "bottom": 870.21875,
+          "width": 358,
+          "height": 135.984375,
+          "center": 195
+        },
+        "swatches": {
+          "x": 16,
+          "y": 894.21875,
+          "right": 374,
+          "bottom": 4762.78125,
+          "width": 358,
+          "height": 3868.5625,
+          "center": 195
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 328,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 330,
+            "scrollWidth": 768
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "y": 7875.046875,
+            "right": 374,
+            "bottom": 8113.03125,
+            "width": 358,
+            "height": 237.984375,
+            "center": 195
+          },
+          "handout": {
+            "x": 16,
+            "y": 7717.859375,
+            "right": 374,
+            "bottom": 7863.046875,
+            "width": 358,
+            "height": 145.1875,
+            "center": 195
+          },
+          "wide": {
+            "x": 16,
+            "y": 8125.03125,
+            "right": 374,
+            "bottom": 8425.421875,
+            "width": 358,
+            "height": 300.390625,
+            "center": 195
+          },
+          "workbench": {
+            "x": 16,
+            "y": 8437.421875,
+            "right": 374,
+            "bottom": 8579.015625,
+            "width": 358,
+            "height": 141.59375,
+            "center": 195
+          }
+        },
+        "toc": {
+          "x": 16,
+          "y": 427.25,
+          "right": 374,
+          "bottom": 473.046875,
+          "width": 358,
+          "height": 45.796875,
+          "center": 195
+        },
+        "main": {
+          "x": 16,
+          "y": 489.046875,
+          "right": 374,
+          "bottom": 9121.796875,
+          "width": 358,
+          "height": 8632.75,
+          "center": 195
+        },
+        "intro": {
+          "x": 16,
+          "y": 561.046875,
+          "right": 374,
+          "bottom": 697.03125,
+          "width": 358,
+          "height": 135.984375,
+          "center": 195
+        },
+        "swatches": {
+          "x": 16,
+          "y": 721.03125,
+          "right": 374,
+          "bottom": 4589.59375,
+          "width": 358,
+          "height": 3868.5625,
+          "center": 195
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 328,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 330,
+            "scrollWidth": 768
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "open": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "y": 12166.671875,
+            "right": 304,
+            "bottom": 12462.25,
+            "width": 288,
+            "height": 295.578125,
+            "center": 160
+          },
+          "handout": {
+            "x": 16,
+            "y": 12009.484375,
+            "right": 304,
+            "bottom": 12154.671875,
+            "width": 288,
+            "height": 145.1875,
+            "center": 160
+          },
+          "wide": {
+            "x": 16,
+            "y": 12474.25,
+            "right": 304,
+            "bottom": 12794.140625,
+            "width": 288,
+            "height": 319.890625,
+            "center": 160
+          },
+          "workbench": {
+            "x": 16,
+            "y": 12806.140625,
+            "right": 304,
+            "bottom": 12947.734375,
+            "width": 288,
+            "height": 141.59375,
+            "center": 160
+          }
+        },
+        "toc": {
+          "x": 16,
+          "y": 468.84375,
+          "right": 304,
+          "bottom": 641.828125,
+          "width": 288,
+          "height": 172.984375,
+          "center": 160
+        },
+        "main": {
+          "x": 16,
+          "y": 657.828125,
+          "right": 304,
+          "bottom": 13538.8125,
+          "width": 288,
+          "height": 12880.984375,
+          "center": 160
+        },
+        "intro": {
+          "x": 16,
+          "y": 729.828125,
+          "right": 304,
+          "bottom": 894.609375,
+          "width": 288,
+          "height": 164.78125,
+          "center": 160
+        },
+        "swatches": {
+          "x": 16,
+          "y": 918.609375,
+          "right": 304,
+          "bottom": 8315.109375,
+          "width": 288,
+          "height": 7396.5,
+          "center": 160
+        },
+        "tocOpen": true,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 258,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 260,
+            "scrollWidth": 768
+          }
+        ]
+      },
+      "closed": {
+        "viewport": 320,
+        "documentWidth": 320,
+        "containers": {
+          "reading": {
+            "x": 16,
+            "y": 11998.484375,
+            "right": 304,
+            "bottom": 12294.0625,
+            "width": 288,
+            "height": 295.578125,
+            "center": 160
+          },
+          "handout": {
+            "x": 16,
+            "y": 11841.296875,
+            "right": 304,
+            "bottom": 11986.484375,
+            "width": 288,
+            "height": 145.1875,
+            "center": 160
+          },
+          "wide": {
+            "x": 16,
+            "y": 12306.0625,
+            "right": 304,
+            "bottom": 12625.953125,
+            "width": 288,
+            "height": 319.890625,
+            "center": 160
+          },
+          "workbench": {
+            "x": 16,
+            "y": 12637.953125,
+            "right": 304,
+            "bottom": 12779.546875,
+            "width": 288,
+            "height": 141.59375,
+            "center": 160
+          }
+        },
+        "toc": {
+          "x": 16,
+          "y": 427.84375,
+          "right": 304,
+          "bottom": 473.640625,
+          "width": 288,
+          "height": 45.796875,
+          "center": 160
+        },
+        "main": {
+          "x": 16,
+          "y": 489.640625,
+          "right": 304,
+          "bottom": 13370.625,
+          "width": 288,
+          "height": 12880.984375,
+          "center": 160
+        },
+        "intro": {
+          "x": 16,
+          "y": 561.640625,
+          "right": 304,
+          "bottom": 726.421875,
+          "width": 288,
+          "height": 164.78125,
+          "center": 160
+        },
+        "swatches": {
+          "x": 16,
+          "y": 750.421875,
+          "right": 304,
+          "bottom": 8146.921875,
+          "width": 288,
+          "height": 7396.5,
+          "center": 160
+        },
+        "tocOpen": false,
+        "regions": [
+          {
+            "label": "不可断行长标识符",
+            "clientWidth": 258,
+            "scrollWidth": 639
+          },
+          {
+            "label": "容器选择规则对比表",
+            "clientWidth": 260,
+            "scrollWidth": 768
+          }
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "zoom200Equivalent": {
+    "basis": "1440 physical px at 200% = 720 CSS px",
+    "viewport": 720,
+    "documentWidth": 720,
+    "centers": {
+      "reading": 360,
+      "handout": 360,
+      "wide": 360,
+      "workbench": 360
+    },
+    "regions": [
+      {
+        "label": "不可断行长标识符",
+        "clientWidth": 610,
+        "scrollWidth": 639
+      },
+      {
+        "label": "容器选择规则对比表",
+        "clientWidth": 628,
+        "scrollWidth": 768
+      }
+    ]
+  },
+  "text200": {
+    "viewport": 320,
+    "documentWidth": 320,
+    "rootFontSize": "32px"
+  },
+  "keyboard": {
+    "before": {
+      "open": true,
+      "outline": "solid",
+      "active": "SUMMARY"
+    },
+    "after": {
+      "open": false,
+      "center": 160
+    },
+    "localScrollLeft": 34,
+    "localFocus": "不可断行长标识符"
+  },
+  "externalRequests": [],
+  "errors": [],
+  "pass": true
+}

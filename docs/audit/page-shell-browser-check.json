@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-08",
+  "browser": "omp managed Chromium",
+  "matrix": [
+    {
+      "width": 2560,
+      "open": true,
+      "expectedCenter": 1272.5,
+      "maxCenterError": 0,
+      "pageWidth": 2545,
+      "clientWidth": 2545,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 2560,
+      "open": false,
+      "expectedCenter": 1272.5,
+      "maxCenterError": 0,
+      "pageWidth": 2545,
+      "clientWidth": 2545,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 1920,
+      "open": true,
+      "expectedCenter": 952.5,
+      "maxCenterError": 0,
+      "pageWidth": 1905,
+      "clientWidth": 1905,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 1920,
+      "open": false,
+      "expectedCenter": 952.5,
+      "maxCenterError": 0,
+      "pageWidth": 1905,
+      "clientWidth": 1905,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 1440,
+      "open": true,
+      "expectedCenter": 712.5,
+      "maxCenterError": 0,
+      "pageWidth": 1425,
+      "clientWidth": 1425,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 1440,
+      "open": false,
+      "expectedCenter": 712.5,
+      "maxCenterError": 0,
+      "pageWidth": 1425,
+      "clientWidth": 1425,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 1280,
+      "open": true,
+      "expectedCenter": 632.5,
+      "maxCenterError": 0,
+      "pageWidth": 1265,
+      "clientWidth": 1265,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 1280,
+      "open": false,
+      "expectedCenter": 632.5,
+      "maxCenterError": 0,
+      "pageWidth": 1265,
+      "clientWidth": 1265,
+      "overlaps": 0,
+      "tocPosition": "sticky"
+    },
+    {
+      "width": 768,
+      "open": true,
+      "expectedCenter": 376.5,
+      "maxCenterError": 0,
+      "pageWidth": 753,
+      "clientWidth": 753,
+      "overlaps": 0,
+      "tocPosition": "static"
+    },
+    {
+      "width": 768,
+      "open": false,
+      "expectedCenter": 376.5,
+      "maxCenterError": 0,
+      "pageWidth": 753,
+      "clientWidth": 753,
+      "overlaps": 0,
+      "tocPosition": "static"
+    },
+    {
+      "width": 390,
+      "open": true,
+      "expectedCenter": 187.5,
+      "maxCenterError": 0,
+      "pageWidth": 375,
+      "clientWidth": 375,
+      "overlaps": 0,
+      "tocPosition": "static"
+    },
+    {
+      "width": 390,
+      "open": false,
+      "expectedCenter": 187.5,
+      "maxCenterError": 0,
+      "pageWidth": 375,
+      "clientWidth": 375,
+      "overlaps": 0,
+      "tocPosition": "static"
+    },
+    {
+      "width": 320,
+      "open": true,
+      "expectedCenter": 152.5,
+      "maxCenterError": 0,
+      "pageWidth": 305,
+      "clientWidth": 305,
+      "overlaps": 0,
+      "tocPosition": "static"
+    },
+    {
+      "width": 320,
+      "open": false,
+      "expectedCenter": 152.5,
+      "maxCenterError": 0,
+      "pageWidth": 305,
+      "clientWidth": 305,
+      "overlaps": 0,
+      "tocPosition": "static"
+    }
+  ]
+}

@@ -109,7 +109,7 @@ test('wide SVG keeps a keyboard-scrollable local region and a real text alternat
     page.getByRole('region', { name: '对照路径 B：等待后转换' }),
   ];
   for (const scrollRegion of scrollRegions) {
-    for (let attempts = 0; attempts < 20 && !(await scrollRegion.evaluate(element => element === document.activeElement)); attempts++) {
+    for (let attempts = 0; attempts < 100 && !(await scrollRegion.evaluate(element => element === document.activeElement)); attempts++) {
       await page.keyboard.press('Tab');
     }
     assert(await scrollRegion.evaluate(element => element === document.activeElement), 'Tab must enter each scroll region');
