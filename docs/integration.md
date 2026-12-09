@@ -17,6 +17,6 @@
 ## R4 隔离验证
 
 - MBI：现有 02A source 与 template-demo，保留课程事实、模拟、证据和构建器。
-- MAR：L01 与必要的候选预览，保留课程结构、Go fixture、回放和附件。
+- MAR：L01 [隔离预览验证报告](audit/r4-mar-l01-verification.md)记录固定共享候选、七档中心轴、原回放／Go 对照及附件验证。课程 checkout 不变；此结果不授权正式迁移。
 - 在临时 worktree 或独立预览分支构建；不覆盖正式课件、不更新发布清单。
 - 验收正文中心轴、目录、Figure、Workbench、源码/讲义/答案、390/320px、离线、键盘和领域回归后，才提出 R6 迁移。

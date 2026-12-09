@@ -1,0 +1,167 @@
+{
+  "chromium": "159.0.8154.6",
+  "widths": [
+    {
+      "viewport": 2560,
+      "documentWidth": 2560,
+      "centers": [
+        1280,
+        1280,
+        1280,
+        1280,
+        1280
+      ],
+      "desktop": {
+        "gapToReading": 280,
+        "gapToWide": 40,
+        "tables": [
+          0,
+          0
+        ]
+      },
+      "baselineReadingCenter": 1403,
+      "tocToggleShift": 0
+    },
+    {
+      "viewport": 1920,
+      "documentWidth": 1920,
+      "centers": [
+        960,
+        960,
+        960,
+        960,
+        960
+      ],
+      "desktop": {
+        "gapToReading": 280,
+        "gapToWide": 40,
+        "tables": [
+          0,
+          0
+        ]
+      },
+      "baselineReadingCenter": 1083,
+      "tocToggleShift": 0
+    },
+    {
+      "viewport": 1440,
+      "documentWidth": 1440,
+      "centers": [
+        720,
+        720,
+        720,
+        720,
+        720
+      ],
+      "desktop": {
+        "gapToReading": 152,
+        "gapToWide": 40,
+        "tables": [
+          0,
+          0
+        ]
+      },
+      "baselineReadingCenter": 843,
+      "tocToggleShift": 0
+    },
+    {
+      "viewport": 1280,
+      "documentWidth": 1280,
+      "centers": [
+        640,
+        640,
+        640,
+        640,
+        640
+      ],
+      "desktop": {
+        "gapToReading": 72,
+        "gapToWide": 40,
+        "tables": [
+          0,
+          0
+        ]
+      },
+      "baselineReadingCenter": 763,
+      "tocToggleShift": 0
+    },
+    {
+      "viewport": 768,
+      "documentWidth": 768,
+      "centers": [
+        384,
+        384,
+        384,
+        384,
+        384
+      ],
+      "baselineReadingCenter": 384,
+      "tocToggleShift": 0
+    },
+    {
+      "viewport": 390,
+      "documentWidth": 390,
+      "centers": [
+        195,
+        195,
+        195,
+        195,
+        195
+      ],
+      "baselineReadingCenter": 195,
+      "tocToggleShift": 0
+    },
+    {
+      "viewport": 320,
+      "documentWidth": 320,
+      "centers": [
+        160,
+        160,
+        160,
+        160,
+        160
+      ],
+      "baselineReadingCenter": 160,
+      "tocToggleShift": 0
+    }
+  ],
+  "offlineAttachment": {
+    "download": null,
+    "stayedOnLesson": false
+  },
+  "keyboardOnly": "baseline and preview: default scenario A, prediction via typeahead, step, back, finish, reset, return to start",
+  "traces": [
+    {
+      "code": "R0-X01A · actual",
+      "model": "2",
+      "tool": "1",
+      "history": "4",
+      "end": "final",
+      "frames": 8
+    },
+    {
+      "code": "R0-X01B",
+      "model": "1",
+      "tool": "0",
+      "history": "2",
+      "end": "final",
+      "frames": 4
+    },
+    {
+      "code": "R0-X02",
+      "model": "1",
+      "tool": "0",
+      "history": "1",
+      "end": "protocol",
+      "frames": 4
+    },
+    {
+      "code": "R0-X03",
+      "model": "1",
+      "tool": "0",
+      "history": "1",
+      "end": "budget",
+      "frames": 4
+    }
+  ]
+}
