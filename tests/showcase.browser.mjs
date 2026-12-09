@@ -112,6 +112,32 @@ test('the native directory does not shift the four container axes in either stat
   }
 });
 
+test('the directory tracks deep links and restores keyboard focus when closed or collapsed', async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${url}#layout-title`);
+  const nav = page.getByRole('navigation', { name: 'Showcase 章节' });
+  const summary = page.locator('.lds-toc summary');
+  const layout = nav.getByRole('link', { name: '共享中心轴与布局宽度' });
+  const current = nav.locator('[aria-current="location"]');
+  await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#layout-title');
+  assert.equal(await current.count(), 1);
+  const heading = page.getByRole('heading', { name: '共享中心轴与布局宽度' });
+  assert((await heading.boundingBox()).y >= (await page.getByRole('banner').boundingBox()).height, 'sticky header must not cover a deep link');
+
+  await layout.press('Escape');
+  assert(!(await nav.isVisible()));
+  assert(await summary.evaluate(element => element === document.activeElement && element.matches(':focus-visible')));
+  await summary.press('Space');
+  await layout.focus();
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.waitForFunction(() => document.activeElement === document.querySelector('.lds-toc summary'));
+  assert(!(await nav.isVisible()));
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await nav.waitFor();
+  assert.equal(await page.getByRole('banner').evaluate(element => getComputedStyle(element).position), 'static');
+  assert.notEqual(await page.locator('.lds-toc').evaluate(element => getComputedStyle(element).position), 'sticky');
+});
+
 test('offline without scripting keeps native reading paths and explains unavailable actions', async () => {
   const staticPage = await browser.newPage({ offline: true, javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 320, height: 900 } });
   try {

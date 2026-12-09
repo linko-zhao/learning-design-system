@@ -10,6 +10,8 @@
 4. 升级是课程仓库中的显式变更：更新固定版本、重建授权样板、运行课程回归与视觉对比。回滚只恢复上一固定版本。
 5. 不统一课程 manifest、知识组织、专业模型接口或发布流程。历史独立 HTML 保持不变。
 
+本地候选包：先运行 `npm test`，再执行 `npm run release:pack -- <空输出目录>`。在输出目录执行 `sha256sum -c learning-design-system-<version>.zip.sha256`。打包不发布 Release、不打 Tag，也不接入课程仓库。
+
 ## 项目规范收缩
 
 正式接入时，MBI `design.md` 和 MAR `DESIGN.md` 只保留：使用版本、项目专用内容/图语义、经记录的覆盖与迁移状态。共享规则链接到固定 Release，不复制完整 Token 表。

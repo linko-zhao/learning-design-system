@@ -9,11 +9,13 @@
 直接用浏览器打开 [`showcase/index.html`](showcase/index.html)。页面内嵌全部 CSS，无网络、字体或框架依赖。
 
 ```sh
+npm ci          # 按锁文件安装开发依赖
 npm run build   # 从 Token 与源文件重新生成
 npm run check   # 固定色、对比度、布局契约与产物同步
 npx playwright install chromium  # 首次运行浏览器测试前
-npm test        # 静态检查与 Showcase、Figure、Learning、Workbench 的 Chromium 测试
+npm test        # 静态、构建、候选包完整性和 Chromium 回归
 npm run test:browser:update  # 全量检查并显式更新截图与几何证据
+npm run release:pack -- /path/to/fresh-output  # 仅生成本地 ZIP 与 SHA-256
 ```
 
 Node.js 22+；无 npm 运行依赖。
@@ -23,6 +25,7 @@ Node.js 22+；无 npm 运行依赖。
 - [双项目审计与差异矩阵](docs/audit/r0-dual-project-audit.md)
 - [共享设计规范](DESIGN.md)
 - [Showcase 状态、压力验证与截图](docs/audit/showcase-verification.md)
+- [R5 回归与结果记录](docs/audit/r5-regression.md) / [独立截图复核](docs/audit/r5-visual-review.md)
 - [AI 使用规则](AGENTS.md)
 - [架构](docs/architecture.md) / [ADR 0001](docs/decisions/0001-architecture-and-release.md)
 - [版本集成](docs/integration.md) / [路线](docs/roadmap.md)
