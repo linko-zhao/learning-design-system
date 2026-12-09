@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Learning Design System · Foundations, Layout &amp; Content Components</title>
+<title>Learning Design System · Foundations, Layout, Figure, Learning &amp; Workbench</title>
 <style>
 :root {
   color-scheme: light;
@@ -63,6 +63,8 @@
   --font-size-support: 0.875rem;
   --font-size-meta: 0.8125rem;
   --font-size-code: 0.875rem;
+  --font-size-diagram: 16px;
+  --font-size-diagram-meta: 14px;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-heading: 600;
@@ -384,6 +386,144 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   .lds-disclosure summary:hover { background: var(--bg-hover); }
 }
 
+.lds-figure { min-inline-size: 0; }
+.lds-figure-header { margin-bottom: var(--space-3); }
+.lds-figure-header h3 { margin: 0; }
+.lds-figure-number { margin-bottom: var(--space-1); }
+.lds-figure-media { min-inline-size: 0; text-align: center; }
+.lds-figure-media > img,
+.lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll > img,
+.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
+.lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+.lds-figure-alternative { margin-top: var(--space-3); font-size: var(--font-size-support); line-height: var(--font-leading-body); }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure-source { margin: var(--space-2) 0 0; }
+.lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-figure-grid .lds-figure { margin: 0; }
+
+/* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
+.lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
+.lds-diagram text { fill: var(--text-primary); }
+.lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--icon-stroke); }
+.lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
+.lds-diagram-node[data-state="current"] text { fill: var(--architecture-text); }
+.lds-diagram-node[data-state="success"] > rect { fill: var(--theory-bg); stroke: var(--theory-text); }
+.lds-diagram-node[data-state="success"] text { fill: var(--theory-text); }
+.lds-diagram-node[data-state="wait"] > rect { fill: var(--practice-bg); stroke: var(--practice-text); }
+.lds-diagram-node[data-state="wait"] text { fill: var(--practice-text); }
+.lds-diagram-node[data-state="error"] > rect { fill: var(--warning-bg); stroke: var(--warning-text); }
+.lds-diagram-node[data-state="error"] text { fill: var(--warning-text); }
+.lds-diagram-node[data-state="empty"] > rect { fill: var(--bg-subtle); stroke-dasharray: 3 4; }
+.lds-diagram-group { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-dasharray: 3 4; }
+.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--graph-neutral); stroke-width: 2; }
+.lds-diagram-current { stroke: var(--architecture-text); }
+.lds-diagram-async { stroke-dasharray: 7 5; }
+.lds-diagram-background { stroke-dasharray: 6 5; }
+.lds-diagram-error { stroke: var(--warning-text); stroke-dasharray: 2 4; }
+.lds-diagram-lifeline { stroke: var(--graph-neutral); stroke-dasharray: 3 4; stroke-width: var(--border-width); }
+.lds-diagram-marker { fill: var(--graph-neutral); }
+.lds-diagram-marker-current { fill: var(--architecture-text); }
+.lds-diagram-marker-error { fill: var(--warning-text); }
+
+.lds-guide, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
+  min-inline-size: 0;
+  margin-block: var(--space-8);
+}
+.lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
+.lds-guide {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+.lds-guide > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
+.lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
+.lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
+.lds-source > summary, .lds-answer > summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+.lds-source[open], .lds-answer[open] { padding-block-end: var(--space-4); }
+.lds-source > p:last-child, .lds-answer > p:last-child { margin-bottom: 0; }
+.lds-evidence {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-surface);
+}
+.lds-evidence-meta { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-block: var(--space-4); }
+.lds-evidence-meta div { min-inline-size: 0; }
+.lds-evidence-meta dt { color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-evidence-meta dd { margin: 0; }
+.lds-comparison > h3 { margin: 0; }
+.lds-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-comparison-grid > section { min-inline-size: 0; padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-strong); }
+.lds-comparison-grid > section > h4 { margin-top: 0; }
+.lds-handout-article { padding-block: var(--space-4); border-block: var(--border-width) solid var(--border-default); }
+.lds-review li + li { margin-block-start: var(--space-4); }
+.lds-answer { margin-block: var(--space-3); }
+.lds-lesson-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-lesson-nav a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }
+
+.lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
+.lds-workbench-panel > h3:first-child { margin-top: 0; }
+.lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-workbench-section > h4 { margin-top: 0; }
+.lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-workbench-field input, .lds-workbench-field select {
+  min-inline-size: 0;
+  min-block-size: var(--control-min);
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
+}
+.lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.lds-workbench-controls button {
+  min-block-size: var(--control-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
+  cursor: pointer;
+}
+.lds-workbench-controls button[data-workbench-play] { background: var(--action-bg); color: var(--action-text); }
+.lds-workbench-controls button:disabled { border-color: var(--border-default); background: var(--bg-subtle); color: var(--text-disabled); cursor: not-allowed; }
+@media (hover: hover) {
+  .lds-workbench-controls button:not(:disabled):hover { background: var(--bg-hover); }
+  .lds-workbench-controls button[data-workbench-play]:not(:disabled):hover { background: var(--action-hover); }
+}
+.lds-workbench-controls button:active:not(:disabled), .lds-workbench-controls button[data-workbench-play]:active:not(:disabled) { background: var(--action-active); color: var(--action-text); }
+.lds-workbench-status { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; margin-block: var(--space-3); }
+.lds-workbench-status [data-workbench-status] { padding-inline: var(--space-2); border-radius: var(--radius-small); background: var(--state-unknown-bg); color: var(--state-unknown-text); font-weight: var(--font-weight-heading); }
+.lds-workbench-status [data-workbench-step] { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.lds-workbench-panel[data-state="running"] [data-workbench-status] { background: var(--state-running-bg); color: var(--state-running-text); }
+.lds-workbench-panel[data-state="wait"] [data-workbench-status] { background: var(--state-wait-bg); color: var(--state-wait-text); }
+.lds-workbench-panel[data-state="success"] [data-workbench-status] { background: var(--state-success-bg); color: var(--state-success-text); }
+.lds-workbench-panel[data-state="error"] [data-workbench-status] { background: var(--state-error-bg); color: var(--state-error-text); }
+.lds-workbench-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); }
+.lds-workbench-canvas, .lds-workbench-metrics { min-inline-size: 0; margin: 0; }
+.lds-workbench-canvas { padding: var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--bg-surface); }
+.lds-workbench-metrics div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); }
+.lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lds-workbench-explanation { margin-block: var(--space-4) 0; }
+.lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
+.lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; }
+
 .showcase-hero { border-bottom: var(--border-width) solid var(--border-default); background: var(--bg-surface); }
 .showcase-hero > div { max-width: var(--layout-reading); margin-inline: auto; padding: var(--space-8) var(--layout-gutter); }
 .showcase-hero h1 { margin-block: var(--space-2); }
@@ -427,8 +567,8 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 </head>
 <body>
 <a class="lds-skip-link" href="#foundations">跳到基础规范</a>
-<header class="lds-page-header"><div class="lds-header-inner"><a href="#foundations">Learning Design System</a><span class="lds-meta">v0.1.0 · Content Components</span></div></header>
-<section class="showcase-hero" aria-labelledby="page-title"><div><p class="lds-meta">Foundations · Page Shell · UI Components</p><h1 id="page-title">技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、Layout、目录跟踪、深链接、基础控件全状态与内容组件。</p></div></section>
+<header class="lds-page-header"><div class="lds-header-inner"><a href="#foundations">Learning Design System</a><span class="lds-meta">v0.1.0 · Layout + Learning</span></div></header>
+<section class="showcase-hero" aria-labelledby="page-title"><div><p class="lds-meta">Foundations · Page Shell · UI · Figure · Learning · Workbench</p><h1 id="page-title">技术教材基础语言：让机制解释保持连续，即使标题包含较长的 implementation constraints 也能自然换行</h1><p>灰度主导、阅读优先、离线可用。此页验证 Foundations、Layout、基础控件、内容组件、Figure、Learning 与 Workbench 公共表现层，不展示课程专业机制。</p></div></section>
 <div class="lds-page-shell">
 <details class="lds-toc" open>
 <summary>页面目录</summary>
@@ -438,6 +578,9 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 <li><a href="#layout-title">共享中心轴与布局宽度</a></li>
 <li><a href="#components-title">基础 UI 控件</a></li>
 <li><a href="#content-components-title">Disclosure、代码与表格</a></li>
+<li><a href="#learning-components">Learning Components</a></li>
+<li><a href="#workbench">Workbench</a></li>
+<li><a href="#diagrams">Diagrams</a></li>
 <li><a href="#motion-title">反馈与边界</a></li>
 </ul></nav>
 </details>
@@ -549,8 +692,269 @@ const preserveSourceWhitespace = true;</code></pre><p class="lds-scroll-cue" id=
 <h3>六列对比表如何保持可读？</h3></div><div class="lds-wide"><div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" tabindex="0" role="region" aria-label="内容容器六列对比表" aria-describedby="demo-table-cue"><table class="lds-table"><thead><tr><th scope="col">容器</th><th scope="col">内容角色</th><th scope="col">阅读宽度</th><th scope="col">中心轴</th><th scope="col">溢出策略</th><th scope="col">适用场景</th></tr></thead><tbody><tr><td>Reading</td><td>普通正文与图</td><td>阅读上限</td><td>视口中心</td><td>局部滚动</td><td>连续讲解</td></tr><tr><td>Wide</td><td>复杂图与表格</td><td>宽内容上限</td><td>视口中心</td><td>局部滚动</td><td>多列对比</td></tr></tbody></table></div><p class="lds-scroll-cue" id="demo-table-cue">六列内容超出时可横向滚动，聚焦后使用方向键；表头标识每列含义。</p><p class="lds-meta">等价说明：Reading 用于普通正文、图和连续讲解；Wide 用于复杂图、表格和多列对比。两者均以视口为中心，溢出留在局部。</p></div>
 </section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
-</main>
+<section id="learning-components" class="lds-section lds-wide" aria-labelledby="learning-components-title"><h2 id="learning-components-title">Learning Components</h2><p class="lds-reading">各组件只接收通用展示内容，可独立组合；示例均为教学抽象，不规定课程章节、知识编号或证据模型。</p>
+<aside id="learning-guide" class="lds-guide lds-reading" aria-labelledby="learning-guide-title"><h3 id="learning-guide-title">Guide · 阅读路径</h3><p>先阅读可见机制，再按需展开源码，最后使用复习问题检查理解。</p></aside>
+<section id="learning-objectives" class="lds-objectives lds-reading" aria-labelledby="learning-objectives-title"><h3 id="learning-objectives-title">Objectives · 学习目标</h3><ul><li>说出示例输入与输出之间的关系。</li><li>区分可见解释、支持材料与自我检查。</li></ul></section>
+<section id="learning-mechanism" class="lds-mechanism lds-reading" aria-labelledby="learning-mechanism-title"><h3 id="learning-mechanism-title">Mechanism · 示例转换为何保持可读？</h3><p>核心解释始终直接可见。这里只描述抽象输入经过明确规则形成输出，不表示任何专业机制。</p><h4>局部约束</h4><p>长标识符与混合语言内容沿用正文断行规则。</p></section>
+<details id="learning-source" class="lds-source lds-reading"><summary>Source Anatomy · 查看示例源码</summary><p>标注连接表达式与等价解释；默认折叠，不影响正文阅读。</p><ol class="lds-source-annotations"><li><code>input</code>：保存一个抽象示例字符串。</li><li><code>transform(input)</code>：转换该字符串，并把结果保存为 <code>output</code>。</li></ol><pre tabindex="0" role="region" aria-label="示例源码，可横向滚动"><code>const input = "example_with_a_very_long_identifier_that_must_not_force_the_page_to_scroll_horizontally";
+const output = transform(input);</code></pre><p class="lds-meta">来源：共享系统通用示例 · 教学抽象。</p></details>
+<figure id="learning-evidence" class="lds-evidence lds-reading" aria-labelledby="learning-evidence-title"><h3 id="learning-evidence-title">Evidence · 支持材料</h3><p>示例陈述与其抽象来源同时呈现，不把合成内容写成实测结果。</p><dl class="lds-evidence-meta"><div><dt>状态</dt><dd>说明性示例</dd></div><div><dt>来源</dt><dd>教学抽象</dd></div></dl><figcaption>证据的标签与来源由课程提供；共享层不限定字段集合。</figcaption></figure>
+<section id="learning-comparison" class="lds-comparison lds-reading" aria-labelledby="learning-comparison-title"><h3 id="learning-comparison-title">Comparison · 两种抽象路径</h3><div class="lds-comparison-grid"><section aria-labelledby="comparison-path-a"><h4 id="comparison-path-a">路径 A</h4><p>直接显示解释，适合较短内容。</p></section><section aria-labelledby="comparison-path-b"><h4 id="comparison-path-b">路径 B</h4><p>解释后提供默认关闭的补充材料，适合较长内容。</p></section></div></section>
+<article id="learning-handout" class="lds-handout lds-handout-article" aria-labelledby="learning-handout-title"><h3 id="learning-handout-title">Handout · 连续讲义</h3><p>讲义保持独立文章节奏，不把每个段落包装成卡片。读者可以连续阅读抽象概念、约束与总结。</p><p>讲义中的 long_technical_identifier_that_should_wrap_without_moving_or_widening_the_shared_reading_axis 仍位于同一中心轴。</p></article>
+<section id="learning-review" class="lds-review lds-reading" aria-labelledby="learning-review-title"><h3 id="learning-review-title">Review · 理解检查</h3><ol><li><p>为什么核心解释不能默认折叠？</p><details id="learning-answer" class="lds-answer"><summary>Answer · 查看参考答案</summary><p>核心解释是阅读路径的一部分；只有答案、源码与长附件默认关闭。</p></details></li></ol></section>
+<nav id="lesson-navigation" class="lds-lesson-nav lds-reading" aria-label="示例课程导航"><a rel="prev" href="#learning-guide"><span class="lds-meta">上一课</span><span>通用准备</span></a><a rel="next" href="#learning-review"><span class="lds-meta">下一课</span><span>继续复习</span></a></nav>
+</section>
+<section id="workbench" class="lds-section lds-workbench" aria-labelledby="workbench-title"><h2 id="workbench-title">Workbench · 公共表现层</h2><p class="lds-reading">共享层提供目标、参数、预测、控制、画布、状态、解释与对照的 DOM/CSS 和播放控制；课程提供快照与领域画布。以下内容是教学抽象，不是实测证据。</p>
+<section id="workbench-demo" class="lds-workbench-panel" aria-labelledby="workbench-demo-title" data-state="initial"><h3 id="workbench-demo-title">研究问题：参数变化如何影响抽象轨迹？</h3><p>先记录预测，再步进或播放。共享控制器不计算课程数据，只呈现课程提供的快照。</p>
+<form class="lds-workbench-section" data-workbench-parameters><h4>场景与参数</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="workbench-scenario">抽象轨迹</label><select id="workbench-scenario" name="scenario"><option value="complete">等待后成功</option><option value="failure">失败路径</option><option value="empty">空数据路径</option></select></div><div class="lds-workbench-field"><label for="workbench-size">输入规模（0–100000）</label><input id="workbench-size" name="size" type="number" min="0" max="100000" value="3" aria-describedby="workbench-size-hint"><span id="workbench-size-hint" class="lds-meta">仅“等待后成功”轨迹适用。</span></div></div></form>
+<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="workbench-prediction">最终状态预测</label><select id="workbench-prediction" name="prediction"><option value="">暂不作答</option><option value="success">成功</option><option value="error">失败</option></select></div></form>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="实验播放控制"><button type="button" data-workbench-previous>上一步</button><button type="button" data-workbench-next>下一步</button><button type="button" data-workbench-play>播放</button><button type="button" data-workbench-reset>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 3 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
+<div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>运行画布 · 教学模拟</h4><ol data-workbench-canvas><li>尚未执行；当前没有结果。</li></ol><figcaption>轨迹由示例快照提供，不是课程真实证据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="教学模拟指标"><div><dt>已处理</dt><dd data-workbench-processed>0</dd></div><div><dt>待处理</dt><dd data-workbench-pending>3</dd></div></dl></div>
+<div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始状态。先预测，再逐步观察。</p></div></section>
+<section class="lds-workbench-section" aria-labelledby="workbench-matrix-title"><h4 id="workbench-matrix-title">状态矩阵与控制语义</h4><table class="lds-workbench-matrix"><thead><tr><th scope="col">状态</th><th scope="col">进入方式</th><th scope="col">文字反馈与控制</th></tr></thead><tbody><tr><td>初始 / 复位</td><td>载入、复位</td><td>回到第 0 步；保留参数，清空预测与轨迹。</td></tr><tr><td>执行 / 暂停</td><td>播放、暂停</td><td>按钮切换；页面隐藏时自动暂停。</td></tr><tr><td>等待 / 成功 / 失败 / 空</td><td>课程快照</td><td>文字、符号与语义色共同表达；不推断结果。</td></tr><tr><td>参数变化</td><td>修改参数</td><td>停止播放，回到第 0 步并清空预测与轨迹。</td></tr><tr><td>减少动态效果</td><td>系统偏好</td><td>禁用自动播放，保留下一步与全部内容。</td></tr></tbody></table></section>
+</section>
+<section id="learning-reference" class="lds-section lds-reading" aria-labelledby="learning-reference-title"><h2 id="learning-reference-title">Reference · 自由组合骨架</h2><p>同一组件可脱离固定顺序使用；此处仅演示 Guide、Mechanism、Handout、Review 与导航的组合，不是课程模板。</p><aside class="lds-guide"><h3>阅读提示</h3><p>先读机制，再读讲义。</p></aside><section class="lds-mechanism" aria-labelledby="reference-mechanism-title"><h3 id="reference-mechanism-title">研究问题：组件如何保持独立？</h3><p>每个区域拥有自己的标题与通用内容，不依赖页面脚本。</p></section><article class="lds-handout"><h3>补充讲义</h3><p>讲义可接在任意机制说明之后。</p></article><section class="lds-review"><h3>复习</h3><ol><li>用自己的话说明组件边界。</li></ol></section><nav class="lds-lesson-nav" aria-label="参考页导航"><a href="#learning-components">返回组件示例</a></nav></section>
+<section id="diagrams" class="lds-section lds-wide" aria-labelledby="diagrams-title"><h2 id="diagrams-title">Figures / Diagrams</h2><p class="lds-reading">Figure 壳统一研究问题、可选编号、图本体、图注、图例与来源。普通图留在 Reading；只有复杂宽图进入 Wide。以下均为通用教学抽象，不表示课程专业机制。</p>
+<figure id="figure-ordinary" class="lds-figure lds-reading" aria-labelledby="figure-ordinary-title" aria-describedby="figure-ordinary-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · Reading</p><h3 id="figure-ordinary-title">研究问题：抽象输入如何经过明确转换成为输出？</h3></header>
+<div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="普通图：抽象输入、转换与输出"><svg class="lds-diagram" width="35rem" height="11.25rem" viewBox="0 0 560 180" role="img" aria-labelledby="ordinary-svg-title ordinary-svg-desc">
+<title id="ordinary-svg-title">输入、转换与输出</title><desc id="ordinary-svg-desc">抽象输入通过实线箭头进入共享转换，再进入抽象输出。</desc>
+<defs><marker id="ordinary-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<g class="lds-diagram-node"><rect x="20" y="55" width="140" height="64" rx="6"/></g><g class="lds-diagram-node" data-state="current"><rect x="370" y="55" width="170" height="64" rx="6"/></g>
+<path class="lds-diagram-flow" d="M160 87 H360" marker-end="url(#ordinary-arrow)"/>
+<g text-anchor="middle"><text x="90" y="94">抽象输入</text><text x="265" y="60">共享转换</text><text x="455" y="94">抽象输出</text></g>
+</svg></div>
+<ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：明确关系</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="current"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>architecture：当前输出</li></ul>
+<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象，非真实部署。</p><figcaption id="figure-ordinary-caption">普通图与 Reading 同轴；空间不足时保留原始文字尺寸并局部滚动。图注说明抽象关系，不进入标题层级。</figcaption>
+</figure>
+<figure id="figure-wide" class="lds-figure" aria-labelledby="figure-wide-title" aria-describedby="figure-wide-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 2 · Wide</p><h3 id="figure-wide-title">研究问题：宽图中的当前路径与背景关系如何同时保持可读？</h3></header>
+<div class="lds-figure-scroll" tabindex="0" role="region" aria-label="宽图：抽象转换的完整路径"><svg class="lds-diagram" width="47.5rem" height="13.75rem" viewBox="0 0 760 220" role="img" aria-labelledby="wide-svg-title wide-svg-desc">
+<title id="wide-svg-title">抽象转换的完整路径</title><desc id="wide-svg-desc">输入经过第一步和第二步到达输出；从输入指向输出的虚线表示背景关系。</desc>
+<defs><marker id="wide-current-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-current" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="wide-neutral-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<g><path class="lds-diagram-flow lds-diagram-current" d="M130 105 H190" marker-end="url(#wide-current-arrow)"/><path class="lds-diagram-flow lds-diagram-current" d="M310 105 H370" marker-end="url(#wide-current-arrow)"/><path class="lds-diagram-flow lds-diagram-current" d="M490 105 H550" marker-end="url(#wide-current-arrow)"/><path class="lds-diagram-flow lds-diagram-background" d="M75 55 V25 H625 V55" marker-end="url(#wide-neutral-arrow)"/></g>
+<g class="lds-diagram-node"><rect x="20" y="55" width="110" height="100" rx="6"/><text x="75" y="100" text-anchor="middle">抽象输入</text><text x="75" y="126" text-anchor="middle">起点</text></g><g class="lds-diagram-node" data-state="current"><rect x="200" y="55" width="110" height="100" rx="6"/><text x="255" y="100" text-anchor="middle">第一步</text><text x="255" y="126" text-anchor="middle">当前</text></g><g class="lds-diagram-node" data-state="current"><rect x="380" y="55" width="110" height="100" rx="6"/><text x="435" y="100" text-anchor="middle">第二步</text><text x="435" y="126" text-anchor="middle">当前</text></g><g class="lds-diagram-node" data-state="success"><rect x="560" y="55" width="130" height="100" rx="6"/><text x="625" y="100" text-anchor="middle">抽象输出</text><text x="625" y="126" text-anchor="middle">完成</text></g>
+<text x="350" y="190" text-anchor="middle">实线：当前路径；虚线：背景关系</text>
+</svg></div>
+<ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-current" x1="2" y1="12" x2="22" y2="12"/></svg>实线：当前路径</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-background" x1="2" y1="12" x2="22" y2="12"/></svg>虚线：背景关系</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="success"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>完成：文字与 success 色共同表达</li></ul>
+<details class="lds-figure-alternative"><summary>阅读完整文字替代</summary><ol><li>抽象输入通过当前路径进入第一步。</li><li>第二步承接第一步，再进入抽象输出。</li><li>一条背景关系从抽象输入指向抽象输出；它不属于当前路径。</li></ol></details>
+<p class="lds-figure-source lds-meta">来源：共享系统压力示例 · 教学抽象，非真实部署。</p><figcaption id="figure-wide-caption">复杂宽图进入 Wide；窄屏保留原始文字尺寸，只在有名称、可聚焦的局部区域横向滚动，并提供完整文字替代。</figcaption>
+</figure>
+<figure id="figure-states" class="lds-figure" aria-labelledby="figure-states-title" aria-describedby="figure-states-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 3 · 分层状态机 / 压力布局</p><h3 id="figure-states-title">研究问题：长短分支、长标签与空/异常状态如何共用状态语言？</h3></header>
+<div class="lds-figure-scroll" tabindex="0" role="region" aria-label="分层状态机：长短分支与异常压力示例"><svg class="lds-diagram" width="47.5rem" height="20.625rem" viewBox="0 0 760 330" role="img" aria-labelledby="states-svg-title states-svg-desc">
+<title id="states-svg-title">分层状态机的自然高度分支</title><desc id="states-svg-desc">抽象起点分为两个并列分支：短分支直接完成，长分支包含三行长标签、异常和空状态。分支高度不同，异常使用点线和叉号，空状态使用虚线框。</desc>
+<defs><marker id="states-neutral-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="states-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-error" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<rect class="lds-diagram-group" data-lane="short" x="20" y="60" width="340" height="100" rx="6"/><rect class="lds-diagram-group" data-lane="long" x="380" y="60" width="360" height="240" rx="6"/>
+<text x="36" y="88">短分支 · 直接完成</text><text x="396" y="88">长分支 · 状态与压力内容</text>
+<g class="lds-diagram-node"><rect x="300" y="10" width="160" height="40" rx="6"/><text x="380" y="36" text-anchor="middle">抽象起点</text></g>
+<path class="lds-diagram-flow lds-diagram-branch" d="M380 50 V70 H300 V130 H190" marker-end="url(#states-neutral-arrow)"/><path class="lds-diagram-flow lds-diagram-branch" d="M380 50 V55 H750 V130 H730" marker-end="url(#states-neutral-arrow)"/>
+<g class="lds-diagram-node" data-state="success"><rect x="40" y="105" width="140" height="50" rx="6"/><text x="110" y="136" text-anchor="middle">✓ 完成</text></g>
+<g class="lds-diagram-node" data-node="long-label" data-state="current"><rect x="400" y="105" width="320" height="100" rx="6"/><text text-anchor="middle"><tspan x="560" y="133">当前 · 长标签状态</tspan><tspan x="560" y="157">step_with_an_extremely_</tspan><tspan x="560" y="181">long_identifier</tspan></text></g>
+<path class="lds-diagram-flow lds-diagram-error" d="M475 205 V225" marker-end="url(#states-error-arrow)"/><path class="lds-diagram-flow lds-diagram-async" d="M645 205 V225" marker-end="url(#states-neutral-arrow)"/>
+<g class="lds-diagram-node" data-state="error"><rect x="400" y="235" width="150" height="50" rx="6"/><text x="475" y="266" text-anchor="middle">× 异常</text></g>
+<g class="lds-diagram-node" data-state="empty"><rect x="570" y="235" width="150" height="50" rx="6"/><text x="645" y="266" text-anchor="middle">○ 空 / 未知</text></g>
+</svg></div>
+<ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：普通转换</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-async" x1="2" y1="12" x2="22" y2="12"/></svg>虚线：异步进入空状态</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-error" x1="2" y1="12" x2="22" y2="12"/></svg>点线 + ×：异常</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="empty"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>虚线框 + 空：无内容</li></ul>
+<details class="lds-figure-alternative"><summary>阅读状态图文字替代</summary><ol><li>抽象起点分成两个并列分支：短分支直接完成；长分支进入标识符为 step_with_an_extremely_long_identifier 的当前状态，两个分组按内容使用不同高度。</li><li>长标签状态可通过点线进入“异常”，也可通过表示异步关系的虚线进入“空 / 未知”。</li></ol></details>
+<p class="lds-figure-source lds-meta">来源：共享系统压力示例 · 教学抽象，非真实状态机或实测证据。</p><figcaption id="figure-states-caption">短 lane 高 100 个视图单位，长 lane 高 240；不与最长分支强制等高。长标识符主动分行，异常与空状态均有文字和线型冗余。</figcaption>
+</figure>
+<figure id="figure-sequence" class="lds-figure lds-reading" aria-labelledby="figure-sequence-title" aria-describedby="figure-sequence-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 4 · 时序 / 生命周期</p><h3 id="figure-sequence-title">研究问题：时序关系与生命周期状态如何区分而不增加图形容器？</h3></header>
+<div class="lds-figure-scroll" tabindex="0" role="region" aria-label="时序与生命周期：同步、异步和异常"><svg class="lds-diagram" width="42.5rem" height="24.375rem" viewBox="0 0 680 390" role="img" aria-labelledby="sequence-svg-title sequence-svg-desc">
+<title id="sequence-svg-title">同步、异步、异常与通用生命周期</title><desc id="sequence-svg-desc">两个抽象参与者通过实线同步请求、虚线异步回复和点线异常交互。下方当前、等待、完成节点表示独立生命周期。</desc>
+<defs><marker id="sequence-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-current" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="sequence-neutral-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="sequence-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-error" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
+<g class="lds-diagram-node"><rect x="40" y="24" width="160" height="56" rx="6"/><text x="120" y="58" text-anchor="middle">抽象参与者 A</text></g><g class="lds-diagram-node"><rect x="480" y="24" width="160" height="56" rx="6"/><text x="560" y="58" text-anchor="middle">抽象参与者 B</text></g>
+<path class="lds-diagram-lifeline" d="M120 80 V270 M560 80 V270"/>
+<path class="lds-diagram-flow lds-diagram-current" d="M130 125 H550" marker-end="url(#sequence-arrow)"/><path class="lds-diagram-flow lds-diagram-async" d="M550 190 H130" marker-end="url(#sequence-neutral-arrow)"/><path class="lds-diagram-flow lds-diagram-error" d="M130 245 H550" marker-end="url(#sequence-error-arrow)"/>
+<text x="340" y="112" text-anchor="middle">① 同步请求 · 实线</text><text x="340" y="177" text-anchor="middle">② 异步回复 · 虚线</text><text x="340" y="232" text-anchor="middle">③ × 异常 · 点线</text>
+<text class="lds-meta" x="24" y="292">独立生命周期</text>
+<path class="lds-diagram-flow" d="M210 330 H275" marker-end="url(#sequence-neutral-arrow)"/><path class="lds-diagram-flow" d="M395 330 H460" marker-end="url(#sequence-neutral-arrow)"/>
+<g class="lds-diagram-node" data-state="current"><rect x="100" y="302" width="110" height="56" rx="6"/><text x="155" y="336" text-anchor="middle">● 当前</text></g><g class="lds-diagram-node" data-state="wait"><rect x="285" y="302" width="110" height="56" rx="6"/><text x="340" y="336" text-anchor="middle">◷ 等待</text></g><g class="lds-diagram-node" data-state="success"><rect x="470" y="302" width="110" height="56" rx="6"/><text x="525" y="336" text-anchor="middle">✓ 完成</text></g>
+</svg></div>
+<ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：同步</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-async" x1="2" y1="12" x2="22" y2="12"/></svg>虚线：异步</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-error" x1="2" y1="12" x2="22" y2="12"/></svg>点线 + ×：异常</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-lifeline" x1="12" y1="2" x2="12" y2="22"/></svg>点划线：生命线</li></ul>
+<details class="lds-figure-alternative"><summary>阅读时序图文字替代</summary><ol><li>参与者 A 向 B 发出同步请求，B 随后向 A 发出异步回复；A 向 B 的异常路径以点线和叉号单独表示。</li><li>独立生命周期从当前经过等待到完成；节点文字和符号不依赖颜色表达状态。</li></ol></details>
+<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象，非真实调用证据。</p><figcaption id="figure-sequence-caption">参与者、生命线和生命周期复用节点与关系类；时序的同步/异步含义由本图图例定义，不能套用到其他图而不说明。</figcaption>
+</figure>
+<figure id="figure-comparison" class="lds-figure" aria-labelledby="figure-comparison-title" aria-describedby="figure-comparison-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 5 · 多图对照</p><h3 id="figure-comparison-title">研究问题：两个抽象路径的差异如何并列呈现而不产生嵌套面板？</h3></header>
+<div class="lds-figure-grid">
+<figure class="lds-figure" aria-labelledby="comparison-a-title"><header class="lds-figure-header"><h4 id="comparison-a-title">路径 A：直接转换</h4></header><div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="对照路径 A：直接转换"><svg class="lds-diagram" width="20rem" height="8.75rem" viewBox="0 0 320 140" role="img" aria-labelledby="comparison-a-svg-title"><title id="comparison-a-svg-title">输入直接到达输出</title><g class="lds-diagram-node"><rect x="16" y="42" width="86" height="56" rx="6"/></g><g class="lds-diagram-node"><rect x="218" y="42" width="86" height="56" rx="6"/></g><path class="lds-diagram-flow" d="M102 70 H218"/><g text-anchor="middle"><text x="59" y="76">输入</text><text x="160" y="55">直接</text><text x="261" y="76">输出</text></g></svg></div><figcaption>路径 A：一次明确转换，标签直接表达关系。</figcaption></figure>
+<figure class="lds-figure" aria-labelledby="comparison-b-title"><header class="lds-figure-header"><h4 id="comparison-b-title">路径 B：等待后转换</h4></header><div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="对照路径 B：等待后转换"><svg class="lds-diagram" width="20rem" height="8.75rem" viewBox="0 0 320 140" role="img" aria-labelledby="comparison-b-svg-title"><title id="comparison-b-svg-title">输入经过等待状态到达输出</title><g class="lds-diagram-node"><rect x="16" y="42" width="76" height="56" rx="6"/></g><g class="lds-diagram-node" data-state="wait"><rect x="122" y="42" width="76" height="56" rx="6"/></g><g class="lds-diagram-node"><rect x="228" y="42" width="76" height="56" rx="6"/></g><path class="lds-diagram-flow" d="M92 70 H122 M198 70 H228"/><g text-anchor="middle"><text x="54" y="76">输入</text><text x="160" y="76">等待</text><text x="266" y="76">输出</text></g></svg></div><figcaption>路径 B：等待同时使用文字和 practice 色表达。</figcaption></figure>
 </div>
+<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象。</p><figcaption id="figure-comparison-caption">多图按内容自然分组；空间不足时改为单列，子图不增加重复边框，也不强制等高。</figcaption>
+</figure>
+</section>
+<section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>默认少动</h3><p>当前 Foundations 不添加位移动画；后续反馈使用 motion feedback/state 与 easing 角色，并在 reduced-motion 下取消非必要运动。</p></aside><p class="lds-meta">目录重排使用 Token JSON 中的窄屏、紧凑导航与桌面导航断点。断点由内容承压决定，不是设备清单。</p><p class="lds-meta">可见焦点使用 focus ring、width 和 offset 角色；链接保持可辨识的下划线。</p></section>
+</main>
+<script>
+(() => {
+  const labels = {
+    initial: '○ 初始', running: '● 执行中', paused: 'Ⅱ 已暂停', wait: '◷ 等待',
+    success: '✓ 成功', error: '× 失败', empty: '○ 空数据', changed: '↺ 参数已变化', unknown: '? 未知',
+  };
+
+  function create(root, options) {
+    const { interval = 800, onChange = () => {}, feedback: defaultFeedback = '可步进、播放或复位。' } = options;
+    let steps = options.steps;
+    const controls = Object.fromEntries(['previous', 'next', 'play', 'reset'].map(name => [name, root.querySelector(`[data-workbench-${name}]`)]));
+    const status = root.querySelector('[data-workbench-status]');
+    const step = root.querySelector('[data-workbench-step]');
+    const explanation = root.querySelector('[data-workbench-explanation]');
+    const feedback = root.querySelector('[data-workbench-feedback]');
+    const parameters = root.querySelector('[data-workbench-parameters]');
+    const predictions = root.querySelector('[data-workbench-predictions]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer;
+    let playback = 'stopped';
+
+    function current() { return steps[index]; }
+    function render(message = '') {
+      const snapshot = current();
+      const snapshotState = snapshot.status || 'unknown';
+      const state = playback === 'stopped' ? snapshotState : playback;
+      root.dataset.state = state;
+      status.textContent = playback === 'running' && snapshotState !== 'initial'
+        ? `${labels.running} · ${labels[snapshotState]}`
+        : labels[state];
+      step.textContent = `${index} / ${steps.length - 1} 步`;
+      explanation.textContent = snapshot.explanation;
+      feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      controls.previous.disabled = index === 0 || playback === 'running';
+      controls.next.disabled = index === steps.length - 1 || playback === 'running';
+      controls.play.disabled = index === steps.length - 1 || motion.matches;
+      controls.play.textContent = playback === 'running' ? '暂停' : '播放';
+      onChange(snapshot, { index, state });
+    }
+    function stopPlayback() {
+      clearInterval(timer);
+      timer = undefined;
+      if (playback === 'running') playback = 'paused';
+    }
+    function pause(message = '播放已暂停；可使用下一步继续。') {
+      stopPlayback();
+      render(message);
+    }
+    function move(nextIndex) {
+      stopPlayback();
+      index = Math.max(0, Math.min(nextIndex, steps.length - 1));
+      playback = 'stopped';
+      render();
+    }
+    function play() {
+      if (playback === 'running') return pause();
+      if (motion.matches || index === steps.length - 1) return;
+      playback = 'running';
+      render('自动播放中；暂停或页面隐藏会停止推进。');
+      timer = setInterval(() => {
+        if (index === steps.length - 1) return pause('播放结束。');
+        index += 1;
+        if (index === steps.length - 1) {
+          clearInterval(timer);
+          timer = undefined;
+          playback = 'stopped';
+        }
+        render();
+      }, interval);
+    }
+    function changeParameters(nextSteps, message) {
+      stopPlayback();
+      if (nextSteps) steps = nextSteps;
+      index = 0;
+      playback = 'changed';
+      predictions?.reset();
+      render(message);
+    }
+    function reset() {
+      stopPlayback();
+      index = 0;
+      playback = 'stopped';
+      predictions?.reset();
+      render('已复位：保留参数，清空预测与轨迹。');
+    }
+
+    controls.previous.addEventListener('click', () => move(index - 1));
+    controls.next.addEventListener('click', () => move(index + 1));
+    controls.play.addEventListener('click', play);
+    controls.reset.addEventListener('click', reset);
+    for (const form of [parameters, predictions]) form?.addEventListener('submit', event => event.preventDefault());
+    parameters?.addEventListener('change', () => changeParameters(null, '参数已变化：轨迹与预测已清空；新参数将在下次执行时生效。'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && playback === 'running') pause('页面已隐藏，播放自动暂停。');
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches && playback === 'running') pause('已启用减少动态效果，播放自动暂停。');
+      else render();
+    });
+    render();
+    return {
+      next: () => move(index + 1), previous: () => move(index - 1), play, pause, reset,
+      replaceSteps: nextSteps => changeParameters(nextSteps, '参数已变化：轨迹与预测已清空；新参数将在下次执行时生效。'),
+      destroy: () => clearInterval(timer),
+    };
+  }
+
+  window.LearningWorkbench = { create };
+})();
+
+(() => {
+  const scenarios = {
+    complete: [
+      { status: 'initial', explanation: '初始状态。先预测，再逐步观察。', processed: 0, pending: 3, items: ['尚未执行；当前没有结果。'] },
+      { status: 'wait', explanation: '第一项已处理，其余输入正在等待。', processed: 1, pending: 2, items: ['第一项：已处理', '其余输入：等待'] },
+      { status: 'wait', explanation: '第二项已处理，最后一项仍在等待。', processed: 2, pending: 1, items: ['第一项：已处理', '第二项：已处理', '最后一项：等待'] },
+      { status: 'success', explanation: '全部抽象输入已处理，轨迹成功结束。', processed: 3, pending: 0, items: ['第一项：已处理', '第二项：已处理', '第三项：已处理'] },
+    ],
+    failure: [
+      { status: 'initial', explanation: '失败路径尚未执行。', processed: 0, pending: 1, items: ['尚未执行；当前没有结果。'] },
+      { status: 'error', explanation: '抽象输入处理失败；此快照不代表真实错误数据。', processed: 0, pending: 0, items: ['× 失败：示例输入未通过抽象约束。'] },
+    ],
+    empty: [
+      { status: 'initial', explanation: '空数据路径尚未执行。', processed: 0, pending: 0, items: ['尚未执行；当前没有结果。'] },
+      { status: 'empty', explanation: '输入集合为空，没有可展示的结果。', processed: 0, pending: 0, items: ['○ 空：没有可展示的结果。'] },
+    ],
+  };
+  function currentSteps() {
+    const scenario = root.querySelector('#workbench-scenario').value;
+    if (scenario !== 'complete') return scenarios[scenario];
+    const size = Number(root.querySelector('#workbench-size').value);
+    if (size === 0) return scenarios.empty;
+    const complete = [
+      { status: 'initial', explanation: `初始状态。${size} 项抽象输入等待执行。`, processed: 0, pending: size, items: ['尚未执行；当前没有结果。'] },
+    ];
+    if (size > 1) complete.push({ status: 'wait', explanation: '首批输入已处理，其余输入正在等待。', processed: 1, pending: size - 1, items: ['首批：已处理', '其余输入：等待'] });
+    if (size > 2) complete.push({ status: 'wait', explanation: '第二批输入已处理，其余输入仍在等待。', processed: 2, pending: size - 2, items: ['首批：已处理', '第二批：已处理', '其余输入：等待'] });
+    complete.push({ status: 'success', explanation: `全部 ${size} 项抽象输入已处理，轨迹成功结束。`, processed: size, pending: 0, items: [`✓ 成功：已处理 ${size} 项抽象输入。`] });
+    return complete;
+  }
+  const root = document.querySelector('#workbench-demo');
+  const controller = window.LearningWorkbench.create(root, {
+    steps: currentSteps(),
+    feedback: '教学模拟；预测不代表真实证据。',
+    onChange(snapshot) {
+      root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
+      root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
+      const canvas = root.querySelector('[data-workbench-canvas]');
+      canvas.replaceChildren(...snapshot.items.map(text => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      }));
+    },
+  });
+  const scenario = root.querySelector('#workbench-scenario');
+  const size = root.querySelector('#workbench-size');
+  for (const control of [scenario, size]) {
+    control.addEventListener('change', event => {
+      event.stopPropagation();
+      if (!control.form.checkValidity()) return control.form.reportValidity();
+      size.disabled = scenario.value !== 'complete';
+      controller.replaceSteps(currentSteps());
+    });
+  }
+})();
+</script>
 <script>(() => {
   const toc = document.querySelector('.lds-toc');
   if (!toc) return;

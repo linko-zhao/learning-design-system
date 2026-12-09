@@ -6,7 +6,7 @@
 
 1. 按内容选容器：普通正文/图 `Reading`；连续讲义 `Handout`；复杂图/对比表 `Wide`；局部实验 `Workbench`。只有真实复杂运行机制才提出 Canvas。
 2. 查找现有 foundations、layout、UI、Figure、learning 和 workbench 实现，按现有 HTML/CSS/JS 约定组合。禁止为单课复制整套 CSS、创造新控件、改基础 token 或写固定课程章节。
-3. 当前 0.1.0 实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block 与 Table。不得引用尚不存在的组件或把规范方向当成已交付 API。
+3. 当前 0.1.0 实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench 公共表现层；Workbench 只提供通用 DOM/CSS 和快照播放控制，不提供通用实验执行引擎。不得引用尚不存在的组件或把规范方向当成已交付 API。
 4. 新需求先判断是否跨课程通用：通用则提出共享组件 Issue；项目专用则在课程仓库声明有边界的扩展。不得把临时样式静默塞入单课。
 
 ## 2. Token 与内容
@@ -20,7 +20,7 @@
 
 先写图解要回答的一个研究问题，再选最少对象和关系。研究问题使用 H3，局部对象/约束/异常使用 H4，局部机制标签不得与研究问题争夺 H3；图注使用 `figcaption` 和 Support 角色，不进入标题层级。使用 Figure 壳、标题/编号、图注和必要图例。普通图与 Reading 同轴，复杂图才进入 Wide。
 
-SVG 使用共享语义 token/currentColor 与本地内联内容；文字保持可读，不拉伸，不用颜色独自表达状态。同步/异步、正常/异常、当前/背景必须有图例和文字。不得虚构专业调用边、状态或真实部署。窄屏保留图或真实等价替代，绝不直接隐藏唯一图。
+SVG 使用共享语义 token/currentColor 与本地内联内容；内部节点、状态、分组、关系线和生命线复用 `diagrams/figure.css` 的 `.lds-diagram-*` 类。文字保持可读，不拉伸，不用颜色独自表达状态。同步/异步、正常/异常、当前/背景必须有图例和文字；空状态写“空”，异常写“异常”并配合点线或符号。lane 按分支内容确定高度，长标签主动分行，不强制等高或保留无意义空白。示例标明教学抽象或真实来源，不得虚构专业调用边、状态、实测数据或真实部署。窄屏保留图或真实等价替代，绝不直接隐藏唯一图。
 
 ## 4. 页面与交互
 

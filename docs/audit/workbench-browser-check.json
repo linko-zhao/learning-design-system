@@ -1,0 +1,349 @@
+{
+  "verification": {
+    "executed": "Headless Chromium; offline file://; keyboard; seven viewports; 320px with 200% root text; reduced-motion.",
+    "unverified": "Safari, Firefox, physical screen readers, full WCAG conformance and course-domain regressions."
+  },
+  "layout": [
+    {
+      "width": 2560,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 1021,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 1021,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 1021,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 520,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 1021,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 344,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 344,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 669,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 358,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 358,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 323,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "axisOffset": 0,
+      "pageOverflow": false,
+      "controls": [
+        {
+          "width": 288,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 288,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 253,
+          "height": 44,
+          "fontSize": 16
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 76,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        },
+        {
+          "width": 62,
+          "height": 44,
+          "fontSize": 14
+        }
+      ]
+    }
+  ],
+  "extremeContent": {
+    "pageOverflow": false,
+    "statusVisible": true,
+    "emptyVisible": true,
+    "explanationClientWidth": 256,
+    "explanationScrollWidth": 256,
+    "controlHeights": [
+      88,
+      88,
+      88,
+      88
+    ]
+  },
+  "stateGeometry": {
+    "width": 320,
+    "textZoom": 200,
+    "states": [
+      {
+        "name": "wait",
+        "status": "◷ 等待",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      },
+      {
+        "name": "success",
+        "status": "✓ 成功",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      },
+      {
+        "name": "failure",
+        "status": "× 失败",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      },
+      {
+        "name": "empty",
+        "status": "○ 空数据",
+        "statusVisible": true,
+        "controlsInside": true,
+        "pageOverflow": false
+      }
+    ]
+  }
+}

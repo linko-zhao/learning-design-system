@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R2 Layout + UI Components，版本 0.1.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block 与 Table；后文其他组件是约束与建设方向，不代表已交付。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.1.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -33,7 +33,7 @@
 - Weight：regular 用于正文，medium 用于辅助/UI，heading 用于章节层级，page 只用于单一 H1。
 - Leading：body 用于 Reading，article 用于 Handout，heading 用于章节标题，page 用于 H1，ui 用于短标签/控件，code 用于多行源码与日志。按内容角色组合，不按组件独立扩展。
 
-字号使用 rem，行高无单位。正文不 justify；长 ID/URL 可断行。移动输入/select 至少 16px，避免 iOS 自动缩放。
+字号使用 rem，行高无单位。SVG 外框需要随根字号整体缩放时使用 rem；内部 `font.size.diagram` 与 `font.size.diagramMeta` 是 viewBox 坐标单位，因此使用 px，避免文字在固定节点内二次放大。正文不 justify；长 ID/URL 可断行。移动输入/select 至少 16px，避免 iOS 自动缩放。
 
 ## 4. Spacing、形状、图标
 
@@ -101,21 +101,38 @@ Code Block 使用 `pre.lds-code.lds-local-scroll`，保留原始空白。五列�
 
 Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注、必要图例、来源/抽象状态。普通图留在 Reading；只有复杂内容进入 Wide。图题和图注贴近图，不重复边框，不强制图像拉伸铺满。
 
+实现入口为 `diagrams/figure.css`：`figure.lds-figure` 是共享壳，`.lds-figure-media` 容纳普通图，`.lds-figure-scroll` 只在内容需要时提供局部滚动，`.lds-figure-grid` 组织多图对照。滚动容器必须在 HTML 提供 `tabindex="0"`、`role="region"` 和具体 `aria-label`；宽图用文字等价的原生 `details` 提供完整替代。
+
 - 默认节点中性；当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
-- 实线/虚线区分同步/异步或当前/背景，但具体含义必须在图例中说明；箭头表达明确关系，未核实关系不画成事实。
-- 多图、lane 和状态轨迹按内容自然分组，避免无意义等高、巨大空白、过小文字和嵌套面板。
+- `diagrams/figure.css` 的内部类以 `.lds-diagram-node[data-state]` 表达 current/success/wait/error/empty，以 `.lds-diagram-group` 表达分组，以 `.lds-diagram-flow`、`.lds-diagram-current`、`.lds-diagram-async`、`.lds-diagram-error` 组合关系线；时序生命线使用 `.lds-diagram-lifeline`，箭头标记使用对应 marker 类。状态机和生命周期复用状态节点，不另建领域状态类。
+- 实线/虚线区分同步/异步或当前/背景，但具体含义必须在图例中说明；异常同时有点线和 `×`/“异常”文字，空状态同时有虚线框和“空”文字。箭头表达明确关系，未核实关系不画成事实。
+- 多图、lane 和状态轨迹按内容自然分组；lane 高度由本分支内容决定，不与最长分支强制等高。长标签在 SVG 内主动分行并保留节点内边距；空/异常状态显示明确文字，不用空白或颜色代替解释。
+- 示例必须标注“教学抽象”或真实来源；教学抽象不得伪装为实测证据。真实证据的名称、数值与关系由课程提供，共享 Showcase 不推断专业事实。
 - 窄屏不得 `display:none` 删除唯一图解。选择可读缩放、真实窄版、局部横向滚动或等价静态替代；不能只留一句“桌面可见”。
 - 共享视觉 token 和 Figure 壳；订单拓扑、Agent 生命周期、专业状态机与绘制算法由课程项目负责。
 
-## 8. 教材与 Workbench 边界（R2/R3 实现）
+## 8. 教材与 Workbench 边界（Learning / Workbench 已实现）
 
-共享教材组件只提供视觉和通用交互：Guide、Objectives、Mechanism、Figure、Source、Evidence、Comparison、State Track、Handout、Review、Answer Disclosure、Lesson Navigation。章节名、课程 ID、固定七段或六段结构均不写入共享系统。
+实现入口为 `learning/learning.css`，组合原生 HTML 与 Foundations，不需要 JavaScript。组件可独立使用，不规定章节顺序、课程 ID、知识编号或固定证据字段。
+
+- Guide 使用有标题的 `aside` 提供阅读提示；Objectives 使用列表；Mechanism 的核心解释直接可见，研究问题与局部对象分别使用 H3/H4。
+- Source Anatomy 与 Answer Disclosure 使用原生 `details/summary`，默认关闭；Summary 保留触控尺寸和可见焦点。长源码只在有名称、可聚焦的 `pre` 区域局部滚动。
+- Evidence 使用 `figure`、`figcaption` 与课程提供的通用标签/值，状态与来源直接可见；不得把教学抽象写成实测证据。
+- Comparison 使用自然重排的网格，复杂对照进入 Wide；Handout 使用 `article.lds-handout` 保持连续文章节奏；Review 使用列表组织问题，不与 Answer 强绑定固定数量。
+- Lesson Navigation 使用有名称的 `nav` 和真实 `a href`；`rel=prev/next` 可选，不实现路由、历史存储或课程 manifest。
 
 Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
 
+实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, feedback, onChange })` 提供有序快照、默认反馈和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
+
+- 状态使用 `initial/running/paused/wait/success/error/empty/changed/unknown`，状态文字与符号始终可见；预测表单与执行结果分区，教学模拟不得标为真实证据。
+- 修改参数停止播放、回到第 0 步并清空预测；课程在场景变化时调用 `replaceSteps` 提供新快照。复位保留参数、清空预测与轨迹。
+- 页面隐藏自动暂停；reduced-motion 禁用自动播放但保留步进。反馈通过 live region 表达，按钮保持原生键盘操作和可见焦点。
+- 表现层用分隔线分组，只给必要画布保留单层边界；参数和指标自然重排，320px 与 200% 文本不得产生页面横溢。
+
 ## 9. Showcase 与验收
 
-Showcase 本身使用共享系统，不做营销首页。R1 为 Foundations；后续补 Layout、组件全状态、Diagrams、Workbench 状态及两个 Reference Pages。
+Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；后续补 Layout 和两个完整 Reference Pages。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 

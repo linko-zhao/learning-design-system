@@ -55,6 +55,8 @@
   --font-size-support: 0.875rem;
   --font-size-meta: 0.8125rem;
   --font-size-code: 0.875rem;
+  --font-size-diagram: 16px;
+  --font-size-diagram-meta: 14px;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-heading: 600;

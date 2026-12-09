@@ -1,6 +1,6 @@
 # 架构
 
-当前交付 R1 Foundations、R2 Page Shell/Layout、Basic Controls 与内容组件：
+当前交付 R1 Foundations、R2 Page Shell/Layout、Basic Controls、内容组件与 R3 Figure、Learning、Workbench：
 
 ```text
 tokens/tokens.json          唯一 Token 来源
@@ -14,16 +14,23 @@ styles/components.template.css Disclosure、Code Block 与 Table 源
 styles/components.css       生成的共享内容组件 CSS，不手改
 runtime/page-shell.js       Header/TOC 状态、当前章节与原生深链接
 runtime/controls.js         aria-disabled 激活阻断与 Select 当前值全文同步
+diagrams/figure.css         Figure 壳、局部滚动、图例与多图布局
+learning/learning.css       教材组件、折叠、对照与课程导航表现层
+workbench/workbench.css    Workbench 分组、控件、状态与响应式表现层
+workbench/workbench.js     通用快照步进、播放、暂停与复位控制
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS/JS 的离线产物
 scripts/build.mjs           确定性生成与 --check
 scripts/check.mjs           固定色、对比度和布局契约
+tests/figure.browser.mjs    Chromium 几何、可读性与键盘测试
+tests/learning.browser.mjs  教材语义、响应式、键盘与离线测试
+tests/workbench.browser.mjs Workbench 状态、控制、响应式与离线测试
 docs/audit/                 审计、真实截图和几何
 docs/decisions/             架构决策
 issues/                     后续 Issue 的本地索引
 ```
 
-后续 R2–R4 才按实现增加 `components/`、`learning/`、`diagrams/` 与浏览器测试。没有空组件目录、占位资源或通用课程执行引擎。
+后续其他共享实现仍按实际交付增加。没有空组件目录、占位资源或通用课程执行引擎。
 
 ## 数据流
 

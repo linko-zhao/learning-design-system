@@ -1,0 +1,442 @@
+{
+  "longLegend": {
+    "width": 320,
+    "pageOverflow": false
+  },
+  "ordinary": [
+    {
+      "width": 2560,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    },
+    {
+      "width": 1920,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    },
+    {
+      "width": 1440,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    },
+    {
+      "width": 1280,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    },
+    {
+      "width": 768,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    },
+    {
+      "width": 390,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    },
+    {
+      "width": 320,
+      "captionFontSize": 14,
+      "figureVisible": true,
+      "svgVisible": true,
+      "svgTextFontSize": 16,
+      "readingAxisOffset": 0,
+      "pageOverflow": false
+    }
+  ],
+  "wide": [
+    {
+      "width": 2560,
+      "clientWidth": 1056,
+      "scrollWidth": 1056,
+      "svgVisible": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 1920,
+      "clientWidth": 1056,
+      "scrollWidth": 1056,
+      "svgVisible": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 1440,
+      "clientWidth": 1056,
+      "scrollWidth": 1056,
+      "svgVisible": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 1280,
+      "clientWidth": 1056,
+      "scrollWidth": 1056,
+      "svgVisible": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 768,
+      "clientWidth": 704,
+      "scrollWidth": 760,
+      "svgVisible": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 390,
+      "clientWidth": 358,
+      "scrollWidth": 760,
+      "svgVisible": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 320,
+      "clientWidth": 288,
+      "scrollWidth": 760,
+      "svgVisible": true,
+      "pageOverflow": false
+    }
+  ],
+  "comparison": [
+    {
+      "width": 2560,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 752,
+          "y": 9261.671875
+        },
+        {
+          "x": 1292,
+          "y": 9261.671875
+        }
+      ],
+      "pageOverflow": false
+    },
+    {
+      "width": 1920,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 432,
+          "y": 9261.671875
+        },
+        {
+          "x": 972,
+          "y": 9261.671875
+        }
+      ],
+      "pageOverflow": false
+    },
+    {
+      "width": 1440,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 192,
+          "y": 9261.671875
+        },
+        {
+          "x": 732,
+          "y": 9261.671875
+        }
+      ],
+      "pageOverflow": false
+    },
+    {
+      "width": 1280,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 112,
+          "y": 9261.671875
+        },
+        {
+          "x": 652,
+          "y": 9261.671875
+        }
+      ],
+      "pageOverflow": false
+    },
+    {
+      "width": 768,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 32,
+          "y": 10125.5625
+        },
+        {
+          "x": 396,
+          "y": 10125.5625
+        }
+      ],
+      "pageOverflow": false
+    },
+    {
+      "width": 390,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 16,
+          "y": 13268.9375
+        },
+        {
+          "x": 16,
+          "y": 13517.734375
+        }
+      ],
+      "pageOverflow": false
+    },
+    {
+      "width": 320,
+      "captionsReadable": true,
+      "figuresVisible": true,
+      "noNestedBorders": true,
+      "svgTextFontSize": 16,
+      "positions": [
+        {
+          "x": 16,
+          "y": 18010.234375
+        },
+        {
+          "x": 16,
+          "y": 18259.03125
+        }
+      ],
+      "pageOverflow": false
+    }
+  ],
+  "diagramLanguage": [
+    {
+      "width": 2560,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 1920,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 1440,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 1280,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 768,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 390,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    },
+    {
+      "width": 320,
+      "diagramsVisible": true,
+      "svgTextFontSize": 14,
+      "unequalLaneHeights": true,
+      "branchCount": 2,
+      "longText": {
+        "x": 468.5234375,
+        "y": 118,
+        "width": 183.2578125,
+        "height": 66
+      },
+      "longBox": {
+        "x": 400,
+        "y": 105,
+        "width": 320,
+        "height": 100
+      },
+      "asyncDashed": true,
+      "errorHasText": true,
+      "emptyDashed": true,
+      "emptyHasText": true,
+      "pageOverflow": false
+    }
+  ],
+  "accessibility": {
+    "textZoom": 200,
+    "reducedMotion": true,
+    "offline": true,
+    "longText": {
+      "x": 478.328125,
+      "y": 117.5,
+      "width": 163.65625,
+      "height": 67
+    },
+    "longBox": {
+      "x": 400,
+      "y": 105,
+      "width": 320,
+      "height": 100
+    },
+    "figuresVisible": true,
+    "svgTextFontSize": 28,
+    "summaryTargetHeight": 98.390625,
+    "noMotion": true,
+    "pageOverflow": false
+  }
+}

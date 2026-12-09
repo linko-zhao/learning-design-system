@@ -7,6 +7,14 @@
 
 - R2：实现轻 Header、Hero、sticky/响应式原生目录、唯一当前章节、深链接和移动键盘交互；短视口取消 sticky，目录两态保持正文中心轴。
 - R2：实现 Page Shell、独立原生目录与 Reading/Handout/Wide/Workbench 同轴容器；目录两态不移动正文，长表格使用有名称的局部滚动区域。
+- R3：实现 Workbench 公共 DOM/CSS 与快照播放控制，覆盖初始、执行、暂停、等待、成功、失败、空数据、参数变化和复位；预测与教学模拟结果分离。
+- 增加页面隐藏自动暂停、reduced-motion 步进替代、七档视口、键盘、长内容、极端参数和 200% 文本测试及截图。
+
+- R3：实现 Guide、Objectives、Mechanism、Source Anatomy、Evidence、Comparison、Handout、Review、Answer Disclosure 与 Lesson Navigation 的共享 HTML/CSS 表现层及 Reference 组合骨架；源码和答案使用无 JS 原生折叠。
+- 增加教材组件七档视口、中心轴、长内容、键盘、焦点、200% 根字号、离线和 reduced-motion 测试及截图。
+- R3：定义图解节点、分组、关系线、状态机、时序与生命周期的共享视觉类；增加长短分支、长标签、空/异常和同步/异步压力示例。
+- R3：实现 Figure 壳、普通/SVG/宽图、多图对照、图例与文字替代；窄屏保留图和原始文字尺寸，局部滚动支持键盘与可见焦点。
+- 增加七档视口 Chromium 几何、SVG 字号、页面溢出、局部滚动、键盘和图注测试及截图。
 - R2：收敛 Reading/Handout、标题、段落与章节间距，增加共享 Section 和图注样式；Reading 英文行长收敛至 60–75 字符级。
 
 ## 0.1.0 — 2026-12-07

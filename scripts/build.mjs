@@ -47,6 +47,10 @@ const controlsCss = await readFile(new URL('styles/controls.template.css', root)
 const componentsCss = await readFile(new URL('styles/components.template.css', root), 'utf8');
 const pageShellRuntime = await readFile(new URL('runtime/page-shell.js', root), 'utf8');
 const controlsRuntime = await readFile(new URL('runtime/controls.js', root), 'utf8');
+const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
+const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
+const workbenchCss = await readFile(new URL('workbench/workbench.css', root), 'utf8');
+const workbenchJs = await readFile(new URL('workbench/workbench.js', root), 'utf8');
 const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
@@ -69,8 +73,12 @@ const standalone = resolveTokenPlaceholders(template
   .replace('/* @controls-runtime */', () => controlsRuntime)
   .replace('<!-- @color-swatches -->', colorSwatches))
   .replace('/* @tokens */', () => tokenCss)
-  .replace('/* @foundations */', () => foundationCss);
-if (/@(?:tokens|foundations|layout|controls|components|page-shell|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
+  .replace('/* @foundations */', () => foundationCss)
+  .replace('/* @figure */', () => figureCss)
+  .replace('/* @learning */', () => learningCss)
+  .replace('/* @workbench */', () => workbenchCss)
+  .replace('/* @workbench-script */', () => workbenchJs);
+if (/@(?:tokens|foundations|layout|controls|components|page-shell|controls-runtime|figure|learning|workbench|workbench-script|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
 await emit('styles/tokens.css', tokenCss, check);
 await emit('styles/layout.css', resolvedLayoutCss, check);
 await emit('styles/controls.css', resolvedControlsCss, check);
