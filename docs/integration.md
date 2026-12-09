@@ -6,7 +6,7 @@
 
 安装 `unzip` 后运行 `npm test`，再执行 `npm run release:pack -- <空输出目录>`。命令校验生成产物以及 `package.json`、`package-lock.json`、Token 的版本一致性，不打 Tag、不上传文件。
 
-- `learning-design-system-<version>.zip`：Token、生成后的 CSS、运行时 JS、独立 Showcase、设计和版本说明、校验脚本、构建与浏览器验收记录。无需共享仓库源码或模板即可消费。
+- `learning-design-system-<version>.zip`：Token、生成后的 CSS、运行时 JS、独立组件 Showcase 与双参考页、设计和版本说明、校验脚本、构建与浏览器验收记录。无需共享仓库源码或模板即可消费。
 - `learning-design-system-<version>.zip.sha256`：ZIP 的 SHA-256 清单；可在输出目录执行 `sha256sum -c learning-design-system-<version>.zip.sha256`。
 - `learning-design-system-<version>.vendor-lock.json`：可直接保存为课程的 `vendor-lock.json` 的元数据样例，包含 `version`、`releaseUrl`（预定的 `v<version>` Tag 页面）及 ZIP 的 `sha256`。本地候选包生成该 URL 不代表对应 Release 已发布。
 
@@ -37,7 +37,7 @@
 
 ## R4 隔离验证
 
-- MBI：现有 02A source 与 template-demo，保留课程事实、模拟、证据和构建器。
-- MAR：L01 [隔离预览验证报告](audit/r4-mar-l01-verification.md)记录固定共享候选、七档中心轴、原回放／Go 对照及附件验证。课程 checkout 不变；此结果不授权正式迁移。
+- MBI：02A source 与 template-demo 的 [隔离验收 #15](https://github.com/linko-zhao/learning-design-system/issues/15)（仓库报告 `docs/audit/r4-mbi-02a.md`）记录固定共享候选、响应式、图、工作台和课程验证；正式课件未替换。
+- MAR：L01 [隔离验收 #16](https://github.com/linko-zhao/learning-design-system/issues/16)（仓库报告 `docs/audit/r4-mar-l01-verification.md`）记录固定共享候选、七档中心轴、原回放／Go 对照及附件验证。课程 checkout 不变；此结果不授权正式迁移。
 - 在临时 worktree 或独立预览分支构建；不覆盖正式课件、不更新发布清单。
 - 验收正文中心轴、目录、Figure、Workbench、源码/讲义/答案、390/320px、离线、键盘和领域回归后，才提出 R6 迁移。

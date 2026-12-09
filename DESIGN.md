@@ -54,6 +54,7 @@
 - Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
 - `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；`runtime/page-shell.js` 提供唯一 `aria-current="location"`、反向/快速滚动跟踪与深链接同步。Canvas 需真实内容校准，不设虚构实现。
 - 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，Hero 保留单一 H1。移动模式采用 MAR 式原生 `details`，不采用 MBI 覆盖式面板：前者无需遮罩、焦点圈禁和额外面板状态即可保留 Enter/Space、无 JS 阅读与焦点返回，是本共享场景的最简单完整方案。桌面目录与正文同网格区域并 sticky，紧凑视口在正文前原生重排；初始桌面展开、紧凑收起，跨断点恢复对应默认状态，不保存跨会话状态。Esc 关闭目录并把焦点返回 `summary`；断点收起若隐藏目录内焦点，也返回 `summary`。紧凑视口选择链接后关闭，链接保留原生 hash/history，目标标题可编程聚焦。
+  当前深链在断点或缩放重排后保持目标与目录当前位置；读者滚离目标后以实际阅读位置为准，保留原 hash 但不重新跳转。
 - 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时 Header 取消 sticky、目录取消 sticky 和高度限制，避免遮挡正文。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
@@ -134,7 +135,9 @@ Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 �
 
 ## 9. Showcase 与验收
 
-Showcase 本身使用共享系统，不做营销首页。当前包含 Foundations、Layout、基础 UI 与内容组件、Learning Components、Workbench 公共表现层与状态矩阵、Reference 自由组合骨架与 Diagrams；两个完整 Reference Pages 不在此范围。实际可达状态、适用的无 JS 行为、验证与截图见 [Showcase 状态与压力索引](docs/audit/showcase-verification.md)。
+Showcase 本身使用共享系统，不做营销首页。组件页与两个完整参考页可独立离线打开：[Infrastructure](showcase/infrastructure.html) 与 [Agent Runtime](showcase/agent-runtime.html) 用不同教学抽象和章节组织展示组件组合，不是正式课程或固定课件模板。组件状态、压力用例和截图见 [Showcase 状态与压力索引](docs/audit/showcase-verification.md)。
+
+发布准备以 [R5 综合验收与独立审查](docs/audit/r5-acceptance.md) 为准。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 

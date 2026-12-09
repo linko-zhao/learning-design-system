@@ -147,6 +147,40 @@ test('the directory tracks deep links and restores keyboard focus when closed or
   assert.notEqual(await page.locator('.lds-toc').evaluate(element => getComputedStyle(element).position), 'sticky');
 });
 
+test('an active deep link survives breakpoint reflow without restoring a stale hash', async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${url}#workbench`);
+  const aligned = () => {
+    const top = document.getElementById('workbench').getBoundingClientRect().top;
+    const bottom = document.querySelector('.lds-page-header').getBoundingClientRect().bottom;
+    return Math.abs(top - bottom - 16) <= 1
+      && document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#workbench';
+  };
+  for (const width of [1440, 1280, 1199, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForFunction(aligned, null, { timeout: 1500 });
+  }
+  await page.mouse.move(160, 400);
+  await page.mouse.wheel(0, -900);
+  await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current="location"]')?.hash !== '#workbench', null, { timeout: 2000 });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const distance = await page.locator('#workbench').evaluate(target =>
+    Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginBlockStart)));
+  assert(distance > 16, 'reflow must not restore a deep link after reading elsewhere');
+  assert.equal(new URL(page.url()).hash, '#workbench');
+
+  // A host can control history scroll restoration; the page shell must not override it.
+  const leftAt = await page.evaluate(() => {
+    history.scrollRestoration = 'manual';
+    history.pushState(null, '', '#diagrams');
+    return scrollY;
+  });
+  await page.goBack();
+  await page.waitForURL(`${url}#workbench`);
+  await page.waitForFunction(y => Math.abs(scrollY - y) <= 2, leftAt, { timeout: 2000 });
+});
+
 test('offline without scripting keeps native reading paths and explains unavailable actions', async () => {
   const staticPage = await browser.newPage({ offline: true, javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 320, height: 900 } });
   try {
@@ -160,7 +194,11 @@ test('offline without scripting keeps native reading paths and explains unavaila
     const table = staticPage.getByRole('region', { name: '内容容器六列对比表' });
     assert(await table.isVisible());
     await table.press('ArrowRight');
-    await staticPage.waitForFunction(() => document.querySelector('#demo-table-scroll').scrollLeft > 0);
+    // With scripting disabled, poll from Node rather than relying on in-page timers.
+    for (let attempt = 0; attempt < 20 && !await table.evaluate(element => element.scrollLeft > 0); attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    assert(await table.evaluate(element => element.scrollLeft > 0));
     assert(await staticPage.locator('#diagrams svg[role="img"]').first().isVisible());
     assert(await staticPage.getByRole('button', { name: '下一步' }).isDisabled());
     assert(await staticPage.getByText(/关闭 JavaScript 时无法运行模拟/).isVisible());

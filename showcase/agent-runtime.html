@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Agent Runtime · 观察与定稿</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg-page: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F4F4;
+  --bg-hover: #EEEEEE;
+  --text-heading: #383838;
+  --text-primary: #525252;
+  --text-secondary: #737373;
+  --text-disabled: #A3A3A3;
+  --text-secondary-tinted: #666666;
+  --border-default: #E5E5E5;
+  --border-strong: #D4D4D4;
+  --border-control: #777777;
+  --theory-bg: #EFF2EF;
+  --theory-border: #DCE3DC;
+  --theory-text: #536B58;
+  --architecture-bg: #EDF1F4;
+  --architecture-border: #DCE3E9;
+  --architecture-text: #536979;
+  --practice-bg: #F3F0EB;
+  --practice-border: #E5DFD5;
+  --practice-text: #77674F;
+  --warning-bg: #F4EEEC;
+  --warning-border: #E7DAD6;
+  --warning-text: #8B6159;
+  --extension-bg: #F0EDF3;
+  --extension-border: #E2DCE8;
+  --extension-text: #71617F;
+  --action-bg: #454545;
+  --action-hover: #383838;
+  --action-active: #2F2F2F;
+  --action-text: #FFFFFF;
+  --focus-ring: #495967;
+  --link-text: #405B70;
+  --graph-neutral: #666666;
+  --state-success-bg: #EFF2EF;
+  --state-success-text: #536B58;
+  --state-wait-bg: #F3F0EB;
+  --state-wait-text: #77674F;
+  --state-error-bg: #F4EEEC;
+  --state-error-text: #8B6159;
+  --state-unknown-bg: #F4F4F4;
+  --state-unknown-text: #525252;
+  --state-running-bg: #EDF1F4;
+  --state-running-text: #536979;
+  --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --font-size-page-title: 2rem;
+  --font-size-section: 1.5rem;
+  --font-size-subsection: 1.25rem;
+  --font-size-detail-heading: 1.0625rem;
+  --font-size-body: 1rem;
+  --font-size-article: 1.0625rem;
+  --font-size-support: 0.875rem;
+  --font-size-meta: 0.8125rem;
+  --font-size-code: 0.875rem;
+  --font-size-diagram: 16px;
+  --font-size-diagram-meta: 14px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-heading: 600;
+  --font-weight-page: 650;
+  --font-leading-body: 1.8;
+  --font-leading-article: 1.8;
+  --font-leading-heading: 1.4;
+  --font-leading-page: 1.3;
+  --font-leading-ui: 1.5;
+  --font-leading-code: 1.6;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-small: 0.375rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --border-width: 1px;
+  --control-min: 2.75rem;
+  --control-compact-min: 2.5rem;
+  --control-font: 0.875rem;
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-stroke: 1.5;
+  --layout-reading: 40rem;
+  --layout-handout: 40rem;
+  --layout-wide: 70rem;
+  --layout-workbench: 70rem;
+  --layout-toc: 14.5rem;
+  --layout-toc-gap: 2.5rem;
+  --layout-gutter: 2rem;
+  --layout-gutter-compact: 1rem;
+  --breakpoint-wide-navigation: 75rem;
+  --breakpoint-compact-navigation: 48rem;
+  --breakpoint-narrow: 30rem;
+  --motion-feedback: 120ms;
+  --motion-state: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+}
+
+html { font-size: 100%; scroll-behavior: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-body) var(--font-text);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
+h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
+h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
+.lds-section > h2:first-child { margin-top: 0; }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+a { color: var(--link-text); text-underline-offset: .2em; }
+code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+code { font-size: var(--font-size-code); }
+pre { overflow: auto; margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+figure { margin: var(--space-8) 0; }
+figure pre { margin-bottom: 0; }
+figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-section { margin-block: var(--space-12); }
+.lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+.lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
+.lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
+.lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }
+.lds-callout[data-tone="practice"] { background: var(--practice-bg); border-color: var(--practice-text); }
+.lds-callout[data-tone="warning"] { background: var(--warning-bg); border-color: var(--warning-text); }
+.lds-callout[data-tone="extension"] { background: var(--extension-bg); border-color: var(--extension-text); }
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+:root { --lds-header-height: 4rem; }
+:root[data-lds-anchored] { overflow-anchor: none; }
+.lds-page-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--bg-surface);
+}
+.lds-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 4rem;
+  max-inline-size: var(--layout-wide);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+.lds-skip-link {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 3;
+  padding: var(--space-2);
+  background: var(--bg-surface);
+  transform: translateY(-200%);
+}
+.lds-skip-link:focus { transform: none; }
+.lds-page-shell {
+  position: relative;
+  min-inline-size: 0;
+  padding-inline: var(--layout-gutter);
+}
+.lds-page-content { min-inline-size: 0; grid-area: 1 / 1; }
+.lds-local-scroll { max-inline-size: 100%; overflow: auto; }
+.lds-toc {
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 auto var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--bg-page);
+}
+.lds-toc summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-2);
+  color: var(--text-heading);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+.lds-toc nav { padding-block-end: var(--space-3); }
+.lds-toc ul { margin: 0; padding: 0; list-style: none; }
+.lds-toc li + li { margin-block-start: var(--space-1); }
+.lds-toc a { display: block; padding: var(--space-1) var(--space-2); border-inline-start: 2px solid transparent; }
+.lds-toc a[aria-current="location"] { border-color: var(--text-heading); color: var(--text-heading); font-weight: var(--font-weight-heading); text-decoration-thickness: 2px; }
+.lds-page-content, .lds-page-content [id] { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
+@media (min-width: 48rem) and (max-width: calc(75rem - 0.02px)) {
+  .lds-toc { max-inline-size: var(--layout-reading); }
+}
+@media (min-width: 75rem) {
+  .lds-page-shell { display: grid; }
+  .lds-page-shell:has(> .lds-toc) .lds-wide, .lds-page-shell:has(> .lds-toc) .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
+  .lds-toc {
+    --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
+    position: sticky;
+    inset-block-start: calc(var(--lds-header-height) + var(--space-4));
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    inline-size: min(var(--layout-toc), var(--toc-available-width));
+    max-block-size: calc(100vh - var(--lds-header-height) - var(--space-8));
+    margin: var(--space-6) 0 0 max(0px, calc(var(--toc-available-width) - var(--layout-toc)));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-height: 40rem) {
+  .lds-page-header { position: static; }
+}
+@media (min-width: 75rem) and (max-height: 40rem) {
+  .lds-toc { position: absolute; inset-block-start: var(--space-6); max-block-size: none; margin-block-start: 0; overflow: visible; }
+}
+.lds-reading, .lds-handout, .lds-wide, .lds-workbench {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  min-inline-size: 0;
+  margin-inline: auto;
+}
+.lds-reading { --container-max: var(--layout-reading); }
+.lds-handout {
+  --container-max: var(--layout-handout);
+  font-size: var(--font-size-article);
+  line-height: var(--font-leading-article);
+}
+.lds-wide { --container-max: var(--layout-wide); }
+.lds-workbench { --container-max: var(--layout-workbench); }
+@media (max-width: 30rem) {
+  .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
+}
+
+.lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label {
+  min-block-size: var(--control-min);
+  min-inline-size: var(--control-min);
+  max-inline-size: 100%;
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
+}
+.lds-button, .lds-icon-button, .lds-select { cursor: pointer; }
+.lds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-text);
+  text-align: center;
+}
+.lds-icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control-min);
+  padding: 0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.lds-icon-button svg { inline-size: var(--icon-md); block-size: var(--icon-md); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
+.lds-input, .lds-select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.lds-select { padding-inline-end: var(--space-8); }
+.lds-input::placeholder { color: var(--text-secondary-tinted); opacity: 1; }
+.lds-button:disabled, .lds-icon-button:disabled, .lds-input:disabled, .lds-select:disabled,
+.lds-button[aria-disabled="true"], .lds-icon-button[aria-disabled="true"] {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.lds-button[aria-busy="true"], .lds-icon-button[aria-busy="true"] { border-color: var(--border-control); color: var(--text-primary); cursor: wait; }
+.lds-spinner {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+  flex: none;
+  border: calc(var(--icon-stroke) * 1px) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+.lds-choice { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-block-size: var(--control-min); min-inline-size: var(--control-min); padding-block: var(--space-2); cursor: pointer; }
+.lds-choice input { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; margin: 0; accent-color: var(--action-bg); cursor: pointer; }
+.lds-choice:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+.lds-choice input:disabled { cursor: not-allowed; }
+.lds-segmented { display: flex; flex-wrap: wrap; gap: var(--space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.lds-segmented legend { margin-block-end: var(--space-2); padding: 0; font-weight: var(--font-weight-medium); }
+.lds-segmented label { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-2) var(--space-3); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; text-align: center; }
+.lds-segmented input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.lds-segmented input:checked + label { background: var(--action-bg); border-color: var(--action-bg); color: var(--action-text); text-decoration: underline; text-underline-offset: .2em; }
+.lds-segmented input:focus-visible + label { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-segmented input:disabled + label { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-disabled); cursor: not-allowed; }
+.lds-status { display: inline-flex; align-items: center; min-block-size: var(--space-8); padding: var(--space-1) var(--space-3); border: var(--border-width) solid currentColor; border-radius: var(--radius-small); background: var(--state-unknown-bg); color: var(--state-unknown-text); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
+.lds-status[data-state="success"] { background: var(--state-success-bg); color: var(--state-success-text); }
+.lds-status[data-state="wait"] { background: var(--state-wait-bg); color: var(--state-wait-text); }
+.lds-status[data-state="error"] { background: var(--state-error-bg); color: var(--state-error-text); }
+.lds-status[data-state="running"] { background: var(--state-running-bg); color: var(--state-running-text); }
+.lds-progress { display: block; inline-size: 100%; block-size: var(--space-3); accent-color: var(--action-bg); }
+@media (hover: hover) {
+  .lds-button:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--action-hover); border-color: var(--action-hover); }
+  .lds-icon-button:hover:not(:disabled):not([aria-disabled="true"]),
+  .lds-segmented input:not(:checked):not(:disabled) + label:hover { background: var(--bg-hover); }
+  .lds-segmented input:checked:not(:disabled) + label:hover { background: var(--action-hover); border-color: var(--action-hover); }
+  .lds-input:hover:not(:disabled), .lds-select:hover:not(:disabled) { border-color: var(--text-heading); }
+}
+.lds-button:active:not(:disabled):not([aria-disabled="true"]),
+.lds-icon-button:active:not(:disabled):not([aria-disabled="true"]),
+.lds-segmented input:not(:disabled) + label:active { background: var(--action-active); border-color: var(--action-active); color: var(--action-text); }
+@media (max-width: 30rem) {
+  .lds-input, .lds-select { font-size: var(--font-size-body); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label { transition: background-color var(--motion-feedback) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), color var(--motion-feedback) var(--motion-ease); }
+  .lds-spinner { animation: lds-spin var(--motion-state) linear infinite; }
+}
+@keyframes lds-spin { to { transform: rotate(1turn); } }
+
+.lds-disclosure {
+  border-block-end: var(--border-width) solid var(--border-default);
+}
+.lds-disclosure summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-2);
+  color: var(--text-heading);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-leading-ui);
+  cursor: pointer;
+}
+.lds-disclosure-content { padding-block: 0 var(--space-4); }
+.lds-disclosure-content > :last-child { margin-block-end: 0; }
+.lds-scroll-cue {
+  margin-block: var(--space-2) 0;
+  color: var(--text-secondary-tinted);
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-leading-ui);
+}
+.lds-code, .lds-table-scroll { overscroll-behavior-inline: contain; }
+.lds-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-support);
+  line-height: var(--font-leading-ui);
+  text-align: start;
+}
+.lds-table-scroll > .lds-table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+.lds-table th, .lds-table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width) solid var(--border-default);
+  text-align: start;
+  vertical-align: top;
+}
+.lds-table th { color: var(--text-heading); font-weight: var(--font-weight-heading); white-space: nowrap; }
+.lds-table thead th { border-block-end-color: var(--border-strong); }
+.lds-disclosure summary:active { background: var(--bg-subtle); }
+@media (hover: hover) {
+  .lds-disclosure summary:hover { background: var(--bg-hover); }
+}
+
+.lds-figure { min-inline-size: 0; }
+.lds-figure-header { margin-bottom: var(--space-3); }
+.lds-figure-header h3 { margin: 0; }
+.lds-figure-number { margin-bottom: var(--space-1); }
+.lds-figure-media { min-inline-size: 0; text-align: center; }
+.lds-figure-media > img,
+.lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll > img,
+.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
+.lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+.lds-figure-alternative { margin-top: var(--space-3); font-size: var(--font-size-support); line-height: var(--font-leading-body); }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure-source { margin: var(--space-2) 0 0; }
+.lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-figure-grid .lds-figure { margin: 0; }
+
+/* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
+.lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
+.lds-diagram text { fill: var(--text-primary); }
+.lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--icon-stroke); }
+.lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
+.lds-diagram-node[data-state="current"] text { fill: var(--architecture-text); }
+.lds-diagram-node[data-state="success"] > rect { fill: var(--theory-bg); stroke: var(--theory-text); }
+.lds-diagram-node[data-state="success"] text { fill: var(--theory-text); }
+.lds-diagram-node[data-state="wait"] > rect { fill: var(--practice-bg); stroke: var(--practice-text); }
+.lds-diagram-node[data-state="wait"] text { fill: var(--practice-text); }
+.lds-diagram-node[data-state="error"] > rect { fill: var(--warning-bg); stroke: var(--warning-text); }
+.lds-diagram-node[data-state="error"] text { fill: var(--warning-text); }
+.lds-diagram-node[data-state="empty"] > rect { fill: var(--bg-subtle); stroke-dasharray: 3 4; }
+.lds-diagram-group { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-dasharray: 3 4; }
+.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--graph-neutral); stroke-width: 2; }
+.lds-diagram-current { stroke: var(--architecture-text); }
+.lds-diagram-async { stroke-dasharray: 7 5; }
+.lds-diagram-background { stroke-dasharray: 6 5; }
+.lds-diagram-error { stroke: var(--warning-text); stroke-dasharray: 2 4; }
+.lds-diagram-lifeline { stroke: var(--graph-neutral); stroke-dasharray: 3 4; stroke-width: var(--border-width); }
+.lds-diagram-marker { fill: var(--graph-neutral); }
+.lds-diagram-marker-current { fill: var(--architecture-text); }
+.lds-diagram-marker-error { fill: var(--warning-text); }
+
+.lds-guide, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
+  min-inline-size: 0;
+  margin-block: var(--space-8);
+}
+.lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
+.lds-guide {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+.lds-guide > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
+.lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
+.lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
+.lds-source > summary, .lds-answer > summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+.lds-source[open], .lds-answer[open] { padding-block-end: var(--space-4); }
+.lds-source > p:last-child, .lds-answer > p:last-child { margin-bottom: 0; }
+.lds-evidence {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-surface);
+}
+.lds-evidence-meta { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-block: var(--space-4); }
+.lds-evidence-meta div { min-inline-size: 0; }
+.lds-evidence-meta dt { color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-evidence-meta dd { margin: 0; }
+.lds-comparison > h3 { margin: 0; }
+.lds-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-comparison-grid > section { min-inline-size: 0; padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-strong); }
+.lds-comparison-grid > section > h4 { margin-top: 0; }
+.lds-handout-article { padding-block: var(--space-4); border-block: var(--border-width) solid var(--border-default); }
+.lds-review li + li { margin-block-start: var(--space-4); }
+.lds-answer { margin-block: var(--space-3); }
+.lds-lesson-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-lesson-nav a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }
+
+.lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
+.lds-workbench-panel > h3:first-child { margin-top: 0; }
+.lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-workbench-section > h4 { margin-top: 0; }
+.lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-workbench-field input, .lds-workbench-field select {
+  min-inline-size: 0;
+  min-block-size: var(--control-min);
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
+}
+.lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.lds-workbench-controls button {
+  min-block-size: var(--control-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
+  cursor: pointer;
+}
+.lds-workbench-controls button[data-workbench-play] { background: var(--action-bg); color: var(--action-text); }
+.lds-workbench-controls button:disabled { border-color: var(--border-default); background: var(--bg-subtle); color: var(--text-disabled); cursor: not-allowed; }
+@media (hover: hover) {
+  .lds-workbench-controls button:not(:disabled):hover { background: var(--bg-hover); }
+  .lds-workbench-controls button[data-workbench-play]:not(:disabled):hover { background: var(--action-hover); }
+}
+.lds-workbench-controls button:active:not(:disabled), .lds-workbench-controls button[data-workbench-play]:active:not(:disabled) { background: var(--action-active); color: var(--action-text); }
+.lds-workbench-status { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; margin-block: var(--space-3); }
+.lds-workbench-status [data-workbench-status] { padding-inline: var(--space-2); border-radius: var(--radius-small); background: var(--state-unknown-bg); color: var(--state-unknown-text); font-weight: var(--font-weight-heading); }
+.lds-workbench-status [data-workbench-step] { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.lds-workbench-panel[data-state="running"] [data-workbench-status] { background: var(--state-running-bg); color: var(--state-running-text); }
+.lds-workbench-panel[data-state="wait"] [data-workbench-status] { background: var(--state-wait-bg); color: var(--state-wait-text); }
+.lds-workbench-panel[data-state="success"] [data-workbench-status] { background: var(--state-success-bg); color: var(--state-success-text); }
+.lds-workbench-panel[data-state="error"] [data-workbench-status] { background: var(--state-error-bg); color: var(--state-error-text); }
+.lds-workbench-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); }
+.lds-workbench-canvas, .lds-workbench-metrics { min-inline-size: 0; margin: 0; }
+.lds-workbench-canvas { padding: var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--bg-surface); }
+.lds-workbench-metrics div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); }
+.lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lds-workbench-explanation { margin-block: var(--space-4) 0; }
+.lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
+.lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+
+</style>
+</head>
+<body>
+<a class="lds-skip-link" href="#introduction">跳到导读</a>
+<header class="lds-page-header"><div class="lds-header-inner"><a href="index.html">Learning Design System</a><span class="lds-meta">Fictional reference · Agent runtime</span></div></header>
+<div class="lds-page-shell">
+<details class="lds-toc" open>
+<summary>页面目录</summary>
+<nav aria-label="Agent runtime 章节"><ul>
+<li><a href="#introduction">导读与目标</a></li>
+<li><a href="#mechanism">观察与定稿机制</a></li>
+<li><a href="#handout">连续讲义：边界与证据</a></li>
+<li><a href="#experiment">快照 Workbench</a></li>
+<li><a href="#review">复习与导航</a></li>
+</ul></nav>
+</details>
+<main class="lds-page-content" tabindex="-1">
+<section id="introduction" class="lds-section lds-reading" aria-labelledby="introduction-title">
+<header><p class="lds-meta">Agent Runtime · 观察与定稿 · 虚构参考</p><h1 id="page-title">观察之后，何时可以定稿？</h1><p>所有场景与状态均为固定合成教学快照，不代表真实运行记录或产品承诺。</p></header>
+<h2 id="introduction-title">问题与目标</h2>
+<aside class="lds-guide"><h3>阅读指南</h3><p>先区分“看见一条观察”与“获得足以结束任务的结果”，再读连续讲义，最后在快照 Workbench 中预测并逐步检查四种教学场景。这里的 Agent Runtime 完全虚构；抽象状态不是课程内容、真实运行记录或产品承诺。</p></aside>
+<section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>解释观察记录如何进入当前状态，而不把部分进展误当成最终结果。</li><li>辨认成功、等待、错误、空输入与未知结果的不同含义。</li><li>说明定稿需要明确的完成信号；资料不足时应保留未知，而不是猜测。</li></ul></section>
+</section>
+<section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title">
+<h2 id="mechanism-title">机制：观察是输入，定稿是判断</h2>
+<p>设想一个虚构执行器按序接收任务、收集观察，再形成回答。每次观察只更新已知事实；只要仍有待处理工作，状态就可能是等待。只有完成信号与可用结果同时成立，才将这条合成轨迹标作成功。错误表示某个抽象约束未满足；空输入则是没有可处理对象，并不等于失败。</p>
+<figure class="lds-figure" aria-labelledby="observation-figure-title" aria-describedby="observation-figure-caption">
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · 教学抽象</p><h3 id="observation-figure-title">观察如何走向可定稿结果</h3></header>
+<div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="观察与定稿流程图"><svg class="lds-diagram" width="35rem" height="11.25rem" viewBox="0 0 560 180" role="img" aria-labelledby="observation-svg-title observation-svg-desc">
+<title id="observation-svg-title">从观察到定稿判断</title><desc id="observation-svg-desc">记录观察后检查：没有待处理工作、完成信号明确、结果可用，三项都满足才定稿；否则暂不定稿。</desc>
+<defs><marker id="observation-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0 10 5 0 10z"/></marker></defs>
+<g class="lds-diagram-node"><rect x="16" y="58" width="104" height="56" rx="6"/></g>
+<g class="lds-diagram-node"><rect x="180" y="38" width="156" height="96" rx="6"/></g>
+<g class="lds-diagram-node" data-state="success"><rect x="432" y="23" width="112" height="48" rx="6"/></g>
+<g class="lds-diagram-node"><rect x="432" y="109" width="112" height="48" rx="6"/></g>
+<path class="lds-diagram-flow" d="M120 86H172" marker-end="url(#observation-arrow)"/>
+<path class="lds-diagram-flow" d="M336 68H374V47H424" marker-end="url(#observation-arrow)"/>
+<path class="lds-diagram-flow" d="M336 104H374V133H424" marker-end="url(#observation-arrow)"/>
+<g text-anchor="middle"><text x="68" y="92">记录观察</text><text x="258" y="64">无待处理工作</text><text x="258" y="92">完成信号明确</text><text x="258" y="120">结果可用</text><text x="488" y="53">✓ 可以定稿</text><text x="488" y="139">暂不定稿</text><text x="378" y="32">全部满足</text><text x="378" y="157">有条件未满足</text></g>
+</svg></div>
+<details class="lds-figure-alternative"><summary>文字替代：展开流程图描述</summary><p>记录观察后检查三项条件：没有待处理工作、完成信号明确、结果可用。三项都满足才定稿；任何一项未满足就暂不定稿。有待处理工作时继续观察；完成信号不明时保留未知。错误和空输入是本图未绘出的独立结果，正文另行说明。</p></details>
+<figcaption id="observation-figure-caption">图注：虚构状态流程；“定稿”表示教学模型中的终止判断，并非任何真实 Agent 系统的机制。</figcaption>
+</figure>
+</section>
+<article id="handout" class="lds-section lds-handout" aria-labelledby="handout-title">
+<h2 id="handout-title">连续讲义：证据边界与安全定稿</h2>
+<p>观察通常是局部的：它能说明某个时点看到什么，却不能单独证明后续工作已经结束。模型应将当前已知事实、仍待观察的事项和最终结论分开记录。等待不是失败，未报告结果也不是成功；当快照没有明确的完成信号时，最诚实的状态是暂不定稿。</p>
+<p>定稿前可以逐项核对：输入是否存在、每个必要步骤是否有可用观察、是否出现错误，以及终止条件是否明确。空集合应说明“没有可处理项目”；错误应保留可读原因；等待应指出下一步仍需什么。这样的区分让读者知道结论来自哪些观察，也知道哪里仍有不确定性。</p>
+<p>下方实验只演示这些区分如何呈现。场景中的数量、标签和轨迹均为手写合成快照，控制器只播放快照，不运行代理、不连接服务，也不生成课程证据。</p>
+<details class="lds-source"><summary>合成快照的来源说明</summary><p>示例状态由本页随附的内联教学数据提供，属于为说明成功、等待、错误、空输入与未知结果而构造的虚构记录。它们不来自用户、外部服务或真实执行日志。</p></details>
+</article>
+<section id="experiment" class="lds-section lds-workbench" aria-labelledby="experiment-title">
+<h2 id="experiment-title">快照 Workbench：判断是否可以定稿</h2>
+<p class="lds-reading">选择场景后先选择预测，再按步观察。每个步骤均来自固定合成快照；Workbench 负责展示，不推导领域结论。</p>
+<section id="agent-runtime-workbench" class="lds-workbench-panel" aria-labelledby="runtime-workbench-title" data-state="initial">
+<h3 id="runtime-workbench-title">研究问题：当前观察足以支持定稿吗？</h3>
+<p>成功表示完成条件明确；等待表示尚有工作；错误和空输入各有不同解释。没有明确结果时不要仅凭进展推断成功。</p>
+<noscript><p>此交互需要 JavaScript；静态初始状态与场景说明仍可阅读。场景数据为固定教学快照。</p></noscript>
+<form class="lds-workbench-section" data-workbench-parameters>
+<h4>场景</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="runtime-scenario">合成快照场景</label><select id="runtime-scenario" name="scenario" disabled><option value="complete">有待处理工作 · 最终成功</option><option value="error">约束错误</option><option value="empty">空输入</option><option value="unknown">结果未报告</option></select><span class="lds-meta" id="runtime-scenario-current">当前场景：有待处理工作 · 最终成功</span></div></div>
+</form>
+<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="runtime-prediction">快照最终状态预测</label><select id="runtime-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功：可定稿</option><option value="wait">等待：继续观察</option><option value="error">错误：不能定稿</option><option value="empty">空：无待处理项目</option><option value="unknown">未知：证据不足</option></select></div><p class="lds-meta">预测为学习者记录，不会改变快照。</p></form>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="快照播放控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite">静态初始快照；启用脚本后可步进或播放。</p></div>
+<div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>观察轨迹 · 固定教学快照</h4><ol data-workbench-canvas><li>观察 1：部分进展已记录。</li><li>观察 2：仍待处理。</li></ol><figcaption>快照文本始终可读；状态同时以文字呈现，不仅依赖颜色。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="合成快照计数"><div><dt>已观察</dt><dd data-workbench-processed>1</dd></div><div><dt>待观察</dt><dd data-workbench-pending>1</dd></div></dl></div>
+<div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>已有观察尚未覆盖所有工作；不能定稿。</p></div></section>
+</section>
+<section class="lds-workbench-section" aria-labelledby="runtime-scenarios-title"><h3 id="runtime-scenarios-title">场景对照与无脚本回退</h3><p>场景名称和典型结果在下表静态可见；禁用 JavaScript 时可直接阅读，不依赖模拟器。</p><div class="lds-table-scroll" tabindex="0" role="region" aria-label="合成场景状态对照"><table class="lds-workbench-matrix"><thead><tr><th scope="col">场景</th><th scope="col">观察内容</th><th scope="col">合成结论</th></tr></thead><tbody><tr><th scope="row">有待处理工作 · 最终成功</th><td>先有部分观察，随后收到完成信号</td><td>等待后成功；最终可以定稿</td></tr><tr><th scope="row">约束错误</th><td>抽象输入未满足示例约束</td><td>错误；不定稿</td></tr><tr><th scope="row">空输入</th><td>没有可处理对象</td><td>空；明确说明无结果</td></tr><tr><th scope="row">结果未报告</th><td>观察记录未提供终态或完成信号</td><td>未知；不推断成功</td></tr></tbody></table></div>
+<details class="lds-answer"><summary>答案：四种状态为何不能互换</summary><p>成功需要明确完成信号和可用结果；等待说明任务尚未完成；错误说明约束未满足；空输入说明没有可处理对象。观察不足以判断终态时，应标为未知并保留不确定性，而不是把它并入成功。</p></details>
+<details class="lds-source"><summary>固定快照源码</summary><div class="lds-disclosure-content"><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="固定教学快照伪代码" aria-describedby="runtime-code-cue"><code>complete = [initial, wait, success]
+error = [initial, error]
+empty = [initial, empty]
+unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id="runtime-code-cue">代码超出时可横向滚动，聚焦后可用方向键。</p></div></details>
+</section>
+</section>
+<section id="review" class="lds-section lds-reading" aria-labelledby="review-title">
+<h2 id="review-title">复习：观察、等待与定稿</h2>
+<ol><li>为什么一条局部观察不足以证明任务完成？</li><li>等待、错误和空输入各表示什么？</li><li>当快照没有明确终止信号时，应如何表达结论边界？</li></ol>
+<aside class="lds-callout" data-tone="architecture"><h3>要点</h3><p>只在完成条件明确且结果可用时定稿；其余情况应保留对应状态与不确定性。</p></aside>
+<nav class="lds-lesson-nav" aria-label="参考页导航"><a rel="prev" href="index.html"><span class="lds-meta">上一页</span><span>Showcase 首页</span></a><a rel="next" href="infrastructure.html"><span class="lds-meta">下一页</span><span>Infrastructure Reference</span></a></nav>
+</section>
+</main>
+</div>
+<script>
+(() => {
+  const labels = {
+    initial: '○ 初始', running: '● 执行中', paused: 'Ⅱ 已暂停', wait: '◷ 等待',
+    success: '✓ 成功', error: '× 失败', empty: '○ 空数据', changed: '↺ 参数已变化', unknown: '? 未知',
+  };
+
+  function create(root, options) {
+    const { interval = 800, onChange = () => {}, feedback: defaultFeedback = '可步进、播放或复位。' } = options;
+    let steps = options.steps;
+    const controls = Object.fromEntries(['previous', 'next', 'play', 'reset'].map(name => [name, root.querySelector(`[data-workbench-${name}]`)]));
+    const status = root.querySelector('[data-workbench-status]');
+    const step = root.querySelector('[data-workbench-step]');
+    const explanation = root.querySelector('[data-workbench-explanation]');
+    const feedback = root.querySelector('[data-workbench-feedback]');
+    const parameters = root.querySelector('[data-workbench-parameters]');
+    const predictions = root.querySelector('[data-workbench-predictions]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer;
+    let playback = 'stopped';
+
+    function current() { return steps[index]; }
+    function render(message = '') {
+      const snapshot = current();
+      const snapshotState = snapshot.status || 'unknown';
+      const state = playback === 'stopped' ? snapshotState : playback;
+      root.dataset.state = state;
+      status.textContent = playback === 'running' && snapshotState !== 'initial'
+        ? `${labels.running} · ${labels[snapshotState]}`
+        : labels[state];
+      step.textContent = `${index} / ${steps.length - 1} 步`;
+      explanation.textContent = snapshot.explanation;
+      feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      controls.previous.disabled = index === 0 || playback === 'running';
+      controls.next.disabled = index === steps.length - 1 || playback === 'running';
+      controls.play.disabled = index === steps.length - 1 || motion.matches;
+      controls.play.textContent = playback === 'running' ? '暂停' : '播放';
+      onChange(snapshot, { index, state });
+    }
+    function stopPlayback() {
+      clearInterval(timer);
+      timer = undefined;
+      if (playback === 'running') playback = 'paused';
+    }
+    function pause(message = '播放已暂停；可使用下一步继续。') {
+      stopPlayback();
+      render(message);
+    }
+    function move(nextIndex) {
+      stopPlayback();
+      index = Math.max(0, Math.min(nextIndex, steps.length - 1));
+      playback = 'stopped';
+      render();
+    }
+    function play() {
+      if (playback === 'running') return pause();
+      if (motion.matches || index === steps.length - 1) return;
+      playback = 'running';
+      render('自动播放中；暂停或页面隐藏会停止推进。');
+      timer = setInterval(() => {
+        if (index === steps.length - 1) return pause('播放结束。');
+        index += 1;
+        if (index === steps.length - 1) {
+          clearInterval(timer);
+          timer = undefined;
+          playback = 'stopped';
+        }
+        render();
+      }, interval);
+    }
+    function changeParameters(nextSteps, message) {
+      stopPlayback();
+      if (nextSteps) steps = nextSteps;
+      index = 0;
+      playback = 'changed';
+      predictions?.reset();
+      render(message);
+    }
+    function reset() {
+      stopPlayback();
+      index = 0;
+      playback = 'stopped';
+      predictions?.reset();
+      render('已复位：保留参数，清空预测与轨迹。');
+    }
+
+    controls.previous.addEventListener('click', () => move(index - 1));
+    controls.next.addEventListener('click', () => move(index + 1));
+    controls.play.addEventListener('click', play);
+    controls.reset.addEventListener('click', reset);
+    for (const form of [parameters, predictions]) form?.addEventListener('submit', event => event.preventDefault());
+    parameters?.addEventListener('change', () => changeParameters(null, '参数已变化：轨迹与预测已清空；新参数将在下次执行时生效。'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && playback === 'running') pause('页面已隐藏，播放自动暂停。');
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches && playback === 'running') pause('已启用减少动态效果，播放自动暂停。');
+      else render();
+    });
+    render();
+    return {
+      next: () => move(index + 1), previous: () => move(index - 1), play, pause, reset,
+      replaceSteps: nextSteps => changeParameters(nextSteps, '参数已变化：轨迹与预测已清空；新参数将在下次执行时生效。'),
+      destroy: () => clearInterval(timer),
+    };
+  }
+
+  window.LearningWorkbench = { create };
+})();
+
+(() => {
+  const root = document.querySelector('#agent-runtime-workbench');
+  const scenario = root.querySelector('#runtime-scenario');
+  const tracks = {
+    complete: [
+      { status: 'initial', explanation: '已有观察尚未覆盖所有工作；不能定稿。', processed: 1, pending: 1, items: ['观察 1：部分进展已记录。', '观察 2：仍待处理。'] },
+      { status: 'wait', explanation: '仍有一项工作待处理；当前状态是等待。', processed: 1, pending: 1, items: ['观察 1：部分进展已记录。', '观察 2：等待处理。'] },
+      { status: 'success', explanation: '收到明确完成信号且结果可用，可以定稿。', processed: 2, pending: 0, items: ['✓ 成功：完成信号明确，结果可用。'] },
+    ],
+    error: [
+      { status: 'initial', explanation: '尚未检查抽象输入约束。', processed: 0, pending: 1, items: ['初始：尚未检查。'] },
+      { status: 'error', explanation: '抽象约束未满足；该快照不能定稿为成功。', processed: 0, pending: 0, items: ['× 错误：示例输入未满足抽象约束。'] },
+    ],
+    empty: [
+      { status: 'initial', explanation: '输入集合为空；没有可观察项目。', processed: 0, pending: 0, items: ['初始：没有输入。'] },
+      { status: 'empty', explanation: '没有待处理对象或结果；明确报告空输入。', processed: 0, pending: 0, items: ['○ 空：没有可处理项目。'] },
+    ],
+    unknown: [
+      { status: 'initial', explanation: '观察记录尚未给出终态。', processed: 0, pending: '未知', items: ['尚未收到可判定结果的观察。'] },
+      { status: 'unknown', explanation: '没有明确完成信号；保留未知，不推断成功。', processed: 1, pending: '未知', items: ['? 未知：结果未报告，不能定稿。'] },
+    ],
+  };
+  const controller = window.LearningWorkbench.create(root, {
+    steps: tracks[scenario.value],
+    feedback: '固定教学快照；不是生产数据或测量结果。',
+    onChange(snapshot) {
+      root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
+      root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
+      root.querySelector('[data-workbench-canvas]').replaceChildren(...snapshot.items.map(text => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      }));
+    },
+  });
+  scenario.disabled = false;
+  root.querySelector('#runtime-prediction').disabled = false;
+  root.querySelector('[data-workbench-reset]').disabled = false;
+  scenario.addEventListener('change', event => {
+    event.stopPropagation();
+    root.querySelector('#runtime-scenario-current').textContent = `当前场景：${scenario.selectedOptions[0].textContent}`;
+    controller.replaceSteps(tracks[scenario.value]);
+  });
+})();
+</script>
+<script>(() => {
+  const toc = document.querySelector('.lds-toc');
+  if (!toc) return;
+
+  const summary = toc.querySelector('summary');
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(({ target }) => target);
+  for (const { target } of entries) target.tabIndex = -1;
+  const desktop = matchMedia('(min-width: 75rem)');
+  const header = document.querySelector('.lds-page-header');
+  const viewport = document.documentElement;
+  const hashTarget = () => entries.find(({ target }) => target.id === location.hash.slice(1))?.target;
+  const offset = target => parseFloat(getComputedStyle(target).scrollMarginBlockStart);
+  let anchored;
+  let pinnedScroll;
+  let realign = false;
+  let pendingFrameId = 0;
+  let currentId;
+
+  function track(target) {
+    anchored = target;
+    pinnedScroll = undefined;
+    viewport.toggleAttribute('data-lds-anchored', Boolean(target));
+  }
+
+  function setCurrent(id) {
+    if (id === currentId) return;
+    currentId = id;
+    for (const { link, target } of entries) {
+      if (target.id === id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function updateCurrent() {
+    pendingFrameId = 0;
+    if (anchored) {
+      const max = Math.max(0, viewport.scrollHeight - innerHeight);
+      const expected = pinnedScroll ?? scrollY + anchored.getBoundingClientRect().top - offset(anchored);
+      // While pinned, CSS suppresses automatic scroll anchoring. A changed scroll position
+      // therefore takes precedence over a resize, except when the viewport clamps it.
+      if ((pinnedScroll !== undefined || !realign) && Math.abs(scrollY - Math.min(max, Math.max(0, expected))) > 2) {
+        track(undefined);
+      } else {
+        if (realign) anchored.scrollIntoView({ block: 'start', behavior: 'instant' });
+        pinnedScroll = scrollY;
+      }
+    }
+    realign = false;
+    const threshold = entries[0] ? offset(entries[0].target) : 0;
+    let current = entries[0]?.target;
+    if (anchored) {
+      current = anchored;
+    } else if (viewport.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= viewport.scrollHeight - 2) {
+      current = entries.at(-1)?.target;
+    } else {
+      for (const { target } of entries) {
+        if (target.getBoundingClientRect().top <= threshold + 1) current = target;
+        else break;
+      }
+    }
+    if (current) setCurrent(current.id);
+  }
+
+  function scheduleUpdate() {
+    if (!pendingFrameId) pendingFrameId = requestAnimationFrame(updateCurrent);
+  }
+
+  function scheduleReflow() {
+    realign = true;
+    scheduleUpdate();
+  }
+
+  function updateHeaderHeight() {
+    viewport.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+    scheduleReflow();
+  }
+
+  toc.open = desktop.matches;
+  desktop.addEventListener('change', event => {
+    const hadFocus = toc.contains(document.activeElement);
+    toc.open = event.matches;
+    if (!event.matches && hadFocus) {
+      track(undefined);
+      summary.focus();
+    }
+    scheduleReflow();
+  });
+  toc.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !toc.open) return;
+    event.preventDefault();
+    toc.open = false;
+    summary.focus();
+  });
+  for (const { link, target } of entries) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setCurrent(target.id);
+      track(target);
+      if (!desktop.matches) toc.open = false;
+      scheduleReflow();
+      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    if (hashTarget() !== anchored) {
+      track(hashTarget());
+      realign = false; // The browser owns fragment scrolling and saved history positions.
+    }
+    scheduleUpdate();
+  });
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleReflow);
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    track(hashTarget());
+    realign = Boolean(anchored);
+  }
+  if (header) {
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  }
+  scheduleUpdate();
+})();
+</script>
+</body>
+</html>

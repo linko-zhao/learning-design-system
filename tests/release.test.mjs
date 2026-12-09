@@ -21,7 +21,8 @@ async function sandbox(t) {
 
 test('a fresh build recreates the committed vendor assets byte for byte and rejects stale output', async t => {
   const dir = await sandbox(t);
-  const generated = ['styles/tokens.css', 'styles/layout.css', 'styles/controls.css', 'styles/components.css', 'runtime/page-shell.js', 'showcase/index.html'];
+  const generated = ['styles/tokens.css', 'styles/layout.css', 'styles/controls.css', 'styles/components.css', 'runtime/page-shell.js',
+    'showcase/index.html', 'showcase/infrastructure.html', 'showcase/agent-runtime.html'];
   const outputPaths = new Set(generated.map(path => join(...path.split('/'))));
   await Promise.all(['tokens', 'styles', 'runtime', 'diagrams', 'learning', 'workbench', 'showcase', 'scripts/build.mjs'].map(path =>
     cp(join(root, path), join(dir, path), { recursive: true, filter: source => !outputPaths.has(relative(root, source)) })));
@@ -80,6 +81,7 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
   for (const path of [
     'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
     'diagrams/figure.css', 'learning/learning.css', 'runtime/controls.js', 'runtime/page-shell.js',
+    'showcase/infrastructure.html', 'showcase/agent-runtime.html',
     'showcase/index.html', 'styles/components.css', 'styles/controls.css', 'styles/foundations.css',
     'styles/layout.css', 'styles/tokens.css', 'tokens/tokens.json', 'workbench/workbench.css', 'workbench/workbench.js',
   ]) assert(files[path], `missing public asset: ${path}`);

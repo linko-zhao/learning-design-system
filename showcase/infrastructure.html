@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>基础设施参考：有界队列与过载 · Learning Design System</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg-page: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F4F4;
+  --bg-hover: #EEEEEE;
+  --text-heading: #383838;
+  --text-primary: #525252;
+  --text-secondary: #737373;
+  --text-disabled: #A3A3A3;
+  --text-secondary-tinted: #666666;
+  --border-default: #E5E5E5;
+  --border-strong: #D4D4D4;
+  --border-control: #777777;
+  --theory-bg: #EFF2EF;
+  --theory-border: #DCE3DC;
+  --theory-text: #536B58;
+  --architecture-bg: #EDF1F4;
+  --architecture-border: #DCE3E9;
+  --architecture-text: #536979;
+  --practice-bg: #F3F0EB;
+  --practice-border: #E5DFD5;
+  --practice-text: #77674F;
+  --warning-bg: #F4EEEC;
+  --warning-border: #E7DAD6;
+  --warning-text: #8B6159;
+  --extension-bg: #F0EDF3;
+  --extension-border: #E2DCE8;
+  --extension-text: #71617F;
+  --action-bg: #454545;
+  --action-hover: #383838;
+  --action-active: #2F2F2F;
+  --action-text: #FFFFFF;
+  --focus-ring: #495967;
+  --link-text: #405B70;
+  --graph-neutral: #666666;
+  --state-success-bg: #EFF2EF;
+  --state-success-text: #536B58;
+  --state-wait-bg: #F3F0EB;
+  --state-wait-text: #77674F;
+  --state-error-bg: #F4EEEC;
+  --state-error-text: #8B6159;
+  --state-unknown-bg: #F4F4F4;
+  --state-unknown-text: #525252;
+  --state-running-bg: #EDF1F4;
+  --state-running-text: #536979;
+  --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  --font-size-page-title: 2rem;
+  --font-size-section: 1.5rem;
+  --font-size-subsection: 1.25rem;
+  --font-size-detail-heading: 1.0625rem;
+  --font-size-body: 1rem;
+  --font-size-article: 1.0625rem;
+  --font-size-support: 0.875rem;
+  --font-size-meta: 0.8125rem;
+  --font-size-code: 0.875rem;
+  --font-size-diagram: 16px;
+  --font-size-diagram-meta: 14px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-heading: 600;
+  --font-weight-page: 650;
+  --font-leading-body: 1.8;
+  --font-leading-article: 1.8;
+  --font-leading-heading: 1.4;
+  --font-leading-page: 1.3;
+  --font-leading-ui: 1.5;
+  --font-leading-code: 1.6;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-small: 0.375rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+  --border-width: 1px;
+  --control-min: 2.75rem;
+  --control-compact-min: 2.5rem;
+  --control-font: 0.875rem;
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-stroke: 1.5;
+  --layout-reading: 40rem;
+  --layout-handout: 40rem;
+  --layout-wide: 70rem;
+  --layout-workbench: 70rem;
+  --layout-toc: 14.5rem;
+  --layout-toc-gap: 2.5rem;
+  --layout-gutter: 2rem;
+  --layout-gutter-compact: 1rem;
+  --breakpoint-wide-navigation: 75rem;
+  --breakpoint-compact-navigation: 48rem;
+  --breakpoint-narrow: 30rem;
+  --motion-feedback: 120ms;
+  --motion-state: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --focus-width: 2px;
+  --focus-offset: 3px;
+}
+
+html { font-size: 100%; scroll-behavior: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-body) var(--font-text);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
+h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
+h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
+.lds-section > h2:first-child { margin-top: 0; }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+a { color: var(--link-text); text-underline-offset: .2em; }
+code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+code { font-size: var(--font-size-code); }
+pre { overflow: auto; margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+figure { margin: var(--space-8) 0; }
+figure pre { margin-bottom: 0; }
+figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
+:focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-section { margin-block: var(--space-12); }
+.lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+.lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
+.lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
+.lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }
+.lds-callout[data-tone="practice"] { background: var(--practice-bg); border-color: var(--practice-text); }
+.lds-callout[data-tone="warning"] { background: var(--warning-bg); border-color: var(--warning-text); }
+.lds-callout[data-tone="extension"] { background: var(--extension-bg); border-color: var(--extension-text); }
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+:root { --lds-header-height: 4rem; }
+:root[data-lds-anchored] { overflow-anchor: none; }
+.lds-page-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--bg-surface);
+}
+.lds-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 4rem;
+  max-inline-size: var(--layout-wide);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+.lds-skip-link {
+  position: fixed;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 3;
+  padding: var(--space-2);
+  background: var(--bg-surface);
+  transform: translateY(-200%);
+}
+.lds-skip-link:focus { transform: none; }
+.lds-page-shell {
+  position: relative;
+  min-inline-size: 0;
+  padding-inline: var(--layout-gutter);
+}
+.lds-page-content { min-inline-size: 0; grid-area: 1 / 1; }
+.lds-local-scroll { max-inline-size: 100%; overflow: auto; }
+.lds-toc {
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0 auto var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-default);
+  background: var(--bg-page);
+}
+.lds-toc summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-2);
+  color: var(--text-heading);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+.lds-toc nav { padding-block-end: var(--space-3); }
+.lds-toc ul { margin: 0; padding: 0; list-style: none; }
+.lds-toc li + li { margin-block-start: var(--space-1); }
+.lds-toc a { display: block; padding: var(--space-1) var(--space-2); border-inline-start: 2px solid transparent; }
+.lds-toc a[aria-current="location"] { border-color: var(--text-heading); color: var(--text-heading); font-weight: var(--font-weight-heading); text-decoration-thickness: 2px; }
+.lds-page-content, .lds-page-content [id] { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
+@media (min-width: 48rem) and (max-width: calc(75rem - 0.02px)) {
+  .lds-toc { max-inline-size: var(--layout-reading); }
+}
+@media (min-width: 75rem) {
+  .lds-page-shell { display: grid; }
+  .lds-page-shell:has(> .lds-toc) .lds-wide, .lds-page-shell:has(> .lds-toc) .lds-workbench { max-inline-size: min(var(--container-max), calc(var(--layout-reading) + var(--layout-toc-gap) + var(--layout-toc-gap))); }
+  .lds-toc {
+    --toc-available-width: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter));
+    position: sticky;
+    inset-block-start: calc(var(--lds-header-height) + var(--space-4));
+    grid-area: 1 / 1;
+    align-self: start;
+    justify-self: start;
+    inline-size: min(var(--layout-toc), var(--toc-available-width));
+    max-block-size: calc(100vh - var(--lds-header-height) - var(--space-8));
+    margin: var(--space-6) 0 0 max(0px, calc(var(--toc-available-width) - var(--layout-toc)));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-height: 40rem) {
+  .lds-page-header { position: static; }
+}
+@media (min-width: 75rem) and (max-height: 40rem) {
+  .lds-toc { position: absolute; inset-block-start: var(--space-6); max-block-size: none; margin-block-start: 0; overflow: visible; }
+}
+.lds-reading, .lds-handout, .lds-wide, .lds-workbench {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  min-inline-size: 0;
+  margin-inline: auto;
+}
+.lds-reading { --container-max: var(--layout-reading); }
+.lds-handout {
+  --container-max: var(--layout-handout);
+  font-size: var(--font-size-article);
+  line-height: var(--font-leading-article);
+}
+.lds-wide { --container-max: var(--layout-wide); }
+.lds-workbench { --container-max: var(--layout-workbench); }
+@media (max-width: 30rem) {
+  .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
+}
+
+.lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label {
+  min-block-size: var(--control-min);
+  min-inline-size: var(--control-min);
+  max-inline-size: 100%;
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
+}
+.lds-button, .lds-icon-button, .lds-select { cursor: pointer; }
+.lds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-text);
+  text-align: center;
+}
+.lds-icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control-min);
+  padding: 0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.lds-icon-button svg { inline-size: var(--icon-md); block-size: var(--icon-md); fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); }
+.lds-input, .lds-select {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+.lds-select { padding-inline-end: var(--space-8); }
+.lds-input::placeholder { color: var(--text-secondary-tinted); opacity: 1; }
+.lds-button:disabled, .lds-icon-button:disabled, .lds-input:disabled, .lds-select:disabled,
+.lds-button[aria-disabled="true"], .lds-icon-button[aria-disabled="true"] {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+.lds-button[aria-busy="true"], .lds-icon-button[aria-busy="true"] { border-color: var(--border-control); color: var(--text-primary); cursor: wait; }
+.lds-spinner {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+  flex: none;
+  border: calc(var(--icon-stroke) * 1px) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+.lds-choice { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-block-size: var(--control-min); min-inline-size: var(--control-min); padding-block: var(--space-2); cursor: pointer; }
+.lds-choice input { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; margin: 0; accent-color: var(--action-bg); cursor: pointer; }
+.lds-choice:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
+.lds-choice input:disabled { cursor: not-allowed; }
+.lds-segmented { display: flex; flex-wrap: wrap; gap: var(--space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.lds-segmented legend { margin-block-end: var(--space-2); padding: 0; font-weight: var(--font-weight-medium); }
+.lds-segmented label { display: inline-flex; align-items: center; justify-content: center; padding: var(--space-2) var(--space-3); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; text-align: center; }
+.lds-segmented input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.lds-segmented input:checked + label { background: var(--action-bg); border-color: var(--action-bg); color: var(--action-text); text-decoration: underline; text-underline-offset: .2em; }
+.lds-segmented input:focus-visible + label { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.lds-segmented input:disabled + label { background: var(--bg-subtle); border-color: var(--border-strong); color: var(--text-disabled); cursor: not-allowed; }
+.lds-status { display: inline-flex; align-items: center; min-block-size: var(--space-8); padding: var(--space-1) var(--space-3); border: var(--border-width) solid currentColor; border-radius: var(--radius-small); background: var(--state-unknown-bg); color: var(--state-unknown-text); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
+.lds-status[data-state="success"] { background: var(--state-success-bg); color: var(--state-success-text); }
+.lds-status[data-state="wait"] { background: var(--state-wait-bg); color: var(--state-wait-text); }
+.lds-status[data-state="error"] { background: var(--state-error-bg); color: var(--state-error-text); }
+.lds-status[data-state="running"] { background: var(--state-running-bg); color: var(--state-running-text); }
+.lds-progress { display: block; inline-size: 100%; block-size: var(--space-3); accent-color: var(--action-bg); }
+@media (hover: hover) {
+  .lds-button:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--action-hover); border-color: var(--action-hover); }
+  .lds-icon-button:hover:not(:disabled):not([aria-disabled="true"]),
+  .lds-segmented input:not(:checked):not(:disabled) + label:hover { background: var(--bg-hover); }
+  .lds-segmented input:checked:not(:disabled) + label:hover { background: var(--action-hover); border-color: var(--action-hover); }
+  .lds-input:hover:not(:disabled), .lds-select:hover:not(:disabled) { border-color: var(--text-heading); }
+}
+.lds-button:active:not(:disabled):not([aria-disabled="true"]),
+.lds-icon-button:active:not(:disabled):not([aria-disabled="true"]),
+.lds-segmented input:not(:disabled) + label:active { background: var(--action-active); border-color: var(--action-active); color: var(--action-text); }
+@media (max-width: 30rem) {
+  .lds-input, .lds-select { font-size: var(--font-size-body); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label { transition: background-color var(--motion-feedback) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), color var(--motion-feedback) var(--motion-ease); }
+  .lds-spinner { animation: lds-spin var(--motion-state) linear infinite; }
+}
+@keyframes lds-spin { to { transform: rotate(1turn); } }
+
+.lds-disclosure {
+  border-block-end: var(--border-width) solid var(--border-default);
+}
+.lds-disclosure summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-2);
+  color: var(--text-heading);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-leading-ui);
+  cursor: pointer;
+}
+.lds-disclosure-content { padding-block: 0 var(--space-4); }
+.lds-disclosure-content > :last-child { margin-block-end: 0; }
+.lds-scroll-cue {
+  margin-block: var(--space-2) 0;
+  color: var(--text-secondary-tinted);
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-leading-ui);
+}
+.lds-code, .lds-table-scroll { overscroll-behavior-inline: contain; }
+.lds-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-support);
+  line-height: var(--font-leading-ui);
+  text-align: start;
+}
+.lds-table-scroll > .lds-table {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+.lds-table th, .lds-table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width) solid var(--border-default);
+  text-align: start;
+  vertical-align: top;
+}
+.lds-table th { color: var(--text-heading); font-weight: var(--font-weight-heading); white-space: nowrap; }
+.lds-table thead th { border-block-end-color: var(--border-strong); }
+.lds-disclosure summary:active { background: var(--bg-subtle); }
+@media (hover: hover) {
+  .lds-disclosure summary:hover { background: var(--bg-hover); }
+}
+
+.lds-figure { min-inline-size: 0; }
+.lds-figure-header { margin-bottom: var(--space-3); }
+.lds-figure-header h3 { margin: 0; }
+.lds-figure-number { margin-bottom: var(--space-1); }
+.lds-figure-media { min-inline-size: 0; text-align: center; }
+.lds-figure-media > img,
+.lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll > img,
+.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
+.lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+.lds-figure-alternative { margin-top: var(--space-3); font-size: var(--font-size-support); line-height: var(--font-leading-body); }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure-source { margin: var(--space-2) 0 0; }
+.lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-figure-grid .lds-figure { margin: 0; }
+
+/* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
+.lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
+.lds-diagram text { fill: var(--text-primary); }
+.lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--icon-stroke); }
+.lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
+.lds-diagram-node[data-state="current"] text { fill: var(--architecture-text); }
+.lds-diagram-node[data-state="success"] > rect { fill: var(--theory-bg); stroke: var(--theory-text); }
+.lds-diagram-node[data-state="success"] text { fill: var(--theory-text); }
+.lds-diagram-node[data-state="wait"] > rect { fill: var(--practice-bg); stroke: var(--practice-text); }
+.lds-diagram-node[data-state="wait"] text { fill: var(--practice-text); }
+.lds-diagram-node[data-state="error"] > rect { fill: var(--warning-bg); stroke: var(--warning-text); }
+.lds-diagram-node[data-state="error"] text { fill: var(--warning-text); }
+.lds-diagram-node[data-state="empty"] > rect { fill: var(--bg-subtle); stroke-dasharray: 3 4; }
+.lds-diagram-group { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-dasharray: 3 4; }
+.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--graph-neutral); stroke-width: 2; }
+.lds-diagram-current { stroke: var(--architecture-text); }
+.lds-diagram-async { stroke-dasharray: 7 5; }
+.lds-diagram-background { stroke-dasharray: 6 5; }
+.lds-diagram-error { stroke: var(--warning-text); stroke-dasharray: 2 4; }
+.lds-diagram-lifeline { stroke: var(--graph-neutral); stroke-dasharray: 3 4; stroke-width: var(--border-width); }
+.lds-diagram-marker { fill: var(--graph-neutral); }
+.lds-diagram-marker-current { fill: var(--architecture-text); }
+.lds-diagram-marker-error { fill: var(--warning-text); }
+
+.lds-guide, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
+  min-inline-size: 0;
+  margin-block: var(--space-8);
+}
+.lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
+.lds-guide {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-subtle);
+}
+.lds-guide > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
+.lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
+.lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
+.lds-source > summary, .lds-answer > summary {
+  min-block-size: var(--control-min);
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+.lds-source[open], .lds-answer[open] { padding-block-end: var(--space-4); }
+.lds-source > p:last-child, .lds-answer > p:last-child { margin-bottom: 0; }
+.lds-evidence {
+  padding: var(--space-4);
+  border-inline-start: var(--border-width) solid var(--border-strong);
+  background: var(--bg-surface);
+}
+.lds-evidence-meta { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-block: var(--space-4); }
+.lds-evidence-meta div { min-inline-size: 0; }
+.lds-evidence-meta dt { color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-evidence-meta dd { margin: 0; }
+.lds-comparison > h3 { margin: 0; }
+.lds-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
+.lds-comparison-grid > section { min-inline-size: 0; padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-strong); }
+.lds-comparison-grid > section > h4 { margin-top: 0; }
+.lds-handout-article { padding-block: var(--space-4); border-block: var(--border-width) solid var(--border-default); }
+.lds-review li + li { margin-block-start: var(--space-4); }
+.lds-answer { margin-block: var(--space-3); }
+.lds-lesson-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-lesson-nav a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }
+.lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }
+
+.lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
+.lds-workbench-panel > h3:first-child { margin-top: 0; }
+.lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-workbench-section > h4 { margin-top: 0; }
+.lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
+.lds-workbench-field input, .lds-workbench-field select {
+  min-inline-size: 0;
+  min-block-size: var(--control-min);
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
+}
+.lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.lds-workbench-controls button {
+  min-block-size: var(--control-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
+  cursor: pointer;
+}
+.lds-workbench-controls button[data-workbench-play] { background: var(--action-bg); color: var(--action-text); }
+.lds-workbench-controls button:disabled { border-color: var(--border-default); background: var(--bg-subtle); color: var(--text-disabled); cursor: not-allowed; }
+@media (hover: hover) {
+  .lds-workbench-controls button:not(:disabled):hover { background: var(--bg-hover); }
+  .lds-workbench-controls button[data-workbench-play]:not(:disabled):hover { background: var(--action-hover); }
+}
+.lds-workbench-controls button:active:not(:disabled), .lds-workbench-controls button[data-workbench-play]:active:not(:disabled) { background: var(--action-active); color: var(--action-text); }
+.lds-workbench-status { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; margin-block: var(--space-3); }
+.lds-workbench-status [data-workbench-status] { padding-inline: var(--space-2); border-radius: var(--radius-small); background: var(--state-unknown-bg); color: var(--state-unknown-text); font-weight: var(--font-weight-heading); }
+.lds-workbench-status [data-workbench-step] { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.lds-workbench-panel[data-state="running"] [data-workbench-status] { background: var(--state-running-bg); color: var(--state-running-text); }
+.lds-workbench-panel[data-state="wait"] [data-workbench-status] { background: var(--state-wait-bg); color: var(--state-wait-text); }
+.lds-workbench-panel[data-state="success"] [data-workbench-status] { background: var(--state-success-bg); color: var(--state-success-text); }
+.lds-workbench-panel[data-state="error"] [data-workbench-status] { background: var(--state-error-bg); color: var(--state-error-text); }
+.lds-workbench-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); }
+.lds-workbench-canvas, .lds-workbench-metrics { min-inline-size: 0; margin: 0; }
+.lds-workbench-canvas { padding: var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--bg-surface); }
+.lds-workbench-metrics div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); }
+.lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lds-workbench-explanation { margin-block: var(--space-4) 0; }
+.lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
+.lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+
+</style>
+</head>
+<body>
+<a class="lds-skip-link" href="#introduction">跳到正文</a>
+<header class="lds-page-header"><div class="lds-header-inner"><a href="index.html">Learning Design System</a><span class="lds-meta">合成参考 · 基础设施</span></div></header>
+<div class="lds-page-shell">
+<details class="lds-toc" open><summary>页面目录</summary><nav aria-label="页面目录"><ul>
+<li><a href="#introduction">问题与目标</a></li><li><a href="#mechanism">机制与边界</a></li><li><a href="#figure">队列路径图</a></li><li><a href="#experiment">快照实验</a></li><li><a href="#handout">连续讲义</a></li><li><a href="#review">复习与导航</a></li>
+</ul></nav></details>
+<main class="lds-page-content" tabindex="-1">
+<section id="introduction" class="lds-section lds-reading" aria-labelledby="introduction-title"><header><p class="lds-meta">基础设施 · 有界队列 · 过载路径</p><h1 id="page-title">当队列已满：有界缓冲如何处理新请求？</h1><p>这是一份关于抽象请求队列的完整参考页。队列容量、服务速率和结果都是合成教学参数，不是课程内容、生产配置或实测证据。</p></header><h2 id="introduction-title">问题与目标</h2><aside class="lds-guide"><h3>引导问题</h3><p>当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？</p></aside><section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>用队列容量、到达和服务描述一个有界缓冲模型。</li><li>区分请求等待、正常完成、拒绝和没有输入四种结果。</li><li>根据快照指出何时应停止接收，而不是把队列假设成无限增长。</li></ul></section></section>
+<section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title"><h2 id="mechanism-title">机制：容量是明确的边界</h2><p>把队列看作最多容纳 <code>C</code> 个待处理请求的缓冲区。新请求到达时，如果有空位，它可以入队；如果服务端取走一个请求，队列腾出一个位置。以下抽象只关注入队、等待、服务和满载时的拒绝，不规定重试、超时或真实系统的实现。</p><h3>满载时会发生什么？</h3><p>当队列长度等于容量，新的请求没有可用槽位。这个模型把结果标记为“拒绝”，以便和已入队但尚未服务的“等待”区分。实际系统可以采用其他策略；本页不把某一种策略声称为通用做法。</p><p>因此，“队列长度有限”是约束，不是吞吐量承诺。若输入持续快于服务，容量只能限制积压规模；它本身不会提高服务速度，也不会保证请求成功。</p>
+<figure id="figure" class="lds-figure lds-reading" aria-labelledby="figure-title" aria-describedby="figure-caption"><header class="lds-figure-header"><p class="lds-figure-number lds-meta">机制图 · 合成模型</p><h3 id="figure-title">研究问题：容量已满时，新请求从哪里退出？</h3></header><div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="有界队列路径图"><svg class="lds-diagram" width="42rem" height="12rem" viewBox="0 0 672 192" role="img" aria-labelledby="queue-svg-title queue-svg-desc"><title id="queue-svg-title">有界队列的接收与过载路径</title><desc id="queue-svg-desc">请求到达后检查容量。未满时请求进入有三个槽位的有限队列，随后由服务端取出并完成；已满时新请求走拒绝路径，不进入队列。两个结果明确分开。</desc><defs><marker id="queue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0L10 5L0 10z"/></marker><marker id="queue-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker-error" d="M0 0L10 5L0 10z"/></marker></defs><g class="lds-diagram-node"><rect x="12" y="68" width="110" height="52" rx="6"/><text x="67" y="99" text-anchor="middle">请求到达</text></g><g class="lds-diagram-node" data-state="current"><rect x="172" y="68" width="130" height="52" rx="6"/><text x="237" y="99" text-anchor="middle">检查容量</text></g><path class="lds-diagram-flow" d="M122 94H162" marker-end="url(#queue-arrow)"/><text x="142" y="83" text-anchor="middle">新请求</text><g class="lds-diagram-node"><rect x="358" y="26" width="142" height="98" rx="6"/><text x="429" y="48" text-anchor="middle">有限队列 · C=3</text><rect x="376" y="61" width="34" height="34" rx="3"/><rect x="412" y="61" width="34" height="34" rx="3"/><rect x="448" y="61" width="34" height="34" rx="3"/><text x="393" y="84" text-anchor="middle">A</text><text x="429" y="84" text-anchor="middle">B</text><text x="465" y="84" text-anchor="middle">C</text></g><path class="lds-diagram-flow" d="M302 83H347" marker-end="url(#queue-arrow)"/><text x="325" y="72" text-anchor="middle">未满</text><path class="lds-diagram-flow" d="M500 75H545" marker-end="url(#queue-arrow)"/><g class="lds-diagram-node" data-state="success"><rect x="554" y="49" width="106" height="52" rx="6"/><text x="607" y="80" text-anchor="middle">服务完成</text></g><path class="lds-diagram-flow lds-diagram-error" d="M237 120V158H545" marker-end="url(#queue-error-arrow)"/><text x="380" y="151" text-anchor="middle">已满：拒绝，不入队</text><g class="lds-diagram-node" data-state="error"><rect x="554" y="132" width="106" height="46" rx="6"/><text x="607" y="160" text-anchor="middle">拒绝</text></g></svg></div><details class="lds-figure-alternative"><summary>阅读完整文字替代</summary><ol><li>请求先到达容量检查点。</li><li>若队列未满，请求进入最多三个槽位的队列，再由服务端取出并完成。</li><li>若队列已满，请求沿独立路径被拒绝，不占用队列位置。</li></ol></details><p class="lds-figure-source lds-meta">来源：本页合成教学模型 · 非真实部署或测量。</p><figcaption id="figure-caption">队列容量限制可积压请求数；图中的三个槽位只用于说明有限边界。成功与拒绝分别标记，不以颜色单独区分。</figcaption></figure></section>
+<section id="experiment" class="lds-section lds-workbench" aria-labelledby="experiment-title"><h2 id="experiment-title">快照实验：容量如何改变结果？</h2><p class="lds-reading">先选一条预制轨迹并记录预测，再逐步查看本页的合成快照。此 Workbench 不计算队列或模拟真实基础设施。</p><section id="queue-workbench" class="lds-workbench-panel" aria-labelledby="queue-workbench-title" data-state="initial"><h3 id="queue-workbench-title">研究问题：输入抵达已满队列时会留下什么结果？</h3><p>选择等待后成功、拒绝、空输入或未知结果轨迹；每个场景的步骤都预先给出。</p><noscript><p>JavaScript 未启用：交互控制不可用。初始画布、状态矩阵和轨迹说明仍可阅读。</p></noscript>
+<form class="lds-workbench-section" data-workbench-parameters><h4>场景</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="queue-scenario">合成快照轨迹</label><select id="queue-scenario" name="scenario" disabled><option value="success">排队后完成</option><option value="error">容量已满 · 拒绝</option><option value="empty">没有输入 · 空状态</option><option value="unknown">结果未报告 · 未知</option></select><span class="lds-meta">场景切换会复位到初始快照。</span></div></div></form>
+<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 步进前作答</h4><div class="lds-workbench-field"><label for="queue-prediction">最终结果</label><select id="queue-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功完成</option><option value="wait">等待后完成</option><option value="error">拒绝请求</option><option value="empty">没有结果</option><option value="unknown">未知</option></select></div></form>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="快照控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
+<div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>队列快照 · 合成状态</h4><ol data-workbench-canvas><li>初始：队列占用 2 / 3 个位置；新请求尚未到达。</li></ol><figcaption>条目由静态示例提供，不代表现场数据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="快照计数"><div><dt>队列中</dt><dd data-workbench-processed>2</dd></div><div><dt>剩余输入</dt><dd data-workbench-pending>1</dd></div></dl></div><div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始快照：队列占用 2 / 3 个位置；一个新请求尚未到达。</p></div></section>
+<section class="lds-workbench-section" aria-labelledby="queue-matrix-title"><h3 id="queue-matrix-title">预制状态与后备说明</h3><table class="lds-workbench-matrix"><thead><tr><th scope="col">轨迹</th><th scope="col">快照变化</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">排队后完成</th><td>请求进入第 3 个位置并等待；服务后队列清空</td><td>成功完成</td></tr><tr><th scope="row">容量已满</th><td>新请求未进入队列</td><td>拒绝，不推断重试</td></tr><tr><th scope="row">没有输入</th><td>队列保持为空</td><td>空状态，无输出</td></tr><tr><th scope="row">结果未报告</th><td>只显示已知的处理记录</td><td>未知，不猜测结果</td></tr></tbody></table><p>脚本关闭或交互初始化不可用时，页面仍保留本表、引导、机制、图和连续讲义。状态不因缺少运行时而被隐藏。</p></section></section>
+<article id="handout" class="lds-section lds-handout lds-handout-article" aria-labelledby="handout-title"><h2 id="handout-title">连续讲义：有限容量不等于稳定服务</h2><p>设想一个只容纳三个请求的缓冲区。若当前有两个请求在队列中，新到请求仍有位置；若已有三个请求，新到请求则无法被缓冲。图和实验把这一边界画成可读的步骤，但它们没有为到达率、服务率或延迟提供真实数值。</p><p>等待描述的是请求已被接纳、尚未服务的状态。拒绝描述的是请求没有进入队列。两者不可互换：如果把被拒绝请求也当作队列中的等待项，计数就会超过容量；如果把仍在等待的项标为完成，又会夸大服务结果。</p><p>因此评估过载时，应先说清容量边界以及满载策略，再讨论可观察结果。这个示例只选择“满时拒绝”作为便于观察的合成策略，不建议任何特定系统采用它。真实设计还需结合重试、超时、背压、优先级及服务目标；本页没有这些数据，也不据此做性能或可靠性结论。</p>
+<details class="lds-source"><summary>查看本页合成输入与规则</summary><div class="lds-disclosure-content"><p>容量示例为三个槽位；成功、等待、拒绝、空输入和未知结果均由固定教学快照表示。轨迹不读取网络、系统配置或外部服务。</p><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="合成队列规则" aria-describedby="queue-code-cue"><code>if queue.length &lt; capacity:
+  accept(request)
+else:
+  reject(request)</code></pre><p class="lds-scroll-cue" id="queue-code-cue">代码超出时可横向滚动，聚焦后可用方向键。</p></div></details></article>
+<section id="review" class="lds-section lds-review lds-reading" aria-labelledby="review-title"><h2 id="review-title">复习：把边界说清楚</h2><ol><li><p>当队列长度等于容量时，新请求在本页模型中会发生什么？</p><details class="lds-answer"><summary>查看参考答案</summary><p>新请求被拒绝，不进入队列；此模型不推断重试、服务完成或后续恢复。</p></details></li><li><p>为什么等待与拒绝必须分开描述？</p><details class="lds-answer"><summary>查看参考答案</summary><p>等待项已被接纳并占据队列状态；被拒绝的请求没有占用队列位置。</p></details></li></ol><nav class="lds-lesson-nav" aria-label="参考页导航"><a rel="prev" href="index.html"><span class="lds-meta">上一页</span><span>组件与基础语言</span></a><a rel="next" href="agent-runtime.html"><span class="lds-meta">下一页</span><span>Agent 运行时参考</span></a></nav></section>
+</main></div>
+<script>
+(() => {
+  const labels = {
+    initial: '○ 初始', running: '● 执行中', paused: 'Ⅱ 已暂停', wait: '◷ 等待',
+    success: '✓ 成功', error: '× 失败', empty: '○ 空数据', changed: '↺ 参数已变化', unknown: '? 未知',
+  };
+
+  function create(root, options) {
+    const { interval = 800, onChange = () => {}, feedback: defaultFeedback = '可步进、播放或复位。' } = options;
+    let steps = options.steps;
+    const controls = Object.fromEntries(['previous', 'next', 'play', 'reset'].map(name => [name, root.querySelector(`[data-workbench-${name}]`)]));
+    const status = root.querySelector('[data-workbench-status]');
+    const step = root.querySelector('[data-workbench-step]');
+    const explanation = root.querySelector('[data-workbench-explanation]');
+    const feedback = root.querySelector('[data-workbench-feedback]');
+    const parameters = root.querySelector('[data-workbench-parameters]');
+    const predictions = root.querySelector('[data-workbench-predictions]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer;
+    let playback = 'stopped';
+
+    function current() { return steps[index]; }
+    function render(message = '') {
+      const snapshot = current();
+      const snapshotState = snapshot.status || 'unknown';
+      const state = playback === 'stopped' ? snapshotState : playback;
+      root.dataset.state = state;
+      status.textContent = playback === 'running' && snapshotState !== 'initial'
+        ? `${labels.running} · ${labels[snapshotState]}`
+        : labels[state];
+      step.textContent = `${index} / ${steps.length - 1} 步`;
+      explanation.textContent = snapshot.explanation;
+      feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      controls.previous.disabled = index === 0 || playback === 'running';
+      controls.next.disabled = index === steps.length - 1 || playback === 'running';
+      controls.play.disabled = index === steps.length - 1 || motion.matches;
+      controls.play.textContent = playback === 'running' ? '暂停' : '播放';
+      onChange(snapshot, { index, state });
+    }
+    function stopPlayback() {
+      clearInterval(timer);
+      timer = undefined;
+      if (playback === 'running') playback = 'paused';
+    }
+    function pause(message = '播放已暂停；可使用下一步继续。') {
+      stopPlayback();
+      render(message);
+    }
+    function move(nextIndex) {
+      stopPlayback();
+      index = Math.max(0, Math.min(nextIndex, steps.length - 1));
+      playback = 'stopped';
+      render();
+    }
+    function play() {
+      if (playback === 'running') return pause();
+      if (motion.matches || index === steps.length - 1) return;
+      playback = 'running';
+      render('自动播放中；暂停或页面隐藏会停止推进。');
+      timer = setInterval(() => {
+        if (index === steps.length - 1) return pause('播放结束。');
+        index += 1;
+        if (index === steps.length - 1) {
+          clearInterval(timer);
+          timer = undefined;
+          playback = 'stopped';
+        }
+        render();
+      }, interval);
+    }
+    function changeParameters(nextSteps, message) {
+      stopPlayback();
+      if (nextSteps) steps = nextSteps;
+      index = 0;
+      playback = 'changed';
+      predictions?.reset();
+      render(message);
+    }
+    function reset() {
+      stopPlayback();
+      index = 0;
+      playback = 'stopped';
+      predictions?.reset();
+      render('已复位：保留参数，清空预测与轨迹。');
+    }
+
+    controls.previous.addEventListener('click', () => move(index - 1));
+    controls.next.addEventListener('click', () => move(index + 1));
+    controls.play.addEventListener('click', play);
+    controls.reset.addEventListener('click', reset);
+    for (const form of [parameters, predictions]) form?.addEventListener('submit', event => event.preventDefault());
+    parameters?.addEventListener('change', () => changeParameters(null, '参数已变化：轨迹与预测已清空；新参数将在下次执行时生效。'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && playback === 'running') pause('页面已隐藏，播放自动暂停。');
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches && playback === 'running') pause('已启用减少动态效果，播放自动暂停。');
+      else render();
+    });
+    render();
+    return {
+      next: () => move(index + 1), previous: () => move(index - 1), play, pause, reset,
+      replaceSteps: nextSteps => changeParameters(nextSteps, '参数已变化：轨迹与预测已清空；新参数将在下次执行时生效。'),
+      destroy: () => clearInterval(timer),
+    };
+  }
+
+  window.LearningWorkbench = { create };
+})();
+
+(() => {
+  const root = document.querySelector('#queue-workbench');
+  const scenario = root.querySelector('#queue-scenario');
+  const tracks = {
+    success: [
+      { status: 'initial', explanation: '队列占用 2 / 3 个位置；一个新请求尚未到达。', processed: 2, pending: 1, items: ['初始：队列占用 2 / 3 个位置；新请求尚未到达。'] },
+      { status: 'wait', explanation: '新请求已被接纳，队列占用 3 / 3 个位置；它在队列中等待服务。', processed: 3, pending: 1, items: ['队列：3 / 3 个位置已占用。', '新请求：已入队，等待服务。'] },
+      { status: 'success', explanation: '服务已完成已入队请求（包括新请求）；本次快照中的队列已清空。', processed: 0, pending: 0, items: ['✓ 成功：已入队请求（包括新请求）完成服务。'] },
+    ],
+    error: [
+      { status: 'initial', explanation: '三个槽位已满；尚未处理新请求。', processed: 3, pending: 1, items: ['队列：3 / 3 个位置已占用。'] },
+      { status: 'error', explanation: '满载策略为拒绝；请求未入队，不推断重试。', processed: 3, pending: 0, items: ['× 拒绝：队列已满，新请求未进入队列。'] },
+    ],
+    empty: [
+      { status: 'initial', explanation: '没有输入；队列和输出均为空。', processed: 0, pending: 0, items: ['初始：没有输入。'] },
+      { status: 'empty', explanation: '没有可处理的请求，也没有输出结果。', processed: 0, pending: 0, items: ['○ 空：没有输入或输出。'] },
+    ],
+    unknown: [
+      { status: 'initial', explanation: '队列记录了请求，但没有提供最终结果。', processed: 2, pending: '未知', items: ['记录：2 个请求已离开队列。', '结果：尚未报告。'] },
+      { status: 'unknown', explanation: '快照未报告请求是否完成；不根据离队记录推断结果。', processed: 2, pending: '未知', items: ['? 未知：没有可用的完成或拒绝结果。'] },
+    ],
+  };
+  const controller = window.LearningWorkbench.create(root, {
+    steps: tracks[scenario.value],
+    feedback: '固定教学快照；不是生产数据或测量结果。',
+    onChange(snapshot) {
+      root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
+      root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
+      const canvas = root.querySelector('[data-workbench-canvas]');
+      canvas.replaceChildren(...snapshot.items.map(text => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      }));
+    },
+  });
+  scenario.disabled = false;
+  root.querySelector('[data-workbench-reset]').disabled = false;
+  root.querySelector('#queue-prediction').disabled = false;
+  scenario.addEventListener('change', event => {
+    event.stopPropagation();
+    controller.replaceSteps(tracks[scenario.value]);
+  });
+})();
+</script>
+<script>(() => {
+  const toc = document.querySelector('.lds-toc');
+  if (!toc) return;
+
+  const summary = toc.querySelector('summary');
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(({ target }) => target);
+  for (const { target } of entries) target.tabIndex = -1;
+  const desktop = matchMedia('(min-width: 75rem)');
+  const header = document.querySelector('.lds-page-header');
+  const viewport = document.documentElement;
+  const hashTarget = () => entries.find(({ target }) => target.id === location.hash.slice(1))?.target;
+  const offset = target => parseFloat(getComputedStyle(target).scrollMarginBlockStart);
+  let anchored;
+  let pinnedScroll;
+  let realign = false;
+  let pendingFrameId = 0;
+  let currentId;
+
+  function track(target) {
+    anchored = target;
+    pinnedScroll = undefined;
+    viewport.toggleAttribute('data-lds-anchored', Boolean(target));
+  }
+
+  function setCurrent(id) {
+    if (id === currentId) return;
+    currentId = id;
+    for (const { link, target } of entries) {
+      if (target.id === id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function updateCurrent() {
+    pendingFrameId = 0;
+    if (anchored) {
+      const max = Math.max(0, viewport.scrollHeight - innerHeight);
+      const expected = pinnedScroll ?? scrollY + anchored.getBoundingClientRect().top - offset(anchored);
+      // While pinned, CSS suppresses automatic scroll anchoring. A changed scroll position
+      // therefore takes precedence over a resize, except when the viewport clamps it.
+      if ((pinnedScroll !== undefined || !realign) && Math.abs(scrollY - Math.min(max, Math.max(0, expected))) > 2) {
+        track(undefined);
+      } else {
+        if (realign) anchored.scrollIntoView({ block: 'start', behavior: 'instant' });
+        pinnedScroll = scrollY;
+      }
+    }
+    realign = false;
+    const threshold = entries[0] ? offset(entries[0].target) : 0;
+    let current = entries[0]?.target;
+    if (anchored) {
+      current = anchored;
+    } else if (viewport.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= viewport.scrollHeight - 2) {
+      current = entries.at(-1)?.target;
+    } else {
+      for (const { target } of entries) {
+        if (target.getBoundingClientRect().top <= threshold + 1) current = target;
+        else break;
+      }
+    }
+    if (current) setCurrent(current.id);
+  }
+
+  function scheduleUpdate() {
+    if (!pendingFrameId) pendingFrameId = requestAnimationFrame(updateCurrent);
+  }
+
+  function scheduleReflow() {
+    realign = true;
+    scheduleUpdate();
+  }
+
+  function updateHeaderHeight() {
+    viewport.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+    scheduleReflow();
+  }
+
+  toc.open = desktop.matches;
+  desktop.addEventListener('change', event => {
+    const hadFocus = toc.contains(document.activeElement);
+    toc.open = event.matches;
+    if (!event.matches && hadFocus) {
+      track(undefined);
+      summary.focus();
+    }
+    scheduleReflow();
+  });
+  toc.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !toc.open) return;
+    event.preventDefault();
+    toc.open = false;
+    summary.focus();
+  });
+  for (const { link, target } of entries) {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setCurrent(target.id);
+      track(target);
+      if (!desktop.matches) toc.open = false;
+      scheduleReflow();
+      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    if (hashTarget() !== anchored) {
+      track(hashTarget());
+      realign = false; // The browser owns fragment scrolling and saved history positions.
+    }
+    scheduleUpdate();
+  });
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleReflow);
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    track(hashTarget());
+    realign = Boolean(anchored);
+  }
+  if (header) {
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  }
+  scheduleUpdate();
+})();
+</script>
+</body>
+</html>

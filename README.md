@@ -2,11 +2,11 @@
 
 面向技术学习项目的共享 UI 设计系统。统一视觉与交互，不统一课程内容、专业知识组织或领域运行逻辑。
 
-当前为 **R2 Layout + UI Components + R3 Figure/Learning/Workbench · v0.1.0**，已交付 Foundations、Page Shell、共享中心轴、基础 UI 控件、Disclosure/Code Block/Table、Figure、Learning 与 Workbench 公共表现层；不是 v1.0.0，也尚未接入课程正式课件。
+当前为 **R5 发布准备 · v0.1.0**，包含 Page Shell、Figure、Learning、Workbench 和两个完整参考页；不是 v1.0.0，也尚未接入正式课件。
 
 ## 查看
 
-直接用浏览器打开 [`showcase/index.html`](showcase/index.html)。页面内嵌全部 CSS，无网络、字体或框架依赖。
+直接用浏览器打开 [组件 Showcase](showcase/index.html)、[Infrastructure 参考页](showcase/infrastructure.html) 或 [Agent Runtime 参考页](showcase/agent-runtime.html)。CSS 和交互脚本均内嵌，无网络、字体或框架依赖。
 
 ```sh
 npm ci          # 按锁文件安装开发依赖
@@ -28,6 +28,7 @@ Node.js 22+；发布回归另需 `unzip`。无 npm 运行依赖。
 - [共享设计规范](DESIGN.md)
 - [Showcase 状态、压力验证与截图](docs/audit/showcase-verification.md)
 - [R5 回归与结果记录](docs/audit/r5-regression.md) / [独立截图复核](docs/audit/r5-visual-review.md)
+- [R5 双参考页综合验收与独立审查](docs/audit/r5-acceptance.md)
 - [AI 使用规则](AGENTS.md)
 - [架构](docs/architecture.md) / [ADR 0001](docs/decisions/0001-architecture-and-release.md)
 - [版本集成](docs/integration.md) / [路线](docs/roadmap.md)

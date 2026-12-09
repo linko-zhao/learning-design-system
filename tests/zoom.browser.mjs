@@ -23,11 +23,13 @@ test('native Chromium 200% page zoom keeps the offline Showcase usable', async t
   await page.goto(url);
   const screen = () => page.evaluate(() => ({ width: innerWidth, dpr: devicePixelRatio }));
   const before = await screen();
-  const zoom = await worker.evaluate(async url => {
-    const [tab] = (await chrome.tabs.query({})).filter(tab => tab.url === url);
-    await chrome.tabs.setZoom(tab.id, 2);
+  const setZoom = (level, url) => worker.evaluate(async ({ level, url }) => {
+    const [tab] = await chrome.tabs.query({});
+    if (tab.url !== url) throw new Error(`Unexpected zoom target: ${tab.url}`);
+    await chrome.tabs.setZoom(tab.id, level);
     return chrome.tabs.getZoom(tab.id);
-  }, url);
+  }, { level, url });
+  const zoom = await setZoom(2, url);
   assert.equal(zoom, 2);
   await page.waitForFunction(({ width, dpr }) => Math.abs(innerWidth * 2 - width) <= 2 && devicePixelRatio === dpr * 2, before);
   const after = await screen();
@@ -44,4 +46,22 @@ test('native Chromium 200% page zoom keeps the offline Showcase usable', async t
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'zoom must not cause page overflow');
   assert.deepEqual(requests, [], 'the standalone page must not load resources');
   assert.deepEqual(errors, [], 'the offline application must not throw');
+
+  for (const slug of ['infrastructure', 'agent-runtime']) {
+    const reference = new URL(`../showcase/${slug}.html#experiment`, import.meta.url).href;
+    await page.goto(reference);
+    assert.equal(await setZoom(1, reference), 1);
+    await page.waitForFunction(({ width, dpr }) => innerWidth === width && devicePixelRatio === dpr, before);
+    assert.equal(await setZoom(2, reference), 2);
+    await page.waitForFunction(({ width, dpr }) => Math.abs(innerWidth * 2 - width) <= 2 && devicePixelRatio === dpr * 2, before);
+    await page.waitForFunction(() => {
+      const fragment = document.getElementById('experiment');
+      return Math.abs(fragment.getBoundingClientRect().top - parseFloat(getComputedStyle(fragment).scrollMarginBlockStart)) <= 1
+        && document.querySelector('.lds-toc [aria-current=\"location\"]')?.hash === '#experiment';
+    }, null, { timeout: 2000 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    await page.getByRole('button', { name: '下一步', exact: true }).press('Enter');
+    assert.match(await page.locator('[data-workbench-status]').innerText(), /等待/);
+  }
+  assert.deepEqual(errors, []);
 });

@@ -10,7 +10,7 @@
     "test:release": "node --test tests/release.test.mjs",
     "test:browser": "node --test \"tests/*.browser.mjs\"",
     "release:pack": "node scripts/release.mjs",
-    "test:browser:update": "npm run check && FIGURE_UPDATE_ARTIFACTS=1 LEARNING_UPDATE_ARTIFACTS=1 SHOWCASE_UPDATE_ARTIFACTS=1 WORKBENCH_UPDATE_ARTIFACTS=1 npm run test:browser"
+    "test:browser:update": "npm run check && FIGURE_UPDATE_ARTIFACTS=1 LEARNING_UPDATE_ARTIFACTS=1 REFERENCE_UPDATE_ARTIFACTS=1 SHOWCASE_UPDATE_ARTIFACTS=1 WORKBENCH_UPDATE_ARTIFACTS=1 npm run test:browser"
   },
   "engines": {
     "node": ">=22"

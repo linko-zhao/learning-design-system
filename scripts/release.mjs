@@ -23,6 +23,7 @@ const files = [
   'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'scripts/verify-vendor.mjs',
   ...[
     'r5-regression.md', 'r5-visual-review.md', 'showcase-verification.md',
+    'r5-acceptance.md',
     'r2-controls-verification.md', 'r2-content-components-verification.md',
     'r3-figure-verification.md', 'r3-learning-verification.md', 'workbench-browser-check.json',
     ...[
@@ -31,13 +32,16 @@ const files = [
       'showcase-directory-1440-open', 'showcase-directory-1440-closed',
       'showcase-directory-320-open', 'showcase-directory-320-closed', 'showcase-workbench-long-320-text200',
       ...[2560, 1920, 1440, 1280, 768, 390, 320].flatMap(width => [`figure-${width}`, `learning-${width}`]),
+      ...['infrastructure', 'agent-runtime'].flatMap(page => [
+        '1440-open', '1440-closed', '320-open', '320-closed', '320-figure', '320-text200-unknown',
+      ].map(state => `reference-${page}-${state}`)),
     ].map(name => `screenshots/${name}.png`),
     'figure-browser-check.json', 'learning-browser-check.json', 'content-components-browser-check.json',
   ].map(path => `docs/audit/${path}`),
   'tokens/tokens.json', 'styles/tokens.css', 'styles/foundations.css', 'styles/layout.css',
   'styles/controls.css', 'styles/components.css', 'runtime/page-shell.js', 'runtime/controls.js',
   'diagrams/figure.css', 'learning/learning.css', 'workbench/workbench.css', 'workbench/workbench.js',
-  'showcase/index.html',
+  'showcase/index.html', 'showcase/infrastructure.html', 'showcase/agent-runtime.html',
 ];
 const archive = zipSync(Object.fromEntries(await Promise.all(files.sort().map(async path => [path, await read(path)]))), {
   mtime: new Date(2000, 0, 1),

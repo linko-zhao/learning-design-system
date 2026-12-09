@@ -51,7 +51,6 @@ const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
 const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
 const workbenchCss = await readFile(new URL('workbench/workbench.css', root), 'utf8');
 const workbenchJs = await readFile(new URL('workbench/workbench.js', root), 'utf8');
-const template = await readFile(new URL('showcase/index.template.html', root), 'utf8');
 const colorSwatches = entries
   .filter(({ path }) => path.startsWith('color.'))
   .map(({ name, value }) => `<li class="swatch"><div class="swatch-color" style="--swatch:var(${name})" aria-hidden="true"></div><div class="swatch-label"><code>${name}</code><code>${resolve(value)}</code></div></li>`)
@@ -65,24 +64,30 @@ const resolvedLayoutCss = resolveTokenPlaceholders(layoutCss);
 const resolvedControlsCss = resolveTokenPlaceholders(controlsCss);
 const resolvedComponentsCss = resolveTokenPlaceholders(componentsCss);
 const resolvedPageShellRuntime = resolveTokenPlaceholders(pageShellRuntime);
-const standalone = resolveTokenPlaceholders(template
-  .replace('/* @layout */', () => resolvedLayoutCss)
-  .replace('/* @controls */', () => resolvedControlsCss)
-  .replace('/* @components */', () => resolvedComponentsCss)
-  .replace('/* @page-shell */', () => resolvedPageShellRuntime)
-  .replace('/* @controls-runtime */', () => controlsRuntime)
-  .replace('<!-- @color-swatches -->', colorSwatches))
-  .replace('/* @tokens */', () => tokenCss)
-  .replace('/* @foundations */', () => foundationCss)
-  .replace('/* @figure */', () => figureCss)
-  .replace('/* @learning */', () => learningCss)
-  .replace('/* @workbench */', () => workbenchCss)
-  .replace('/* @workbench-script */', () => workbenchJs);
-if (/@(?:tokens|foundations|layout|controls|components|page-shell|controls-runtime|figure|learning|workbench|workbench-script|token:|color-swatches)/.test(standalone)) throw new Error('Unresolved Showcase placeholder');
+function standalone(template) {
+  const html = resolveTokenPlaceholders(template
+    .replace('/* @layout */', () => resolvedLayoutCss)
+    .replace('/* @controls */', () => resolvedControlsCss)
+    .replace('/* @components */', () => resolvedComponentsCss)
+    .replace('/* @page-shell */', () => resolvedPageShellRuntime)
+    .replace('/* @controls-runtime */', () => controlsRuntime)
+    .replace('<!-- @color-swatches -->', colorSwatches))
+    .replace('/* @tokens */', () => tokenCss)
+    .replace('/* @foundations */', () => foundationCss)
+    .replace('/* @figure */', () => figureCss)
+    .replace('/* @learning */', () => learningCss)
+    .replace('/* @workbench */', () => workbenchCss)
+    .replace('/* @workbench-script */', () => workbenchJs);
+  if (/@(?:tokens|foundations|layout|controls|components|page-shell|controls-runtime|figure|learning|workbench|workbench-script|token:|color-swatches)/.test(html)) throw new Error('Unresolved Showcase placeholder');
+  return html;
+}
 await emit('styles/tokens.css', tokenCss, check);
 await emit('styles/layout.css', resolvedLayoutCss, check);
 await emit('styles/controls.css', resolvedControlsCss, check);
 await emit('styles/components.css', resolvedComponentsCss, check);
 await emit('runtime/page-shell.js', resolvedPageShellRuntime, check);
-await emit('showcase/index.html', standalone, check);
-if (!check) console.log(`Built ${entries.length} tokens and standalone showcase.`);
+for (const page of ['index', 'infrastructure', 'agent-runtime']) {
+  const template = await readFile(new URL(`showcase/${page}.template.html`, root), 'utf8');
+  await emit(`showcase/${page}.html`, standalone(template), check);
+}
+if (!check) console.log(`Built ${entries.length} tokens and three standalone Showcase pages.`);

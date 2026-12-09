@@ -8,8 +8,20 @@
   for (const { target } of entries) target.tabIndex = -1;
   const desktop = matchMedia('(min-width: 75rem)');
   const header = document.querySelector('.lds-page-header');
+  const viewport = document.documentElement;
+  const hashTarget = () => entries.find(({ target }) => target.id === location.hash.slice(1))?.target;
+  const offset = target => parseFloat(getComputedStyle(target).scrollMarginBlockStart);
+  let anchored;
+  let pinnedScroll;
+  let realign = false;
   let pendingFrameId = 0;
   let currentId;
+
+  function track(target) {
+    anchored = target;
+    pinnedScroll = undefined;
+    viewport.toggleAttribute('data-lds-anchored', Boolean(target));
+  }
 
   function setCurrent(id) {
     if (id === currentId) return;
@@ -22,10 +34,24 @@
 
   function updateCurrent() {
     pendingFrameId = 0;
-    const threshold = entries[0] ? parseFloat(getComputedStyle(entries[0].target).scrollMarginBlockStart) : 0;
+    if (anchored) {
+      const max = Math.max(0, viewport.scrollHeight - innerHeight);
+      const expected = pinnedScroll ?? scrollY + anchored.getBoundingClientRect().top - offset(anchored);
+      // While pinned, CSS suppresses automatic scroll anchoring. A changed scroll position
+      // therefore takes precedence over a resize, except when the viewport clamps it.
+      if ((pinnedScroll !== undefined || !realign) && Math.abs(scrollY - Math.min(max, Math.max(0, expected))) > 2) {
+        track(undefined);
+      } else {
+        if (realign) anchored.scrollIntoView({ block: 'start', behavior: 'instant' });
+        pinnedScroll = scrollY;
+      }
+    }
+    realign = false;
+    const threshold = entries[0] ? offset(entries[0].target) : 0;
     let current = entries[0]?.target;
-    const page = document.documentElement;
-    if (page.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= page.scrollHeight - 2) {
+    if (anchored) {
+      current = anchored;
+    } else if (viewport.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= viewport.scrollHeight - 2) {
       current = entries.at(-1)?.target;
     } else {
       for (const { target } of entries) {
@@ -40,17 +66,25 @@
     if (!pendingFrameId) pendingFrameId = requestAnimationFrame(updateCurrent);
   }
 
-  function updateHeaderHeight() {
-    if (header) document.documentElement.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+  function scheduleReflow() {
+    realign = true;
     scheduleUpdate();
+  }
+
+  function updateHeaderHeight() {
+    viewport.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+    scheduleReflow();
   }
 
   toc.open = desktop.matches;
   desktop.addEventListener('change', event => {
     const hadFocus = toc.contains(document.activeElement);
     toc.open = event.matches;
-    if (!event.matches && hadFocus) summary.focus();
-    scheduleUpdate();
+    if (!event.matches && hadFocus) {
+      track(undefined);
+      summary.focus();
+    }
+    scheduleReflow();
   });
   toc.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !toc.open) return;
@@ -62,18 +96,28 @@
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       setCurrent(target.id);
+      track(target);
       if (!desktop.matches) toc.open = false;
+      scheduleReflow();
       requestAnimationFrame(() => target.focus({ preventScroll: true }));
     });
   }
   window.addEventListener('hashchange', () => {
-    const entry = entries.find(({ target }) => target.id === location.hash.slice(1));
-    if (entry) setCurrent(entry.target.id);
+    if (hashTarget() !== anchored) {
+      track(hashTarget());
+      realign = false; // The browser owns fragment scrolling and saved history positions.
+    }
     scheduleUpdate();
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', scheduleUpdate);
-  if (header) new ResizeObserver(updateHeaderHeight).observe(header);
-  updateHeaderHeight();
-  updateCurrent();
+  window.addEventListener('resize', scheduleReflow);
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    track(hashTarget());
+    realign = Boolean(anchored);
+  }
+  if (header) {
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  }
+  scheduleUpdate();
 })();
