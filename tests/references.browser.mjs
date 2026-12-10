@@ -46,6 +46,38 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
     }
   }
 
+  for (const width of [2560, 1920, 1440, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(url);
+    const gap = () => page.locator('.lds-toc').evaluate(toc => {
+      const rail = toc.getBoundingClientRect();
+      return Math.min(...['#introduction', '#experiment'].map(selector => document.querySelector(selector).getBoundingClientRect())
+        .filter(rect => rect.top < rail.bottom && rect.bottom > rail.top)
+        .map(rect => rect.left - rail.right));
+    });
+    assert(Math.abs(await gap() - 40) <= 1, `${width}px: directory beside Reading`);
+    await directory.locator('a[href="#experiment"]').press('Enter');
+    await page.waitForFunction(() => document.activeElement.id === 'experiment');
+    assert(await gap() >= 39, `${width}px: focused experiment clears directory`);
+    if (width >= 1920) assert.equal((await page.locator('#experiment').boundingBox()).width, 1120);
+    await summary.press('Escape');
+    assert(await summary.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
+    assert(!(await directory.isVisible()));
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForFunction(() => {
+      const rail = document.querySelector('.lds-toc').getBoundingClientRect();
+      return Math.abs(document.querySelector('#introduction').getBoundingClientRect().left - rail.right - 40) <= 1;
+    });
+  }
+  await page.setViewportSize({ width: 1440, height: 480 });
+  await page.goto(url);
+  assert(await summary.evaluate(el => el.parentElement.getBoundingClientRect().bottom
+    <= document.querySelector('main').getBoundingClientRect().top));
+  assert.equal(await page.locator('.lds-page-header').evaluate(el => getComputedStyle(el).position), 'static');
+  await directory.locator('a[href="#experiment"]').press('Enter');
+  await page.waitForFunction(() => document.activeElement.id === 'experiment');
+  assert(await reflows(page));
+
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${url}#experiment`);
   const activeFragment = () => {

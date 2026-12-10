@@ -141,8 +141,15 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
     assert.notEqual(await background(), nextColor, 'the restored page must use the old CSS');
     const link = page.getByRole('link', { name: 'Topic' });
     assert(await link.isVisible(), 'desktop directory must start open');
+    const directory = page.locator('.lds-toc');
+    const topic = page.getByRole('heading', { name: 'Topic' });
+    assert.equal(await directory.evaluate(el => getComputedStyle(el).position), 'sticky');
+    const { x, width } = await topic.boundingBox();
+    assert.equal(x + width / 2, 720);
+    assert.equal(x - await directory.evaluate(el => el.getBoundingClientRect().right), 40);
     await link.press('Enter');
     assert(await link.isVisible(), 'desktop navigation must keep the directory open');
+    await page.waitForFunction(() => document.activeElement.id === 'topic');
     await page.setViewportSize({ width: 390, height: 900 });
     await link.waitFor({ state: 'hidden' });
 

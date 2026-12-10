@@ -25,6 +25,26 @@
    `archive` 是锁文件版本对应的本地 ZIP，`fresh_assets_dir` 是本次构建专用的空目录。非零退出时停止构建，不使用旧缓存或部分解包资源。锁文件是从可信发布渠道取得的固定摘要；若 ZIP 与锁文件一起被替换，单靠 SHA-256 不能证明发布者身份。
 3. 各项目自己的构建器只从该目录读取所需资源，在构建时内嵌 CSS、JS、SVG；课件运行时不访问共享仓库、CDN、字体或图标服务。不统一课程 manifest、知识组织、专业模型接口或发布流程。
 
+## 内嵌阅读页壳
+
+从校验后的 ZIP 按顺序内嵌 `styles/tokens.css`、`styles/foundations.css`、`styles/layout.css`，在正文之后内嵌 `runtime/page-shell.js`。只取生成文件，不取 Showcase 或模板。页面级 Shell 一页一份：
+
+```html
+<a class="lds-skip-link" href="#content">跳到正文</a>
+<div class="lds-page-shell">
+  <details class="lds-toc">
+    <summary>目录</summary>
+    <nav aria-label="目录"><ul><li><a href="#overview">概览</a></li></ul></nav>
+  </details>
+  <main id="content" class="lds-page-content" tabindex="-1">
+    <section class="lds-reading"><h1 id="overview">概览</h1></section>
+    <section class="lds-wide"><h2>宽内容</h2></section>
+  </main>
+</div>
+```
+
+可在 Shell 前加 `.lds-page-header`（内层 `.lds-header-inner`）；无页首时可通过 `--lds-header-height: 0px` 消除预留。目录链接用与文档顺序一致的本页 ID。目录及深链只由一个运行时控制，不同时启用课程自己的目录脚本；课程领域交互仍由课程提供。省略脚本时，原生目录与链接仍可用，宽内容使用保守安全宽度。
+
 ## 升级与回滚
 
 - **升级**：在隔离预览同时更新 ZIP 和锁文件，只把获授权的样板构建至新输出位置，验证离线、视觉和课程回归。记录旧／新版本、Release URL、摘要及预览结果。

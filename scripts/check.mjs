@@ -29,7 +29,7 @@ assert.match(controlsCss, /\[aria-busy="true"\]/, 'Controls must expose loading 
 assert.match(controlsCss, /@media \(hover: hover\)[\s\S]*?:hover/, 'Hover feedback must require a hover-capable pointer');
 assert.match(controlsCss, /@media \(max-width: \/\* @token:breakpoint\.narrow \*\/\)[\s\S]*?font-size: var\(--font-size-body\)/, 'Narrow inputs and selects must use at least 16px');
 assert(!layoutCss.includes('@token:'), 'Shared layout CSS must resolve build-time breakpoints');
-assert(layoutCss.includes('@media (min-width: 75rem)'), 'Shared layout CSS must include desktop navigation');
+assert.match(layoutCss, /@media \(min-width: 75rem\) and \(height > 40rem\)/, 'Sticky desktop navigation needs enough viewport height');
 // Keep naming and reference oracles independent from build.mjs to catch generator drift.
 function colorEntries(value, path = []) {
   if (value && typeof value === 'object') {

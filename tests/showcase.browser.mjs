@@ -118,6 +118,15 @@ test('the native directory does not shift the four container axes in either stat
       assert(!(await nav.isVisible()));
       assert.equal(await page.getByRole('heading', { name: '反馈与边界' }).count(), 1);
     }
+    if (initiallyOpen) {
+      await page.locator('#diagrams').evaluate(block => block.scrollIntoView({ block: 'center' }));
+      await page.waitForFunction(() => {
+        const wide = document.querySelector('#diagrams').getBoundingClientRect();
+        const rail = document.querySelector('.lds-toc').getBoundingClientRect();
+        return wide.top < rail.bottom && wide.bottom > rail.top && wide.left - rail.right >= 39;
+      });
+      if (width >= 1920) assert.equal((await page.locator('#diagrams').boundingBox()).width, 1120);
+    }
   }
 });
 

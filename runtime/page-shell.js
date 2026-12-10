@@ -1,6 +1,10 @@
 (() => {
-  const toc = document.querySelector('.lds-toc');
-  if (!toc) return;
+  const shell = document.querySelector('.lds-page-shell:has(> .lds-toc)');
+  if (!shell) return;
+  const toc = shell.querySelector(':scope > .lds-toc');
+  const wide = shell.querySelectorAll('.lds-page-content :is(.lds-wide, .lds-workbench)');
+  const sticky = matchMedia('(min-width: 75rem) and (height > 40rem)');
+  let adjacentWidth = 0;
 
   const summary = toc.querySelector('summary');
   const links = [...toc.querySelectorAll('a[href^="#"]')];
@@ -32,6 +36,20 @@
     }
   }
 
+  function avoidWide() {
+    if (!sticky.matches || !wide.length) return;
+    const { top, bottom } = toc.getBoundingClientRect();
+    let width = 0;
+    for (const block of wide) {
+      const rect = block.getBoundingClientRect();
+      if (rect.bottom >= top - 8 && rect.top <= bottom + 8) width = Math.max(width, rect.width);
+    }
+    if (width !== adjacentWidth) {
+      adjacentWidth = width;
+      toc.style.setProperty('--lds-adjacent-width', `${width}px`);
+    }
+  }
+
   function updateCurrent() {
     pendingFrameId = 0;
     if (anchored) {
@@ -60,6 +78,7 @@
       }
     }
     if (current) setCurrent(current.id);
+    avoidWide();
   }
 
   function scheduleUpdate() {
@@ -111,6 +130,13 @@
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleReflow);
+  if (wide.length) {
+    shell.setAttribute('data-lds-wide-avoidance', '');
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(toc);
+    observer.observe(shell);
+    for (const block of wide) observer.observe(block);
+  }
   if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     track(hashTarget());
     realign = Boolean(anchored);
