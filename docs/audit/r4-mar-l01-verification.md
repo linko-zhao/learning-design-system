@@ -53,6 +53,8 @@ Chromium 159.0.8154.6 / Playwright 1.65.2。900px 高，测量页首、首段、
 
 从上述同一 MAR 提交用 `git archive` 导出 `docs/course-v2` 到临时目录。基于原 L01 单独生成 `r4-shell-preview.html`：只替换目录和容器标记，将知识图和两张对比表标为 Wide，从本地候选 ZIP 按[内嵌契约](../integration.md#内嵌阅读页壳)读取共享资源。预览仅移除课程脚本的目录跟踪段；原回放 JS、复制处理和附件保持原样。未修改课程 checkout。
 
+最终复验使用未发布的本地 0.1.0 候选 `learning-design-system-0.1.0.zip`，SHA-256 `672fc7712fa6d36765335c5b5f3ded6ad226b5b619fb3a239a769902360471f4`；vendor lock 校验通过。
+
 Chromium 159.0.8154.6，离线 `file://`，reduced-motion。以下各档另以 480px 高复测：目录和页首不悬停，目录前置，正文仍同轴且无页面横溢。900px 高时，目录距相邻 Reading 或获焦 Wide 对比表均为 40px（桌面四档）。[1920px 键盘聚焦对比表](screenshots/mar-l01-shell-wide-1920.png)。
 
 | 视口宽度 | 正文中心（目录开／关） | 页面滚动宽度 | 900px 高时 Wide 对比表宽度 |

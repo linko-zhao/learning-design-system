@@ -97,6 +97,7 @@
   --breakpoint-wide-navigation: 75rem;
   --breakpoint-compact-navigation: 48rem;
   --breakpoint-narrow: 30rem;
+  --breakpoint-short-viewport: 40rem;
   --motion-feedback: 120ms;
   --motion-state: 200ms;
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);

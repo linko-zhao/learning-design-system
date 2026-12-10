@@ -2,8 +2,9 @@
   const shell = document.querySelector('.lds-page-shell:has(> .lds-toc)');
   if (!shell) return;
   const toc = shell.querySelector(':scope > .lds-toc');
-  const wide = shell.querySelectorAll('.lds-page-content :is(.lds-wide, .lds-workbench)');
-  const sticky = matchMedia('(min-width: /* @token:breakpoint.wideNavigation */) and (height > 40rem)');
+  const content = shell.querySelector(':scope > .lds-page-content');
+  const wide = ['lds-wide', 'lds-workbench'].map(name => content.getElementsByClassName(name));
+  const sticky = matchMedia('(min-width: /* @token:breakpoint.wideNavigation */) and (height > /* @token:breakpoint.shortViewport */)');
   let adjacentWidth = 0;
 
   const summary = toc.querySelector('summary');
@@ -37,12 +38,14 @@
   }
 
   function avoidWide() {
-    if (!sticky.matches || !wide.length) return;
+    if (!sticky.matches) return;
     const { top, bottom } = toc.getBoundingClientRect();
     let width = 0;
-    for (const block of wide) {
-      const rect = block.getBoundingClientRect();
-      if (rect.bottom >= top - 8 && rect.top <= bottom + 8) width = Math.max(width, rect.width);
+    for (const blocks of wide) {
+      for (const block of blocks) {
+        const rect = block.getBoundingClientRect();
+        if (rect.bottom >= top - 8 && rect.top <= bottom + 8) width = Math.max(width, rect.width);
+      }
     }
     if (width !== adjacentWidth) {
       adjacentWidth = width;
@@ -118,7 +121,12 @@
       track(target);
       if (!desktop.matches) toc.open = false;
       scheduleReflow();
-      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      requestAnimationFrame(() => {
+        // Native fragment navigation may already have focused the target; never reclaim focus after Tab.
+        if (document.activeElement === link || document.activeElement === document.body) {
+          target.focus({ preventScroll: true });
+        }
+      });
     });
   }
   window.addEventListener('hashchange', () => {
@@ -130,13 +138,11 @@
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleReflow);
-  if (wide.length) {
-    shell.setAttribute('data-lds-wide-avoidance', '');
-    const observer = new ResizeObserver(scheduleUpdate);
-    observer.observe(toc);
-    observer.observe(shell);
-    for (const block of wide) observer.observe(block);
-  }
+  shell.setAttribute('data-lds-wide-avoidance', '');
+  const observer = new ResizeObserver(scheduleUpdate);
+  observer.observe(toc);
+  observer.observe(content);
+  new MutationObserver(scheduleUpdate).observe(content, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     track(hashTarget());
     realign = Boolean(anchored);

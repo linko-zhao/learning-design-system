@@ -147,6 +147,17 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
     const { x, width } = await topic.boundingBox();
     assert.equal(x + width / 2, 720);
     assert.equal(x - await directory.evaluate(el => el.getBoundingClientRect().right), 40);
+    await page.locator('main').evaluate(main => {
+      const region = document.createElement('section');
+      region.className = 'lds-wide';
+      region.textContent = 'Wide content rendered after load';
+      main.prepend(region);
+    });
+    await page.waitForFunction(() => {
+      const wide = document.querySelector('.lds-wide').getBoundingClientRect();
+      const rail = document.querySelector('.lds-toc').getBoundingClientRect();
+      return wide.width > 640 && wide.top < rail.bottom && wide.bottom > rail.top && wide.left - rail.right >= 39;
+    });
     await link.press('Enter');
     assert(await link.isVisible(), 'desktop navigation must keep the directory open');
     await page.waitForFunction(() => document.activeElement.id === 'topic');

@@ -58,7 +58,7 @@
 @media (min-width: /* @token:breakpoint.compactNavigation */) {
   .lds-toc { max-inline-size: var(--layout-reading); }
 }
-@media (min-width: /* @token:breakpoint.wideNavigation */) and (height > 40rem) {
+@media (min-width: /* @token:breakpoint.wideNavigation */) and (height > /* @token:breakpoint.shortViewport */) {
   .lds-page-shell {
     display: grid;
     --toc-width: min(var(--layout-toc), calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter)));
@@ -85,7 +85,7 @@
     overscroll-behavior: contain;
   }
 }
-@media (max-height: 40rem) {
+@media (max-height: /* @token:breakpoint.shortViewport */) {
   .lds-page-header { position: static; }
 }
 .lds-reading, .lds-handout, .lds-wide, .lds-workbench {

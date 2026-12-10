@@ -58,7 +58,11 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
     assert(Math.abs(await gap() - 40) <= 1, `${width}px: directory beside Reading`);
     await directory.locator('a[href="#experiment"]').press('Enter');
     await page.waitForFunction(() => document.activeElement.id === 'experiment');
-    assert(await gap() >= 39, `${width}px: focused experiment clears directory`);
+    await page.waitForFunction(() => {
+      const block = document.querySelector('#experiment').getBoundingClientRect();
+      const rail = document.querySelector('.lds-toc').getBoundingClientRect();
+      return block.top < rail.bottom && block.bottom > rail.top && block.left - rail.right >= 39;
+    });
     if (width >= 1920) assert.equal((await page.locator('#experiment').boundingBox()).width, 1120);
     await summary.press('Escape');
     assert(await summary.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
@@ -69,14 +73,17 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
       return Math.abs(document.querySelector('#introduction').getBoundingClientRect().left - rail.right - 40) <= 1;
     });
   }
-  await page.setViewportSize({ width: 1440, height: 480 });
-  await page.goto(url);
-  assert(await summary.evaluate(el => el.parentElement.getBoundingClientRect().bottom
-    <= document.querySelector('main').getBoundingClientRect().top));
-  assert.equal(await page.locator('.lds-page-header').evaluate(el => getComputedStyle(el).position), 'static');
-  await directory.locator('a[href="#experiment"]').press('Enter');
-  await page.waitForFunction(() => document.activeElement.id === 'experiment');
-  assert(await reflows(page));
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 480 });
+    await page.goto(url);
+    assert(await summary.evaluate(el => el.parentElement.getBoundingClientRect().bottom
+      <= document.querySelector('main').getBoundingClientRect().top));
+    assert.equal(await page.locator('.lds-page-header').evaluate(el => getComputedStyle(el).position), 'static');
+    if (!(await directory.isVisible())) await summary.press('Space');
+    await directory.locator('a[href="#experiment"]').press('Enter');
+    await page.waitForFunction(() => document.activeElement.id === 'experiment');
+    assert(await reflows(page));
+  }
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${url}#experiment`);
