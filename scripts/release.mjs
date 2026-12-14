@@ -20,7 +20,7 @@ for (const [path, value] of [['tokens/tokens.json', tokens.version], ['package-l
 execFileSync(process.execPath, [fileURLToPath(new URL('scripts/build.mjs', root)), '--check'], { stdio: 'inherit' });
 
 const files = [
-  'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'scripts/verify-vendor.mjs',
+  'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', `docs/releases/v${version}.md`, 'scripts/verify-vendor.mjs',
   ...[
     'r5-regression.md', 'r5-visual-review.md', 'showcase-verification.md',
     'r5-acceptance.md',
