@@ -63,6 +63,60 @@ test('offline viewer isolates each figure, cycles focus and restores reading pos
   }
 });
 
+test('Tab cycles both ways after clicking viewer whitespace, image, caption or controls', async t => {
+  const page = await offline(t);
+  await page.goto(url('index'));
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('#figure-wide .lds-figure-open').click();
+  const viewer = page.getByRole('dialog');
+  const toolbar = viewer.locator('div').first();
+  const [fit, original, close] = await viewer.getByRole('button').all();
+  const stage = viewer.locator('.lds-viewer-stage');
+  const caption = viewer.locator('.lds-viewer-caption[tabindex="-1"]');
+  await caption.waitFor();
+  const gap = (await close.boundingBox()).x - (await toolbar.boundingBox()).x - 4;
+  const focused = node => document.hasFocus() && node === document.activeElement;
+  for (const [target, start, forward, backward, position] of [
+    [toolbar, viewer, fit, stage, { x: gap, y: 10 }],
+    [viewer, viewer, fit, stage, { x: 2, y: 60 }],
+    [fit, fit, original, stage],
+    [original, original, close, fit],
+    [stage.locator('svg'), stage, fit, close],
+    [caption, caption, fit, stage]
+  ]) {
+    for (const [key, next] of [['Shift+Tab', backward], ['Tab', forward]]) {
+      await target.click({ position });
+      assert(await start.evaluate(focused), String(target));
+      await page.keyboard.press(key);
+      assert(await next.evaluate(focused), key + ' from ' + target);
+    }
+  }
+  for (const [key, next] of [['Tab', stage], ['Shift+Tab', original]]) {
+    await close.focus();
+    await page.keyboard.press(key);
+    assert(await next.evaluate(focused));
+  }
+});
+
+test('Escape after resize returns focus to a visible trigger clear of the sticky header', async t => {
+  const page = await offline(t);
+  await page.goto(url('index'));
+  await page.evaluate(() => document.fonts.ready);
+  const button = page.locator('#figure-wide .lds-figure-open');
+  for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, viewport]) {
+    await button.evaluate(node => node.scrollIntoView({ block: 'center' }));
+    await button.click();
+    await page.setViewportSize(size);
+    await page.keyboard.press('Escape');
+    await page.locator('.lds-viewer').waitFor({ state: 'detached' });
+    assert(await button.evaluate(node => {
+      const { top, bottom } = node.getBoundingClientRect();
+      const header = document.querySelector('.lds-page-header').getBoundingClientRect();
+      return node === document.activeElement && top >= Math.max(0, header.bottom) && bottom <= innerHeight;
+    }), JSON.stringify(size));
+  }
+});
+
 for (const action of ['click', 'resize']) {
   test(`Tab returns to fit from a non-scrolling caption after ${action}`, async t => {
     const page = await offline(t);

@@ -113,7 +113,8 @@
       const end = caption.tabIndex === 0 ? caption : stage;
       // Clicking or resizing can leave focus on the caption even with tabindex="-1".
       const atEnd = event.target === end || event.target === caption;
-      if (event.shiftKey ? event.target === fit : atEnd) {
+      // Clicking toolbar whitespace or padding can focus the dialog itself.
+      if (event.target === dialog || (event.shiftKey ? event.target === fit : atEnd)) {
         event.preventDefault();
         (event.shiftKey ? end : fit).focus();
       }
@@ -137,7 +138,7 @@
       if (innerWidth === window.innerWidth && innerHeight === window.innerHeight) {
         window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
       } else {
-        trigger.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
       }
     };
     document.body.append(dialog);
