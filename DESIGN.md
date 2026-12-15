@@ -60,7 +60,7 @@
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
 
-所有容器同轴。桌面目录内侧边界固定在 Reading 左缘外一个 `layout.tocGap`，仅沿纵向吸附。Wide 和 Workbench 从中心向两侧对称预留目录占用空间和同等安全间距，因此在侧栏模式下以 Reading 为宽度上限。开合目录、滚动或禁用脚本均不改变这一上限。内部内容优先重排。紧凑、短视口或放大文字后容不下侧栏时，目录回到文档流。流式布局和无目录页面使用各容器自身上限。
+所有容器同轴。桌面目录内侧边界固定在 Reading 左缘外一个 `layout.tocGap`，仅沿纵向吸附。Wide 和 Workbench 从中心向两侧对称预留目录占用空间和同等安全间距，因此在侧栏模式下以 Reading 为宽度上限。开合目录、滚动或禁用脚本均不改变这一上限。内部内容优先重排。紧凑或短视口下，目录回到文档流。桌面视口下，若传统滚动条占用宽度或文字放大导致页面容不下侧栏，目录也回到文档流。与短视口一样，回到文档流不改变由视口宽度决定的开合默认值。流式布局和无目录页面使用各容器自身上限。
 
 - 桌面宽断点由 `breakpoint.wideNavigation` 控制；`breakpoint.compactNavigation` 控制流内目录宽度；`breakpoint.narrow` 控制窄屏 gutter。共享 CSS 和 JS 的媒体查询在构建时从 Token 解析。独立内嵌见 [Shell 接入方式](docs/integration.md#内嵌阅读页壳)。
 - 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。
@@ -132,7 +132,7 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 
 Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
 
-字段和结果分别按自身可用宽度自动分列，容不下两列及间距时改为单列。操作按钮按文档顺序换行。重排沿用原控件与快照，若当前按钮在步进边界被禁用，焦点转到可用的步进按钮或复位。轨迹和指标中的连续标识符允许折行。保留行结构的代码使用 `.lds-code.lds-local-scroll`，状态矩阵使用 `.lds-table-scroll.lds-local-scroll` 包裹，均提供可访问名称、region 角色和键盘焦点。
+字段和结果分别按自身可用宽度自动分列，容不下两列及间距时改为单列。操作按钮按文档顺序换行。重排沿用原控件与快照，若当前按钮在步进边界被禁用，焦点转到可用的步进按钮或复位。轨迹和指标中的连续标识符允许折行。保留行结构的代码使用 `.lds-code.lds-local-scroll`，状态矩阵使用 `.lds-table-scroll.lds-local-scroll` 包裹，均提供可访问名称、region 角色和键盘焦点，并通过 `aria-describedby` 关联可见提示 `.lds-scroll-cue`。
 
 实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, feedback, onChange })` 提供有序快照、默认反馈和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
 

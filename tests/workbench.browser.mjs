@@ -355,6 +355,20 @@ test('disabled step controls transfer focus locally and playback respects extern
   assert(await outside.evaluate(element => element === document.activeElement));
 });
 
+test('each workbench matrix describes keyboard scrolling with a visible cue', async () => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const slug of ['index', 'agent-runtime', 'infrastructure']) {
+    await page.goto(new URL(`${slug}.html`, showcaseUrl).href);
+    const matrix = page.getByRole('region', { name: /.+/ }).filter({ has: page.locator(':scope > .lds-workbench-matrix') });
+    assert.equal(await matrix.count(), 1, slug);
+    assert.equal(await matrix.getAttribute('tabindex'), '0', slug);
+    const cueId = await matrix.getAttribute('aria-describedby');
+    const cue = page.locator(`.lds-scroll-cue[id="${cueId}"]`);
+    assert(await cue.isVisible(), slug);
+    assert.match(await cue.innerText(), /横向滚动.*方向键/, slug);
+  }
+});
+
 test('long identifiers wrap while code and comparison tables scroll locally', async () => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto(showcaseUrl);
