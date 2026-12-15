@@ -177,7 +177,7 @@ test('comparison figures inherit only their own or enclosing source', async t =>
   const page = await offline(t);
   const html = await readFile(new URL(url('index')), 'utf8');
   const captionA = '<figcaption>路径 A：一次明确转换，标签直接表达关系。';
-  await page.setContent(html.replace(captionA, '<figcaption><p class="lds-figure-caption">路径 A：一次明确转换，标签直接表达关系。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p class="lds-figure-source">A-only</p></details>'));
+  await page.setContent(html.replace(captionA, '<figcaption><p class="lds-figure-caption">路径 A：一次明确转换，标签直接表达关系。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><div><p class="lds-figure-source">A-only</p></div></details>'));
   const group = page.locator('#figure-comparison');
   const sources = ['A-only', await group.locator(':scope > figcaption .lds-figure-source').textContent()];
   for (const [index, source] of sources.entries()) {

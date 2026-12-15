@@ -117,7 +117,6 @@ for (const [foreground, background] of textPairs) {
 const nonTextPairs = [
   ...['color.bg.page', 'color.bg.subtle'].flatMap(bg => [['color.reading.emphasis', bg], ['color.focus.ring', bg]]),
   ...['color.bg.page', 'color.bg.surface'].flatMap(bg => [['color.border.control', bg], ['color.focus.ring', bg]]),
-  ...['color.bg.surface', 'color.bg.subtle'].map(bg => ['color.border.control', bg]),
   ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
   ['color.graph.neutral', 'color.bg.page'],
   ['color.graph.neutral', 'color.bg.surface']

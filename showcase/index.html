@@ -431,7 +431,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure { min-inline-size: 0; }
 .lds-figure-header { display: flex; align-items: baseline; gap: var(--space-2); margin-block-end: var(--space-3); }
 .lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
-.lds-figure-number { flex: none; margin: 0; font-size: var(--font-size-support); }
+.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0; font-size: var(--font-size-support); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
 .lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
 .lds-figure-media > img,
@@ -453,7 +453,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
 .lds-diagram text { fill: var(--text-primary); }
 .lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
-.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--border-control); stroke-width: var(--border-width); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--border-width); }
 .lds-diagram-node.lds-diagram-decision > rect { fill: var(--bg-subtle); stroke: var(--reading-emphasis); stroke-width: 2; }
 .lds-diagram-decision text { font-weight: var(--font-weight-heading); }
 .lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
@@ -850,7 +850,7 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 </g>
 </svg></div>
 <ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：明确关系</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="current"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>蓝灰框：当前输出</li></ul>
-<figcaption><p id="figure-ordinary-caption" class="lds-figure-caption">普通图与 Reading 同轴；图形按阅读栏等比缩小，图例可换行。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象，非真实部署。</p></details></figcaption>
+<figcaption><p id="figure-ordinary-caption" class="lds-figure-caption">普通图与 Reading 同轴；图形按阅读栏等比缩小，图例可换行。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p>抽象输入经共享转换产生输出；蓝灰框标记当前输出。</p><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象，非真实部署。</p></details></figcaption>
 </figure>
 <figure id="figure-wide" class="lds-figure" aria-labelledby="figure-wide-title" aria-describedby="figure-wide-caption">
 <header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 2</p><h3 id="figure-wide-title">研究问题：宽图中的当前路径与背景关系如何同时保持可读？</h3></header>
@@ -920,7 +920,7 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 </g>
 </svg></div><figcaption>路径 B：等待同时使用文字和 practice 色表达。</figcaption></figure>
 </div>
-<figcaption><p id="figure-comparison-caption" class="lds-figure-caption">多图按内容自然分组；空间不足时改为单列，子图不增加重复边框，也不强制等高。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象。</p></details></figcaption>
+<figcaption><p id="figure-comparison-caption" class="lds-figure-caption">多图按内容自然分组；空间不足时改为单列，子图不增加重复边框，也不强制等高。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p>路径 A 从输入直接到输出；路径 B 在输出前先经过等待状态。</p><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象。</p></details></figcaption>
 </figure>
 </section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>减少动态效果</h3><p>启用系统的“减少动态效果”后，加载样例保留文字和静态标记，Workbench 禁用自动播放，但仍可手动步进。</p></aside><p class="lds-meta">使用 Tab 查看可见焦点；有鼠标时可比较悬停和按下状态。窄屏可通过目录切换布局两态；图、源码和宽表留在局部滚动区。</p></section>
@@ -1363,8 +1363,9 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 
   function figureSource(figure) {
     for (let owner = figure; owner; owner = owner.parentElement?.closest('.lds-figure')) {
-      const source = owner.querySelector(':scope > figcaption > .lds-figure-alternative > .lds-figure-source');
-      if (source) return source.textContent.trim();
+      for (const source of owner.querySelectorAll('.lds-figure-source')) {
+        if (source.closest('.lds-figure') === owner) return source.textContent.trim();
+      }
     }
   }
 

@@ -217,6 +217,15 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   assert.match(await status.innerText(), /未知/);
   await capture(page, slug, '320-text200-unknown');
   assert(await figure.getByRole('img').isVisible());
+  await figure.locator('.lds-figure-number').evaluate(node => {
+    node.textContent = '图 1 · 带有很长说明的研究问题编号 / 压力布局';
+  });
+  assert(await figure.evaluate(node => {
+    const number = node.querySelector('.lds-figure-number').getBoundingClientRect();
+    const title = node.querySelector('h3').getBoundingClientRect();
+    const button = node.querySelector('header button').getBoundingClientRect();
+    return number.right <= title.left && title.right <= button.left && button.right <= innerWidth && title.width > 0;
+  }));
   await alternative.press('Enter');
   assert(await figure.locator('details').evaluate(details => details.open));
   const disclosures = page.locator('details.lds-source, details.lds-answer');

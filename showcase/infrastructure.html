@@ -431,7 +431,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure { min-inline-size: 0; }
 .lds-figure-header { display: flex; align-items: baseline; gap: var(--space-2); margin-block-end: var(--space-3); }
 .lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
-.lds-figure-number { flex: none; margin: 0; font-size: var(--font-size-support); }
+.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0; font-size: var(--font-size-support); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
 .lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
 .lds-figure-media > img,
@@ -453,7 +453,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
 .lds-diagram text { fill: var(--text-primary); }
 .lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
-.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--border-control); stroke-width: var(--border-width); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--border-width); }
 .lds-diagram-node.lds-diagram-decision > rect { fill: var(--bg-subtle); stroke: var(--reading-emphasis); stroke-width: 2; }
 .lds-diagram-decision text { font-weight: var(--font-weight-heading); }
 .lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
@@ -647,7 +647,7 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <g text-anchor="middle">
 <g class="lds-diagram-node"><rect x="72" y="4" width="128" height="40" rx="6"/><text x="136" y="30">请求到达</text></g>
 <path class="lds-diagram-flow" d="M136 44V68" marker-end="url(#queue-arrow)"/>
-<g class="lds-diagram-node lds-diagram-decision"><rect x="40" y="72" width="192" height="40" rx="6"/><text x="136" y="98">检查容量</text></g>
+<g class="lds-diagram-node lds-diagram-decision" data-state="current"><rect x="40" y="72" width="192" height="40" rx="6"/><text x="136" y="98">检查容量</text></g>
 <path class="lds-diagram-flow" d="M74 112V156" marker-end="url(#queue-arrow)"/><text x="104" y="141">未满</text>
 <path class="lds-diagram-flow lds-diagram-error" d="M214 112V156" marker-end="url(#queue-error-arrow)"/><text x="184" y="141">已满</text>
 <g class="lds-diagram-node"><rect x="2" y="160" width="144" height="72" rx="6"/><text x="74" y="183">有限队列 · C=3</text>
@@ -1063,8 +1063,9 @@ else:
 
   function figureSource(figure) {
     for (let owner = figure; owner; owner = owner.parentElement?.closest('.lds-figure')) {
-      const source = owner.querySelector(':scope > figcaption > .lds-figure-alternative > .lds-figure-source');
-      if (source) return source.textContent.trim();
+      for (const source of owner.querySelectorAll('.lds-figure-source')) {
+        if (source.closest('.lds-figure') === owner) return source.textContent.trim();
+      }
     }
   }
 

@@ -49,7 +49,7 @@ test('ordinary Figure stays readable without page overflow at every viewport', a
     await figure.waitFor();
     const geometry = await figure.evaluate(element => {
       const caption = element.querySelector('figcaption');
-      const svg = element.querySelector('svg');
+      const svg = element.querySelector('.lds-figure-media > svg');
       const rect = element.getBoundingClientRect();
       const introRect = document.querySelector('#diagrams > .lds-reading').getBoundingClientRect();
       return {
@@ -63,7 +63,7 @@ test('ordinary Figure stays readable without page overflow at every viewport', a
     });
     assert(geometry.figureVisible && geometry.svgVisible, `${width}px: ordinary diagram must remain visible`);
     assert(geometry.captionFontSize >= 14, `${width}px: caption must remain readable`);
-    assert(geometry.svgTextFontSize >= 14, `${width}px: SVG labels must remain readable`);
+    assert(Number.isFinite(geometry.svgTextFontSize) && geometry.svgTextFontSize >= 14, `${width}px: SVG labels must remain readable`);
     assert(geometry.readingAxisOffset <= 1, `${width}px: Reading content must stay on the viewport center axis`);
     assert(!geometry.pageOverflow, `${width}px: page must not scroll horizontally`);
     results.push({ width, ...geometry });
@@ -165,7 +165,7 @@ test('wide SVG keeps a keyboard-scrollable local region and a real text alternat
     const geometry = await region.evaluate(element => ({
       clientWidth: element.clientWidth,
       scrollWidth: element.scrollWidth,
-      svgVisible: element.querySelector('svg').getBoundingClientRect().height > 0,
+      svgVisible: element.querySelector(':scope > svg').getBoundingClientRect().height > 0,
       pageOverflow: document.documentElement.scrollWidth > innerWidth,
     }));
     assert(geometry.svgVisible, `${width}px: wide SVG must remain visible`);

@@ -68,8 +68,9 @@
 
   function figureSource(figure) {
     for (let owner = figure; owner; owner = owner.parentElement?.closest('.lds-figure')) {
-      const source = owner.querySelector(':scope > figcaption > .lds-figure-alternative > .lds-figure-source');
-      if (source) return source.textContent.trim();
+      for (const source of owner.querySelectorAll('.lds-figure-source')) {
+        if (source.closest('.lds-figure') === owner) return source.textContent.trim();
+      }
     }
   }
 

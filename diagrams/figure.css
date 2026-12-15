@@ -1,7 +1,7 @@
 .lds-figure { min-inline-size: 0; }
 .lds-figure-header { display: flex; align-items: baseline; gap: var(--space-2); margin-block-end: var(--space-3); }
 .lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
-.lds-figure-number { flex: none; margin: 0; font-size: var(--font-size-support); }
+.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0; font-size: var(--font-size-support); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
 .lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
 .lds-figure-media > img,
@@ -23,7 +23,7 @@
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
 .lds-diagram text { fill: var(--text-primary); }
 .lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
-.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--border-control); stroke-width: var(--border-width); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--border-width); }
 .lds-diagram-node.lds-diagram-decision > rect { fill: var(--bg-subtle); stroke: var(--reading-emphasis); stroke-width: 2; }
 .lds-diagram-decision text { font-weight: var(--font-weight-heading); }
 .lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }

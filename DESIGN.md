@@ -15,7 +15,7 @@
 保留用户给出的 25 个固定色，具体值只读 Token JSON。`bg-*`、`text-*`、`border-*` 是中性角色；theory、architecture、practice、warning、extension 是教学内容语义，不是重要程度。
 
 - `bg-page` 是页面底色，`bg-surface` 是独立表面，`bg-subtle` 是次级表面，`bg-hover` 只表示悬停反馈。
-- `text-heading`、`text-primary` 用于标题与正文；`text-secondary` 仅用于页面/白色表面，其他浅底用 `text-secondary-tinted`。`text-disabled` 只用于真正不可操作的控件，不用于必要信息。
+- `text-heading`、`text-primary` 用于组件内强调和常规文字；阅读标题和正文用本节的阅读角色。`text-secondary` 仅用于页面/白色表面，其他浅底用 `text-secondary-tinted`。`text-disabled` 只用于真正不可操作的控件，不用于必要信息。
 - 教学语义组的 `bg`、`border`、`text` 分别表达内容底色、装饰边界和语义文字。长正文保持中性色；浅装饰边界不得承担唯一状态。
 - `border-default` 用于普通表面分隔，`border-strong` 用于需要强调的单条边界，`border-control` 用于可操作控件的必要边界；不以装饰边界单独表达状态。
 - success（成功）复用 theory，wait（等待）复用 practice，error（错误）复用 warning，running（运行）复用 architecture；unknown（未知）使用中性 subtle 背景和 primary 文字。背景与文字成对使用；状态必须另有文字或符号，颜色不是唯一线索。
