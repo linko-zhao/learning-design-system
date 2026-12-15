@@ -98,6 +98,35 @@ test('Tab cycles both ways after clicking viewer whitespace, image, caption or c
   }
 });
 
+test('Shift+Tab reveals the figure trigger below the sticky header and Escape keeps it visible', async t => {
+  const page = await offline(t, { viewport: { width: 390, height: 844 } });
+  for (const slug of pages) {
+    await page.goto(url(slug));
+    await page.evaluate(() => document.fonts.ready);
+    const button = page.locator('.lds-figure-open').first();
+    await button.focus();
+    await page.keyboard.press('Tab');
+    await button.evaluate(node => scrollBy(0, node.getBoundingClientRect().top - 8));
+    const header = page.locator('.lds-page-header');
+    const edge = await header.evaluate(node => node.getBoundingClientRect().bottom);
+    assert(await button.evaluate((node, edge) =>
+      node !== document.activeElement && node.getBoundingClientRect().bottom <= edge, edge), slug);
+    const visibleFocus = () => button.evaluate((node, edge) => {
+      const { top, bottom } = node.getBoundingClientRect();
+      return node === document.activeElement && top > edge && bottom <= innerHeight;
+    }, edge);
+    await page.keyboard.press('Shift+Tab');
+    assert(await visibleFocus(), slug);
+    const y = await page.evaluate(() => scrollY);
+    await page.keyboard.press('Enter');
+    await page.getByRole('dialog').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.lds-viewer').waitFor({ state: 'detached' });
+    assert(await visibleFocus(), slug);
+    assert(Math.abs(await page.evaluate(() => scrollY) - y) <= 1, slug);
+  }
+});
+
 test('Escape after resize returns focus to a visible trigger clear of the sticky header', async t => {
   const page = await offline(t);
   await page.goto(url('index'));

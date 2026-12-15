@@ -467,7 +467,11 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram-marker-current { fill: var(--architecture-text); }
 .lds-diagram-marker-error { fill: var(--warning-text); }
 
-.lds-figure-open { display: flex; margin: var(--space-2) auto 0; }
+.lds-figure-open {
+  display: flex;
+  margin: var(--space-2) auto 0;
+  scroll-margin-block-start: calc(var(--lds-header-height, 0px) + var(--space-4));
+}
 html.lds-viewing { overflow: hidden; }
 html.lds-viewing-gutter { scrollbar-gutter: stable; }
 .lds-viewer {
