@@ -17,9 +17,19 @@ async function trace() {
   const select = selector => [...document.querySelectorAll('main ' + selector)];
   const sections = select(':is(.lds-reading,.lds-wide,.lds-handout,.lds-workbench)');
   const media = select('.lds-figure-media > :is(img,svg)');
+  // Both references place ordinary illustrations alongside the mechanism prose.
+  // Infrastructure also sets .lds-reading on the figure itself.
+  const prose = document.querySelector('#mechanism > p');
+  const parts = select(':is(.lds-figure, .lds-figure-media, .lds-figure > figcaption)');
   const blocks = [...select(':is(.lds-figure,.lds-workbench)'), ...media];
   const box = el => el.getBoundingClientRect();
   const rect = ({ left, top, right, bottom }) => [left, top, right, bottom];
+  const visible = (el, bounds) => {
+    const r = box(el);
+    return el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+      r.width > 0 && r.height > 0 && r.left >= bounds.left && r.right <= bounds.right &&
+      r.top >= bounds.top && r.bottom <= bounds.bottom;
+  };
   const sticky = innerWidth >= 1200 && innerHeight > 640;
   const frame = () => new Promise(requestAnimationFrame);
   await document.fonts.ready;
@@ -70,6 +80,12 @@ async function trace() {
       max = Math.max(max, rail.left);
       check(!sticky || max - min <= 1, 'rail displacement');
       check(axes.every(x => Math.abs(x - record.center) <= 1), 'reading axis');
+      const reading = box(prose);
+      for (const el of [...parts, ...media]) {
+        const r = box(el);
+        check(r.width > 0 && r.left >= reading.left && r.right <= reading.right,
+          'image outside reading ' + JSON.stringify({ element: el.tagName, bounds: rect(r), reading: rect(reading) }));
+      }
       for (const img of media) {
         const r = box(img);
         const bounds = box(img.closest('.lds-reading'));
@@ -91,6 +107,10 @@ async function trace() {
       const target = scrollY >= end - 2 ? targets.at(-1) : targets.findLast(el => box(el).top <= line) ?? targets[0];
       check(current.length === 1 && current[0].ariaCurrent === 'location' && current[0].hash === '#' + target.id,
         'expected current #' + target.id);
+      if (sticky) {
+        check(visible(toc, { left: 0, top: 0, right: root.clientWidth, bottom: innerHeight }), 'hidden rail');
+        check(visible(current[0], rail), 'hidden current link');
+      }
     }
   }
   return { viewport, names, axes: sections.map(el => el.id), min, max, frames };
@@ -138,7 +158,7 @@ async function checkReference(t, slug) {
   if (update) await writeFile(audit('scroll-' + slug + '.json'), JSON.stringify(traces).replaceAll('},{', '},\n{') + '\n');
 }
 
-test('reject one-frame rail movement and an oversized illustration independently', async t => {
+test('reject rail movement, illustration overflow and hidden navigation independently', async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ offline: true });
@@ -152,4 +172,15 @@ test('reject one-frame rail movement and an oversized illustration independently
   await load(page, 'infrastructure', 390, 844);
   await page.addStyleTag({ content: '.lds-figure-media svg { max-inline-size:none!important; inline-size:200%!important }' });
   await assert.rejects(page.evaluate(trace), /image outside reading/);
+  await load(page, 'infrastructure', 1024, 768);
+  await page.addStyleTag({ content: `
+    figure#figure.lds-reading { max-inline-size:none!important; inline-size:800px!important; margin-inline:-80px!important }
+    .lds-figure-media svg { inline-size:100%!important }
+  ` });
+  await assert.rejects(page.evaluate(trace), /image outside reading .*FIGURE/);
+  for (const [selector, reason] of [['.lds-toc', /hidden rail/], ['.lds-toc [aria-current]', /hidden current link/]]) {
+    await load(page, 'agent-runtime', 1366, 768);
+    await page.addStyleTag({ content: selector + ' { visibility:hidden!important }' });
+    await assert.rejects(page.evaluate(trace), reason);
+  }
 });
