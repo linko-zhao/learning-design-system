@@ -153,6 +153,7 @@ test('native disclosures, code scrolling and lesson links work from the keyboard
   const previous = page.locator('#lesson-navigation a').first();
   assert(await previous.evaluate(element => element === document.activeElement), 'Tab must reach lesson navigation');
   await page.keyboard.press('Enter');
+  await page.waitForURL(`${showcaseUrl}#learning-guide`);
   assert.equal(new URL(page.url()).hash, '#learning-guide', 'lesson links must navigate without JavaScript');
   audit.keyboard = { sourceFocus, answerSpace: true, localCodeScroll: true, lessonLink: true };
 });
