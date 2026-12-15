@@ -39,7 +39,8 @@
       // Native buttons lose focus when disabled at a playback boundary.
       if (Object.values(controls).includes(focused) && focused.disabled) {
         const target = [controls.next, controls.previous, controls.reset].find(button => !button.disabled);
-        target?.focus();
+        // Playback can finish after the reader has scrolled away.
+        target?.focus({ preventScroll: focused === controls.play });
       }
       onChange(snapshot, { index, state });
     }

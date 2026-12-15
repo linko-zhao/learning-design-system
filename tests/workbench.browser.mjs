@@ -268,7 +268,6 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
     const frames = [];
     for (const width of [1200, 1199, 320, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await play.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
       const frame = await experiment.evaluate(async el => {
         await document.fonts.ready;
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -280,6 +279,7 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
           width: innerWidth, available: box.width, center: box.left + box.width / 2,
           railLeft: rail.left, clear: rail.right <= box.left || rail.bottom <= box.top,
           stacked: metrics.top >= canvas.bottom, overflow: document.documentElement.scrollWidth - innerWidth,
+          scrollY, playTop: el.querySelector('[data-workbench-play]').getBoundingClientRect().top,
           focused: el.querySelector('[data-workbench-play]').matches(':focus-visible'),
         };
       });
@@ -288,6 +288,16 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
       assert.equal(frame.stacked, width !== 1199);
       assert.equal(await experiment.innerText(), snapshot);
       assert(await prediction.inputValue());
+      // Check the native focus position before navigating back through the controls.
+      await page.keyboard.press('Tab');
+      assert(await reset.evaluate(button => button.matches(':focus-visible')));
+      await page.keyboard.press('Shift+Tab');
+      frame.keyboardReachable = await play.evaluate(button => {
+        const rect = button.getBoundingClientRect();
+        return button.matches(':focus-visible') && rect.top >= 0 && rect.bottom <= innerHeight &&
+          document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === button;
+      });
+      assert(frame.keyboardReachable, JSON.stringify(frame));
       if (updateArtifacts && width !== 1440) {
         await page.screenshot({ path: fileURLToPath(new URL(`../docs/audit/screenshots/workbench-${slug}-${width}.png`, import.meta.url)) });
       }
@@ -299,6 +309,27 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
     assert.equal(await prediction.inputValue(), '');
     await page.evaluate(() => window.scrollTo(0, 0));
     assert.equal(await left(), start);
+  });
+}
+
+for (const slug of ['index', 'agent-runtime', 'infrastructure']) {
+  test(`${slug}: finishing playback keeps the reader at the end of the page`, async t => {
+    const page = await browser.newPage({ offline: true, viewport: { width: 1440, height: 900 } });
+    t.after(() => page.close());
+    await page.clock.install();
+    await page.goto(new URL(`${slug}.html`, showcaseUrl).href);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('[data-workbench-next]').press('Enter');
+    await page.locator('[data-workbench-play]').press('Enter');
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    const position = () => page.evaluate(() => ({ y: scrollY, bottom: document.documentElement.scrollHeight - innerHeight - scrollY }));
+    const before = await position();
+    assert(await page.locator('[data-workbench-play]').evaluate(el => el.matches(':focus-visible') && el.getBoundingClientRect().bottom < 0));
+    await page.clock.runFor(4000);
+    assert.match(await page.locator('[data-workbench-status]').innerText(), /成功/);
+    assert(await page.locator('[data-workbench-previous]').evaluate(el => el.matches(':focus-visible')));
+    const after = await position();
+    assert(Math.abs(after.bottom - before.bottom) <= 1, JSON.stringify({ before, after }));
   });
 }
 
