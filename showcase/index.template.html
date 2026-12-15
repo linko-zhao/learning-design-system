@@ -242,18 +242,20 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 5 · 多图对照</p><h3 id="figure-comparison-title">研究问题：两个抽象路径的差异如何并列呈现而不产生嵌套面板？</h3></header>
 <div class="lds-figure-grid">
 <figure class="lds-figure" aria-labelledby="comparison-a-title"><header class="lds-figure-header"><h4 id="comparison-a-title">路径 A：直接转换</h4></header><div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 96" role="img" aria-labelledby="comparison-a-svg-title"><title id="comparison-a-svg-title">输入直接到达输出</title>
+<defs><marker id="comparison-a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
 <g text-anchor="middle">
 <g class="lds-diagram-node"><rect x="2" y="28" width="68" height="52" rx="6"/><text x="36" y="60">输入</text></g>
-<path class="lds-diagram-flow" d="M70 54H198" marker-end="url(#ordinary-arrow)"/><text x="136" y="40">直接</text>
+<path class="lds-diagram-flow" d="M70 54H198" marker-end="url(#comparison-a-arrow)"/><text x="136" y="40">直接</text>
 <g class="lds-diagram-node"><rect x="202" y="28" width="68" height="52" rx="6"/><text x="236" y="60">输出</text></g>
 </g>
 </svg></div><figcaption>路径 A：一次明确转换，标签直接表达关系。</figcaption></figure>
 <figure class="lds-figure" aria-labelledby="comparison-b-title"><header class="lds-figure-header"><h4 id="comparison-b-title">路径 B：等待后转换</h4></header><div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 96" role="img" aria-labelledby="comparison-b-svg-title"><title id="comparison-b-svg-title">输入经过等待状态到达输出</title>
+<defs><marker id="comparison-b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
 <g text-anchor="middle">
 <g class="lds-diagram-node"><rect x="2" y="28" width="68" height="52" rx="6"/><text x="36" y="60">输入</text></g>
-<path class="lds-diagram-flow" d="M70 54H98" marker-end="url(#ordinary-arrow)"/>
+<path class="lds-diagram-flow" d="M70 54H98" marker-end="url(#comparison-b-arrow)"/>
 <g class="lds-diagram-node" data-state="wait"><rect x="102" y="28" width="68" height="52" rx="6"/><text x="136" y="60">等待</text></g>
-<path class="lds-diagram-flow" d="M170 54H198" marker-end="url(#ordinary-arrow)"/>
+<path class="lds-diagram-flow" d="M170 54H198" marker-end="url(#comparison-b-arrow)"/>
 <g class="lds-diagram-node"><rect x="202" y="28" width="68" height="52" rx="6"/><text x="236" y="60">输出</text></g>
 </g>
 </svg></div><figcaption>路径 B：等待同时使用文字和 practice 色表达。</figcaption></figure>
@@ -357,6 +359,7 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 })();
 </script>
 <script>/* @page-shell */</script>
+<script>/* @figure-runtime */</script>
 <script>/* @controls-runtime */</script>
 </body>
 </html>

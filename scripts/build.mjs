@@ -47,6 +47,7 @@ const controlsCss = await readFile(new URL('styles/controls.template.css', root)
 const componentsCss = await readFile(new URL('styles/components.template.css', root), 'utf8');
 const pageShellRuntime = await readFile(new URL('runtime/page-shell.template.js', root), 'utf8');
 const controlsRuntime = await readFile(new URL('runtime/controls.js', root), 'utf8');
+const figureRuntime = await readFile(new URL('runtime/figure.js', root), 'utf8');
 const figureCss = await readFile(new URL('diagrams/figure.css', root), 'utf8');
 const learningCss = await readFile(new URL('learning/learning.css', root), 'utf8');
 const workbenchCss = await readFile(new URL('workbench/workbench.css', root), 'utf8');
@@ -71,6 +72,7 @@ function standalone(template) {
     .replace('/* @components */', () => resolvedComponentsCss)
     .replace('/* @page-shell */', () => resolvedPageShellRuntime)
     .replace('/* @controls-runtime */', () => controlsRuntime)
+    .replace('/* @figure-runtime */', () => figureRuntime)
     .replace('<!-- @color-swatches -->', colorSwatches))
     .replace('/* @tokens */', () => tokenCss)
     .replace('/* @foundations */', () => foundationCss)

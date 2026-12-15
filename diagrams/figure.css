@@ -42,3 +42,38 @@
 .lds-diagram-marker { fill: var(--graph-neutral); }
 .lds-diagram-marker-current { fill: var(--architecture-text); }
 .lds-diagram-marker-error { fill: var(--warning-text); }
+
+.lds-figure-open { display: flex; margin: var(--space-2) auto 0; }
+html.lds-viewing { overflow: hidden; }
+html.lds-viewing-gutter { scrollbar-gutter: stable; }
+.lds-viewer {
+  inline-size: 96vw;
+  block-size: 94dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  padding: min(2vw, var(--space-3));
+  border: 0;
+  border-radius: var(--radius-panel);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+.lds-viewer::backdrop { background: color-mix(in srgb, var(--text-heading) 65%, transparent); }
+.lds-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.lds-viewer > div:first-child { display: flex; gap: var(--space-2); }
+.lds-viewer .lds-button { padding: 0 var(--space-1); }
+.lds-viewer .lds-button:last-child { margin-inline-start: auto; }
+.lds-viewer [aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
+.lds-viewer-stage, .lds-viewer-caption { overflow: auto; overscroll-behavior: contain; }
+.lds-viewer-stage { display: flex; }
+.lds-viewer-stage > * { display: block; flex: none; margin: auto; object-fit: contain; }
+.lds-viewer-caption {
+  max-block-size: 20dvh;
+  font-size: var(--font-size-support);
+  line-height: var(--font-leading-ui);
+  overflow-wrap: anywhere;
+}

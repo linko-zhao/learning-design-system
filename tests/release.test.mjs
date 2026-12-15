@@ -80,7 +80,7 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
   rejects(lockPath, tamperedPath, /SHA-256 mismatch/);
   for (const path of [
     'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
-    'diagrams/figure.css', 'learning/learning.css', 'runtime/controls.js', 'runtime/page-shell.js',
+    'diagrams/figure.css', 'learning/learning.css', 'runtime/controls.js', 'runtime/figure.js', 'runtime/page-shell.js',
     'showcase/infrastructure.html', 'showcase/agent-runtime.html',
     'showcase/index.html', 'styles/components.css', 'styles/controls.css', 'styles/foundations.css',
     'styles/layout.css', 'styles/tokens.css', 'tokens/tokens.json', 'workbench/workbench.css', 'workbench/workbench.js',

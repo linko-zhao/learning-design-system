@@ -15,6 +15,7 @@ styles/components.css       生成的共享内容组件 CSS，不手改
 runtime/page-shell.template.js Header/TOC 源（构建时 Token 占位）
 runtime/page-shell.js       生成的共享 Header/TOC JS，不手改
 runtime/controls.js         aria-disabled 激活阻断与 Select 当前值全文同步
+runtime/figure.js           可选的离线放大、局部滚动与焦点恢复
 diagrams/figure.css         Figure 壳、局部滚动、图例与多图布局
 learning/learning.css       教材组件、折叠、对照与课程导航表现层
 workbench/workbench.css    Workbench 分组、控件、状态与响应式表现层
@@ -24,6 +25,7 @@ showcase/index.html         内嵌 Token/CSS/JS 的离线产物
 scripts/build.mjs           确定性生成与 --check
 scripts/check.mjs           固定色、对比度和布局契约
 tests/figure.browser.mjs    Chromium 几何、可读性与键盘测试
+tests/figure-viewer.browser.mjs 弹窗、多图隔离、触控、离线与静态回退
 tests/learning.browser.mjs  教材语义、响应式、键盘与离线测试
 tests/workbench.browser.mjs Workbench 状态、控制、响应式与离线测试
 docs/audit/                 审计、真实截图和几何

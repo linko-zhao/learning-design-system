@@ -110,6 +110,7 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 - 正文图放在 Reading，`.lds-figure-media` 直接包裹 `img` 或内联 `svg`，最大宽度 100%，高度自动，图注与正文对齐。普通图无需滚动区或 Tab 停靠点。
 - 只有必须保留原尺寸和空间关系的复杂图才在 Wide 使用 `.lds-figure-scroll`，提供 `tabindex="0"`、`role="region"`、具体 `aria-label` 和包含完整等价文字的原生 `details`。Wide 本身不保证足够宽，保持固定目录的安全间距。
 - SVG 保留正确的 viewBox。按实际显示宽度复核标注、箭头、连线和图例。密集图优先拆分阶段、分行或改用纵向流程，见[插图接入](docs/integration.md#正文插图)。
+- 离线放大是可选增强。引入 `styles/controls.css` 和 `runtime/figure.js` 后，每张图单独提供“放大查看”。原生 dialog 默认适屏，显示本图图注和来源，切到原始尺寸后用方向键或触控在图内滚动。关闭、Esc 或点遮罩返回触发按钮，视口不变时恢复原阅读位置。没有脚本或浏览器不支持 dialog 时保留正文图和文字替代。
 
 - 默认节点中性；当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
 - `diagrams/figure.css` 的内部类以 `.lds-diagram-node[data-state]` 表达 current/success/wait/error/empty，以 `.lds-diagram-group` 表达分组，以 `.lds-diagram-flow`、`.lds-diagram-current`、`.lds-diagram-async`、`.lds-diagram-error` 组合关系线；时序生命线使用 `.lds-diagram-lifeline`，箭头标记使用对应 marker 类。状态机和生命周期复用状态节点，不另建领域状态类。

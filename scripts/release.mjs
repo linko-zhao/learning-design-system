@@ -39,7 +39,7 @@ const files = [
     'figure-browser-check.json', 'learning-browser-check.json', 'content-components-browser-check.json',
   ].map(path => `docs/audit/${path}`),
   'tokens/tokens.json', 'styles/tokens.css', 'styles/foundations.css', 'styles/layout.css',
-  'styles/controls.css', 'styles/components.css', 'runtime/page-shell.js', 'runtime/controls.js',
+  'styles/controls.css', 'styles/components.css', 'runtime/page-shell.js', 'runtime/controls.js', 'runtime/figure.js',
   'diagrams/figure.css', 'learning/learning.css', 'workbench/workbench.css', 'workbench/workbench.js',
   'showcase/index.html', 'showcase/infrastructure.html', 'showcase/agent-runtime.html',
 ];
