@@ -424,12 +424,13 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure-header { margin-bottom: var(--space-3); }
 .lds-figure-header h3 { margin: 0; }
 .lds-figure-number { margin-bottom: var(--space-1); }
-.lds-figure-media { min-inline-size: 0; text-align: center; }
+/* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
+.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
 .lds-figure-media > img,
 .lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
-.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-.lds-figure-scroll > img,
-.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-scroll { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll:not(.lds-figure-media) > img,
+.lds-figure-scroll:not(.lds-figure-media) > svg { display: block; max-inline-size: none; block-size: auto; }
 .lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
@@ -586,17 +587,20 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 <p>设想一个虚构执行器按序接收任务、收集观察，再形成回答。每次观察只更新已知事实；只要仍有待处理工作，状态就可能是等待。只有完成信号与可用结果同时成立，才将这条合成轨迹标作成功。错误表示某个抽象约束未满足；空输入则是没有可处理对象，并不等于失败。</p>
 <figure class="lds-figure" aria-labelledby="observation-figure-title" aria-describedby="observation-figure-caption">
 <header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · 教学抽象</p><h3 id="observation-figure-title">观察如何走向可定稿结果</h3></header>
-<div class="lds-figure-media lds-figure-scroll" tabindex="0" role="region" aria-label="观察与定稿流程图"><svg class="lds-diagram" width="35rem" height="11.25rem" viewBox="0 0 560 180" role="img" aria-labelledby="observation-svg-title observation-svg-desc">
+<div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 260" role="img" aria-labelledby="observation-svg-title observation-svg-desc">
 <title id="observation-svg-title">从观察到定稿判断</title><desc id="observation-svg-desc">记录观察后检查：没有待处理工作、完成信号明确、结果可用，三项都满足才定稿；否则暂不定稿。</desc>
 <defs><marker id="observation-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0 10 5 0 10z"/></marker></defs>
-<g class="lds-diagram-node"><rect x="16" y="58" width="104" height="56" rx="6"/></g>
-<g class="lds-diagram-node"><rect x="180" y="38" width="156" height="96" rx="6"/></g>
-<g class="lds-diagram-node" data-state="success"><rect x="432" y="23" width="112" height="48" rx="6"/></g>
-<g class="lds-diagram-node"><rect x="432" y="109" width="112" height="48" rx="6"/></g>
-<path class="lds-diagram-flow" d="M120 86H172" marker-end="url(#observation-arrow)"/>
-<path class="lds-diagram-flow" d="M336 68H374V47H424" marker-end="url(#observation-arrow)"/>
-<path class="lds-diagram-flow" d="M336 104H374V133H424" marker-end="url(#observation-arrow)"/>
-<g text-anchor="middle"><text x="68" y="92">记录观察</text><text x="258" y="64">无待处理工作</text><text x="258" y="92">完成信号明确</text><text x="258" y="120">结果可用</text><text x="488" y="53">✓ 可以定稿</text><text x="488" y="139">暂不定稿</text><text x="378" y="32">全部满足</text><text x="378" y="157">有条件未满足</text></g>
+<g text-anchor="middle">
+<g class="lds-diagram-node"><rect x="72" y="4" width="128" height="40" rx="6"/><text x="136" y="30">记录观察</text></g>
+<path class="lds-diagram-flow" d="M136 44V68" marker-end="url(#observation-arrow)"/>
+<g class="lds-diagram-node"><rect x="36" y="72" width="200" height="88" rx="6"/>
+<text x="136" y="98">无待处理工作</text><text x="136" y="122">完成信号明确</text><text x="136" y="146">结果可用</text></g>
+<path class="lds-diagram-flow" d="M54 160V212" marker-end="url(#observation-arrow)"/>
+<path class="lds-diagram-flow" d="M218 160V212" marker-end="url(#observation-arrow)"/>
+<text x="96" y="190">全部满足</text><text x="176" y="190">未全满足</text>
+<g class="lds-diagram-node" data-state="success"><rect x="2" y="216" width="118" height="40" rx="6"/><text x="61" y="242">✓ 可以定稿</text></g>
+<g class="lds-diagram-node"><rect x="152" y="216" width="118" height="40" rx="6"/><text x="211" y="242">暂不定稿</text></g>
+</g>
 </svg></div>
 <details class="lds-figure-alternative"><summary>文字替代：展开流程图描述</summary><p>记录观察后检查三项条件：没有待处理工作、完成信号明确、结果可用。三项都满足才定稿；任何一项未满足就暂不定稿。有待处理工作时继续观察；完成信号不明时保留未知。错误和空输入是本图未绘出的独立结果，正文另行说明。</p></details>
 <figcaption id="observation-figure-caption">图注：虚构状态流程；“定稿”表示教学模型中的终止判断，并非任何真实 Agent 系统的机制。</figcaption>

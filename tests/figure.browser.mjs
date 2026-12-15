@@ -79,6 +79,83 @@ test('ordinary Figure stays readable without page overflow at every viewport', a
   audit.ordinary = results;
 });
 
+test('Reading fits fixed and viewBox-only SVGs inline and via img', async () => {
+  const results = [];
+  for (const width of [1440, 390, 320]) {
+    await openShowcase(width);
+    const cases = await page.locator('#figure-ordinary .lds-figure-media').evaluate(async media => {
+      const results = [];
+      for (const [w, h] of [[1200, 860], [1200, 1050], [800, 258], [960, 550]]) {
+        for (const fixed of [true, false]) {
+          const size = fixed ? `width="${w}" height="${h}"` : '';
+          const source = `<svg xmlns="http://www.w3.org/2000/svg" ${size} viewBox="0 0 ${w} ${h}"><text y="32" font-size="14">需评审</text></svg>`;
+          for (const type of ['inline', 'img']) {
+            if (type === 'inline') media.innerHTML = source;
+            else {
+              const image = new Image();
+              image.src = 'data:image/svg+xml,' + encodeURIComponent(source);
+              await image.decode();
+              media.replaceChildren(image);
+            }
+            const rect = media.firstElementChild.getBoundingClientRect();
+            const reading = media.closest('.lds-reading').getBoundingClientRect();
+            results.push({ w, h, fixed, type, readingWidth: reading.width, width: rect.width, height: rect.height,
+              aligned: Math.abs(rect.left - reading.left) < 1 && Math.abs(rect.right - reading.right) < 1,
+              overflow: media.scrollWidth > media.clientWidth || document.documentElement.scrollWidth > innerWidth,
+              labelSize: 14 * rect.width / w });
+          }
+        }
+      }
+      return results;
+    });
+    for (const sample of cases) {
+      const message = JSON.stringify(sample);
+      assert(sample.aligned && !sample.overflow, message);
+      assert(Math.abs(sample.height - sample.width * sample.h / sample.w) < 1, message);
+      if (width === 1440 && sample.w === 1200) {
+        assert.equal(sample.readingWidth, 640);
+        assert(Math.abs(sample.labelSize - 7.5) < 0.1, '14px source labels require reflow review');
+      }
+    }
+    results.push({ width, cases });
+  }
+  audit.sizing = results;
+});
+
+test('ordinary diagrams have visible arrows and readable labels on all three pages', async () => {
+  audit.reading = [];
+  for (const slug of ['index', 'agent-runtime', 'infrastructure']) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(new URL(slug + '.html', showcaseUrl).href);
+      await page.evaluate(() => document.fonts.ready);
+      const figure = page.locator('.lds-figure:has(> .lds-figure-media)').first();
+      const result = await figure.evaluate(element => {
+        const media = element.querySelector('.lds-figure-media');
+        const svg = media.querySelector('svg');
+        const rect = element.closest('.lds-reading').getBoundingClientRect();
+        const caption = element.querySelector('figcaption').getBoundingClientRect();
+        const scale = svg.getScreenCTM().a;
+        return {
+          readingWidth: rect.width,
+          captionOffset: Math.abs(caption.left - rect.left),
+          labelSize: Math.min(...Array.from(svg.querySelectorAll('text'), t => parseFloat(getComputedStyle(t).fontSize) * t.getScreenCTM().a)),
+          arrowSize: Math.min(...Array.from(svg.querySelectorAll('[marker-end]'), edge => {
+            const marker = document.querySelector(edge.getAttribute('marker-end').slice(4, -1));
+            return marker.markerWidth.baseVal.value * parseFloat(getComputedStyle(edge).strokeWidth) * scale;
+          })),
+          overflow: media.scrollWidth > media.clientWidth || media.hasAttribute('tabindex') || media.classList.contains('lds-figure-scroll'),
+        };
+      });
+      assert(!result.overflow && result.captionOffset < 1 && result.labelSize >= 14 && Number.isFinite(result.arrowSize) && result.arrowSize >= 8, JSON.stringify({ slug, width, result }));
+      audit.reading.push({ slug, width, ...result });
+      if (updateArtifacts) await figure.screenshot({
+        path: fileURLToPath(new URL(`../docs/audit/screenshots/figure-${slug}-${width}.png`, import.meta.url)),
+      });
+    }
+  }
+});
+
 test('wide SVG keeps a keyboard-scrollable local region and a real text alternative', async () => {
   const results = [];
   for (const width of widths) {
@@ -98,17 +175,15 @@ test('wide SVG keeps a keyboard-scrollable local region and a real text alternat
   }
 
   await openShowcase(320);
-  const ordinaryRegion = page.getByRole('region', { name: '普通图：抽象输入、转换与输出' });
   const region = page.getByRole('region', { name: '宽图：抽象转换的完整路径' });
   const scrollRegions = [
-    ordinaryRegion,
     region,
     page.getByRole('region', { name: '分层状态机：长短分支与异常压力示例' }),
     page.getByRole('region', { name: '时序与生命周期：同步、异步和异常' }),
-    page.getByRole('region', { name: '对照路径 A：直接转换' }),
-    page.getByRole('region', { name: '对照路径 B：等待后转换' }),
   ];
+  assert.equal(await page.locator('.lds-figure-media.lds-figure-scroll').count(), 0);
   for (const scrollRegion of scrollRegions) {
+    assert(await scrollRegion.locator('..').locator('.lds-figure-alternative').count());
     for (let attempts = 0; attempts < 100 && !(await scrollRegion.evaluate(element => element === document.activeElement)); attempts++) {
       await page.keyboard.press('Tab');
     }

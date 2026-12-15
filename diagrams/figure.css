@@ -2,12 +2,13 @@
 .lds-figure-header { margin-bottom: var(--space-3); }
 .lds-figure-header h3 { margin: 0; }
 .lds-figure-number { margin-bottom: var(--space-1); }
-.lds-figure-media { min-inline-size: 0; text-align: center; }
+/* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
+.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
 .lds-figure-media > img,
 .lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
-.lds-figure-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-.lds-figure-scroll > img,
-.lds-figure-scroll > svg { display: block; max-inline-size: none; block-size: auto; }
+.lds-figure-scroll { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.lds-figure-scroll:not(.lds-figure-media) > img,
+.lds-figure-scroll:not(.lds-figure-media) > svg { display: block; max-inline-size: none; block-size: auto; }
 .lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }

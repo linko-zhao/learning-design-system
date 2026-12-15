@@ -45,6 +45,14 @@
 
 可在 Shell 前加 `.lds-page-header`（内层 `.lds-header-inner`）；无页首时可通过 `--lds-header-height: 0px` 消除预留。目录链接用与文档顺序一致的本页 ID。目录及深链只由一个运行时控制，不同时启用课程自己的目录脚本；课程领域交互仍由课程提供。省略脚本时，原生目录与链接仍可用，宽内容使用保守安全宽度。
 
+## 正文插图
+
+内嵌 `diagrams/figure.css`。已有 Reading 时直接放入 Figure，否则给 Figure 加 `lds-reading`。用 `<div class="lds-figure-media">` 直接包裹带 `alt` 的内嵌数据图片或带 `role="img"` 和可访问名称的内联 SVG。图注作为 `figure` 末尾的 `figcaption`。保留 viewBox 和等比缩放，避免内联样式锁死高度。外部图片内容不继承页面 CSS。
+
+在 640px 正文和 390、320px 视口记录实际宽度与截图。标注显示字号约为原字号乘以显示宽度再除以 viewBox 宽度。1200 单位宽图中的 14px 字缩至 640px 只剩约 7.5px，必须重排评审。以实际字号至少 14px 为目标，优先分阶段、长标签分行、图例移到图外，并检查箭头方向和虚实线可辨。
+
+仅须保留原尺寸的例外移至 Wide，将媒体容器替换为 `<div class="lds-figure-scroll" role="region" tabindex="0" aria-label="具体图名">`，给图明确宽度，图后提供原生 details 完整描述各分支。两种类不叠加。用 Tab 和方向键验证局部滚动、焦点和目录间距。
+
 ## 升级与回滚
 
 - **升级**：在隔离预览同时更新 ZIP 和锁文件，只把获授权的样板构建至新输出位置，验证离线、视觉和课程回归。记录旧／新版本、Release URL、摘要及预览结果。

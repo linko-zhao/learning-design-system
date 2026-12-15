@@ -105,7 +105,11 @@ Code Block 使用 `pre.lds-code.lds-local-scroll`，保留原始空白。五列�
 
 Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注、必要图例、来源/抽象状态。普通图留在 Reading；只有复杂内容进入 Wide。图题和图注贴近图，不重复边框，不强制图像拉伸铺满。
 
-实现入口为 `diagrams/figure.css`：`figure.lds-figure` 是共享壳，`.lds-figure-media` 容纳普通图，`.lds-figure-scroll` 只在内容需要时提供局部滚动，`.lds-figure-grid` 组织多图对照。滚动容器必须在 HTML 提供 `tabindex="0"`、`role="region"` 和具体 `aria-label`；宽图用文字等价的原生 `details` 提供完整替代。
+使用 `diagrams/figure.css` 的 `figure.lds-figure`，图像容器二选一，禁止叠加。多图对照用 `.lds-figure-grid`。
+
+- 正文图放在 Reading，`.lds-figure-media` 直接包裹 `img` 或内联 `svg`，最大宽度 100%，高度自动，图注与正文对齐。普通图无需滚动区或 Tab 停靠点。
+- 只有必须保留原尺寸和空间关系的复杂图才在 Wide 使用 `.lds-figure-scroll`，提供 `tabindex="0"`、`role="region"`、具体 `aria-label` 和包含完整等价文字的原生 `details`。Wide 本身不保证足够宽，保持固定目录的安全间距。
+- SVG 保留正确的 viewBox。按实际显示宽度复核标注、箭头、连线和图例。密集图优先拆分阶段、分行或改用纵向流程，见[插图接入](docs/integration.md#正文插图)。
 
 - 默认节点中性；当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
 - `diagrams/figure.css` 的内部类以 `.lds-diagram-node[data-state]` 表达 current/success/wait/error/empty，以 `.lds-diagram-group` 表达分组，以 `.lds-diagram-flow`、`.lds-diagram-current`、`.lds-diagram-async`、`.lds-diagram-error` 组合关系线；时序生命线使用 `.lds-diagram-lifeline`，箭头标记使用对应 marker 类。状态机和生命周期复用状态节点，不另建领域状态类。

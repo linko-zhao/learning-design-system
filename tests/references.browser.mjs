@@ -161,8 +161,9 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   await page.setViewportSize({ width: 320, height: 900 });
   const figure = page.locator('main .lds-figure').first();
   assert(await figure.getByRole('img').isVisible());
-  await figure.getByRole('region').press('ArrowRight');
-  await page.waitForFunction(() => document.querySelector('main .lds-figure .lds-figure-scroll').scrollLeft > 0, null, { timeout: 2000 });
+  await figure.scrollIntoViewIfNeeded();
+  assert.equal(await figure.getByRole('region').count(), 0);
+  assert(await figure.locator('.lds-figure-media').evaluate(media => media.scrollWidth <= media.clientWidth));
   await capture(page, slug, '320-figure');
   const selection = await scenario.inputValue();
   await reset.press('Enter');
