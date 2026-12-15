@@ -23,6 +23,44 @@ async function cardSize(link) {
   });
 }
 
+async function checkFocus(item) {
+  assert(await item.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const toc = element.closest('.lds-toc').getBoundingClientRect();
+    const header = document.querySelector('.lds-page-header').getBoundingClientRect();
+    // Native scrolling rounds to whole CSS pixels.
+    return element.matches(':focus-visible')
+      && rect.top >= Math.max(header.bottom, toc.top) - 0.5
+      && rect.bottom <= Math.min(innerHeight, toc.bottom) + 0.5;
+  }), `Expected visible keyboard focus on ${item}`);
+}
+
+async function traverse(page, items, key) {
+  for (const item of items) {
+    await page.keyboard.press(key);
+    await checkFocus(item);
+  }
+}
+
+test('inline TOC keeps forward and reverse keyboard focus clear of the sticky header', async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true, viewport: { width: 768, height: 1024 } });
+  await page.goto(new URL('../showcase/index.html', import.meta.url).href);
+  await page.evaluate(() => document.fonts.ready);
+  const summary = page.locator('.lds-toc summary');
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press('Tab');
+    if (await summary.evaluate(element => element === document.activeElement)) break;
+  }
+  await checkFocus(summary);
+  await page.keyboard.press('Enter');
+  const links = await page.locator('.lds-toc a').all();
+  assert(links.length >= 11);
+  await traverse(page, links, 'Tab');
+  await traverse(page, [summary, ...links.slice(0, -1)].reverse(), 'Shift+Tab');
+});
+
 for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards and keyboard navigation`, async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
@@ -65,8 +103,8 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
   const startY = await page.evaluate(() => scrollY);
   await summary.focus();
   const links = toc.locator('a');
-  const count = await links.count();
-  for (let i = 0; i < count; i++) await page.keyboard.press('Tab');
+  const cards = await links.all();
+  await traverse(page, cards, 'Tab');
   assert(await links.last().evaluate(a => {
     const rail = a.closest('.lds-toc');
     const bounds = rail.getBoundingClientRect();
@@ -77,10 +115,14 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
       && parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth) <= 0;
   }));
   assert.equal(await page.evaluate(() => scrollY), startY);
+  await traverse(page, [summary, ...cards.slice(0, -1)].reverse(), 'Shift+Tab');
+  assert.equal(await page.evaluate(() => scrollY), startY);
+  await page.keyboard.press('Tab');
   await page.keyboard.press('Escape');
   assert(await summary.evaluate(s => s === document.activeElement && !s.parentElement.open));
 
   await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await summary.press('Enter');
   await link.waitFor({ state: 'visible' });
   assert((await cardSize(link)).fits);

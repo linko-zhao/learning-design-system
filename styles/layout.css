@@ -79,7 +79,7 @@
 .lds-toc :is(summary, a):focus-visible {
   outline-offset: calc(-1 * (var(--space-1) + var(--focus-width)));
 }
-.lds-page-content, .lds-page-content [id] { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
+.lds-toc :is(summary, a), .lds-page-content, .lds-page-content [id] { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
 @media (min-width: 48rem) {
   .lds-toc { max-inline-size: var(--layout-reading); }
 }
