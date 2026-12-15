@@ -1,0 +1,283 @@
+{
+  "capturedAt": "2026-12-15T14:47:31.737Z",
+  "browser": "159.0.8154.6",
+  "viewports": {
+    "1920x1080": {
+      "preview": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      },
+      "after": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      }
+    },
+    "1440x900": {
+      "preview": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      },
+      "after": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      }
+    },
+    "1366x768": {
+      "preview": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      },
+      "after": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      }
+    },
+    "768x1024": {
+      "preview": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      },
+      "after": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      }
+    },
+    "390x844": {
+      "preview": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      },
+      "after": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      }
+    },
+    "375x812": {
+      "preview": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      },
+      "after": {
+        "selector": "#figure [data-state=\"current\"] text",
+        "texts": [
+          {
+            "text": "检查容量",
+            "fontWeight": "400"
+          }
+        ],
+        "markerSelector": "#review > ol > li::marker",
+        "markers": [
+          {
+            "selector": "#review > ol > li:nth-child(1)::marker",
+            "text": "当队列长度等于容量时，新请求在本页模型中会发生什么？",
+            "color": "rgb(100, 122, 191)"
+          },
+          {
+            "selector": "#review > ol > li:nth-child(2)::marker",
+            "text": "为什么等待与拒绝必须分开描述？",
+            "color": "rgb(100, 122, 191)"
+          }
+        ]
+      }
+    }
+  },
+  "pass": true
+}

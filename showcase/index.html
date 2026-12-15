@@ -8,16 +8,16 @@
 <style>
 :root {
   color-scheme: light;
-  --bg-page: #FAFAFA;
+  --bg-page: #FCFCFD;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F4F4F4;
   --bg-hover: #EEEEEE;
-  --text-heading: #383838;
-  --text-primary: #525252;
-  --text-secondary: #737373;
+  --text-heading: #20242B;
+  --text-primary: #373B42;
+  --text-secondary: #626B77;
   --text-disabled: #A3A3A3;
-  --text-secondary-tinted: #666666;
-  --border-default: #E5E5E5;
+  --text-secondary-tinted: #60697A;
+  --border-default: #DFE3EB;
   --border-strong: #D4D4D4;
   --border-control: #777777;
   --theory-bg: #EFF2EF;
@@ -36,15 +36,35 @@
   --extension-border: #E2DCE8;
   --extension-text: #71617F;
   --action-bg: #454545;
-  --action-hover: #383838;
+  --action-hover: #20242B;
   --action-active: #2F2F2F;
   --action-text: #FFFFFF;
   --focus-ring: #495967;
-  --link-text: #405B70;
-  --reading-body: #383838;
-  --reading-heading: #2F2F2F;
-  --reading-emphasis: #405B70;
+  --link-text: #4057A7;
+  --reading-body: #373B42;
+  --reading-heading: #20242B;
+  --reading-emphasis: #4057A7;
   --graph-neutral: #666666;
+  --toc-text: #596173;
+  --toc-border: #DFE3EB;
+  --toc-current: #374E9F;
+  --toc-marker: #4057A7;
+  --toc-hover: #F2F4FA;
+  --guide-line: #A6B4E5;
+  --guide-marker: #647ABF;
+  --takeaway-bg: #EFF3FC;
+  --takeaway-border: #536BBD;
+  --takeaway-label: #3B519E;
+  --takeaway-key: #243767;
+  --diagram-node: #919BAB;
+  --diagram-flow: #788398;
+  --diagram-marker: #666666;
+  --diagram-decision-bg: #EEF2FF;
+  --diagram-decision-border: #5268B1;
+  --diagram-decision-text: #3B51A0;
+  --figure-caption: #47536B;
+  --figure-alternative: #5A6682;
+  --figure-hover: #EEF2FF;
   --state-success-bg: #EFF2EF;
   --state-success-text: #536B58;
   --state-wait-bg: #F3F0EB;
@@ -52,19 +72,19 @@
   --state-error-bg: #F4EEEC;
   --state-error-text: #8B6159;
   --state-unknown-bg: #F4F4F4;
-  --state-unknown-text: #525252;
+  --state-unknown-text: #373B42;
   --state-running-bg: #EDF1F4;
   --state-running-text: #536979;
   --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
-  --font-size-page-title: clamp(1.75rem, 1.5rem + 0.75vw, 2.125rem);
+  --font-size-page-title: clamp(1.75rem, 3vw, 2.125rem);
   --font-size-section: 1.5rem;
   --font-size-subsection: 1.25rem;
   --font-size-detail-heading: 1.0625rem;
   --font-size-body: 1.0625rem;
   --font-size-article: 1.125rem;
   --font-size-support: 0.875rem;
-  --font-size-meta: 0.8125rem;
+  --font-size-meta: 0.875rem;
   --font-size-code: 0.9375rem;
   --font-size-toc: 0.9375rem;
   --font-size-diagram: 16px;
@@ -76,7 +96,7 @@
   --font-leading-body: 1.85;
   --font-leading-article: 1.85;
   --font-leading-heading: 1.4;
-  --font-leading-page: 1.3;
+  --font-leading-page: 1.4;
   --font-leading-ui: 1.5;
   --font-leading-code: 1.6;
   --space-1: 0.25rem;
@@ -109,6 +129,7 @@
   --layout-gutter-compact: 1rem;
   --breakpoint-wide-navigation: 75rem;
   --breakpoint-compact-navigation: 48rem;
+  --breakpoint-preview-compact: 37.5rem;
   --breakpoint-narrow: 30rem;
   --breakpoint-short-viewport: 40rem;
   --motion-feedback: 120ms;
@@ -128,12 +149,13 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4 { color: var(--reading-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
-h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; text-wrap: balance; }
 h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
 h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
 h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
 .lds-section > h2:first-child { margin-top: 0; }
 p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+li::marker { color: var(--guide-marker); }
 a { color: var(--link-text); text-underline-offset: .2em; }
 code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
 code { font-size: var(--font-size-code); }
@@ -144,6 +166,8 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .lds-section { margin-block: var(--space-12); }
 .lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+#introduction > header > .lds-meta { color: var(--reading-emphasis); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
+#introduction > header > p:last-child { color: var(--text-secondary-tinted); font-size: var(--font-size-toc); }
 .lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
 .lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
 .lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }
@@ -198,15 +222,14 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   inline-size: 100%;
   min-inline-size: 0;
   margin: 0 auto var(--space-4);
-  border-bottom: var(--border-width) solid var(--border-default);
-  background: var(--bg-page);
+  background: transparent;
 }
 .lds-toc summary {
   min-block-size: var(--control-min);
   padding-block: var(--space-2);
-  color: var(--text-heading);
-  font-size: var(--font-size-toc);
-  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary-tinted);
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-heading);
   cursor: pointer;
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
@@ -215,22 +238,22 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   display: grid;
   align-items: center;
   min-block-size: var(--control-min);
-  padding: var(--space-2) var(--space-3);
-  border-inline-start: var(--border-width) solid var(--border-strong);
-  color: var(--text-primary);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-inline-start: var(--border-width) solid var(--toc-border);
+  color: var(--toc-text);
   font-size: var(--font-size-toc);
   line-height: var(--font-leading-ui);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 @media (hover: hover) {
-  .lds-toc a:hover { background: var(--bg-subtle); }
+  .lds-toc a:hover { background: var(--toc-hover); }
 }
 .lds-toc a[aria-current="location"] {
-  padding-inline-start: calc(var(--space-3) - var(--border-width));
-  border-inline-start: calc(2 * var(--border-width)) solid var(--reading-emphasis);
-  color: var(--reading-heading);
-  font-weight: var(--font-weight-heading);
+  padding-inline-start: calc(var(--space-4) - var(--border-width));
+  border-inline-start: calc(2 * var(--border-width)) solid var(--toc-marker);
+  color: var(--toc-current);
+  font-weight: var(--font-weight-page);
 }
 /* Keep the focus ring inside the scrolling rail, clear of the current marker. */
 .lds-toc :is(summary, a):focus-visible {
@@ -288,6 +311,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-workbench { --container-max: var(--layout-workbench); }
 @media (width < 48rem) {
   .lds-handout { font-size: var(--font-size-body); }
+}
+@media (max-width: 37.5rem) {
+  h2 { font-size: 1.375rem; }
+  .lds-intro.lds-intro { margin-block-start: 1.625rem; }
+  .lds-takeaway.lds-takeaway { padding: 0.875rem; }
+  .lds-figure .lds-figure-caption { text-align: start; }
 }
 @media (max-width: 30rem) {
   .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
@@ -428,12 +457,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   .lds-disclosure summary:hover { background: var(--bg-hover); }
 }
 
-.lds-figure { min-inline-size: 0; }
-.lds-figure-header { display: flex; align-items: baseline; gap: var(--space-2); margin-block-end: var(--space-3); }
-.lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
-.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0; font-size: var(--font-size-support); overflow-wrap: anywhere; }
+.lds-figure { position: relative; min-inline-size: 0; margin-block: 2.25rem; padding-block-start: 1.375rem; border-block-start: var(--border-width) solid var(--border-default); }
+.lds-figure-header { display: flex; align-items: baseline; gap: var(--space-3); padding-inline-end: 2.875rem; margin-block-end: 1.375rem; }
+.lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--font-size-article); line-height: 1.55; overflow-wrap: anywhere; }
+.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0 0 var(--space-2); color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
-.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
+.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; padding-block: 0.625rem 1.125rem; }
 .lds-figure-media > img,
 .lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
 .lds-figure-scroll { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
@@ -442,22 +471,24 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
-.lds-figure-caption { margin: 0; }
-.lds-figure-alternative { font-weight: var(--font-weight-regular); }
-.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure > :is(.lds-figure-media, .lds-figure-scroll) + figcaption { margin-block-start: 0; }
+.lds-figure-caption { margin: 0; color: var(--figure-caption); font-size: var(--font-size-toc); font-weight: var(--font-weight-medium); line-height: 1.7; text-align: center; }
+.lds-figure-alternative { color: var(--figure-alternative); font-weight: var(--font-weight-regular); line-height: 1.8; }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); text-align: center; cursor: pointer; }
 .lds-figure-source { margin: var(--space-2) 0 0; }
 .lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
-.lds-figure-grid .lds-figure { margin: 0; }
+.lds-figure-grid > .lds-figure { margin: 0; padding-block-start: 0; border-block-start: 0; }
 
 /* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
 .lds-diagram text { fill: var(--text-primary); }
 .lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
-.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--border-width); }
-.lds-diagram-node.lds-diagram-decision > rect { fill: var(--bg-subtle); stroke: var(--reading-emphasis); stroke-width: 2; }
-.lds-diagram-decision text { font-weight: var(--font-weight-heading); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--diagram-node); stroke-width: 1.25; }
+.lds-diagram-decision text { font-weight: var(--font-weight-regular); }
 .lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
 .lds-diagram-node[data-state="current"] text { fill: var(--architecture-text); }
+.lds-diagram-node.lds-diagram-decision:not([data-state]) > rect, .lds-diagram-node.lds-diagram-decision[data-state="current"] > rect { fill: var(--diagram-decision-bg); stroke: var(--diagram-decision-border); stroke-width: 2; }
+.lds-diagram-node.lds-diagram-decision:not([data-state]) text, .lds-diagram-node.lds-diagram-decision[data-state="current"] text { fill: var(--diagram-decision-text); }
 .lds-diagram-node[data-state="success"] > rect { fill: var(--theory-bg); stroke: var(--theory-text); }
 .lds-diagram-node[data-state="success"] text { fill: var(--theory-text); }
 .lds-diagram-node[data-state="wait"] > rect { fill: var(--practice-bg); stroke: var(--practice-text); }
@@ -466,25 +497,26 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram-node[data-state="error"] text { fill: var(--warning-text); }
 .lds-diagram-node[data-state="empty"] > rect { fill: var(--bg-subtle); stroke-dasharray: 3 4; }
 .lds-diagram-group { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-dasharray: 3 4; }
-.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--graph-neutral); stroke-width: 2; }
+.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--diagram-flow); stroke-width: 1.6; }
 .lds-diagram-current { stroke: var(--architecture-text); }
 .lds-diagram-async { stroke-dasharray: 7 5; }
 .lds-diagram-background { stroke-dasharray: 6 5; }
-.lds-diagram-error { stroke: var(--warning-text); stroke-dasharray: 2 4; }
+.lds-diagram-error { stroke: var(--warning-text); stroke-width: 2; stroke-dasharray: 2 4; }
 .lds-diagram-lifeline { stroke: var(--graph-neutral); stroke-dasharray: 3 4; stroke-width: var(--border-width); }
-.lds-diagram-marker { fill: var(--graph-neutral); }
+.lds-diagram-marker { fill: var(--diagram-marker); }
 .lds-diagram-marker-current { fill: var(--architecture-text); }
 .lds-diagram-marker-error { fill: var(--warning-text); }
 
 .lds-figure-open {
-  flex: none;
-  align-self: start;
-  margin-inline-start: auto;
+  position: absolute;
+  inset-block-start: 0.8125rem;
+  inset-inline-end: 0;
   border-color: transparent;
   background: transparent;
   color: var(--reading-emphasis);
   scroll-margin-block-start: calc(var(--lds-header-height, 0px) + var(--space-4));
 }
+@media (hover: hover) { .lds-figure-open:hover:not(:active):not(:disabled):not([aria-disabled="true"]) { background: var(--figure-hover); } }
 html.lds-viewing { overflow: hidden; }
 html.lds-viewing-gutter { scrollbar-gutter: stable; }
 .lds-viewer {
@@ -524,25 +556,25 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
   margin-block: var(--space-8);
 }
 .lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
-.lds-guide, .lds-takeaway {
-  padding-inline: var(--space-4);
-  border-inline-start: var(--border-width) solid var(--border-strong);
-}
-.lds-guide > h3:first-child { font-size: var(--font-size-detail-heading); margin-block-end: var(--space-2); }
+.lds-guide { margin-block: var(--space-6) var(--space-8); padding-inline-start: 1.125rem; border-inline-start: 2px solid var(--guide-line); }
+.lds-guide > h3:first-child { color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
 .lds-takeaway {
-  padding-block: var(--space-3);
-  border-inline-start: 3px solid var(--reading-emphasis);
-  background: var(--bg-subtle);
+  margin-block: 1.75rem 2.375rem;
+  padding: 0.9375rem 1.25rem;
+  border-inline-start: 3px solid var(--takeaway-border);
+  background: var(--takeaway-bg);
 }
 .lds-takeaway-label {
   margin-block-end: var(--space-1);
-  color: var(--reading-emphasis);
+  color: var(--takeaway-label);
   font-size: var(--font-size-support);
-  font-weight: var(--font-weight-heading);
+  font-weight: var(--font-weight-page);
 }
-.lds-takeaway p + p { margin-block-end: var(--space-2); }
+.lds-takeaway strong { color: var(--takeaway-key); font-weight: var(--font-weight-page); }
 .lds-guide > :last-child, .lds-takeaway > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
-.lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
+.lds-objectives ul { padding-inline-start: 1.3em; }
+.lds-objectives li { margin-block: var(--space-2); }
+.lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
 .lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
 .lds-source > summary, .lds-answer > summary {
   min-block-size: var(--control-min);
@@ -694,17 +726,17 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 </ul></nav>
 </details>
 <main id="foundations" class="showcase-main lds-page-content" tabindex="-1">
-<section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
-<ul class="swatches lds-wide"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FAFAFA</code></div></li>
+<section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>基础色与扩展语义色均取自唯一 Token 来源并自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
+<ul class="swatches lds-wide"><li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-page)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-page</code><code>#FCFCFD</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-surface)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-surface</code><code>#FFFFFF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-subtle)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-subtle</code><code>#F4F4F4</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--bg-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--bg-hover</code><code>#EEEEEE</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-heading)" aria-hidden="true"></div><div class="swatch-label"><code>--text-heading</code><code>#383838</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-primary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-primary</code><code>#525252</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary</code><code>#737373</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-heading)" aria-hidden="true"></div><div class="swatch-label"><code>--text-heading</code><code>#20242B</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-primary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-primary</code><code>#373B42</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary</code><code>#626B77</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--text-disabled)" aria-hidden="true"></div><div class="swatch-label"><code>--text-disabled</code><code>#A3A3A3</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary-tinted)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary-tinted</code><code>#666666</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-default)" aria-hidden="true"></div><div class="swatch-label"><code>--border-default</code><code>#E5E5E5</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--text-secondary-tinted)" aria-hidden="true"></div><div class="swatch-label"><code>--text-secondary-tinted</code><code>#60697A</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--border-default)" aria-hidden="true"></div><div class="swatch-label"><code>--border-default</code><code>#DFE3EB</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--border-strong)" aria-hidden="true"></div><div class="swatch-label"><code>--border-strong</code><code>#D4D4D4</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--border-control)" aria-hidden="true"></div><div class="swatch-label"><code>--border-control</code><code>#777777</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--theory-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--theory-bg</code><code>#EFF2EF</code></div></li>
@@ -723,15 +755,35 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-border)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-border</code><code>#E2DCE8</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--extension-text)" aria-hidden="true"></div><div class="swatch-label"><code>--extension-text</code><code>#71617F</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--action-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--action-bg</code><code>#454545</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--action-hover</code><code>#383838</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--action-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--action-hover</code><code>#20242B</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--action-active)" aria-hidden="true"></div><div class="swatch-label"><code>--action-active</code><code>#2F2F2F</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--action-text)" aria-hidden="true"></div><div class="swatch-label"><code>--action-text</code><code>#FFFFFF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--focus-ring)" aria-hidden="true"></div><div class="swatch-label"><code>--focus-ring</code><code>#495967</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--link-text)" aria-hidden="true"></div><div class="swatch-label"><code>--link-text</code><code>#405B70</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--reading-body)" aria-hidden="true"></div><div class="swatch-label"><code>--reading-body</code><code>#383838</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--reading-heading)" aria-hidden="true"></div><div class="swatch-label"><code>--reading-heading</code><code>#2F2F2F</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--reading-emphasis)" aria-hidden="true"></div><div class="swatch-label"><code>--reading-emphasis</code><code>#405B70</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--link-text)" aria-hidden="true"></div><div class="swatch-label"><code>--link-text</code><code>#4057A7</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--reading-body)" aria-hidden="true"></div><div class="swatch-label"><code>--reading-body</code><code>#373B42</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--reading-heading)" aria-hidden="true"></div><div class="swatch-label"><code>--reading-heading</code><code>#20242B</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--reading-emphasis)" aria-hidden="true"></div><div class="swatch-label"><code>--reading-emphasis</code><code>#4057A7</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--graph-neutral)" aria-hidden="true"></div><div class="swatch-label"><code>--graph-neutral</code><code>#666666</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--toc-text)" aria-hidden="true"></div><div class="swatch-label"><code>--toc-text</code><code>#596173</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--toc-border)" aria-hidden="true"></div><div class="swatch-label"><code>--toc-border</code><code>#DFE3EB</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--toc-current)" aria-hidden="true"></div><div class="swatch-label"><code>--toc-current</code><code>#374E9F</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--toc-marker)" aria-hidden="true"></div><div class="swatch-label"><code>--toc-marker</code><code>#4057A7</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--toc-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--toc-hover</code><code>#F2F4FA</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--guide-line)" aria-hidden="true"></div><div class="swatch-label"><code>--guide-line</code><code>#A6B4E5</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--guide-marker)" aria-hidden="true"></div><div class="swatch-label"><code>--guide-marker</code><code>#647ABF</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--takeaway-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--takeaway-bg</code><code>#EFF3FC</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--takeaway-border)" aria-hidden="true"></div><div class="swatch-label"><code>--takeaway-border</code><code>#536BBD</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--takeaway-label)" aria-hidden="true"></div><div class="swatch-label"><code>--takeaway-label</code><code>#3B519E</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--takeaway-key)" aria-hidden="true"></div><div class="swatch-label"><code>--takeaway-key</code><code>#243767</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--diagram-node)" aria-hidden="true"></div><div class="swatch-label"><code>--diagram-node</code><code>#919BAB</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--diagram-flow)" aria-hidden="true"></div><div class="swatch-label"><code>--diagram-flow</code><code>#788398</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--diagram-marker)" aria-hidden="true"></div><div class="swatch-label"><code>--diagram-marker</code><code>#666666</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--diagram-decision-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--diagram-decision-bg</code><code>#EEF2FF</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--diagram-decision-border)" aria-hidden="true"></div><div class="swatch-label"><code>--diagram-decision-border</code><code>#5268B1</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--diagram-decision-text)" aria-hidden="true"></div><div class="swatch-label"><code>--diagram-decision-text</code><code>#3B51A0</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--figure-caption)" aria-hidden="true"></div><div class="swatch-label"><code>--figure-caption</code><code>#47536B</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--figure-alternative)" aria-hidden="true"></div><div class="swatch-label"><code>--figure-alternative</code><code>#5A6682</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--figure-hover)" aria-hidden="true"></div><div class="swatch-label"><code>--figure-hover</code><code>#EEF2FF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-success-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-success-bg</code><code>#EFF2EF</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-success-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-success-text</code><code>#536B58</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-wait-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-wait-bg</code><code>#F3F0EB</code></div></li>
@@ -739,7 +791,7 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-error-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-error-bg</code><code>#F4EEEC</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-error-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-error-text</code><code>#8B6159</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-bg</code><code>#F4F4F4</code></div></li>
-<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-text</code><code>#525252</code></div></li>
+<li class="swatch"><div class="swatch-color" style="--swatch:var(--state-unknown-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-unknown-text</code><code>#373B42</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-bg)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-bg</code><code>#EDF1F4</code></div></li>
 <li class="swatch"><div class="swatch-color" style="--swatch:var(--state-running-text)" aria-hidden="true"></div><div class="swatch-label"><code>--state-running-text</code><code>#536979</code></div></li></ul></section>
 <section class="lds-section lds-reading" aria-labelledby="section-sample-title"><h2 id="section-sample-title">Section · 从约束推导实现，并保持章节标题清晰换行</h2><p>H2 是独立章节标题，不与 Typography Roles 的 H3/H4 示例争夺层级。</p></section>
@@ -814,7 +866,7 @@ const preserveSourceWhitespace = true;</code></pre><p class="lds-scroll-cue" id=
 </section>
 <section id="learning-components" class="lds-section lds-wide" aria-labelledby="learning-components-title"><h2 id="learning-components-title">Learning Components</h2><p class="lds-reading">各组件只接收通用展示内容，可独立组合；示例均为教学抽象，不规定课程章节、知识编号或证据模型。</p>
 <aside id="learning-guide" class="lds-guide lds-reading" aria-labelledby="learning-guide-title"><h3 id="learning-guide-title">Guide · 阅读路径</h3><p>先阅读可见机制，再按需展开源码，最后使用复习问题检查理解。</p></aside>
-<div class="lds-takeaway lds-reading"><p class="lds-takeaway-label">关键结论</p><p><strong>先看核心解释，再按需展开细节。</strong></p><p>这一标记由作者显式添加；后续说明使用正文字重。</p></div>
+<div class="lds-takeaway lds-reading"><p class="lds-takeaway-label">关键结论</p><p><strong>先看核心解释，再按需展开细节。</strong> 这一标记由作者显式添加；后续说明使用正文字重。</p></div>
 <section id="learning-objectives" class="lds-objectives lds-reading" aria-labelledby="learning-objectives-title"><h3 id="learning-objectives-title">Objectives · 学习目标</h3><ul><li>说出示例输入与输出之间的关系。</li><li>区分可见解释、支持材料与自我检查。</li></ul></section>
 <section id="learning-mechanism" class="lds-mechanism lds-reading" aria-labelledby="learning-mechanism-title"><h3 id="learning-mechanism-title">Mechanism · 示例转换为何保持可读？</h3><p>核心解释始终直接可见。这里只描述抽象输入经过明确规则形成输出，不表示任何专业机制。</p><h4>局部约束</h4><p>长标识符与混合语言内容沿用正文断行规则。</p></section>
 <details id="learning-source" class="lds-source lds-reading"><summary>Source Anatomy · 查看示例源码</summary><p>标注连接表达式与等价解释；默认折叠，不影响正文阅读。</p><ol class="lds-source-annotations"><li><code>input</code>：保存一个抽象示例字符串。</li><li><code>transform(input)</code>：转换该字符串，并把结果保存为 <code>output</code>。</li></ol><pre tabindex="0" role="region" aria-label="示例源码，可横向滚动"><code>const input = "example_with_a_very_long_identifier_that_must_not_force_the_page_to_scroll_horizontally";

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const widths = [2560, 1920, 1440, 1280, 768, 390, 320];
+const widths = [2560, 1920, 1440, 1280, 768, 767, 601, 600, 390, 320];
 const references = ['infrastructure', 'agent-runtime'];
 const urlFor = slug => new URL(`../showcase/${slug}.html`, import.meta.url).href;
 const reflows = page => page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth);
@@ -36,17 +36,56 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
       if (visible === open) {
         const typography = await page.evaluate(() => {
           const css = selector => getComputedStyle(document.querySelector(selector));
-          return ['#introduction header > p:last-child', '.lds-handout p', '.lds-figure-caption', '#mechanism code, main pre code', 'h1', '#experiment select']
+          return ['#introduction header > p:last-child', '.lds-handout p', '.lds-figure-caption', '#mechanism code, main pre code', 'h1', '#experiment select', '#mechanism > p']
             .map(selector => {
               const style = css(selector);
               return [parseFloat(style.fontSize), parseFloat(style.lineHeight)];
             });
         });
-        assert.deepEqual(typography.slice(0, 4).map(([size]) => size), [17, width < 768 ? 17 : 18, 14, 15]);
-        assert.equal(typography[0][1], 31.45);
+        assert.deepEqual(typography.slice(0, 4).map(([size]) => size), [15, width < 768 ? 17 : 18, 15, 15]);
+        assert.equal(typography[0][1], 27.75);
         assert.equal(typography[1][1], width < 768 ? 31.45 : 33.3);
         assert(typography[4][0] >= 28 && typography[4][0] <= 34);
         assert.equal(typography[5][0], 16);
+        assert.deepEqual(typography[6], [17, 31.45]);
+        const visual = await page.evaluate(() => {
+          const style = selector => getComputedStyle(document.querySelector(selector));
+          const guide = style('.lds-guide'), takeaway = style('.lds-takeaway'), figure = style('.lds-figure');
+          const decision = style('.lds-diagram-decision > rect');
+          const label = document.querySelector('.lds-takeaway-label');
+          const key = document.querySelector('.lds-takeaway strong');
+          const explanation = key.parentElement;
+          return {
+            page: style('body').backgroundColor, heading: style('h1').color,
+            introMargin: style('.lds-intro').marginTop,
+            guide: [guide.borderLeftColor, guide.borderLeftWidth, guide.paddingLeft, guide.marginTop],
+            takeaway: [takeaway.backgroundColor, takeaway.borderLeftColor, takeaway.paddingTop],
+            label: [label.tagName, getComputedStyle(label).color, getComputedStyle(label).fontSize, getComputedStyle(label).fontWeight],
+            key: [getComputedStyle(key).color, getComputedStyle(key).fontSize, getComputedStyle(key).fontWeight],
+            explanation: [explanation.tagName, getComputedStyle(explanation).color, getComputedStyle(explanation).fontSize, getComputedStyle(explanation).fontWeight, [...explanation.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0)],
+            figure: [figure.borderTopColor, figure.paddingTop, figure.marginTop],
+            figureNumberMargin: style('.lds-figure-number').marginBottom,
+            figureCaptionMargin: style('.lds-figure > figcaption').marginTop,
+            decision: [decision.fill, decision.stroke, style('.lds-diagram-decision text').fill],
+            caption: [style('.lds-figure-caption').color, style('.lds-figure-caption').textAlign],
+            alternative: [style('.lds-figure-alternative').lineHeight, style('.lds-figure-alternative summary').textAlign],
+          };
+        });
+        assert.deepEqual(visual, {
+          page: 'rgb(252, 252, 253)', heading: 'rgb(32, 36, 43)',
+          introMargin: width <= 600 ? '26px' : '48px',
+          guide: ['rgb(166, 180, 229)', '2px', '18px', '24px'],
+          takeaway: ['rgb(239, 243, 252)', 'rgb(83, 107, 189)', width <= 600 ? '14px' : '15px'],
+          label: ['P', 'rgb(59, 81, 158)', '14px', '650'],
+          key: ['rgb(36, 55, 103)', '17px', '650'],
+          explanation: ['P', 'rgb(55, 59, 66)', '17px', '400', true],
+          figure: ['rgb(223, 227, 235)', '22px', '36px'],
+          figureNumberMargin: '8px',
+          figureCaptionMargin: '0px',
+          decision: ['rgb(238, 242, 255)', 'rgb(82, 104, 177)', 'rgb(59, 81, 160)'],
+          caption: ['rgb(71, 83, 107)', width <= 600 ? 'start' : 'center'],
+          alternative: ['25.2px', 'center'],
+        });
       }
       assert.equal(await directory.isVisible(), visible, `${slug}: ${width}px directory`);
       assert(await reflows(page), `${slug}: ${width}px page overflow`);

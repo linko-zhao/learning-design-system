@@ -8,12 +8,13 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4 { color: var(--reading-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
-h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; text-wrap: balance; }
 h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
 h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
 h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
 .lds-section > h2:first-child { margin-top: 0; }
 p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+li::marker { color: var(--guide-marker); }
 a { color: var(--link-text); text-underline-offset: .2em; }
 code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
 code { font-size: var(--font-size-code); }
@@ -24,6 +25,8 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .lds-section { margin-block: var(--space-12); }
 .lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+#introduction > header > .lds-meta { color: var(--reading-emphasis); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
+#introduction > header > p:last-child { color: var(--text-secondary-tinted); font-size: var(--font-size-toc); }
 .lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
 .lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
 .lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }

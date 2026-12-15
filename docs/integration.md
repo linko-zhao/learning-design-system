@@ -48,6 +48,7 @@
 ## 正文插图
 
 内嵌 `diagrams/figure.css`。已有 Reading 时直接放入 Figure，否则给 Figure 加 `lds-reading`。在 `.lds-figure-header` 内依次放可选的 `.lds-figure-number` 和图题 H3。用 `<div class="lds-figure-media">` 直接包裹带 `alt` 的内嵌数据图片或带 `role="img"` 和可访问名称的内联 SVG。末尾 `figcaption` 先放短图注 `<p class="lds-figure-caption" id="…">`（由 Figure 的 `aria-describedby` 引用），再放原生 `<details class="lds-figure-alternative">`，内含“文字说明与来源”入口、等价文字和 `.lds-figure-source`。保留 viewBox 和等比缩放，避免内联样式锁死高度。外部图片内容不继承页面 CSS。
+顶层 Figure 带轻顶线；多图对照使用 `.lds-figure-grid`，其直接子 Figure 不重复边框。短图注桌面居中、600px 及以下左对齐，说明摘要始终居中且说明行高 1.8；需同时内嵌 `styles/layout.css` 才能应用共享断点规则。
 
 在 696px 正文和 390、320px 视口记录实际宽度与截图。标注显示字号约为原字号乘以显示宽度再除以 viewBox 宽度。1200 单位宽图中的 14px 字缩至 696px 只剩约 8.1px，必须重排评审。以实际字号至少 14px 为目标，优先分阶段、长标签分行、图例移到图外，并检查箭头方向和虚实线可辨。
 

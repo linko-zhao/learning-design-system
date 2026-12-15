@@ -8,16 +8,16 @@
 <style>
 :root {
   color-scheme: light;
-  --bg-page: #FAFAFA;
+  --bg-page: #FCFCFD;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F4F4F4;
   --bg-hover: #EEEEEE;
-  --text-heading: #383838;
-  --text-primary: #525252;
-  --text-secondary: #737373;
+  --text-heading: #20242B;
+  --text-primary: #373B42;
+  --text-secondary: #626B77;
   --text-disabled: #A3A3A3;
-  --text-secondary-tinted: #666666;
-  --border-default: #E5E5E5;
+  --text-secondary-tinted: #60697A;
+  --border-default: #DFE3EB;
   --border-strong: #D4D4D4;
   --border-control: #777777;
   --theory-bg: #EFF2EF;
@@ -36,15 +36,35 @@
   --extension-border: #E2DCE8;
   --extension-text: #71617F;
   --action-bg: #454545;
-  --action-hover: #383838;
+  --action-hover: #20242B;
   --action-active: #2F2F2F;
   --action-text: #FFFFFF;
   --focus-ring: #495967;
-  --link-text: #405B70;
-  --reading-body: #383838;
-  --reading-heading: #2F2F2F;
-  --reading-emphasis: #405B70;
+  --link-text: #4057A7;
+  --reading-body: #373B42;
+  --reading-heading: #20242B;
+  --reading-emphasis: #4057A7;
   --graph-neutral: #666666;
+  --toc-text: #596173;
+  --toc-border: #DFE3EB;
+  --toc-current: #374E9F;
+  --toc-marker: #4057A7;
+  --toc-hover: #F2F4FA;
+  --guide-line: #A6B4E5;
+  --guide-marker: #647ABF;
+  --takeaway-bg: #EFF3FC;
+  --takeaway-border: #536BBD;
+  --takeaway-label: #3B519E;
+  --takeaway-key: #243767;
+  --diagram-node: #919BAB;
+  --diagram-flow: #788398;
+  --diagram-marker: #666666;
+  --diagram-decision-bg: #EEF2FF;
+  --diagram-decision-border: #5268B1;
+  --diagram-decision-text: #3B51A0;
+  --figure-caption: #47536B;
+  --figure-alternative: #5A6682;
+  --figure-hover: #EEF2FF;
   --state-success-bg: #EFF2EF;
   --state-success-text: #536B58;
   --state-wait-bg: #F3F0EB;
@@ -52,19 +72,19 @@
   --state-error-bg: #F4EEEC;
   --state-error-text: #8B6159;
   --state-unknown-bg: #F4F4F4;
-  --state-unknown-text: #525252;
+  --state-unknown-text: #373B42;
   --state-running-bg: #EDF1F4;
   --state-running-text: #536979;
   --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
-  --font-size-page-title: clamp(1.75rem, 1.5rem + 0.75vw, 2.125rem);
+  --font-size-page-title: clamp(1.75rem, 3vw, 2.125rem);
   --font-size-section: 1.5rem;
   --font-size-subsection: 1.25rem;
   --font-size-detail-heading: 1.0625rem;
   --font-size-body: 1.0625rem;
   --font-size-article: 1.125rem;
   --font-size-support: 0.875rem;
-  --font-size-meta: 0.8125rem;
+  --font-size-meta: 0.875rem;
   --font-size-code: 0.9375rem;
   --font-size-toc: 0.9375rem;
   --font-size-diagram: 16px;
@@ -76,7 +96,7 @@
   --font-leading-body: 1.85;
   --font-leading-article: 1.85;
   --font-leading-heading: 1.4;
-  --font-leading-page: 1.3;
+  --font-leading-page: 1.4;
   --font-leading-ui: 1.5;
   --font-leading-code: 1.6;
   --space-1: 0.25rem;
@@ -109,6 +129,7 @@
   --layout-gutter-compact: 1rem;
   --breakpoint-wide-navigation: 75rem;
   --breakpoint-compact-navigation: 48rem;
+  --breakpoint-preview-compact: 37.5rem;
   --breakpoint-narrow: 30rem;
   --breakpoint-short-viewport: 40rem;
   --motion-feedback: 120ms;
@@ -128,12 +149,13 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4 { color: var(--reading-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
-h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; text-wrap: balance; }
 h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
 h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
 h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
 .lds-section > h2:first-child { margin-top: 0; }
 p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+li::marker { color: var(--guide-marker); }
 a { color: var(--link-text); text-underline-offset: .2em; }
 code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
 code { font-size: var(--font-size-code); }
@@ -144,6 +166,8 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .lds-section { margin-block: var(--space-12); }
 .lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
+#introduction > header > .lds-meta { color: var(--reading-emphasis); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
+#introduction > header > p:last-child { color: var(--text-secondary-tinted); font-size: var(--font-size-toc); }
 .lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
 .lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
 .lds-callout[data-tone="architecture"] { background: var(--architecture-bg); border-color: var(--architecture-text); }
@@ -198,15 +222,14 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   inline-size: 100%;
   min-inline-size: 0;
   margin: 0 auto var(--space-4);
-  border-bottom: var(--border-width) solid var(--border-default);
-  background: var(--bg-page);
+  background: transparent;
 }
 .lds-toc summary {
   min-block-size: var(--control-min);
   padding-block: var(--space-2);
-  color: var(--text-heading);
-  font-size: var(--font-size-toc);
-  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary-tinted);
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-heading);
   cursor: pointer;
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
@@ -215,22 +238,22 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   display: grid;
   align-items: center;
   min-block-size: var(--control-min);
-  padding: var(--space-2) var(--space-3);
-  border-inline-start: var(--border-width) solid var(--border-strong);
-  color: var(--text-primary);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-inline-start: var(--border-width) solid var(--toc-border);
+  color: var(--toc-text);
   font-size: var(--font-size-toc);
   line-height: var(--font-leading-ui);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 @media (hover: hover) {
-  .lds-toc a:hover { background: var(--bg-subtle); }
+  .lds-toc a:hover { background: var(--toc-hover); }
 }
 .lds-toc a[aria-current="location"] {
-  padding-inline-start: calc(var(--space-3) - var(--border-width));
-  border-inline-start: calc(2 * var(--border-width)) solid var(--reading-emphasis);
-  color: var(--reading-heading);
-  font-weight: var(--font-weight-heading);
+  padding-inline-start: calc(var(--space-4) - var(--border-width));
+  border-inline-start: calc(2 * var(--border-width)) solid var(--toc-marker);
+  color: var(--toc-current);
+  font-weight: var(--font-weight-page);
 }
 /* Keep the focus ring inside the scrolling rail, clear of the current marker. */
 .lds-toc :is(summary, a):focus-visible {
@@ -288,6 +311,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-workbench { --container-max: var(--layout-workbench); }
 @media (width < 48rem) {
   .lds-handout { font-size: var(--font-size-body); }
+}
+@media (max-width: 37.5rem) {
+  h2 { font-size: 1.375rem; }
+  .lds-intro.lds-intro { margin-block-start: 1.625rem; }
+  .lds-takeaway.lds-takeaway { padding: 0.875rem; }
+  .lds-figure .lds-figure-caption { text-align: start; }
 }
 @media (max-width: 30rem) {
   .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
@@ -428,12 +457,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   .lds-disclosure summary:hover { background: var(--bg-hover); }
 }
 
-.lds-figure { min-inline-size: 0; }
-.lds-figure-header { display: flex; align-items: baseline; gap: var(--space-2); margin-block-end: var(--space-3); }
-.lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
-.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0; font-size: var(--font-size-support); overflow-wrap: anywhere; }
+.lds-figure { position: relative; min-inline-size: 0; margin-block: 2.25rem; padding-block-start: 1.375rem; border-block-start: var(--border-width) solid var(--border-default); }
+.lds-figure-header { display: flex; align-items: baseline; gap: var(--space-3); padding-inline-end: 2.875rem; margin-block-end: 1.375rem; }
+.lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--font-size-article); line-height: 1.55; overflow-wrap: anywhere; }
+.lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0 0 var(--space-2); color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
-.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
+.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; padding-block: 0.625rem 1.125rem; }
 .lds-figure-media > img,
 .lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
 .lds-figure-scroll { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
@@ -442,22 +471,24 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
-.lds-figure-caption { margin: 0; }
-.lds-figure-alternative { font-weight: var(--font-weight-regular); }
-.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
+.lds-figure > :is(.lds-figure-media, .lds-figure-scroll) + figcaption { margin-block-start: 0; }
+.lds-figure-caption { margin: 0; color: var(--figure-caption); font-size: var(--font-size-toc); font-weight: var(--font-weight-medium); line-height: 1.7; text-align: center; }
+.lds-figure-alternative { color: var(--figure-alternative); font-weight: var(--font-weight-regular); line-height: 1.8; }
+.lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); text-align: center; cursor: pointer; }
 .lds-figure-source { margin: var(--space-2) 0 0; }
 .lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
-.lds-figure-grid .lds-figure { margin: 0; }
+.lds-figure-grid > .lds-figure { margin: 0; padding-block-start: 0; border-block-start: 0; }
 
 /* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
 .lds-diagram text { fill: var(--text-primary); }
 .lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
-.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--border-width); }
-.lds-diagram-node.lds-diagram-decision > rect { fill: var(--bg-subtle); stroke: var(--reading-emphasis); stroke-width: 2; }
-.lds-diagram-decision text { font-weight: var(--font-weight-heading); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--diagram-node); stroke-width: 1.25; }
+.lds-diagram-decision text { font-weight: var(--font-weight-regular); }
 .lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
 .lds-diagram-node[data-state="current"] text { fill: var(--architecture-text); }
+.lds-diagram-node.lds-diagram-decision:not([data-state]) > rect, .lds-diagram-node.lds-diagram-decision[data-state="current"] > rect { fill: var(--diagram-decision-bg); stroke: var(--diagram-decision-border); stroke-width: 2; }
+.lds-diagram-node.lds-diagram-decision:not([data-state]) text, .lds-diagram-node.lds-diagram-decision[data-state="current"] text { fill: var(--diagram-decision-text); }
 .lds-diagram-node[data-state="success"] > rect { fill: var(--theory-bg); stroke: var(--theory-text); }
 .lds-diagram-node[data-state="success"] text { fill: var(--theory-text); }
 .lds-diagram-node[data-state="wait"] > rect { fill: var(--practice-bg); stroke: var(--practice-text); }
@@ -466,25 +497,26 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram-node[data-state="error"] text { fill: var(--warning-text); }
 .lds-diagram-node[data-state="empty"] > rect { fill: var(--bg-subtle); stroke-dasharray: 3 4; }
 .lds-diagram-group { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-dasharray: 3 4; }
-.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--graph-neutral); stroke-width: 2; }
+.lds-diagram-flow, .lds-diagram-lifeline { fill: none; stroke: var(--diagram-flow); stroke-width: 1.6; }
 .lds-diagram-current { stroke: var(--architecture-text); }
 .lds-diagram-async { stroke-dasharray: 7 5; }
 .lds-diagram-background { stroke-dasharray: 6 5; }
-.lds-diagram-error { stroke: var(--warning-text); stroke-dasharray: 2 4; }
+.lds-diagram-error { stroke: var(--warning-text); stroke-width: 2; stroke-dasharray: 2 4; }
 .lds-diagram-lifeline { stroke: var(--graph-neutral); stroke-dasharray: 3 4; stroke-width: var(--border-width); }
-.lds-diagram-marker { fill: var(--graph-neutral); }
+.lds-diagram-marker { fill: var(--diagram-marker); }
 .lds-diagram-marker-current { fill: var(--architecture-text); }
 .lds-diagram-marker-error { fill: var(--warning-text); }
 
 .lds-figure-open {
-  flex: none;
-  align-self: start;
-  margin-inline-start: auto;
+  position: absolute;
+  inset-block-start: 0.8125rem;
+  inset-inline-end: 0;
   border-color: transparent;
   background: transparent;
   color: var(--reading-emphasis);
   scroll-margin-block-start: calc(var(--lds-header-height, 0px) + var(--space-4));
 }
+@media (hover: hover) { .lds-figure-open:hover:not(:active):not(:disabled):not([aria-disabled="true"]) { background: var(--figure-hover); } }
 html.lds-viewing { overflow: hidden; }
 html.lds-viewing-gutter { scrollbar-gutter: stable; }
 .lds-viewer {
@@ -524,25 +556,25 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
   margin-block: var(--space-8);
 }
 .lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
-.lds-guide, .lds-takeaway {
-  padding-inline: var(--space-4);
-  border-inline-start: var(--border-width) solid var(--border-strong);
-}
-.lds-guide > h3:first-child { font-size: var(--font-size-detail-heading); margin-block-end: var(--space-2); }
+.lds-guide { margin-block: var(--space-6) var(--space-8); padding-inline-start: 1.125rem; border-inline-start: 2px solid var(--guide-line); }
+.lds-guide > h3:first-child { color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
 .lds-takeaway {
-  padding-block: var(--space-3);
-  border-inline-start: 3px solid var(--reading-emphasis);
-  background: var(--bg-subtle);
+  margin-block: 1.75rem 2.375rem;
+  padding: 0.9375rem 1.25rem;
+  border-inline-start: 3px solid var(--takeaway-border);
+  background: var(--takeaway-bg);
 }
 .lds-takeaway-label {
   margin-block-end: var(--space-1);
-  color: var(--reading-emphasis);
+  color: var(--takeaway-label);
   font-size: var(--font-size-support);
-  font-weight: var(--font-weight-heading);
+  font-weight: var(--font-weight-page);
 }
-.lds-takeaway p + p { margin-block-end: var(--space-2); }
+.lds-takeaway strong { color: var(--takeaway-key); font-weight: var(--font-weight-page); }
 .lds-guide > :last-child, .lds-takeaway > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
-.lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
+.lds-objectives ul { padding-inline-start: 1.3em; }
+.lds-objectives li { margin-block: var(--space-2); }
+.lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
 .lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
 .lds-source > summary, .lds-answer > summary {
   min-block-size: var(--control-min);
@@ -640,9 +672,9 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <li><a href="#introduction">问题与目标</a></li><li><a href="#mechanism">机制与边界</a></li><li><a href="#figure">队列路径图</a></li><li><a href="#experiment">快照实验</a></li><li><a href="#handout">连续讲义</a></li><li><a href="#review">复习与导航</a></li>
 </ul></nav></details>
 <main class="lds-page-content" tabindex="-1">
-<section id="introduction" class="lds-section lds-reading" aria-labelledby="introduction-title"><header><p class="lds-meta">基础设施 · 有界队列 · 过载路径</p><h1 id="page-title">当队列已满：有界缓冲如何处理新请求？</h1><p>这是一份关于抽象请求队列的完整参考页。队列容量、服务速率和结果都是合成教学参数，不是课程内容、生产配置或实测证据。</p></header><h2 id="introduction-title">问题与目标</h2><aside class="lds-guide"><h3>引导问题</h3><p>当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？</p></aside><section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>用队列容量、到达和服务描述一个有界缓冲模型。</li><li>区分请求等待、正常完成、拒绝和没有输入四种结果。</li><li>根据快照指出何时应停止接收，而不是把队列假设成无限增长。</li></ul></section></section>
+<section id="introduction" class="lds-section lds-reading lds-intro" aria-labelledby="introduction-title"><header><p class="lds-meta">基础设施 · 有界队列 · 过载路径</p><h1 id="page-title">当队列已满：有界缓冲如何处理新请求？</h1><p>这是一份关于抽象请求队列的完整参考页。队列容量、服务速率和结果都是合成教学参数，不是课程内容、生产配置或实测证据。</p></header><h2 id="introduction-title">问题与目标</h2><aside class="lds-guide"><h3>引导问题</h3><p>当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？</p></aside><section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>用队列容量、到达和服务描述一个有界缓冲模型。</li><li>区分请求等待、正常完成、拒绝和没有输入四种结果。</li><li>根据快照指出何时应停止接收，而不是把队列假设成无限增长。</li></ul></section></section>
 <section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title"><h2 id="mechanism-title">机制：容量是明确的边界</h2><p>把队列看作最多容纳 <code>C</code> 个待处理请求的缓冲区。新请求到达时，如果有空位，它可以入队；如果服务端取走一个请求，队列腾出一个位置。以下抽象只关注入队、等待、服务和满载时的拒绝，不规定重试、超时或真实系统的实现。</p><h3>满载时会发生什么？</h3><p>当队列长度等于容量，新的请求没有可用槽位。这个模型把结果标记为“拒绝”，以便和已入队但尚未服务的“等待”区分。实际系统可以采用其他策略；本页不把某一种策略声称为通用做法。</p>
-<div class="lds-takeaway"><p class="lds-takeaway-label">关键结论</p><p><strong>队列容量限制积压规模，不决定吞吐量。</strong></p><p>若输入持续快于服务，增加容量不会提高服务速度，也不会保证请求成功。</p></div>
+<div class="lds-takeaway"><p class="lds-takeaway-label">关键结论</p><p><strong>队列容量限制积压规模，不决定吞吐量。</strong> 若输入持续快于服务，增加容量不会提高服务速度，也不会保证请求成功。</p></div>
 <figure id="figure" class="lds-figure lds-reading" aria-labelledby="figure-title" aria-describedby="figure-caption"><header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1</p><h3 id="figure-title">研究问题：容量已满时，新请求从哪里退出？</h3></header><div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 304" role="img" aria-labelledby="queue-svg-title queue-svg-desc"><title id="queue-svg-title">有界队列的接收与过载路径</title><desc id="queue-svg-desc">请求到达后检查容量。未满时请求进入有三个槽位的有限队列，随后由服务端取出并完成；已满时新请求走拒绝路径，不进入队列。两个结果明确分开。</desc><defs><marker id="queue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0L10 5L0 10z"/></marker><marker id="queue-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker-error" d="M0 0L10 5L0 10z"/></marker></defs>
 <g text-anchor="middle">
 <g class="lds-diagram-node"><rect x="72" y="4" width="128" height="40" rx="6"/><text x="136" y="30">请求到达</text></g>

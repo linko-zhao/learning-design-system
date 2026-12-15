@@ -22,6 +22,53 @@ async function offline(t, options = {}) {
   });
   return page;
 }
+test('figure trigger keeps contrasting hover and pressed colors', async t => {
+  const page = await offline(t, { viewport: { width: 1440, height: 900 } });
+  await page.goto(url('infrastructure'));
+  const button = page.locator('.lds-figure-open').first();
+  await button.hover();
+  const colors = () => button.evaluate(node => {
+    const style = getComputedStyle(node);
+    return [style.color, style.backgroundColor];
+  });
+  assert.deepEqual(await colors(), ['rgb(64, 87, 167)', 'rgb(238, 242, 255)']);
+  await page.mouse.down();
+  assert.deepEqual(await colors(), ['rgb(255, 255, 255)', 'rgb(47, 47, 47)']);
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+});
+test('decision labels preserve explicit status colors', async t => {
+  const page = await offline(t);
+  await page.goto(url('agent-runtime'));
+  const decision = page.locator('.lds-diagram-decision').first();
+  const text = decision.locator('text').first();
+  for (const [state, color] of [[null, 'rgb(59, 81, 160)'], ['current', 'rgb(59, 81, 160)'], ['success', 'rgb(83, 107, 88)'], ['wait', 'rgb(119, 103, 79)'], ['error', 'rgb(139, 97, 89)']]) {
+    await decision.evaluate((node, value) => value === null ? node.removeAttribute('data-state') : node.setAttribute('data-state', value), state);
+    assert.equal(await text.evaluate(node => getComputedStyle(node).fill), color);
+  }
+});
+test('ordinary and error markers retain their distinct colors', async t => {
+  const page = await offline(t);
+  await page.goto(url('infrastructure'));
+  const fill = selector => page.locator(selector).first().evaluate(node => getComputedStyle(node).fill);
+  assert.equal(await fill('.lds-diagram-marker'), 'rgb(102, 102, 102)');
+  assert.equal(await fill('.lds-diagram-marker-error'), 'rgb(139, 97, 89)');
+  assert.equal(await page.locator('.lds-diagram-flow').first().evaluate(node => getComputedStyle(node).stroke), 'rgb(120, 131, 152)');
+});
+test('decision labels and reading list markers match P0', async t => {
+  const page = await offline(t);
+  for (const slug of ['infrastructure', 'agent-runtime']) {
+    await page.goto(url(slug));
+    assert.equal(await page.locator('.lds-diagram-decision text').first().evaluate(node => getComputedStyle(node).fontWeight), '400');
+    for (const selector of ['.lds-objectives li', '#review li']) {
+      assert.equal(await page.locator(selector).first().evaluate(node => getComputedStyle(node, '::marker').color), 'rgb(100, 122, 191)');
+    }
+  }
+});
+
+
+
+
 
 test('offline viewer isolates each figure, cycles focus and restores reading position', async t => {
   const page = await offline(t);

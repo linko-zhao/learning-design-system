@@ -39,15 +39,14 @@
   inline-size: 100%;
   min-inline-size: 0;
   margin: 0 auto var(--space-4);
-  border-bottom: var(--border-width) solid var(--border-default);
-  background: var(--bg-page);
+  background: transparent;
 }
 .lds-toc summary {
   min-block-size: var(--control-min);
   padding-block: var(--space-2);
-  color: var(--text-heading);
-  font-size: var(--font-size-toc);
-  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary-tinted);
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-heading);
   cursor: pointer;
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
@@ -56,22 +55,22 @@
   display: grid;
   align-items: center;
   min-block-size: var(--control-min);
-  padding: var(--space-2) var(--space-3);
-  border-inline-start: var(--border-width) solid var(--border-strong);
-  color: var(--text-primary);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  border-inline-start: var(--border-width) solid var(--toc-border);
+  color: var(--toc-text);
   font-size: var(--font-size-toc);
   line-height: var(--font-leading-ui);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 @media (hover: hover) {
-  .lds-toc a:hover { background: var(--bg-subtle); }
+  .lds-toc a:hover { background: var(--toc-hover); }
 }
 .lds-toc a[aria-current="location"] {
-  padding-inline-start: calc(var(--space-3) - var(--border-width));
-  border-inline-start: calc(2 * var(--border-width)) solid var(--reading-emphasis);
-  color: var(--reading-heading);
-  font-weight: var(--font-weight-heading);
+  padding-inline-start: calc(var(--space-4) - var(--border-width));
+  border-inline-start: calc(2 * var(--border-width)) solid var(--toc-marker);
+  color: var(--toc-current);
+  font-weight: var(--font-weight-page);
 }
 /* Keep the focus ring inside the scrolling rail, clear of the current marker. */
 .lds-toc :is(summary, a):focus-visible {
@@ -129,6 +128,12 @@
 .lds-workbench { --container-max: var(--layout-workbench); }
 @media (width < /* @token:breakpoint.compactNavigation */) {
   .lds-handout { font-size: var(--font-size-body); }
+}
+@media (max-width: /* @token:breakpoint.previewCompact */) {
+  h2 { font-size: 1.375rem; }
+  .lds-intro.lds-intro { margin-block-start: 1.625rem; }
+  .lds-takeaway.lds-takeaway { padding: 0.875rem; }
+  .lds-figure .lds-figure-caption { text-align: start; }
 }
 @media (max-width: /* @token:breakpoint.narrow */) {
   .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }

@@ -3,9 +3,9 @@ import { readFile } from 'node:fs/promises';
 
 const tokens = JSON.parse(await readFile(new URL('../tokens/tokens.json', import.meta.url), 'utf8'));
 const fixed = {
-  '--bg-page': '#FAFAFA', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F4F4F4', '--bg-hover': '#EEEEEE',
-  '--text-heading': '#383838', '--text-primary': '#525252', '--text-secondary': '#737373', '--text-disabled': '#A3A3A3',
-  '--border-default': '#E5E5E5', '--border-strong': '#D4D4D4',
+  '--bg-page': '#FCFCFD', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F4F4F4', '--bg-hover': '#EEEEEE',
+  '--text-heading': '#20242B', '--text-primary': '#373B42', '--text-secondary': '#626B77', '--text-disabled': '#A3A3A3',
+  '--border-default': '#DFE3EB', '--border-strong': '#D4D4D4',
   '--theory-bg': '#EFF2EF', '--theory-border': '#DCE3DC', '--theory-text': '#536B58',
   '--architecture-bg': '#EDF1F4', '--architecture-border': '#DCE3E9', '--architecture-text': '#536979',
   '--practice-bg': '#F3F0EB', '--practice-border': '#E5DFD5', '--practice-text': '#77674F',
@@ -13,7 +13,16 @@ const fixed = {
   '--extension-bg': '#F0EDF3', '--extension-border': '#E2DCE8', '--extension-text': '#71617F'
 };
 const css = await readFile(new URL('../styles/tokens.css', import.meta.url), 'utf8');
-for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must retain its fixed value`);
+for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must match the P0 color contract`);
+const visualColors = {
+  '--text-secondary-tinted': '#60697A', '--link-text': '#4057A7',
+  '--toc-text': '#596173', '--toc-border': '#DFE3EB', '--toc-current': '#374E9F', '--toc-marker': '#4057A7', '--toc-hover': '#F2F4FA',
+  '--guide-line': '#A6B4E5', '--guide-marker': '#647ABF',
+  '--takeaway-bg': '#EFF3FC', '--takeaway-border': '#536BBD', '--takeaway-label': '#3B519E', '--takeaway-key': '#243767',
+  '--diagram-node': '#919BAB', '--diagram-flow': '#788398', '--diagram-marker': '#666666', '--diagram-decision-bg': '#EEF2FF', '--diagram-decision-border': '#5268B1', '--diagram-decision-text': '#3B51A0',
+  '--figure-caption': '#47536B', '--figure-alternative': '#5A6682', '--figure-hover': '#EEF2FF'
+};
+for (const [name, value] of Object.entries(visualColors)) assert(css.includes(`${name}: ${value};`), `${name} must match P0`);
 assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
 const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
@@ -66,6 +75,20 @@ const renderedRules = [
   ['.showcase-hero', 'background: var(--bg-surface);'],
   ['.type-page-title', 'color: var(--reading-heading);'],
   ['figcaption', 'color: var(--text-secondary-tinted);', 'font-weight: var(--font-weight-medium);'],
+  ['.lds-toc a', 'color: var(--toc-text);', 'border-inline-start: var(--border-width) solid var(--toc-border);'],
+  ['.lds-toc a[aria-current="location"]', 'color: var(--toc-current);', 'border-inline-start: calc(2 * var(--border-width)) solid var(--toc-marker);'],
+  ['.lds-guide', 'border-inline-start: 2px solid var(--guide-line);'],
+  ['.lds-takeaway', 'background: var(--takeaway-bg);', 'border-inline-start: 3px solid var(--takeaway-border);'],
+  ['.lds-takeaway-label', 'color: var(--takeaway-label);'],
+  ['.lds-takeaway strong', 'color: var(--takeaway-key);'],
+  ['.lds-figure-caption', 'color: var(--figure-caption);'],
+  ['.lds-figure-alternative', 'color: var(--figure-alternative);'],
+  ['.lds-diagram-node > rect', 'stroke: var(--diagram-node);'],
+  ['.lds-diagram-flow, .lds-diagram-lifeline', 'stroke: var(--diagram-flow);'],
+  ['.lds-diagram-marker', 'fill: var(--diagram-marker);'],
+  ['.lds-diagram-marker-error', 'fill: var(--warning-text);'],
+  ['.lds-diagram-node.lds-diagram-decision:not([data-state]) text, .lds-diagram-node.lds-diagram-decision[data-state="current"] text', 'fill: var(--diagram-decision-text);'],
+  ['.lds-figure-open', 'color: var(--reading-emphasis);', 'background: transparent;'],
   ['.swatch', 'background: var(--bg-surface);'],
   ['.token-card', 'background: var(--bg-surface);'],
   ['.space-demo', 'background: var(--graph-neutral);'],
@@ -74,6 +97,9 @@ const renderedRules = [
   ['.control-sample > span', 'background: var(--bg-surface);', 'border: var(--border-width) solid var(--border-control);'],
   ['.lds-button[aria-busy="true"], .lds-icon-button[aria-busy="true"]', 'color: var(--text-primary);', 'border-color: var(--border-control);']
 ];
+assert.match(layoutCss, /\.lds-toc a:hover\s*\{\s*background:\s*var\(--toc-hover\);/);
+assert.match(showcase, /\.lds-figure-open:hover:not\(:active\):not\(:disabled\):not\(\[aria-disabled="true"\]\)\s*\{\s*background:\s*var\(--figure-hover\);/);
+assert.match(controlsCss, /\.lds-icon-button:active:not\(:disabled\):not\(\[aria-disabled="true"\]\),[\s\S]*?\{\s*background:\s*var\(--action-active\);\s*border-color:\s*var\(--action-active\);\s*color:\s*var\(--action-text\);/);
 for (const [selector, ...declarations] of renderedRules) assertRule(selector, ...declarations);
 
 function luminance(hex) {
@@ -109,7 +135,11 @@ const textPairs = [
   ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
   ...['color.action.bg', 'color.action.hover', 'color.action.active'].map(bg => ['color.action.text', bg]),
   ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.link.text', bg]),
-  ...Object.keys(tokens.color.state).map(state => [`color.state.${state}.text`, `color.state.${state}.bg`])
+  ...Object.keys(tokens.color.state).map(state => [`color.state.${state}.text`, `color.state.${state}.bg`]),
+  ...['color.toc.text', 'color.toc.current', 'color.figure.caption', 'color.figure.alternative'].map(fg => [fg, 'color.bg.page']),
+  ...['color.toc.text', 'color.toc.current'].map(fg => [fg, 'color.toc.hover']),
+  ['color.diagram.decisionText', 'color.diagram.decisionBg'],
+  ...['color.takeaway.label', 'color.takeaway.key', 'color.reading.body'].map(fg => [fg, 'color.takeaway.bg'])
 ];
 for (const [foreground, background] of textPairs) {
   assert(ratio(value(foreground), value(background)) >= 4.5, `Text contrast failed: ${foreground} / ${background}`);
@@ -119,7 +149,14 @@ const nonTextPairs = [
   ...['color.bg.page', 'color.bg.surface'].flatMap(bg => [['color.border.control', bg], ['color.focus.ring', bg]]),
   ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
   ['color.graph.neutral', 'color.bg.page'],
-  ['color.graph.neutral', 'color.bg.surface']
+  ['color.graph.neutral', 'color.bg.surface'],
+  ['color.toc.marker', 'color.bg.page'],
+  ['color.takeaway.border', 'color.takeaway.bg'],
+  ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.diagram.flow', bg]),
+  ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.diagram.marker', bg]),
+  ['color.diagram.decisionBorder', 'color.diagram.decisionBg'],
+  ['color.reading.emphasis', 'color.figure.hover'],
+  ['color.action.text', 'color.action.active']
 ];
 for (const [foreground, background] of nonTextPairs) {
   assert(ratio(value(foreground), value(background)) >= 3, `Non-text contrast failed: ${foreground} / ${background}`);
@@ -170,4 +207,4 @@ assert(/<div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" ta
 assert(showcase.includes('id="demo-code-cue"') && showcase.includes('id="demo-table-cue"'), 'Overflow regions must have visible scrolling cues');
 const demoTables = [...showcase.matchAll(/<table class="lds-table">[\s\S]*?<\/table>/g)].map(match => match[0]);
 assert(demoTables.some(table => (table.match(/<th scope="col">/g) ?? []).length >= 5), 'Showcase table must exercise at least five columns');
-console.log(`PASS: ${Object.keys(fixed).length} fixed colors, ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);
+console.log(`PASS: P0 color contract (${Object.keys(fixed).length} base and ${Object.keys(visualColors).length} visual roles), ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);

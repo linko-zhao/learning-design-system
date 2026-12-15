@@ -78,7 +78,7 @@
 </ul></nav>
 </details>
 <main id="foundations" class="showcase-main lds-page-content" tabindex="-1">
-<section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>固定 25 色保持原值。以下颜色角色取自唯一 Token 来源自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
+<section class="lds-section" aria-labelledby="color-title"><div class="lds-reading"><h2 id="color-title">颜色与语义</h2><p>基础色与扩展语义色均取自唯一 Token 来源并自动生成；背景、文字、边界、动作、焦点和状态各按语义使用，状态另有文字或符号。</p></div>
 <ul class="swatches lds-wide"><!-- @color-swatches --></ul></section>
 <section class="lds-section lds-reading" aria-labelledby="section-sample-title"><h2 id="section-sample-title">Section · 从约束推导实现，并保持章节标题清晰换行</h2><p>H2 是独立章节标题，不与 Typography Roles 的 H3/H4 示例争夺层级。</p></section>
 <section class="lds-section lds-reading" aria-labelledby="type-title"><h2 id="type-title">Typography Roles</h2>
@@ -152,7 +152,7 @@ const preserveSourceWhitespace = true;</code></pre><p class="lds-scroll-cue" id=
 </section>
 <section id="learning-components" class="lds-section lds-wide" aria-labelledby="learning-components-title"><h2 id="learning-components-title">Learning Components</h2><p class="lds-reading">各组件只接收通用展示内容，可独立组合；示例均为教学抽象，不规定课程章节、知识编号或证据模型。</p>
 <aside id="learning-guide" class="lds-guide lds-reading" aria-labelledby="learning-guide-title"><h3 id="learning-guide-title">Guide · 阅读路径</h3><p>先阅读可见机制，再按需展开源码，最后使用复习问题检查理解。</p></aside>
-<div class="lds-takeaway lds-reading"><p class="lds-takeaway-label">关键结论</p><p><strong>先看核心解释，再按需展开细节。</strong></p><p>这一标记由作者显式添加；后续说明使用正文字重。</p></div>
+<div class="lds-takeaway lds-reading"><p class="lds-takeaway-label">关键结论</p><p><strong>先看核心解释，再按需展开细节。</strong> 这一标记由作者显式添加；后续说明使用正文字重。</p></div>
 <section id="learning-objectives" class="lds-objectives lds-reading" aria-labelledby="learning-objectives-title"><h3 id="learning-objectives-title">Objectives · 学习目标</h3><ul><li>说出示例输入与输出之间的关系。</li><li>区分可见解释、支持材料与自我检查。</li></ul></section>
 <section id="learning-mechanism" class="lds-mechanism lds-reading" aria-labelledby="learning-mechanism-title"><h3 id="learning-mechanism-title">Mechanism · 示例转换为何保持可读？</h3><p>核心解释始终直接可见。这里只描述抽象输入经过明确规则形成输出，不表示任何专业机制。</p><h4>局部约束</h4><p>长标识符与混合语言内容沿用正文断行规则。</p></section>
 <details id="learning-source" class="lds-source lds-reading"><summary>Source Anatomy · 查看示例源码</summary><p>标注连接表达式与等价解释；默认折叠，不影响正文阅读。</p><ol class="lds-source-annotations"><li><code>input</code>：保存一个抽象示例字符串。</li><li><code>transform(input)</code>：转换该字符串，并把结果保存为 <code>output</code>。</li></ol><pre tabindex="0" role="region" aria-label="示例源码，可横向滚动"><code>const input = "example_with_a_very_long_identifier_that_must_not_force_the_page_to_scroll_horizontally";

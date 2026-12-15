@@ -37,7 +37,7 @@ test('Foundations tokens reach rendered text and background', async () => {
     const { backgroundColor, color } = getComputedStyle(element);
     return [backgroundColor, color];
   });
-  assert.deepEqual(colors, ['rgb(250, 250, 250)', 'rgb(56, 56, 56)']);
+  assert.deepEqual(colors, ['rgb(252, 252, 253)', 'rgb(55, 59, 66)']);
 });
 
 test('buttons and input expose a recoverable empty submission at 320px and 200% text', async () => {

@@ -1,0 +1,167 @@
+{
+  "browser": "159.0.8154.6",
+  "viewports": {
+    "1920x1080": {
+      "preview": {
+        "url": "file:///Users/linko/Downloads/LDS-P0-preview.html",
+        "p0": true,
+        "topByteIdentical": true,
+        "current": "628acdfc9f8b68d84ded9abc36c0379f70bb3232d7086f677d91e43b5b5e7039",
+        "evidence": "628acdfc9f8b68d84ded9abc36c0379f70bb3232d7086f677d91e43b5b5e7039"
+      },
+      "after": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/infrastructure.html",
+        "topByteIdentical": true,
+        "current": "7d70f163982f87c3e6ae838b7d1e642f4df33c2c54abc066a405e31ac03fa760",
+        "evidence": "7d70f163982f87c3e6ae838b7d1e642f4df33c2c54abc066a405e31ac03fa760"
+      },
+      "agent": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/agent-runtime.html",
+        "topByteIdentical": true,
+        "current": "ac2d758b2333b48d42ad1c29f30468d4e88337fefb5060fa0d4f29eec231b682",
+        "evidence": "ac2d758b2333b48d42ad1c29f30468d4e88337fefb5060fa0d4f29eec231b682"
+      },
+      "index": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/index.html",
+        "topByteIdentical": true,
+        "current": "47ec4cda0c957144cac6446013f3dfddc97648321ede47d04b4c9fcf302faf5a",
+        "evidence": "47ec4cda0c957144cac6446013f3dfddc97648321ede47d04b4c9fcf302faf5a"
+      }
+    },
+    "1440x900": {
+      "preview": {
+        "url": "file:///Users/linko/Downloads/LDS-P0-preview.html",
+        "p0": true,
+        "topByteIdentical": true,
+        "current": "b98ee6b8d4fbe65c7791944f70692175bd3ee533b3ff3dc17b60f4f222217029",
+        "evidence": "b98ee6b8d4fbe65c7791944f70692175bd3ee533b3ff3dc17b60f4f222217029"
+      },
+      "after": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/infrastructure.html",
+        "topByteIdentical": true,
+        "current": "08a85b786de36ce60ac8230566c5bf805d6b86feeadf0c33a893909fc0ab3edf",
+        "evidence": "08a85b786de36ce60ac8230566c5bf805d6b86feeadf0c33a893909fc0ab3edf"
+      },
+      "agent": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/agent-runtime.html",
+        "topByteIdentical": true,
+        "current": "ede3df0031a81ac9225efa4848c49fbd3caef3cf9974ee364916306d56dbca85",
+        "evidence": "ede3df0031a81ac9225efa4848c49fbd3caef3cf9974ee364916306d56dbca85"
+      },
+      "index": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/index.html",
+        "topByteIdentical": true,
+        "current": "db332ff4c9d03afae9c29a3ea67c45a8822a578f72e59dc8e267bb2b92de019b",
+        "evidence": "db332ff4c9d03afae9c29a3ea67c45a8822a578f72e59dc8e267bb2b92de019b"
+      }
+    },
+    "1366x768": {
+      "preview": {
+        "url": "file:///Users/linko/Downloads/LDS-P0-preview.html",
+        "p0": true,
+        "topByteIdentical": true,
+        "current": "a7c1f330631017f3b12f87c2ac3c7b60522282d130a6e3dfc8aa227974b43bf9",
+        "evidence": "a7c1f330631017f3b12f87c2ac3c7b60522282d130a6e3dfc8aa227974b43bf9"
+      },
+      "after": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/infrastructure.html",
+        "topByteIdentical": true,
+        "current": "9c2ac24274056f70d69c2db722ee68f77608839a6151e35799f3a3ed35f43984",
+        "evidence": "9c2ac24274056f70d69c2db722ee68f77608839a6151e35799f3a3ed35f43984"
+      },
+      "agent": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/agent-runtime.html",
+        "topByteIdentical": true,
+        "current": "8703dc86d8eaa5bf6619d93a8682a4066546cfb8b573f06cbf8b7319f84c1d75",
+        "evidence": "8703dc86d8eaa5bf6619d93a8682a4066546cfb8b573f06cbf8b7319f84c1d75"
+      },
+      "index": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/index.html",
+        "topByteIdentical": true,
+        "current": "d3b05956c06f2107ef0fa74cd3ef9965175bfd5f41951ecce04c729ba07fd9b3",
+        "evidence": "d3b05956c06f2107ef0fa74cd3ef9965175bfd5f41951ecce04c729ba07fd9b3"
+      }
+    },
+    "768x1024": {
+      "preview": {
+        "url": "file:///Users/linko/Downloads/LDS-P0-preview.html",
+        "p0": true,
+        "topByteIdentical": true,
+        "current": "edb8e870ef32c1209a963878884e59704f773df65c7ddebf875668711caef60a",
+        "evidence": "edb8e870ef32c1209a963878884e59704f773df65c7ddebf875668711caef60a"
+      },
+      "after": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/infrastructure.html",
+        "topByteIdentical": true,
+        "current": "34a9988b8f2f66b4ae668b4bc4eb6cc58206225f652d6c0f9e234d844b91a518",
+        "evidence": "34a9988b8f2f66b4ae668b4bc4eb6cc58206225f652d6c0f9e234d844b91a518"
+      },
+      "agent": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/agent-runtime.html",
+        "topByteIdentical": true,
+        "current": "0d51be396a9ea9c697d9d806c5acca3330170df07e6d9fae194fdd40b53db77f",
+        "evidence": "0d51be396a9ea9c697d9d806c5acca3330170df07e6d9fae194fdd40b53db77f"
+      },
+      "index": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/index.html",
+        "topByteIdentical": true,
+        "current": "7ae3368c99075f3c1e5d02efc1384f65d3a2f088f5c22e98ca060cbb21d5d1c9",
+        "evidence": "7ae3368c99075f3c1e5d02efc1384f65d3a2f088f5c22e98ca060cbb21d5d1c9"
+      }
+    },
+    "390x844": {
+      "preview": {
+        "url": "file:///Users/linko/Downloads/LDS-P0-preview.html",
+        "p0": true,
+        "topByteIdentical": true,
+        "current": "f767bd8288ec7639585fda7df4528c45ecb3c8f23d6982a6db788cf36039b9fd",
+        "evidence": "f767bd8288ec7639585fda7df4528c45ecb3c8f23d6982a6db788cf36039b9fd"
+      },
+      "after": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/infrastructure.html",
+        "topByteIdentical": true,
+        "current": "ab8338597e8c44ae5b8a05b4ad4357f2462a0eacd3f2234c40bffd8d00d02585",
+        "evidence": "ab8338597e8c44ae5b8a05b4ad4357f2462a0eacd3f2234c40bffd8d00d02585"
+      },
+      "agent": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/agent-runtime.html",
+        "topByteIdentical": true,
+        "current": "4ddd945f6b3e75233771c9c1e46fbc22abc209744c52af748027f299a1eb14e1",
+        "evidence": "4ddd945f6b3e75233771c9c1e46fbc22abc209744c52af748027f299a1eb14e1"
+      },
+      "index": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/index.html",
+        "topByteIdentical": true,
+        "current": "2e696727474a7ab633dd0448585295316ce531640f2de3215f3f05347e7bcc5c",
+        "evidence": "2e696727474a7ab633dd0448585295316ce531640f2de3215f3f05347e7bcc5c"
+      }
+    },
+    "375x812": {
+      "preview": {
+        "url": "file:///Users/linko/Downloads/LDS-P0-preview.html",
+        "p0": true,
+        "topByteIdentical": true,
+        "current": "5dd61b8f872726173baf9956f702b35b25b1be98291542c0b7222afaedb20937",
+        "evidence": "5dd61b8f872726173baf9956f702b35b25b1be98291542c0b7222afaedb20937"
+      },
+      "after": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/infrastructure.html",
+        "topByteIdentical": true,
+        "current": "10df9f691b01a1caa25d4916dd8837e6ce7e47f9f6e11f7402596320be96079c",
+        "evidence": "10df9f691b01a1caa25d4916dd8837e6ce7e47f9f6e11f7402596320be96079c"
+      },
+      "agent": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/agent-runtime.html",
+        "topByteIdentical": true,
+        "current": "ec5c2d64ed306131447fb41d2340ac0e7b8853d9c376effbcdebd9db573f64f6",
+        "evidence": "ec5c2d64ed306131447fb41d2340ac0e7b8853d9c376effbcdebd9db573f64f6"
+      },
+      "index": {
+        "url": "file:///Users/linko/Work/learning-design-system/showcase/index.html",
+        "topByteIdentical": true,
+        "current": "f66ffb427ee44e7e735e3eff75ec3d0d72177adb74a7f51b573d61af90a0b6b1",
+        "evidence": "f66ffb427ee44e7e735e3eff75ec3d0d72177adb74a7f51b573d61af90a0b6b1"
+      }
+    }
+  }
+}

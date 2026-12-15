@@ -200,6 +200,11 @@ test('wide SVG keeps a keyboard-scrollable local region and a real text alternat
   assert((await alternative.locator('ol').textContent()).includes('第二步'), 'text alternative must describe the complete path');
   audit.wide = results;
 });
+test('figure captions retain spacing after a legend', async () => {
+  await openShowcase(1440);
+  assert.equal(await page.locator('#figure-ordinary > figcaption').evaluate(node => getComputedStyle(node).marginTop), '8px');
+});
+
 
 test('comparison Figures reflow without nested borders or unreadable captions', async () => {
   const results = [];

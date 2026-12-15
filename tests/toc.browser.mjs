@@ -19,6 +19,10 @@ async function linkMetrics(link) {
       width: a.offsetWidth,
       height: a.offsetHeight,
       border: style.borderInlineStartWidth,
+      borderColor: style.borderInlineStartColor,
+      color: style.color,
+      paddingLeft: style.paddingLeft,
+      paddingRight: style.paddingRight,
       background: style.backgroundColor,
       weight: Number(style.fontWeight),
       size: style.fontSize,
@@ -30,15 +34,14 @@ async function linkMetrics(link) {
 }
 
 async function checkFocus(item) {
-  assert(await item.evaluate(element => {
+  const result = await item.evaluate(element => {
     const rect = element.getBoundingClientRect();
     const toc = element.closest('.lds-toc').getBoundingClientRect();
     const header = document.querySelector('.lds-page-header').getBoundingClientRect();
-    // Native scrolling rounds to whole CSS pixels.
-    return element.matches(':focus-visible')
-      && rect.top >= Math.max(header.bottom, toc.top) - 0.5
-      && rect.bottom <= Math.min(innerHeight, toc.bottom) + 0.5;
-  }), `Expected visible keyboard focus on ${item}`);
+    return { focused: element.matches(':focus-visible'), top: rect.top, bottom: rect.bottom, min: Math.max(header.bottom, toc.top), max: Math.min(innerHeight, toc.bottom) };
+  });
+  // Native scrolling rounds to whole CSS pixels.
+  assert(result.focused && result.top >= result.min - 0.5 && result.bottom <= result.max + 0.5, `Expected visible keyboard focus on ${item}: ${JSON.stringify(result)}`);
 }
 
 async function traverse(page, items, key) {
@@ -90,14 +93,25 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: continuou
   assert.equal(initial.size, '15px');
   assert.equal(initial.background, 'rgba(0, 0, 0, 0)');
   assert.equal(initial.border, '1px');
+  assert.equal(initial.borderColor, 'rgb(223, 227, 235)');
+  assert.equal(initial.color, 'rgb(89, 97, 115)');
+  assert.equal(initial.paddingLeft, '16px');
+  assert.equal(initial.paddingRight, '12px');
   await link.hover();
-  assert.deepEqual(await linkMetrics(link), { ...initial, background: 'rgb(244, 244, 244)' });
+  assert.deepEqual(await linkMetrics(link), { ...initial, background: 'rgb(242, 244, 250)' });
   await link.click();
+  await page.waitForFunction(() => document.activeElement.id === 'mechanism');
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await current(page, '#mechanism');
   const active = await linkMetrics(link);
   assert.equal(active.textLeft, initial.textLeft);
   assert.equal(active.width, initial.width);
   assert.equal(active.border, '2px');
+  assert.equal(active.borderColor, 'rgb(64, 87, 167)');
+  assert.equal(active.color, 'rgb(55, 78, 159)');
+  assert.equal(active.paddingLeft, '15px');
+  assert.equal(active.paddingRight, '12px');
+  assert.equal(active.weight, 650);
   assert(active.weight > initial.weight && active.fits);
   await link.focus();
   await page.keyboard.press('Shift+Tab');
