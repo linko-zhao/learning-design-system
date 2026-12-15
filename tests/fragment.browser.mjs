@@ -43,3 +43,24 @@ for (const slug of ['infrastructure', 'agent-runtime']) test(`${slug}: repeat fr
   assert.equal(page.url(), url);
   assert(Math.abs(await page.evaluate(() => scrollY) - leftAt) <= 2, 'preserve history restoration');
 });
+
+for (const slug of ['infrastructure', 'agent-runtime']) test(`${slug}: repeat fragment after scrolling away`, async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true, viewport: { width: 1440, height: 900 } });
+  page.setDefaultTimeout(3000);
+  const url = new URL(`../showcase/${slug}.html#experiment`, import.meta.url).href;
+  await page.goto(url);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => document.documentElement.hasAttribute('data-lds-anchored'));
+  await page.evaluate(() => scrollBy(0, -700));
+  await page.waitForFunction(() => !document.documentElement.hasAttribute('data-lds-anchored'));
+  assert.equal(await page.goto(url), null, 'same-document navigation');
+  await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#experiment');
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.waitForFunction(() => {
+    const target = document.getElementById('experiment');
+    return Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginBlockStart)) <= 1
+      && document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#experiment';
+  });
+});

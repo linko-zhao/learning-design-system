@@ -88,3 +88,26 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
   await current(page, '#mechanism');
   assert.equal(await link.isVisible(), false);
 });
+
+for (const [slug, previous] of [['agent-runtime', '#experiment'], ['infrastructure', '#handout']]) {
+  test(`${slug}: TOC follows disclosure height changes without scrolling`, async t => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ offline: true, viewport: { width: 1440, height: 900 } });
+    page.setDefaultTimeout(4000);
+    await page.goto(new URL(`../showcase/${slug}.html`, import.meta.url).href);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      scrollTo(0, document.documentElement.scrollHeight);
+    });
+    await current(page, '#review');
+    const bottom = await page.evaluate(() => scrollY);
+    const summary = page.locator('main details > summary').last();
+    await summary.click();
+    await current(page, previous);
+    assert.equal(await page.evaluate(() => scrollY), bottom);
+    await summary.click();
+    await current(page, '#review');
+    assert.equal(await page.evaluate(() => scrollY), bottom);
+  });
+}

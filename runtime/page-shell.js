@@ -110,7 +110,12 @@
   window.addEventListener('popstate', () => {
     // Same-fragment navigation can scroll without a hashchange. Record the native
     // destination now, before another resize can change it ahead of the next frame.
-    if (anchored && hashTarget() === anchored && pinnedScroll !== undefined) {
+    const target = hashTarget();
+    if (target && !anchored) {
+      track(target);
+      realign = false; // Let updateCurrent verify the browser's restored position.
+      scheduleUpdate();
+    } else if (anchored && target === anchored && pinnedScroll !== undefined) {
       pinnedScroll = scrollY + anchored.getBoundingClientRect().top - offset(anchored);
     }
   });
@@ -123,6 +128,8 @@
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleReflow);
+  // Content can grow or shrink at the bottom of the page without a scroll event.
+  new ResizeObserver(scheduleUpdate).observe(shell);
   if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     track(hashTarget());
     realign = Boolean(anchored);
