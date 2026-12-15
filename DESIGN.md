@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.1.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.2.0 候选（未发布）。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -145,7 +145,7 @@ Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 �
 
 Showcase 本身使用共享系统，不做营销首页。组件页与两个完整参考页可独立离线打开：[Infrastructure](showcase/infrastructure.html) 与 [Agent Runtime](showcase/agent-runtime.html) 用不同教学抽象和章节组织展示组件组合，不是正式课程或固定课件模板。组件状态、压力用例和截图见 [Showcase 状态与压力索引](docs/audit/showcase-verification.md)。
 
-发布准备以 [R5 综合验收与独立审查](docs/audit/r5-acceptance.md) 为准。
+本轮按[双参考页连续滚动记录](docs/audit/v0.2.0-scroll.md)逐帧验证。固定视口下桌面目录 left 极差与各正文中心偏差均不得超过 1 CSS px。逐帧检查目录不遮挡内容、插图保持比例且位于正文内、当前项唯一且符合阅读位置。保留 [R5 综合验收与独立审查](docs/audit/r5-acceptance.md) 作为历史记录。
 
 每个组件和完整页面检查 2560/1920/1440/1280/768/390/320px，必要时保存截图。验证中心轴、容器、目录、正文/图注、控件、长内容、320px、200% 字体/缩放、reduced-motion、离线 file://、确定性构建与版本完整性。键盘和焦点需真实操作；自动 axe/静态测试不能等同完整可访问性认证。
 

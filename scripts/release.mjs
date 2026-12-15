@@ -20,13 +20,14 @@ for (const [path, value] of [['tokens/tokens.json', tokens.version], ['package-l
 execFileSync(process.execPath, [fileURLToPath(new URL('scripts/build.mjs', root)), '--check'], { stdio: 'inherit' });
 
 const files = [
-  'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', `docs/releases/v${version}.md`, 'scripts/verify-vendor.mjs',
+  'docs/releases/v0.1.0.md', 'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', `docs/releases/v${version}.md`, 'scripts/verify-vendor.mjs',
   ...[
     'r5-regression.md', 'r5-visual-review.md', 'showcase-verification.md',
-    'r5-acceptance.md',
+    'r5-acceptance.md', 'v0.2.0-scroll.md', 'scroll-agent-runtime.json', 'scroll-infrastructure.json',
     'r2-controls-verification.md', 'r2-content-components-verification.md',
     'r3-figure-verification.md', 'r3-learning-verification.md', 'workbench-browser-check.json',
     ...[
+      'scroll-agent-runtime-1366', 'scroll-agent-runtime-390', 'scroll-infrastructure-1366', 'scroll-infrastructure-390',
       'foundations-320', 'typography-320', 'controls-1440', 'controls-320', 'content-components-320',
       'content-components-1440', 'workbench-320', 'showcase-controls-error-320-text200',
       'showcase-directory-1440-open', 'showcase-directory-1440-closed',

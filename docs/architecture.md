@@ -24,6 +24,7 @@ showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS/JS 的离线产物
 scripts/build.mjs           确定性生成与 --check
 scripts/check.mjs           固定色、对比度和布局契约
+tests/scroll.browser.mjs    两参考页逐帧几何、当前项与独立负样本
 tests/figure.browser.mjs    Chromium 几何、可读性与键盘测试
 tests/figure-viewer.browser.mjs 弹窗、多图隔离、触控、离线与静态回退
 tests/learning.browser.mjs  教材语义、响应式、键盘与离线测试
