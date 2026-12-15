@@ -21,17 +21,18 @@
 - success（成功）复用 theory，wait（等待）复用 practice，error（错误）复用 warning，running（运行）复用 architecture；unknown（未知）使用中性 subtle 背景和 primary 文字。背景与文字成对使用；状态必须另有文字或符号，颜色不是唯一线索。
 - `action-*` 区分主动作默认、悬停、按下与前景；`link-text` 配下划线；`focus-ring` 只表示可见焦点；`graph-neutral` 是图解的默认中性色。
 - 不新增渐变、装饰阴影、高饱和主题色或全局绿色。固定色值不得改变；新增语义角色必须有真实消费者，并验证实际渲染对比度；普通文字至少 4.5:1，必要非文字至少 3:1。
+- 阅读角色 `reading-body`、`reading-heading`、`reading-emphasis` 分别复用现有深灰、近黑、蓝灰。与 P0 预览（`#373B42`、`#20242B`、`#4057A7`）相比，实际正文 `#383838` 更中性、标题 `#2F2F2F` 稍浅，强调 `#405B70` 更低饱和；不改固定色，不使用教学色表示重点。
 
 ## 3. Typography
 
 系统无衬线用于正文和 UI，系统等宽用于代码、日志和变化数值。不加载远程字体，根字号 100%，不禁止缩放。`font.size.*`、`font.weight.*`、`font.leading.*` 的具体值只在 Token JSON 定义。
 
-- Page title：单一 H1，不用营销式大标题。
+- Page title：单一 H1，随视口在 28–34px 间变化（默认根字号），不用营销式大标题。
 - Section、Subsection、Detail heading：H2 表示章节，H3 表示研究问题/机制，H4 只表示局部对象/约束/异常；局部机制标签不得升为 H3 与研究问题竞争。
-- Reading body：连续技术正文；英文行长上限为 60–75 字符级，以真实字体实测为准。
-- Handout：独立连续文章，保留文章阅读节奏。
-- Support：控件、图注与简短辅助；图注使用 `figcaption`，不进入标题层级。Meta：版本、编号、日期，不承载必要解释。
-- Code：代码与日志，保留 `pre` 空白；等宽字体和等宽数字用于源码、日志、指标与计时。
+- Reading body：连续技术正文，默认 17px、行高 1.85；英文行长以真实字体实测为准。
+- Handout：独立连续文章，同一行高，桌面默认 18px，紧凑视口回到 17px。
+- Support：默认 14px，用于图注与简短辅助；图注使用 `figcaption`，不进入标题层级。Meta：版本、日期等，不承载必要解释。
+- Code：默认 15px，保留 `pre` 空白；等宽字体和等宽数字用于源码、日志、指标与计时。
 - Weight：regular 用于正文，medium 用于辅助/UI，heading 用于章节层级，page 只用于单一 H1。
 - Leading：body 用于 Reading，article 用于 Handout，heading 用于章节标题，page 用于 H1，ui 用于短标签/控件，code 用于多行源码与日志。按内容角色组合，不按组件独立扩展。
 
@@ -48,12 +49,12 @@
 
 **正文自身始终位于浏览器视口水平中心；目录独立位于左侧。目录展开、收起、恢复不得移动正文中心轴。** 不用目录与正文组合居中，也不把正文居中于目录剩余区域。
 
-- Reading（`layout.reading`）：正文、课程讲解、普通图、复习。
-- Handout（`layout.handout`）：独立连续文字讲义。
+- Reading（`layout.reading`）：正文、课程讲解、普通图、复习；默认上限 43.5rem（696px）。
+- Handout（`layout.handout`）：独立连续文字讲义，与 Reading 同上限、同轴。
 - Wide（`layout.wide`）：复杂架构图、多图、对比表格。
 - Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
 - `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；`runtime/page-shell.js` 提供唯一 `aria-current="location"`、反向/快速滚动跟踪与深链接同步。Canvas 需真实内容校准，不设虚构实现。
-- 目录内的章节链接使用整行圆角卡片，长标题自然换行。默认和已访问项使用中性浅底，悬停加深。当前章节使用白底与行首实线标记，预留标记宽度，切换时不改变字重或尺寸。键盘焦点另用内收描边，避免被滚动容器裁切。正文链接保留下划线。
+- 目录使用透明底与连续 1px 左线，链接默认 15px、保留整行点击热区。悬停仅加极浅底色；当前项使用 2px 标记和更高字重，补偿内边距以固定文字起点。键盘焦点另用内收描边，与标记同时可见，不被滚动容器裁切。正文链接保留下划线。
 - 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，Hero 保留单一 H1。移动模式采用 MAR 式原生 `details`，不采用 MBI 覆盖式面板：前者无需遮罩、焦点圈禁和额外面板状态即可保留 Enter/Space、无 JS 阅读与焦点返回，是本共享场景的最简单完整方案。桌面目录与正文同网格区域并 sticky，紧凑视口在正文前原生重排；初始桌面展开、紧凑收起，跨断点恢复对应默认状态，不保存跨会话状态。Esc 关闭目录并把焦点返回 `summary`；断点收起若隐藏目录内焦点，也返回 `summary`。紧凑视口选择链接后关闭，链接保留原生 hash/history，目标标题可编程聚焦。
   当前深链在断点或缩放重排后保持目标与目录当前位置；读者滚离目标后以实际阅读位置为准，保留原 hash 但不重新跳转。
 - 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时，Header 取消 sticky，目录回到正文前的文档流并取消高度限制。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
@@ -93,7 +94,7 @@
 | Status | 状态文字提供名称与第二线索；仅动态非紧急更新用 `role="status"` | 不进入 Tab 顺序 | 非操作控件，不定义 disabled/loading；等待用 `data-state="wait"` |
 | Progress | 显式 label 以 `aria-labelledby` 关联原生 `progress`，可见数值用 output | 不进入 Tab 顺序 | 非操作控件；无 `value` 表示不确定进度 |
 
-窄屏断点内 Input/Select 使用 `font.size.body`（16px），其余控件保持 `control.font`；所有标签允许换行且控件以 `min-block-size` 增高。320px 下长标签不裁切，200% 缩放不限制页面缩放。
+窄屏断点内 Input/Select 使用 `control.inputFont`（16px），其余控件保持 `control.font`；Workbench 输入也用独立的 `control.inputFont`。所有标签允许换行且控件以 `min-block-size` 增高。320px 下长标签不裁切，200% 缩放不限制页面缩放。
 
 ### 6.2 Disclosure、代码与表格（已实现）
 
@@ -107,12 +108,14 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 
 使用 `diagrams/figure.css` 的 `figure.lds-figure`，图像容器二选一，禁止叠加。多图对照用 `.lds-figure-grid`。
 
+编号与 H3 放在 `.lds-figure-header` 同排，标题可自然换行。末尾 `figcaption` 先放短图注 `.lds-figure-caption`，再放默认收起的 `details.lds-figure-alternative`（“文字说明与来源”）；`aria-describedby` 指向短图注，不指向整个折叠内容。
+
 - 正文图放在 Reading，`.lds-figure-media` 直接包裹 `img` 或内联 `svg`，最大宽度 100%，高度自动，图注与正文对齐。普通图无需滚动区或 Tab 停靠点。
 - 只有必须保留原尺寸和空间关系的复杂图才在 Wide 使用 `.lds-figure-scroll`，提供 `tabindex="0"`、`role="region"`、具体 `aria-label` 和包含完整等价文字的原生 `details`。Wide 本身不保证足够宽，保持固定目录的安全间距。
 - SVG 保留正确的 viewBox。按实际显示宽度复核标注、箭头、连线和图例。密集图优先拆分阶段、分行或改用纵向流程，见[插图接入](docs/integration.md#正文插图)。
-- 离线放大是可选增强。引入 `styles/controls.css` 和 `runtime/figure.js` 后，每张图单独提供“放大查看”。原生 dialog 默认适屏，显示本图图注和来源，切到原始尺寸后用方向键或触控在图内滚动。关闭、Esc 或点遮罩返回触发按钮，视口不变时恢复原阅读位置。没有脚本或浏览器不支持 dialog 时保留正文图和文字替代。
+- 离线放大是可选增强。引入 `styles/controls.css` 和 `runtime/figure.js` 后，图头尾端提供带可访问名称和可见焦点的“放大查看”本地 SVG 图标按钮，热区至少 44×44px。原生 dialog 默认适屏，显示本图图注和来源，切到原始尺寸后用方向键或触控在图内滚动。关闭、Esc 或点遮罩返回触发按钮，视口不变时恢复原阅读位置。没有脚本或浏览器不支持 dialog 时保留正文图和文字替代。
 
-- 默认节点中性；当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
+- 普通节点使用较细的中性边线；判断节点叠加 `.lds-diagram-decision` 以突出边线和文字。当前节点/路径用 architecture；异常 warning；等待 practice；成功 theory；进阶 extension。每种状态另有文字、线型或符号。
 - `diagrams/figure.css` 的内部类以 `.lds-diagram-node[data-state]` 表达 current/success/wait/error/empty，以 `.lds-diagram-group` 表达分组，以 `.lds-diagram-flow`、`.lds-diagram-current`、`.lds-diagram-async`、`.lds-diagram-error` 组合关系线；时序生命线使用 `.lds-diagram-lifeline`，箭头标记使用对应 marker 类。状态机和生命周期复用状态节点，不另建领域状态类。
 - 实线/虚线区分同步/异步或当前/背景，但具体含义必须在图例中说明；异常同时有点线和 `×`/“异常”文字，空状态同时有虚线框和“空”文字。箭头表达明确关系，未核实关系不画成事实。
 - 多图、lane 和状态轨迹按内容自然分组；lane 高度由本分支内容决定，不与最长分支强制等高。长标签在 SVG 内主动分行并保留节点内边距；空/异常状态显示明确文字，不用空白或颜色代替解释。
@@ -125,6 +128,7 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 实现入口为 `learning/learning.css`，组合原生 HTML 与 Foundations，不需要 JavaScript。组件可独立使用，不规定章节顺序、课程 ID、知识编号或固定证据字段。
 
 - Guide 使用有标题的 `aside` 提供阅读提示；Objectives 使用列表；Mechanism 的核心解释直接可见，研究问题与局部对象分别使用 H3/H4。
+- Guide 使用轻左线、小标题和留白。关键结论使用 `.lds-takeaway`，作者显式写入 `.lds-takeaway-label` 和 `<strong>` 核心句；后续解释保持正文字重。两者均不按段落顺序或文案自动套用。
 - Source Anatomy 与 Answer Disclosure 使用原生 `details/summary`，默认关闭；Summary 保留触控尺寸和可见焦点。长源码只在有名称、可聚焦的 `pre` 区域局部滚动。
 - Evidence 使用 `figure`、`figcaption` 与课程提供的通用标签/值，状态与来源直接可见；不得把教学抽象写成实测证据。
 - Comparison 使用自然重排的网格，复杂对照进入 Wide；Handout 使用 `article.lds-handout` 保持连续文章节奏；Review 使用列表组织问题，不与 Answer 强绑定固定数量。

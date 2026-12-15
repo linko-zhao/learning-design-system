@@ -113,8 +113,8 @@ test('Reading fits fixed and viewBox-only SVGs inline and via img', async () => 
       assert(sample.aligned && !sample.overflow, message);
       assert(Math.abs(sample.height - sample.width * sample.h / sample.w) < 1, message);
       if (width === 1440 && sample.w === 1200) {
-        assert.equal(sample.readingWidth, 640);
-        assert(Math.abs(sample.labelSize - 7.5) < 0.1, '14px source labels require reflow review');
+        assert.equal(sample.readingWidth, 696);
+        assert(Math.abs(sample.labelSize - 8.1) < 0.1, '14px source labels require reflow review');
       }
     }
     results.push({ width, cases });

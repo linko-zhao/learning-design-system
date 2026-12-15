@@ -46,34 +46,32 @@
   min-block-size: var(--control-min);
   padding-block: var(--space-2);
   color: var(--text-heading);
+  font-size: var(--font-size-toc);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
 .lds-toc ul { margin: 0; padding: 0; list-style: none; }
-.lds-toc li + li { margin-block-start: var(--space-1); }
 .lds-toc a {
   display: grid;
   align-items: center;
   min-block-size: var(--control-min);
   padding: var(--space-2) var(--space-3);
-  border-inline-start: var(--space-1) solid transparent;
-  border-radius: var(--radius-control);
-  background: var(--bg-subtle);
+  border-inline-start: var(--border-width) solid var(--border-strong);
   color: var(--text-primary);
-  font-size: var(--control-font);
+  font-size: var(--font-size-toc);
   line-height: var(--font-leading-ui);
   text-decoration: none;
-  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 @media (hover: hover) {
-  .lds-toc a:hover { background: var(--bg-hover); }
+  .lds-toc a:hover { background: var(--bg-subtle); }
 }
 .lds-toc a[aria-current="location"] {
-  background: var(--bg-surface);
-  color: var(--text-heading);
-  border-inline-start-color: currentColor;
+  padding-inline-start: calc(var(--space-3) - var(--border-width));
+  border-inline-start: calc(2 * var(--border-width)) solid var(--reading-emphasis);
+  color: var(--reading-heading);
+  font-weight: var(--font-weight-heading);
 }
 /* Keep the focus ring inside the scrolling rail, clear of the current marker. */
 .lds-toc :is(summary, a):focus-visible {
@@ -129,6 +127,9 @@
 }
 .lds-wide { --container-max: var(--layout-wide); }
 .lds-workbench { --container-max: var(--layout-workbench); }
+@media (width < 48rem) {
+  .lds-handout { font-size: var(--font-size-body); }
+}
 @media (max-width: 30rem) {
   .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
 }

@@ -80,7 +80,7 @@
 .lds-icon-button:active:not(:disabled):not([aria-disabled="true"]),
 .lds-segmented input:not(:disabled) + label:active { background: var(--action-active); border-color: var(--action-active); color: var(--action-text); }
 @media (max-width: /* @token:breakpoint.narrow */) {
-  .lds-input, .lds-select { font-size: var(--font-size-body); }
+  .lds-input, .lds-select { font-size: var(--control-input-font); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label { transition: background-color var(--motion-feedback) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), color var(--motion-feedback) var(--motion-ease); }

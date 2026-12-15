@@ -41,6 +41,9 @@
   --action-text: #FFFFFF;
   --focus-ring: #495967;
   --link-text: #405B70;
+  --reading-body: #383838;
+  --reading-heading: #2F2F2F;
+  --reading-emphasis: #405B70;
   --graph-neutral: #666666;
   --state-success-bg: #EFF2EF;
   --state-success-text: #536B58;
@@ -54,23 +57,24 @@
   --state-running-text: #536979;
   --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
-  --font-size-page-title: 2rem;
+  --font-size-page-title: clamp(1.75rem, 1.5rem + 0.75vw, 2.125rem);
   --font-size-section: 1.5rem;
   --font-size-subsection: 1.25rem;
   --font-size-detail-heading: 1.0625rem;
-  --font-size-body: 1rem;
-  --font-size-article: 1.0625rem;
+  --font-size-body: 1.0625rem;
+  --font-size-article: 1.125rem;
   --font-size-support: 0.875rem;
   --font-size-meta: 0.8125rem;
-  --font-size-code: 0.875rem;
+  --font-size-code: 0.9375rem;
+  --font-size-toc: 0.9375rem;
   --font-size-diagram: 16px;
   --font-size-diagram-meta: 14px;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-heading: 600;
   --font-weight-page: 650;
-  --font-leading-body: 1.8;
-  --font-leading-article: 1.8;
+  --font-leading-body: 1.85;
+  --font-leading-article: 1.85;
   --font-leading-heading: 1.4;
   --font-leading-page: 1.3;
   --font-leading-ui: 1.5;
@@ -90,12 +94,13 @@
   --control-min: 2.75rem;
   --control-compact-min: 2.5rem;
   --control-font: 0.875rem;
+  --control-input-font: 1rem;
   --icon-sm: 1rem;
   --icon-md: 1.25rem;
   --icon-lg: 1.5rem;
   --icon-stroke: 1.5;
-  --layout-reading: 40rem;
-  --layout-handout: 40rem;
+  --layout-reading: 43.5rem;
+  --layout-handout: 43.5rem;
   --layout-wide: 70rem;
   --layout-workbench: 70rem;
   --layout-toc: 14.5rem;
@@ -118,11 +123,11 @@ html { font-size: 100%; scroll-behavior: auto; }
 body {
   margin: 0;
   background: var(--bg-page);
-  color: var(--text-primary);
+  color: var(--reading-body);
   font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-body) var(--font-text);
   overflow-wrap: break-word;
 }
-h1, h2, h3, h4 { color: var(--text-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
+h1, h2, h3, h4 { color: var(--reading-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
 h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
 h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
 h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
@@ -132,7 +137,7 @@ p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 a { color: var(--link-text); text-underline-offset: .2em; }
 code, pre { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
 code { font-size: var(--font-size-code); }
-pre { overflow: auto; margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); line-height: var(--font-leading-code); }
+pre { overflow: auto; margin: 0 0 var(--space-4); padding: var(--space-3); background: var(--bg-subtle); border: var(--border-width) solid var(--border-default); border-radius: var(--radius-small); font-size: var(--font-size-code); line-height: var(--font-leading-code); }
 figure { margin: var(--space-8) 0; }
 figure pre { margin-bottom: 0; }
 figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
@@ -200,34 +205,32 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   min-block-size: var(--control-min);
   padding-block: var(--space-2);
   color: var(--text-heading);
+  font-size: var(--font-size-toc);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 .lds-toc nav { padding-block-end: var(--space-3); }
 .lds-toc ul { margin: 0; padding: 0; list-style: none; }
-.lds-toc li + li { margin-block-start: var(--space-1); }
 .lds-toc a {
   display: grid;
   align-items: center;
   min-block-size: var(--control-min);
   padding: var(--space-2) var(--space-3);
-  border-inline-start: var(--space-1) solid transparent;
-  border-radius: var(--radius-control);
-  background: var(--bg-subtle);
+  border-inline-start: var(--border-width) solid var(--border-strong);
   color: var(--text-primary);
-  font-size: var(--control-font);
+  font-size: var(--font-size-toc);
   line-height: var(--font-leading-ui);
   text-decoration: none;
-  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 @media (hover: hover) {
-  .lds-toc a:hover { background: var(--bg-hover); }
+  .lds-toc a:hover { background: var(--bg-subtle); }
 }
 .lds-toc a[aria-current="location"] {
-  background: var(--bg-surface);
-  color: var(--text-heading);
-  border-inline-start-color: currentColor;
+  padding-inline-start: calc(var(--space-3) - var(--border-width));
+  border-inline-start: calc(2 * var(--border-width)) solid var(--reading-emphasis);
+  color: var(--reading-heading);
+  font-weight: var(--font-weight-heading);
 }
 /* Keep the focus ring inside the scrolling rail, clear of the current marker. */
 .lds-toc :is(summary, a):focus-visible {
@@ -283,6 +286,9 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 }
 .lds-wide { --container-max: var(--layout-wide); }
 .lds-workbench { --container-max: var(--layout-workbench); }
+@media (width < 48rem) {
+  .lds-handout { font-size: var(--font-size-body); }
+}
 @media (max-width: 30rem) {
   .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
 }
@@ -369,7 +375,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-icon-button:active:not(:disabled):not([aria-disabled="true"]),
 .lds-segmented input:not(:disabled) + label:active { background: var(--action-active); border-color: var(--action-active); color: var(--action-text); }
 @media (max-width: 30rem) {
-  .lds-input, .lds-select { font-size: var(--font-size-body); }
+  .lds-input, .lds-select { font-size: var(--control-input-font); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label { transition: background-color var(--motion-feedback) var(--motion-ease), border-color var(--motion-feedback) var(--motion-ease), color var(--motion-feedback) var(--motion-ease); }
@@ -423,9 +429,9 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 }
 
 .lds-figure { min-inline-size: 0; }
-.lds-figure-header { margin-bottom: var(--space-3); }
-.lds-figure-header h3 { margin: 0; }
-.lds-figure-number { margin-bottom: var(--space-1); }
+.lds-figure-header { display: flex; align-items: baseline; gap: var(--space-2); margin-block-end: var(--space-3); }
+.lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+.lds-figure-number { flex: none; margin: 0; font-size: var(--font-size-support); }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
 .lds-figure-media { min-inline-size: 0; max-inline-size: 100%; }
 .lds-figure-media > img,
@@ -436,7 +442,8 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
 .lds-figure-legend li { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-figure-legend svg { flex: none; inline-size: var(--icon-lg); block-size: var(--icon-lg); }
-.lds-figure-alternative { margin-top: var(--space-3); font-size: var(--font-size-support); line-height: var(--font-leading-body); }
+.lds-figure-caption { margin: 0; }
+.lds-figure-alternative { font-weight: var(--font-weight-regular); }
 .lds-figure-alternative summary { min-block-size: var(--control-min); padding-block: var(--space-3); cursor: pointer; }
 .lds-figure-source { margin: var(--space-2) 0 0; }
 .lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
@@ -446,7 +453,9 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
 .lds-diagram text { fill: var(--text-primary); }
 .lds-diagram .lds-meta { fill: var(--text-secondary-tinted); font-size: var(--font-size-diagram-meta); }
-.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--graph-neutral); stroke-width: var(--icon-stroke); }
+.lds-diagram-node > rect { fill: var(--bg-surface); stroke: var(--border-control); stroke-width: var(--border-width); }
+.lds-diagram-node.lds-diagram-decision > rect { fill: var(--bg-subtle); stroke: var(--reading-emphasis); stroke-width: 2; }
+.lds-diagram-decision text { font-weight: var(--font-weight-heading); }
 .lds-diagram-node[data-state="current"] > rect { fill: var(--architecture-bg); stroke: var(--architecture-text); stroke-width: 2; }
 .lds-diagram-node[data-state="current"] text { fill: var(--architecture-text); }
 .lds-diagram-node[data-state="success"] > rect { fill: var(--theory-bg); stroke: var(--theory-text); }
@@ -468,8 +477,12 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-diagram-marker-error { fill: var(--warning-text); }
 
 .lds-figure-open {
-  display: flex;
-  margin: var(--space-2) auto 0;
+  flex: none;
+  align-self: start;
+  margin-inline-start: auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--reading-emphasis);
   scroll-margin-block-start: calc(var(--lds-header-height, 0px) + var(--space-4));
 }
 html.lds-viewing { overflow: hidden; }
@@ -506,17 +519,29 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
   overflow-wrap: anywhere;
 }
 
-.lds-guide, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
+.lds-guide, .lds-takeaway, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
   min-inline-size: 0;
   margin-block: var(--space-8);
 }
 .lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
-.lds-guide {
-  padding: var(--space-4);
+.lds-guide, .lds-takeaway {
+  padding-inline: var(--space-4);
   border-inline-start: var(--border-width) solid var(--border-strong);
+}
+.lds-guide > h3:first-child { font-size: var(--font-size-detail-heading); margin-block-end: var(--space-2); }
+.lds-takeaway {
+  padding-block: var(--space-3);
+  border-inline-start: 3px solid var(--reading-emphasis);
   background: var(--bg-subtle);
 }
-.lds-guide > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
+.lds-takeaway-label {
+  margin-block-end: var(--space-1);
+  color: var(--reading-emphasis);
+  font-size: var(--font-size-support);
+  font-weight: var(--font-weight-heading);
+}
+.lds-takeaway p + p { margin-block-end: var(--space-2); }
+.lds-guide > :last-child, .lds-takeaway > :last-child, .lds-evidence > :last-child, .lds-comparison-grid > section > :last-child { margin-bottom: 0; }
 .lds-objectives ul, .lds-review ol, .lds-source-annotations { padding-inline-start: var(--space-6); }
 .lds-source, .lds-answer { border-block: var(--border-width) solid var(--border-default); }
 .lds-source > summary, .lds-answer > summary {
@@ -563,7 +588,7 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
   border-radius: var(--radius-control);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
+  font: var(--font-weight-regular) var(--control-input-font)/var(--font-leading-ui) var(--font-text);
 }
 .lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
 .lds-workbench-panel :is(button, input, select) { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
@@ -625,21 +650,22 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <section id="introduction" class="lds-section lds-reading" aria-labelledby="introduction-title">
 <header><p class="lds-meta">Agent Runtime · 观察与定稿 · 虚构参考</p><h1 id="page-title">观察之后，何时可以定稿？</h1><p>所有场景与状态均为固定合成教学快照，不代表真实运行记录或产品承诺。</p></header>
 <h2 id="introduction-title">问题与目标</h2>
-<aside class="lds-guide"><h3>阅读指南</h3><p>先区分“看见一条观察”与“获得足以结束任务的结果”，再读连续讲义，最后在快照 Workbench 中预测并逐步检查四种教学场景。这里的 Agent Runtime 完全虚构；抽象状态不是课程内容、真实运行记录或产品承诺。</p></aside>
+<aside class="lds-guide"><h3>引导问题</h3><p>看到一条观察后，还缺什么才能结束任务？先用连续讲义核对定稿条件，再到快照 Workbench 预测并检查四种教学场景。</p></aside>
 <section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>解释观察记录如何进入当前状态，而不把部分进展误当成最终结果。</li><li>辨认成功、等待、错误、空输入与未知结果的不同含义。</li><li>说明定稿需要明确的完成信号；资料不足时应保留未知，而不是猜测。</li></ul></section>
 </section>
 <section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title">
 <h2 id="mechanism-title">机制：观察是输入，定稿是判断</h2>
-<p>设想一个虚构执行器按序接收任务、收集观察，再形成回答。每次观察只更新已知事实；只要仍有待处理工作，状态就可能是等待。只有完成信号与可用结果同时成立，才将这条合成轨迹标作成功。错误表示某个抽象约束未满足；空输入则是没有可处理对象，并不等于失败。</p>
+<p>设想一个虚构执行器按序接收任务、收集观察，再形成回答。错误表示某个抽象约束未满足；空输入则是没有可处理对象，并不等于失败。</p>
+<div class="lds-takeaway"><p class="lds-takeaway-label">关键结论</p><p><strong>观察记录更新已知事实，不等于满足定稿条件。</strong></p><p>只有没有待处理工作、完成信号明确且结果可用，才可以定稿。</p></div>
 <figure class="lds-figure" aria-labelledby="observation-figure-title" aria-describedby="observation-figure-caption">
-<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · 教学抽象</p><h3 id="observation-figure-title">观察如何走向可定稿结果</h3></header>
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1</p><h3 id="observation-figure-title">观察如何走向可定稿结果？</h3></header>
 <div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 260" role="img" aria-labelledby="observation-svg-title observation-svg-desc">
 <title id="observation-svg-title">从观察到定稿判断</title><desc id="observation-svg-desc">记录观察后检查：没有待处理工作、完成信号明确、结果可用，三项都满足才定稿；否则暂不定稿。</desc>
 <defs><marker id="observation-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0 10 5 0 10z"/></marker></defs>
 <g text-anchor="middle">
 <g class="lds-diagram-node"><rect x="72" y="4" width="128" height="40" rx="6"/><text x="136" y="30">记录观察</text></g>
 <path class="lds-diagram-flow" d="M136 44V68" marker-end="url(#observation-arrow)"/>
-<g class="lds-diagram-node"><rect x="36" y="72" width="200" height="88" rx="6"/>
+<g class="lds-diagram-node lds-diagram-decision"><rect x="36" y="72" width="200" height="88" rx="6"/>
 <text x="136" y="98">无待处理工作</text><text x="136" y="122">完成信号明确</text><text x="136" y="146">结果可用</text></g>
 <path class="lds-diagram-flow" d="M54 160V212" marker-end="url(#observation-arrow)"/>
 <path class="lds-diagram-flow" d="M218 160V212" marker-end="url(#observation-arrow)"/>
@@ -648,8 +674,10 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <g class="lds-diagram-node"><rect x="152" y="216" width="118" height="40" rx="6"/><text x="211" y="242">暂不定稿</text></g>
 </g>
 </svg></div>
-<details class="lds-figure-alternative"><summary>文字替代：展开流程图描述</summary><p>记录观察后检查三项条件：没有待处理工作、完成信号明确、结果可用。三项都满足才定稿；任何一项未满足就暂不定稿。有待处理工作时继续观察；完成信号不明时保留未知。错误和空输入是本图未绘出的独立结果，正文另行说明。</p></details>
-<figcaption id="observation-figure-caption">图注：虚构状态流程；“定稿”表示教学模型中的终止判断，并非任何真实 Agent 系统的机制。</figcaption>
+<figcaption>
+<p id="observation-figure-caption" class="lds-figure-caption">三项条件必须同时满足，否则暂不定稿。</p>
+<details class="lds-figure-alternative"><summary>文字说明与来源</summary><p>记录观察后检查三项条件：没有待处理工作、完成信号明确、结果可用。三项都满足才定稿；任何一项未满足就暂不定稿。有待处理工作时继续观察；完成信号不明时保留未知。错误和空输入是本图未绘出的独立结果，正文另行说明。</p><p class="lds-figure-source">来源：本页虚构教学模型，不代表真实 Agent 系统。</p></details>
+</figcaption>
 </figure>
 </section>
 <article id="handout" class="lds-section lds-handout" aria-labelledby="handout-title">
@@ -1081,7 +1109,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
 
   function figureSource(figure) {
     for (let owner = figure; owner; owner = owner.parentElement?.closest('.lds-figure')) {
-      const source = owner.querySelector(':scope > .lds-figure-source');
+      const source = owner.querySelector(':scope > figcaption > .lds-figure-alternative > .lds-figure-source');
       if (source) return source.textContent.trim();
     }
   }
@@ -1167,19 +1195,28 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
     const image = media.querySelector(':scope > :is(img, svg)');
     if (!image) continue;
     const figure = media.parentElement;
-    const caption = figure.querySelector(':scope > figcaption')?.textContent.trim();
-    const title = figure.querySelector('.lds-figure-header :is(h3,h4)')?.textContent.trim()
-      || image.alt || image.querySelector('title')?.textContent || caption || '图解';
+    const caption = figure.querySelector(':scope > figcaption');
+    const description = (caption?.querySelector('.lds-figure-caption') ?? caption)?.textContent.trim();
+    let header = figure.querySelector(':scope > .lds-figure-header');
+    const title = header?.querySelector(':is(h3,h4)')?.textContent.trim()
+      || image.alt || image.querySelector('title')?.textContent || description || '图解';
 
-    const trigger = button('放大查看');
-    trigger.classList.add('lds-figure-open');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'lds-icon-button lds-figure-open';
+    trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 10h6m-3-3v6" stroke-linecap="round"/></svg>';
     trigger.setAttribute('aria-label', '放大查看 ' + title);
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.onclick = () => {
       const current = media.querySelector(':scope > :is(img, svg)');
-      if (current) openViewer(trigger, current, title, [caption, figureSource(figure)].filter(Boolean).join(' '));
+      if (current) openViewer(trigger, current, title, [description, figureSource(figure)].filter(Boolean).join(' '));
     };
-    media.after(trigger);
+    if (!header) {
+      header = document.createElement('header');
+      header.className = 'lds-figure-header';
+      media.before(header);
+    }
+    header.append(trigger);
   }
 })();
 </script>

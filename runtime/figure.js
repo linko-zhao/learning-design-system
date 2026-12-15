@@ -68,7 +68,7 @@
 
   function figureSource(figure) {
     for (let owner = figure; owner; owner = owner.parentElement?.closest('.lds-figure')) {
-      const source = owner.querySelector(':scope > .lds-figure-source');
+      const source = owner.querySelector(':scope > figcaption > .lds-figure-alternative > .lds-figure-source');
       if (source) return source.textContent.trim();
     }
   }
@@ -154,18 +154,27 @@
     const image = media.querySelector(':scope > :is(img, svg)');
     if (!image) continue;
     const figure = media.parentElement;
-    const caption = figure.querySelector(':scope > figcaption')?.textContent.trim();
-    const title = figure.querySelector('.lds-figure-header :is(h3,h4)')?.textContent.trim()
-      || image.alt || image.querySelector('title')?.textContent || caption || '图解';
+    const caption = figure.querySelector(':scope > figcaption');
+    const description = (caption?.querySelector('.lds-figure-caption') ?? caption)?.textContent.trim();
+    let header = figure.querySelector(':scope > .lds-figure-header');
+    const title = header?.querySelector(':is(h3,h4)')?.textContent.trim()
+      || image.alt || image.querySelector('title')?.textContent || description || '图解';
 
-    const trigger = button('放大查看');
-    trigger.classList.add('lds-figure-open');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'lds-icon-button lds-figure-open';
+    trigger.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M7 10h6m-3-3v6" stroke-linecap="round"/></svg>';
     trigger.setAttribute('aria-label', '放大查看 ' + title);
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.onclick = () => {
       const current = media.querySelector(':scope > :is(img, svg)');
-      if (current) openViewer(trigger, current, title, [caption, figureSource(figure)].filter(Boolean).join(' '));
+      if (current) openViewer(trigger, current, title, [description, figureSource(figure)].filter(Boolean).join(' '));
     };
-    media.after(trigger);
+    if (!header) {
+      header = document.createElement('header');
+      header.className = 'lds-figure-header';
+      media.before(header);
+    }
+    header.append(trigger);
   }
 })();

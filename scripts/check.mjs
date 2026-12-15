@@ -27,7 +27,7 @@ assert.match(controlsCss, /:focus-visible/, 'Controls must expose keyboard focus
 assert.match(controlsCss, /:disabled/, 'Controls must style native disabled state');
 assert.match(controlsCss, /\[aria-busy="true"\]/, 'Controls must expose loading state');
 assert.match(controlsCss, /@media \(hover: hover\)[\s\S]*?:hover/, 'Hover feedback must require a hover-capable pointer');
-assert.match(controlsCss, /@media \(max-width: \/\* @token:breakpoint\.narrow \*\/\)[\s\S]*?font-size: var\(--font-size-body\)/, 'Narrow inputs and selects must use at least 16px');
+assert.match(controlsCss, /@media \(max-width: \/\* @token:breakpoint\.narrow \*\/\)[\s\S]*?font-size: var\(--control-input-font\)/, 'Narrow inputs and selects must use at least 16px');
 const shellRuntime = await readFile(new URL('../runtime/page-shell.js', import.meta.url), 'utf8');
 assert.doesNotMatch(layoutCss + shellRuntime, /--lds-adjacent-width|data-lds-wide-avoidance|avoidWide/, 'Scrolling must not drive directory layout');
 assert(!layoutCss.includes('@token:'), 'Shared layout CSS must resolve build-time breakpoints');
@@ -56,16 +56,15 @@ function assertRule(selector, ...declarations) {
   }
 }
 const renderedRules = [
-  ['body', 'color: var(--text-primary);', 'background: var(--bg-page);'],
-  ['h1, h2, h3, h4', 'color: var(--text-heading);'],
+  ['body', 'color: var(--reading-body);', 'background: var(--bg-page);'],
+  ['h1, h2, h3, h4', 'color: var(--reading-heading);'],
   ['a', 'color: var(--link-text);'],
   [':focus-visible', 'outline: var(--focus-width) solid var(--focus-ring);'],
   ['pre', 'background: var(--bg-subtle);'],
   ['.lds-meta', 'color: var(--text-secondary-tinted);'],
   ['.lds-page-header', 'background: var(--bg-surface);'],
   ['.showcase-hero', 'background: var(--bg-surface);'],
-  ['.specimen-label', 'color: var(--text-secondary-tinted);'],
-  ['.type-page-title', 'color: var(--text-heading);'],
+  ['.type-page-title', 'color: var(--reading-heading);'],
   ['figcaption', 'color: var(--text-secondary-tinted);', 'font-weight: var(--font-weight-medium);'],
   ['.swatch', 'background: var(--bg-surface);'],
   ['.token-card', 'background: var(--bg-surface);'],
@@ -103,6 +102,7 @@ for (const tone of tones) {
   assertRule(`.lds-callout[data-tone="${tone}"]`, `background: var(--${tone}-bg);`, `border-color: var(--${tone}-text);`);
 }
 const textPairs = [
+  ...['body', 'heading', 'emphasis'].flatMap(role => ['color.bg.page', 'color.bg.surface', 'color.bg.subtle', ...toneBackgrounds].map(bg => [`color.reading.${role}`, bg])),
   ...['heading', 'primary'].flatMap(role => ['color.bg.page', 'color.bg.surface', 'color.bg.subtle', ...toneBackgrounds].map(bg => [`color.text.${role}`, bg])),
   ...['color.bg.page', 'color.bg.surface'].map(bg => ['color.text.secondary', bg]),
   ...['color.bg.page', 'color.bg.surface', 'color.bg.subtle', ...toneBackgrounds].map(bg => ['color.text.secondaryTinted', bg]),
@@ -115,7 +115,9 @@ for (const [foreground, background] of textPairs) {
   assert(ratio(value(foreground), value(background)) >= 4.5, `Text contrast failed: ${foreground} / ${background}`);
 }
 const nonTextPairs = [
+  ...['color.bg.page', 'color.bg.subtle'].flatMap(bg => [['color.reading.emphasis', bg], ['color.focus.ring', bg]]),
   ...['color.bg.page', 'color.bg.surface'].flatMap(bg => [['color.border.control', bg], ['color.focus.ring', bg]]),
+  ...['color.bg.surface', 'color.bg.subtle'].map(bg => ['color.border.control', bg]),
   ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
   ['color.graph.neutral', 'color.bg.page'],
   ['color.graph.neutral', 'color.bg.surface']
@@ -123,19 +125,15 @@ const nonTextPairs = [
 for (const [foreground, background] of nonTextPairs) {
   assert(ratio(value(foreground), value(background)) >= 3, `Non-text contrast failed: ${foreground} / ${background}`);
 }
-assert.equal(tokens.font.size.pageTitle, '2rem');
 assert.equal(tokens.font.size.section, '1.5rem');
 assert.equal(tokens.font.size.subsection, '1.25rem');
 assert.equal(tokens.font.size.detailHeading, '1.0625rem');
-assert.equal(tokens.font.size.body, '1rem');
-assert.equal(tokens.font.size.article, '1.0625rem');
-assert.equal(tokens.font.leading.body, 1.8);
-assert.equal(tokens.font.leading.article, 1.8);
+assert.equal(tokens.control.inputFont, '1rem');
 assert.equal(tokens.space['4'], '1rem');
 assert.equal(tokens.space['8'], '2rem');
 assert.equal(tokens.space['12'], '3rem');
-assert.equal(tokens.layout.reading, '40rem');
-assert.equal(tokens.layout.handout, '40rem');
+assert.equal(tokens.layout.reading, '43.5rem');
+assert.equal(tokens.layout.handout, '{layout.reading}');
 assert.equal(tokens.layout.wide, '70rem');
 assert.equal(tokens.layout.workbench, '70rem');
 assert.equal(tokens.layout.toc, '14.5rem');

@@ -26,7 +26,7 @@
 .swatch-label code { display: block; overflow-wrap: anywhere; }
 .type-sample { border-top: var(--border-width) solid var(--border-default); padding-block: var(--space-4); }
 .type-sample > :last-child { margin-bottom: 0; }
-.type-page-title { color: var(--text-heading); font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
+.type-page-title { color: var(--reading-heading); font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; }
 .token-card > h3 { margin-top: 0; }
 .type-support { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
 .specimen-label { color: var(--text-secondary-tinted); font-size: var(--font-size-support); line-height: var(--font-leading-ui); }
@@ -152,6 +152,7 @@ const preserveSourceWhitespace = true;</code></pre><p class="lds-scroll-cue" id=
 </section>
 <section id="learning-components" class="lds-section lds-wide" aria-labelledby="learning-components-title"><h2 id="learning-components-title">Learning Components</h2><p class="lds-reading">各组件只接收通用展示内容，可独立组合；示例均为教学抽象，不规定课程章节、知识编号或证据模型。</p>
 <aside id="learning-guide" class="lds-guide lds-reading" aria-labelledby="learning-guide-title"><h3 id="learning-guide-title">Guide · 阅读路径</h3><p>先阅读可见机制，再按需展开源码，最后使用复习问题检查理解。</p></aside>
+<div class="lds-takeaway lds-reading"><p class="lds-takeaway-label">关键结论</p><p><strong>先看核心解释，再按需展开细节。</strong></p><p>这一标记由作者显式添加；后续说明使用正文字重。</p></div>
 <section id="learning-objectives" class="lds-objectives lds-reading" aria-labelledby="learning-objectives-title"><h3 id="learning-objectives-title">Objectives · 学习目标</h3><ul><li>说出示例输入与输出之间的关系。</li><li>区分可见解释、支持材料与自我检查。</li></ul></section>
 <section id="learning-mechanism" class="lds-mechanism lds-reading" aria-labelledby="learning-mechanism-title"><h3 id="learning-mechanism-title">Mechanism · 示例转换为何保持可读？</h3><p>核心解释始终直接可见。这里只描述抽象输入经过明确规则形成输出，不表示任何专业机制。</p><h4>局部约束</h4><p>长标识符与混合语言内容沿用正文断行规则。</p></section>
 <details id="learning-source" class="lds-source lds-reading"><summary>Source Anatomy · 查看示例源码</summary><p>标注连接表达式与等价解释；默认折叠，不影响正文阅读。</p><ol class="lds-source-annotations"><li><code>input</code>：保存一个抽象示例字符串。</li><li><code>transform(input)</code>：转换该字符串，并把结果保存为 <code>output</code>。</li></ol><pre tabindex="0" role="region" aria-label="示例源码，可横向滚动"><code>const input = "example_with_a_very_long_identifier_that_must_not_force_the_page_to_scroll_horizontally";
@@ -175,7 +176,7 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <section id="learning-reference" class="lds-section lds-reading" aria-labelledby="learning-reference-title"><h2 id="learning-reference-title">Reference · 自由组合骨架</h2><p>同一组件可脱离固定顺序使用；此处仅演示 Guide、Mechanism、Handout、Review 与导航的组合，不是课程模板。</p><aside class="lds-guide"><h3>阅读提示</h3><p>先读机制，再读讲义。</p></aside><section class="lds-mechanism" aria-labelledby="reference-mechanism-title"><h3 id="reference-mechanism-title">研究问题：组件如何保持独立？</h3><p>每个区域拥有自己的标题与通用内容，不依赖页面脚本。</p></section><article class="lds-handout"><h3>补充讲义</h3><p>讲义可接在任意机制说明之后。</p></article><section class="lds-review"><h3>复习</h3><ol><li>用自己的话说明组件边界。</li></ol></section><nav class="lds-lesson-nav" aria-label="参考页导航"><a href="#learning-components">返回组件示例</a></nav></section>
 <section id="diagrams" class="lds-section lds-wide" aria-labelledby="diagrams-title"><h2 id="diagrams-title">Figures / Diagrams</h2><p class="lds-reading">Figure 壳统一研究问题、可选编号、图本体、图注、图例与来源。普通图留在 Reading；只有复杂宽图进入 Wide。以下均为通用教学抽象，不表示课程专业机制。</p>
 <figure id="figure-ordinary" class="lds-figure lds-reading" aria-labelledby="figure-ordinary-title" aria-describedby="figure-ordinary-caption">
-<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1 · Reading</p><h3 id="figure-ordinary-title">研究问题：抽象输入如何经过明确转换成为输出？</h3></header>
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1</p><h3 id="figure-ordinary-title">研究问题：抽象输入如何经过明确转换成为输出？</h3></header>
 <div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 96" role="img" aria-labelledby="ordinary-svg-title ordinary-svg-desc">
 <title id="ordinary-svg-title">输入、转换与输出</title><desc id="ordinary-svg-desc">抽象输入通过实线箭头进入共享转换，再进入抽象输出。</desc>
 <defs><marker id="ordinary-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
@@ -187,10 +188,10 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 </g>
 </svg></div>
 <ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：明确关系</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="current"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>蓝灰框：当前输出</li></ul>
-<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象，非真实部署。</p><figcaption id="figure-ordinary-caption">普通图与 Reading 同轴；图形按阅读栏等比缩小，图例可换行。图注说明抽象关系，不进入标题层级。</figcaption>
+<figcaption><p id="figure-ordinary-caption" class="lds-figure-caption">普通图与 Reading 同轴；图形按阅读栏等比缩小，图例可换行。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象，非真实部署。</p></details></figcaption>
 </figure>
 <figure id="figure-wide" class="lds-figure" aria-labelledby="figure-wide-title" aria-describedby="figure-wide-caption">
-<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 2 · Wide</p><h3 id="figure-wide-title">研究问题：宽图中的当前路径与背景关系如何同时保持可读？</h3></header>
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 2</p><h3 id="figure-wide-title">研究问题：宽图中的当前路径与背景关系如何同时保持可读？</h3></header>
 <div class="lds-figure-scroll" tabindex="0" role="region" aria-label="宽图：抽象转换的完整路径"><svg class="lds-diagram" width="47.5rem" height="13.75rem" viewBox="0 0 760 220" role="img" aria-labelledby="wide-svg-title wide-svg-desc">
 <title id="wide-svg-title">抽象转换的完整路径</title><desc id="wide-svg-desc">输入经过第一步和第二步到达输出；从输入指向输出的虚线表示背景关系。</desc>
 <defs><marker id="wide-current-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-current" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="wide-neutral-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
@@ -199,11 +200,10 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <text x="350" y="190" text-anchor="middle">实线：当前路径；虚线：背景关系</text>
 </svg></div>
 <ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-current" x1="2" y1="12" x2="22" y2="12"/></svg>实线：当前路径</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-background" x1="2" y1="12" x2="22" y2="12"/></svg>虚线：背景关系</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="success"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>完成：文字与 success 色共同表达</li></ul>
-<details class="lds-figure-alternative"><summary>阅读完整文字替代</summary><ol><li>抽象输入通过当前路径进入第一步。</li><li>第二步承接第一步，再进入抽象输出。</li><li>一条背景关系从抽象输入指向抽象输出；它不属于当前路径。</li></ol></details>
-<p class="lds-figure-source lds-meta">来源：共享系统压力示例 · 教学抽象，非真实部署。</p><figcaption id="figure-wide-caption">复杂宽图进入 Wide；窄屏保留原始文字尺寸，只在有名称、可聚焦的局部区域横向滚动，并提供完整文字替代。</figcaption>
+<figcaption><p id="figure-wide-caption" class="lds-figure-caption">复杂宽图进入 Wide；窄屏保留原始文字尺寸，只在有名称、可聚焦的局部区域横向滚动。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><ol><li>抽象输入通过当前路径进入第一步。</li><li>第二步承接第一步，再进入抽象输出。</li><li>一条背景关系从抽象输入指向抽象输出；它不属于当前路径。</li></ol><p class="lds-figure-source">来源：共享系统压力示例 · 教学抽象，非真实部署。</p></details></figcaption>
 </figure>
 <figure id="figure-states" class="lds-figure" aria-labelledby="figure-states-title" aria-describedby="figure-states-caption">
-<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 3 · 分层状态机 / 压力布局</p><h3 id="figure-states-title">研究问题：长短分支、长标签与空/异常状态如何共用状态语言？</h3></header>
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 3</p><h3 id="figure-states-title">研究问题：长短分支、长标签与空/异常状态如何共用状态语言？</h3></header>
 <div class="lds-figure-scroll" tabindex="0" role="region" aria-label="分层状态机：长短分支与异常压力示例"><svg class="lds-diagram" width="47.5rem" height="20.625rem" viewBox="0 0 760 330" role="img" aria-labelledby="states-svg-title states-svg-desc">
 <title id="states-svg-title">分层状态机的自然高度分支</title><desc id="states-svg-desc">抽象起点分为两个并列分支：短分支直接完成，长分支包含三行长标签、异常和空状态。分支高度不同，异常使用点线和叉号，空状态使用虚线框。</desc>
 <defs><marker id="states-neutral-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="states-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-error" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
@@ -218,11 +218,10 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <g class="lds-diagram-node" data-state="empty"><rect x="570" y="235" width="150" height="50" rx="6"/><text x="645" y="266" text-anchor="middle">○ 空 / 未知</text></g>
 </svg></div>
 <ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：普通转换</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-async" x1="2" y1="12" x2="22" y2="12"/></svg>虚线：异步进入空状态</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-error" x1="2" y1="12" x2="22" y2="12"/></svg>点线 + ×：异常</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><g class="lds-diagram-node" data-state="empty"><rect x="3" y="3" width="18" height="18" rx="3"/></g></svg>虚线框 + 空：无内容</li></ul>
-<details class="lds-figure-alternative"><summary>阅读状态图文字替代</summary><ol><li>抽象起点分成两个并列分支：短分支直接完成；长分支进入标识符为 step_with_an_extremely_long_identifier 的当前状态，两个分组按内容使用不同高度。</li><li>长标签状态可通过点线进入“异常”，也可通过表示异步关系的虚线进入“空 / 未知”。</li></ol></details>
-<p class="lds-figure-source lds-meta">来源：共享系统压力示例 · 教学抽象，非真实状态机或实测证据。</p><figcaption id="figure-states-caption">短 lane 高 100 个视图单位，长 lane 高 240；不与最长分支强制等高。长标识符主动分行，异常与空状态均有文字和线型冗余。</figcaption>
+<figcaption><p id="figure-states-caption" class="lds-figure-caption">短 lane 高 100 个视图单位，长 lane 高 240；不与最长分支强制等高。长标识符主动分行，异常与空状态均有文字和线型冗余。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><ol><li>抽象起点分成两个并列分支：短分支直接完成；长分支进入标识符为 step_with_an_extremely_long_identifier 的当前状态，两个分组按内容使用不同高度。</li><li>长标签状态可通过点线进入“异常”，也可通过表示异步关系的虚线进入“空 / 未知”。</li></ol><p class="lds-figure-source">来源：共享系统压力示例 · 教学抽象，非真实状态机或实测证据。</p></details></figcaption>
 </figure>
 <figure id="figure-sequence" class="lds-figure" aria-labelledby="figure-sequence-title" aria-describedby="figure-sequence-caption">
-<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 4 · 时序 / 生命周期</p><h3 id="figure-sequence-title">研究问题：时序关系与生命周期状态如何区分而不增加图形容器？</h3></header>
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 4</p><h3 id="figure-sequence-title">研究问题：时序关系与生命周期状态如何区分而不增加图形容器？</h3></header>
 <div class="lds-figure-scroll" tabindex="0" role="region" aria-label="时序与生命周期：同步、异步和异常"><svg class="lds-diagram" width="42.5rem" height="24.375rem" viewBox="0 0 680 390" role="img" aria-labelledby="sequence-svg-title sequence-svg-desc">
 <title id="sequence-svg-title">同步、异步、异常与通用生命周期</title><desc id="sequence-svg-desc">两个抽象参与者通过实线同步请求、虚线异步回复和点线异常交互。下方当前、等待、完成节点表示独立生命周期。</desc>
 <defs><marker id="sequence-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-current" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="sequence-neutral-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker><marker id="sequence-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker-error" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
@@ -235,11 +234,10 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 <g class="lds-diagram-node" data-state="current"><rect x="100" y="302" width="110" height="56" rx="6"/><text x="155" y="336" text-anchor="middle">● 当前</text></g><g class="lds-diagram-node" data-state="wait"><rect x="285" y="302" width="110" height="56" rx="6"/><text x="340" y="336" text-anchor="middle">◷ 等待</text></g><g class="lds-diagram-node" data-state="success"><rect x="470" y="302" width="110" height="56" rx="6"/><text x="525" y="336" text-anchor="middle">✓ 完成</text></g>
 </svg></div>
 <ul class="lds-figure-legend" aria-label="图例"><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow" x1="2" y1="12" x2="22" y2="12"/></svg>实线：同步</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-async" x1="2" y1="12" x2="22" y2="12"/></svg>虚线：异步</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-flow lds-diagram-error" x1="2" y1="12" x2="22" y2="12"/></svg>点线 + ×：异常</li><li><svg class="lds-diagram" viewBox="0 0 24 24" aria-hidden="true"><line class="lds-diagram-lifeline" x1="12" y1="2" x2="12" y2="22"/></svg>点划线：生命线</li></ul>
-<details class="lds-figure-alternative"><summary>阅读时序图文字替代</summary><ol><li>参与者 A 向 B 发出同步请求，B 随后向 A 发出异步回复；A 向 B 的异常路径以点线和叉号单独表示。</li><li>独立生命周期从当前经过等待到完成；节点文字和符号不依赖颜色表达状态。</li></ol></details>
-<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象，非真实调用证据。</p><figcaption id="figure-sequence-caption">参与者、生命线和生命周期复用节点与关系类；时序的同步/异步含义由本图图例定义，不能套用到其他图而不说明。</figcaption>
+<figcaption><p id="figure-sequence-caption" class="lds-figure-caption">参与者、生命线和生命周期复用节点与关系类；时序的同步/异步含义由本图图例定义，不能套用到其他图而不说明。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><ol><li>参与者 A 向 B 发出同步请求，B 随后向 A 发出异步回复；A 向 B 的异常路径以点线和叉号单独表示。</li><li>独立生命周期从当前经过等待到完成；节点文字和符号不依赖颜色表达状态。</li></ol><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象，非真实调用证据。</p></details></figcaption>
 </figure>
 <figure id="figure-comparison" class="lds-figure" aria-labelledby="figure-comparison-title" aria-describedby="figure-comparison-caption">
-<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 5 · 多图对照</p><h3 id="figure-comparison-title">研究问题：两个抽象路径的差异如何并列呈现而不产生嵌套面板？</h3></header>
+<header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 5</p><h3 id="figure-comparison-title">研究问题：两个抽象路径的差异如何并列呈现而不产生嵌套面板？</h3></header>
 <div class="lds-figure-grid">
 <figure class="lds-figure" aria-labelledby="comparison-a-title"><header class="lds-figure-header"><h4 id="comparison-a-title">路径 A：直接转换</h4></header><div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 96" role="img" aria-labelledby="comparison-a-svg-title"><title id="comparison-a-svg-title">输入直接到达输出</title>
 <defs><marker id="comparison-a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="lds-diagram-marker" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>
@@ -260,7 +258,7 @@ const output = transform(input);</code></pre><p class="lds-meta">来源：共享
 </g>
 </svg></div><figcaption>路径 B：等待同时使用文字和 practice 色表达。</figcaption></figure>
 </div>
-<p class="lds-figure-source lds-meta">来源：共享系统通用示例 · 教学抽象。</p><figcaption id="figure-comparison-caption">多图按内容自然分组；空间不足时改为单列，子图不增加重复边框，也不强制等高。</figcaption>
+<figcaption><p id="figure-comparison-caption" class="lds-figure-caption">多图按内容自然分组；空间不足时改为单列，子图不增加重复边框，也不强制等高。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p class="lds-figure-source">来源：共享系统通用示例 · 教学抽象。</p></details></figcaption>
 </figure>
 </section>
 <section class="lds-section lds-reading" aria-labelledby="motion-title"><h2 id="motion-title">反馈与边界</h2><aside class="lds-callout" data-tone="architecture"><h3>减少动态效果</h3><p>启用系统的“减少动态效果”后，加载样例保留文字和静态标记，Workbench 禁用自动播放，但仍可手动步进。</p></aside><p class="lds-meta">使用 Tab 查看可见焦点；有鼠标时可比较悬停和按下状态。窄屏可通过目录切换布局两态；图、源码和宽表留在局部滚动区。</p></section>

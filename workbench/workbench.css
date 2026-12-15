@@ -15,7 +15,7 @@
   border-radius: var(--radius-control);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
+  font: var(--font-weight-regular) var(--control-input-font)/var(--font-leading-ui) var(--font-text);
 }
 .lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
 .lds-workbench-panel :is(button, input, select) { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }

@@ -47,11 +47,11 @@
 
 ## 正文插图
 
-内嵌 `diagrams/figure.css`。已有 Reading 时直接放入 Figure，否则给 Figure 加 `lds-reading`。用 `<div class="lds-figure-media">` 直接包裹带 `alt` 的内嵌数据图片或带 `role="img"` 和可访问名称的内联 SVG。图注作为 `figure` 末尾的 `figcaption`。保留 viewBox 和等比缩放，避免内联样式锁死高度。外部图片内容不继承页面 CSS。
+内嵌 `diagrams/figure.css`。已有 Reading 时直接放入 Figure，否则给 Figure 加 `lds-reading`。在 `.lds-figure-header` 内依次放可选的 `.lds-figure-number` 和图题 H3。用 `<div class="lds-figure-media">` 直接包裹带 `alt` 的内嵌数据图片或带 `role="img"` 和可访问名称的内联 SVG。末尾 `figcaption` 先放短图注 `<p class="lds-figure-caption" id="…">`（由 Figure 的 `aria-describedby` 引用），再放原生 `<details class="lds-figure-alternative">`，内含“文字说明与来源”入口、等价文字和 `.lds-figure-source`。保留 viewBox 和等比缩放，避免内联样式锁死高度。外部图片内容不继承页面 CSS。
 
-在 640px 正文和 390、320px 视口记录实际宽度与截图。标注显示字号约为原字号乘以显示宽度再除以 viewBox 宽度。1200 单位宽图中的 14px 字缩至 640px 只剩约 7.5px，必须重排评审。以实际字号至少 14px 为目标，优先分阶段、长标签分行、图例移到图外，并检查箭头方向和虚实线可辨。
+在 696px 正文和 390、320px 视口记录实际宽度与截图。标注显示字号约为原字号乘以显示宽度再除以 viewBox 宽度。1200 单位宽图中的 14px 字缩至 696px 只剩约 8.1px，必须重排评审。以实际字号至少 14px 为目标，优先分阶段、长标签分行、图例移到图外，并检查箭头方向和虚实线可辨。
 
-仅须保留原尺寸的例外移至 Wide，将媒体容器替换为 `<div class="lds-figure-scroll" role="region" tabindex="0" aria-label="具体图名">`，给图明确宽度，图后提供原生 details 完整描述各分支。两种类不叠加。用 Tab 和方向键验证局部滚动、焦点和目录间距。
+仅须保留原尺寸的例外移至 Wide，将媒体容器替换为 `<div class="lds-figure-scroll" role="region" tabindex="0" aria-label="具体图名">`，给图明确宽度，在图注后的折叠区完整描述各分支。两种类不叠加。用 Tab 和方向键验证局部滚动、焦点和目录间距。
 
 需要放大时，在 Figure CSS 前内嵌 `styles/controls.css`，在正文后内嵌一次 `runtime/figure.js`。每个媒体容器直接放一幅静态图，给 Figure 写具体图题和图注。内联 SVG 的 ID 在全页唯一，标记和名称引用放在本图内。使用共享类，避免用 ID 选择器设置图形样式。原始尺寸按位图固有宽度或 SVG 声明宽度显示，只有 viewBox 的内联 SVG 或 SVG 数据图片按 viewBox 宽度显示。离线 CSP 需允许内嵌的共享脚本和样式，使用数据图片时允许 `img-src data:`。无需额外网络权限。
 

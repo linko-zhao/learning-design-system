@@ -37,7 +37,7 @@ test('Foundations tokens reach rendered text and background', async () => {
     const { backgroundColor, color } = getComputedStyle(element);
     return [backgroundColor, color];
   });
-  assert.deepEqual(colors, ['rgb(250, 250, 250)', 'rgb(82, 82, 82)']);
+  assert.deepEqual(colors, ['rgb(250, 250, 250)', 'rgb(56, 56, 56)']);
 });
 
 test('buttons and input expose a recoverable empty submission at 320px and 200% text', async () => {
@@ -125,7 +125,7 @@ test('the native directory does not shift the four container axes in either stat
         const rail = document.querySelector('.lds-toc').getBoundingClientRect();
         return wide.top < rail.bottom && wide.bottom > rail.top && wide.left - rail.right >= 39;
       });
-      assert.equal((await page.locator('#diagrams').boundingBox()).width, 640);
+      assert.equal((await page.locator('#diagrams').boundingBox()).width, 696);
       await page.setViewportSize({ width, height: 640 });
       assert.equal((await page.locator('#diagrams').boundingBox()).width, 1120, 'flow directory allows full Wide width');
     }

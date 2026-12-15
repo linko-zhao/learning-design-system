@@ -60,6 +60,12 @@ test('native Chromium 200% page zoom keeps the offline Showcase usable', async t
         && document.querySelector('.lds-toc [aria-current=\"location\"]')?.hash === '#experiment';
     }, null, { timeout: 2000 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    const figureHead = page.locator('#mechanism .lds-figure-header');
+    assert(await figureHead.evaluate(header => {
+      const title = header.querySelector('h3').getBoundingClientRect();
+      const button = header.querySelector('button').getBoundingClientRect();
+      return title.right <= button.left && button.right <= innerWidth && button.width >= 44 && button.height >= 44;
+    }));
     await page.getByRole('button', { name: '下一步', exact: true }).press('Enter');
     assert.match(await page.locator('[data-workbench-status]').innerText(), /等待/);
   }

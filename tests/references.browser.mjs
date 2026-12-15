@@ -33,6 +33,21 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
     await page.goto(url);
     const open = width >= 1200;
     for (const visible of [open, !open]) {
+      if (visible === open) {
+        const typography = await page.evaluate(() => {
+          const css = selector => getComputedStyle(document.querySelector(selector));
+          return ['#introduction header > p:last-child', '.lds-handout p', '.lds-figure-caption', '#mechanism code, main pre code', 'h1', '#experiment select']
+            .map(selector => {
+              const style = css(selector);
+              return [parseFloat(style.fontSize), parseFloat(style.lineHeight)];
+            });
+        });
+        assert.deepEqual(typography.slice(0, 4).map(([size]) => size), [17, width < 768 ? 17 : 18, 14, 15]);
+        assert.equal(typography[0][1], 31.45);
+        assert.equal(typography[1][1], width < 768 ? 31.45 : 33.3);
+        assert(typography[4][0] >= 28 && typography[4][0] <= 34);
+        assert.equal(typography[5][0], 16);
+      }
       assert.equal(await directory.isVisible(), visible, `${slug}: ${width}px directory`);
       assert(await reflows(page), `${slug}: ${width}px page overflow`);
       const geometry = await page.locator('main .lds-reading, main .lds-handout, main .lds-wide, main .lds-workbench').evaluateAll(items =>
@@ -63,7 +78,7 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
       const rail = document.querySelector('.lds-toc').getBoundingClientRect();
       return block.top < rail.bottom && block.bottom > rail.top && block.left - rail.right >= 39;
     });
-    assert.equal((await page.locator('#experiment').boundingBox()).width, 640);
+    assert.equal((await page.locator('#experiment').boundingBox()).width, 696);
     await summary.press('Escape');
     assert(await summary.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
     assert(!(await directory.isVisible()));
@@ -164,6 +179,30 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   await figure.scrollIntoViewIfNeeded();
   assert.equal(await figure.getByRole('region').count(), 0);
   assert(await figure.locator('.lds-figure-media').evaluate(media => media.scrollWidth <= media.clientWidth));
+  const trigger = figure.getByRole('button', { name: /^放大查看 / });
+  const caption = figure.locator('.lds-figure-caption');
+  const source = figure.locator('.lds-figure-source');
+  const alternative = figure.getByText('文字说明与来源', { exact: true });
+  assert(await figure.evaluate(node => {
+    const title = node.querySelector('h3').getBoundingClientRect();
+    const button = node.querySelector('header button').getBoundingClientRect();
+    const caption = document.getElementById(node.getAttribute('aria-describedby'));
+    return button.width >= 44 && button.height >= 44 && title.right <= button.left
+      && button.top <= title.bottom && caption.closest('figcaption') === node.lastElementChild
+      && caption.getBoundingClientRect().bottom <= node.querySelector('summary').getBoundingClientRect().top;
+  }));
+  assert(!await source.isVisible());
+  await trigger.press('Enter');
+  const dialog = page.getByRole('dialog');
+  const viewerText = await dialog.locator('.lds-viewer-caption').textContent();
+  assert(viewerText.includes(await caption.textContent()) && viewerText.includes(await source.textContent()));
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  assert(await trigger.evaluate(node => node === document.activeElement && node.matches(':focus-visible')));
+  await alternative.press('Enter');
+  assert(await source.isVisible());
+  await alternative.press('Enter');
+  assert(!await source.isVisible());
   await capture(page, slug, '320-figure');
   const selection = await scenario.inputValue();
   await reset.press('Enter');
@@ -178,7 +217,6 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   assert.match(await status.innerText(), /未知/);
   await capture(page, slug, '320-text200-unknown');
   assert(await figure.getByRole('img').isVisible());
-  const alternative = figure.locator('summary');
   await alternative.press('Enter');
   assert(await figure.locator('details').evaluate(details => details.open));
   const disclosures = page.locator('details.lds-source, details.lds-answer');

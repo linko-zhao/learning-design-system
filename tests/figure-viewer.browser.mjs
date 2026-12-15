@@ -34,8 +34,8 @@ test('offline viewer isolates each figure, cycles focus and restores reading pos
       await button.evaluate(node => { node.scrollIntoView({ block: 'center' }); node.focus(); });
       const position = () => button.evaluate(node => [node.getBoundingClientRect().left, scrollY]);
       const before = await position();
-      const figure = button.locator('..');
-      const caption = await figure.locator('figcaption').innerText();
+      const figure = button.locator('xpath=ancestor::figure[1]');
+      const caption = await figure.locator('figcaption > .lds-figure-caption, figcaption:not(:has(details))').innerText();
       const title = await figure.locator('svg title').first().textContent();
       await page.keyboard.press('Enter');
       const dialog = page.getByRole('dialog');
@@ -176,14 +176,14 @@ for (const action of ['click', 'resize']) {
 test('comparison figures inherit only their own or enclosing source', async t => {
   const page = await offline(t);
   const html = await readFile(new URL(url('index')), 'utf8');
-  const start = '<figure class="lds-figure" aria-labelledby="comparison-a-title">';
-  await page.setContent(html.replace(start, start + '<p class="lds-figure-source">A-only</p>'));
+  const captionA = '<figcaption>路径 A：一次明确转换，标签直接表达关系。';
+  await page.setContent(html.replace(captionA, '<figcaption><p class="lds-figure-caption">路径 A：一次明确转换，标签直接表达关系。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><p class="lds-figure-source">A-only</p></details>'));
   const group = page.locator('#figure-comparison');
-  const sources = ['A-only', await group.locator(':scope > .lds-figure-source').textContent()];
+  const sources = ['A-only', await group.locator(':scope > figcaption .lds-figure-source').textContent()];
   for (const [index, source] of sources.entries()) {
     const figure = group.locator('.lds-figure').nth(index);
     await figure.locator('.lds-figure-open').click();
-    const caption = await figure.locator('figcaption').textContent();
+    const caption = await figure.locator('figcaption > .lds-figure-caption, figcaption:not(:has(details))').textContent();
     assert.equal(await page.locator('.lds-viewer-caption').textContent(), caption + ' ' + source);
     await page.keyboard.press('Escape');
     await page.locator('.lds-viewer').waitFor({ state: 'detached' });

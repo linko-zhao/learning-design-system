@@ -9,15 +9,21 @@ async function current(page, hash) {
   }, hash);
 }
 
-async function cardSize(link) {
+async function linkMetrics(link) {
   return link.evaluate(a => {
     const style = getComputedStyle(a);
+    const text = document.createRange();
+    text.selectNodeContents(a);
     return {
+      textLeft: text.getClientRects()[0].left - a.getBoundingClientRect().left,
       width: a.offsetWidth,
       height: a.offsetHeight,
-      rounded: parseFloat(style.borderRadius) > 0,
+      border: style.borderInlineStartWidth,
+      background: style.backgroundColor,
+      weight: Number(style.fontWeight),
+      size: style.fontSize,
       decoration: style.textDecorationLine,
-      wraps: a.clientHeight >= 2 * parseFloat(style.lineHeight) + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom),
+      wraps: text.getClientRects().length > 1,
       fits: a.scrollWidth === a.clientWidth && a.scrollHeight === a.clientHeight,
     };
   });
@@ -61,7 +67,7 @@ test('inline TOC keeps forward and reverse keyboard focus clear of the sticky he
   await traverse(page, [summary, ...links.slice(0, -1)].reverse(), 'Shift+Tab');
 });
 
-for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards and keyboard navigation`, async t => {
+for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: continuous TOC rail and keyboard navigation`, async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ offline: true, reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
@@ -78,20 +84,32 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
   const summary = toc.locator('summary');
   const link = toc.locator('a[href="#mechanism"]');
   await current(page, '#introduction');
-  const initial = await cardSize(link);
-  assert(initial.rounded && initial.fits && initial.wraps);
+  const initial = await linkMetrics(link);
+  assert(initial.fits && initial.wraps && initial.height >= 44);
   assert.equal(initial.decoration, 'none');
+  assert.equal(initial.size, '15px');
+  assert.equal(initial.background, 'rgba(0, 0, 0, 0)');
+  assert.equal(initial.border, '1px');
   await link.hover();
-  assert.deepEqual(await cardSize(link), initial);
+  assert.deepEqual(await linkMetrics(link), { ...initial, background: 'rgb(244, 244, 244)' });
   await link.click();
   await current(page, '#mechanism');
-  assert.deepEqual(await cardSize(link), initial);
-  assert(await link.evaluate(a => getComputedStyle(a).borderInlineStartColor === getComputedStyle(a).color));
+  const active = await linkMetrics(link);
+  assert.equal(active.textLeft, initial.textLeft);
+  assert.equal(active.width, initial.width);
+  assert.equal(active.border, '2px');
+  assert(active.weight > initial.weight && active.fits);
+  await link.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await checkFocus(link);
+  assert(await link.evaluate(a => a.ariaCurrent === 'location' && getComputedStyle(a).outlineStyle === 'solid'));
+  await page.mouse.move(0, 0);
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
   await current(page, '#review');
   await page.evaluate(() => scrollTo(0, 0));
   await current(page, '#introduction');
-  assert.deepEqual(await cardSize(link), initial);
+  assert.deepEqual(await linkMetrics(link), initial);
 
   await toc.locator('ul').evaluate(list => {
     for (let i = 0; i < 24; i++) {
@@ -103,8 +121,8 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
   const startY = await page.evaluate(() => scrollY);
   await summary.focus();
   const links = toc.locator('a');
-  const cards = await links.all();
-  await traverse(page, cards, 'Tab');
+  const items = await links.all();
+  await traverse(page, items, 'Tab');
   assert(await links.last().evaluate(a => {
     const rail = a.closest('.lds-toc');
     const bounds = rail.getBoundingClientRect();
@@ -115,7 +133,7 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
       && parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth) <= 0;
   }));
   assert.equal(await page.evaluate(() => scrollY), startY);
-  await traverse(page, [summary, ...cards.slice(0, -1)].reverse(), 'Shift+Tab');
+  await traverse(page, [summary, ...items.slice(0, -1)].reverse(), 'Shift+Tab');
   assert.equal(await page.evaluate(() => scrollY), startY);
   await page.keyboard.press('Tab');
   await page.keyboard.press('Escape');
@@ -125,7 +143,7 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: TOC cards
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await summary.press('Enter');
   await link.waitFor({ state: 'visible' });
-  assert((await cardSize(link)).fits);
+  assert((await linkMetrics(link)).fits);
   await link.press('Enter');
   await current(page, '#mechanism');
   assert.equal(await link.isVisible(), false);

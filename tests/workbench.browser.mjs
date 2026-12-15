@@ -285,7 +285,7 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
       });
       assert(frame.clear && frame.focused && frame.overflow <= 0, JSON.stringify(frame));
       assert(Math.abs(frame.center - width / 2) <= 1);
-      assert.equal(frame.stacked, width !== 1199);
+      assert.equal(frame.stacked, width === 320, JSON.stringify(frame));
       assert.equal(await experiment.innerText(), snapshot);
       assert(await prediction.inputValue());
       // Check the native focus position before navigating back through the controls.

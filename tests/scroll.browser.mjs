@@ -101,7 +101,7 @@ async function trace() {
       }
       for (const link of links) {
         const css = getComputedStyle(link);
-        check(css.textDecorationLine === 'none' && parseFloat(css.borderRadius) > 0, 'toc card');
+        check(css.textDecorationLine === 'none' && parseFloat(css.borderInlineStartWidth) === (link.ariaCurrent === 'location' ? 2 : 1), 'toc rail marker');
       }
       const line = parseFloat(getComputedStyle(targets[0]).scrollMarginTop) + 1;
       const target = scrollY >= end - 2 ? targets.at(-1) : targets.findLast(el => box(el).top <= line) ?? targets[0];
@@ -174,7 +174,7 @@ test('reject rail movement, illustration overflow and hidden navigation independ
   await assert.rejects(page.evaluate(trace), /image outside reading/);
   await load(page, 'infrastructure', 1024, 768);
   await page.addStyleTag({ content: `
-    figure#figure.lds-reading { max-inline-size:none!important; inline-size:800px!important; margin-inline:-80px!important }
+    figure#figure.lds-reading { max-inline-size:none!important; inline-size:800px!important; margin-inline:calc((100% - 800px) / 2)!important }
     .lds-figure-media svg { inline-size:100%!important }
   ` });
   await assert.rejects(page.evaluate(trace), /image outside reading .*FIGURE/);
