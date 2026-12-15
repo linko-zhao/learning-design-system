@@ -107,6 +107,13 @@
       });
     });
   }
+  window.addEventListener('popstate', () => {
+    // Same-fragment navigation can scroll without a hashchange. Record the native
+    // destination now, before another resize can change it ahead of the next frame.
+    if (anchored && hashTarget() === anchored && pinnedScroll !== undefined) {
+      pinnedScroll = scrollY + anchored.getBoundingClientRect().top - offset(anchored);
+    }
+  });
   window.addEventListener('hashchange', () => {
     if (hashTarget() !== anchored) {
       track(hashTarget());
