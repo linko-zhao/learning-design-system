@@ -63,6 +63,33 @@ test('offline viewer isolates each figure, cycles focus and restores reading pos
   }
 });
 
+for (const action of ['click', 'resize']) {
+  test(`Tab returns to fit from a non-scrolling caption after ${action}`, async t => {
+    const page = await offline(t);
+    await page.goto(url('index'));
+    await page.evaluate(() => document.fonts.ready);
+    if (action === 'resize') {
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    }
+    await page.locator('#figure-wide .lds-figure-open').click();
+    const caption = page.locator('.lds-viewer-caption');
+    if (action === 'resize') {
+      await page.keyboard.press('Shift+Tab');
+      assert(await caption.evaluate(node => node === document.activeElement && node.scrollHeight > node.clientHeight));
+      await page.setViewportSize({ width: 1440, height: 900 });
+    } else {
+      await caption.click();
+    }
+    await page.locator('.lds-viewer-caption[tabindex="-1"]').waitFor();
+    assert(await caption.evaluate(node => node === document.activeElement));
+    await page.keyboard.press('Tab');
+    const fit = page.getByRole('dialog').getByRole('button', { name: '适屏' });
+    assert(await fit.evaluate(node => document.hasFocus() && node === document.activeElement));
+    await page.keyboard.press('Shift+Tab');
+    assert(await page.locator('.lds-viewer-stage').evaluate(node => node === document.activeElement));
+  });
+}
+
 test('comparison figures inherit only their own or enclosing source', async t => {
   const page = await offline(t);
   const html = await readFile(new URL(url('index')), 'utf8');

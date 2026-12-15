@@ -111,7 +111,9 @@
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
       const end = caption.tabIndex === 0 ? caption : stage;
-      if (event.shiftKey ? event.target === fit : event.target === end) {
+      // Clicking or resizing can leave focus on the caption even with tabindex="-1".
+      const atEnd = event.target === end || event.target === caption;
+      if (event.shiftKey ? event.target === fit : atEnd) {
         event.preventDefault();
         (event.shiftKey ? end : fit).focus();
       }
