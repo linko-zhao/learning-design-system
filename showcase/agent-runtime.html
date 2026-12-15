@@ -886,10 +886,12 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
     pendingFrameId = 0;
     if (anchored) {
       const max = Math.max(0, viewport.scrollHeight - innerHeight);
-      const expected = pinnedScroll ?? scrollY + anchored.getBoundingClientRect().top - offset(anchored);
-      // While pinned, CSS suppresses automatic scroll anchoring. A changed scroll position
-      // therefore takes precedence over a resize, except when the viewport clamps it.
-      if ((pinnedScroll !== undefined || !realign) && Math.abs(scrollY - Math.min(max, Math.max(0, expected))) > 2) {
+      const moved = pinnedScroll !== undefined && Math.abs(scrollY - Math.min(max, pinnedScroll)) > 2;
+      // Native fragment scrolling can follow a layout shift after the first frame.
+      // Keep that new position only if the target is still aligned.
+      const destination = scrollY + anchored.getBoundingClientRect().top - offset(anchored);
+      const away = Math.abs(scrollY - Math.min(max, Math.max(0, destination))) > 2;
+      if (away && (moved || (pinnedScroll === undefined && !realign))) {
         track(undefined);
       } else {
         if (realign) anchored.scrollIntoView({ block: 'start', behavior: 'instant' });

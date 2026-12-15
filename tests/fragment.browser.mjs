@@ -2,17 +2,22 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { chromium } from 'playwright';
 
+function waitForAlignment(page, timeout) {
+  return page.waitForFunction(() => {
+    const target = document.getElementById('experiment');
+    return document.documentElement.hasAttribute('data-lds-anchored')
+      && Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginBlockStart)) <= 1
+      && document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#experiment';
+  }, null, { timeout });
+}
+
 for (const slug of ['infrastructure', 'agent-runtime']) test(`${slug}: repeat fragment navigation during reflow`, async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ offline: true, viewport: { width: 1440, height: 900 } });
   const url = new URL(`../showcase/${slug}.html#experiment`, import.meta.url).href;
   assert(await page.goto(url), 'start with a new document');
-  const aligned = () => page.waitForFunction(() => {
-    const target = document.getElementById('experiment');
-    return Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginBlockStart)) <= 1
-      && document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#experiment';
-  }, null, { timeout: 2000 });
+  const aligned = () => waitForAlignment(page, 2000);
   await aligned();
   // Force the browser to scroll to the same fragment before the pending resize frame.
   await page.evaluate(() => {
@@ -52,15 +57,18 @@ for (const slug of ['infrastructure', 'agent-runtime']) test(`${slug}: repeat fr
   const url = new URL(`../showcase/${slug}.html#experiment`, import.meta.url).href;
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForFunction(() => document.documentElement.hasAttribute('data-lds-anchored'));
+  await waitForAlignment(page, 3000);
+  // Reproduce the browser following the initial fragment after late layout changes.
+  await page.evaluate(async () => {
+    document.querySelector('main').style.paddingTop = '100px';
+    document.getElementById('experiment').scrollIntoView();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  await waitForAlignment(page, 3000);
   await page.evaluate(() => scrollBy(0, -700));
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-lds-anchored'));
   assert.equal(await page.goto(url), null, 'same-document navigation');
   await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#experiment');
   await page.setViewportSize({ width: 390, height: 900 });
-  await page.waitForFunction(() => {
-    const target = document.getElementById('experiment');
-    return Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginBlockStart)) <= 1
-      && document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#experiment';
-  });
+  await waitForAlignment(page, 3000);
 });
