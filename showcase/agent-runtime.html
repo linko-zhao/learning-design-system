@@ -858,12 +858,26 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
   const toc = shell.querySelector(':scope > .lds-toc');
   const summary = toc.querySelector('summary');
   const links = [...toc.querySelectorAll('a[href^="#"]')];
-  const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(({ target }) => target);
+  function fragmentTarget(hash) {
+    const fragment = hash.slice(1);
+    const literal = document.getElementById(fragment);
+    if (literal || !fragment.includes('%')) return literal;
+    try {
+      return document.getElementById(decodeURIComponent(fragment.replace(/%(?![a-f0-9]{2})/gi, '%25')));
+    } catch {
+      // A malformed escape must not disable the rest of the TOC.
+      return null;
+    }
+  }
+  const entries = links.map(link => ({ link, target: fragmentTarget(link.hash) })).filter(({ target }) => target);
   for (const { target } of entries) target.tabIndex = -1;
   const desktop = matchMedia('(min-width: 75rem)');
   const header = document.querySelector('.lds-page-header');
   const viewport = document.documentElement;
-  const hashTarget = () => entries.find(({ target }) => target.id === location.hash.slice(1))?.target;
+  function hashTarget() {
+    const element = fragmentTarget(location.hash);
+    return entries.find(({ target }) => target === element)?.target;
+  }
   const offset = target => parseFloat(getComputedStyle(target).scrollMarginBlockStart);
   let anchored;
   let pinnedScroll;
