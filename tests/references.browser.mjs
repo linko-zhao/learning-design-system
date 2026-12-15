@@ -63,7 +63,7 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
       const rail = document.querySelector('.lds-toc').getBoundingClientRect();
       return block.top < rail.bottom && block.bottom > rail.top && block.left - rail.right >= 39;
     });
-    if (width >= 1920) assert.equal((await page.locator('#experiment').boundingBox()).width, 1120);
+    assert.equal((await page.locator('#experiment').boundingBox()).width, 640);
     await summary.press('Escape');
     assert(await summary.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
     assert(!(await directory.isVisible()));
@@ -204,4 +204,60 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   assert.match(await staticPage.locator('noscript').innerText(), /JavaScript/);
   assert(await staticPage.getByRole('button', { name: '下一步', exact: true }).isDisabled());
   assert(await reflows(staticPage));
+});
+
+for (const slug of references) test(`${slug}: directory stays beside Reading through both scroll directions`, async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  for (const javaScriptEnabled of [true, false]) {
+    const page = await browser.newPage({ offline: true, javaScriptEnabled });
+    for (const [width, height] of [[2560, 1440], [1920, 1080], [1440, 900], [1280, 720],
+      [1201, 641], [1200, 641], [1199, 641], [1440, 640], [1440, 639], [768, 1024], [390, 844], [320, 568]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(urlFor(slug));
+      const sticky = width >= 1200 && height > 640;
+      const label = `${width}×${height} scripting=${javaScriptEnabled}`;
+      const toc = page.locator('.lds-toc');
+      if (!await toc.evaluate(el => el.open)) await toc.locator('summary').press('Enter');
+      assert.equal(await toc.evaluate(el => getComputedStyle(el).position === 'sticky'), sticky, label);
+      assert(await reflows(page), label);
+      if (!sticky) {
+        assert(await toc.evaluate(el => el.getBoundingClientRect().bottom <= document.querySelector('main').getBoundingClientRect().top), label);
+        if (width >= 1200) assert.equal((await page.locator('#experiment').boundingBox()).width, 1120);
+        continue;
+      }
+      if (!javaScriptEnabled) {
+        const initial = await toc.boundingBox();
+        for (const selector of ['#experiment', '#introduction']) {
+          await page.locator(selector).evaluate(el => el.scrollIntoView());
+          const rail = await toc.boundingBox();
+          const block = await page.locator(selector).boundingBox();
+          assert(Math.abs(rail.x - initial.x) <= 1 && Math.abs(block.x - rail.x - rail.width - 40) <= 1, label);
+        }
+        continue;
+      }
+      const frames = await toc.evaluate(async el => {
+        await document.fonts.ready;
+        const blocks = [...document.querySelectorAll('main :is(.lds-reading, .lds-wide, .lds-workbench, .lds-figure)')];
+        const data = [];
+        const end = document.querySelector('#experiment').getBoundingClientRect().top + scrollY + 100;
+        for (let i = 0; i <= 32; i++) {
+          scrollTo(0, end * (1 - Math.abs(i - 16) / 16));
+          await new Promise(requestAnimationFrame);
+          const rail = el.getBoundingClientRect();
+          const rects = blocks.map(block => block.getBoundingClientRect());
+          data.push({
+            left: rail.left,
+            gap: Math.min(...rects.map(rect => rect.left - rail.right)),
+            deviation: Math.max(...rects.map(rect => Math.abs((rect.left + rect.right - document.documentElement.clientWidth) / 2))),
+          });
+        }
+        return data;
+      });
+      const lefts = frames.map(frame => frame.left);
+      assert(Math.max(...lefts) - Math.min(...lefts) <= 1, label);
+      assert(frames.every(frame => frame.deviation <= 1 && Math.abs(frame.gap - 40) <= 1), label);
+    }
+    await page.close();
+  }
 });

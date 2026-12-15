@@ -2,11 +2,6 @@
   const shell = document.querySelector('.lds-page-shell:has(> .lds-toc)');
   if (!shell) return;
   const toc = shell.querySelector(':scope > .lds-toc');
-  const content = shell.querySelector(':scope > .lds-page-content');
-  const wide = ['lds-wide', 'lds-workbench'].map(name => content.getElementsByClassName(name));
-  const sticky = matchMedia('(min-width: 75rem) and (height > 40rem)');
-  let adjacentWidth = 0;
-
   const summary = toc.querySelector('summary');
   const links = [...toc.querySelectorAll('a[href^="#"]')];
   const entries = links.map(link => ({ link, target: document.getElementById(link.hash.slice(1)) })).filter(({ target }) => target);
@@ -34,22 +29,6 @@
     for (const { link, target } of entries) {
       if (target.id === id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
-    }
-  }
-
-  function avoidWide() {
-    if (!sticky.matches) return;
-    const { top, bottom } = toc.getBoundingClientRect();
-    let width = 0;
-    for (const blocks of wide) {
-      for (const block of blocks) {
-        const rect = block.getBoundingClientRect();
-        if (rect.bottom >= top - 8 && rect.top <= bottom + 8) width = Math.max(width, rect.width);
-      }
-    }
-    if (width !== adjacentWidth) {
-      adjacentWidth = width;
-      toc.style.setProperty('--lds-adjacent-width', `${width}px`);
     }
   }
 
@@ -81,7 +60,6 @@
       }
     }
     if (current) setCurrent(current.id);
-    avoidWide();
   }
 
   function scheduleUpdate() {
@@ -138,11 +116,6 @@
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleReflow);
-  shell.setAttribute('data-lds-wide-avoidance', '');
-  const observer = new ResizeObserver(scheduleUpdate);
-  observer.observe(toc);
-  observer.observe(content);
-  new MutationObserver(scheduleUpdate).observe(content, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     track(hashTarget());
     realign = Boolean(anchored);

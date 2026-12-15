@@ -33,7 +33,7 @@
   min-inline-size: 0;
   padding-inline: var(--layout-gutter);
 }
-.lds-page-content { min-inline-size: 0; grid-area: 1 / 1; }
+.lds-page-content { min-inline-size: 0; }
 .lds-local-scroll { max-inline-size: 100%; overflow: auto; }
 .lds-toc {
   inline-size: 100%;
@@ -86,28 +86,30 @@
 @media (min-width: /* @token:breakpoint.wideNavigation */) and (height > /* @token:breakpoint.shortViewport */) {
   .lds-page-shell {
     display: grid;
-    --toc-width: min(var(--layout-toc), calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap) - var(--layout-gutter)));
-    --toc-safe-wide: calc(var(--layout-reading) + var(--layout-toc-gap));
+    container: lds-shell / inline-size;
   }
-  .lds-page-shell:has(> .lds-toc) :is(.lds-wide, .lds-workbench):not(:is(.lds-reading, .lds-handout, .lds-wide, .lds-workbench) *) {
-    max-inline-size: min(var(--container-max), var(--toc-safe-wide));
-  }
-  .lds-page-shell[data-lds-wide-avoidance] {
-    --toc-safe-wide: calc(100% - 2 * (var(--toc-width) + var(--layout-toc-gap)));
-  }
-  .lds-toc {
-    --toc-reading-start: calc(50% - var(--layout-reading) / 2 - var(--layout-toc-gap));
-    position: sticky;
-    inset-block-start: calc(var(--lds-header-height) + var(--space-4));
-    grid-area: 1 / 1;
-    align-self: start;
-    justify-self: start;
-    inline-size: var(--toc-width);
-    max-block-size: calc(100vh - var(--lds-header-height) - var(--space-8));
-    margin: var(--space-6) 0 0;
-    margin-inline-start: max(0px, calc(var(--toc-reading-start) - var(--toc-width) - max(0px, (var(--lds-adjacent-width, 0px) - var(--layout-reading)) / 2)));
-    overflow: auto;
-    overscroll-behavior: contain;
+  /* Root text enlargement can leave less space than the viewport media query implies. */
+  @container lds-shell (min-width: calc(/* @token:breakpoint.wideNavigation */ - 2 * /* @token:layout.gutter */)) {
+    .lds-page-content { grid-area: 1 / 1; }
+    /* The rail ends one safe gap before Reading. Reserve the same space on both sides. */
+    .lds-page-shell:has(> .lds-toc) .lds-page-content :is(.lds-wide, .lds-workbench) {
+      max-inline-size: min(var(--container-max), var(--layout-reading));
+    }
+    .lds-page-shell > .lds-toc {
+      --toc-edge: calc((100% - var(--layout-reading)) / 2 - var(--layout-toc-gap));
+      --toc-width: min(var(--layout-toc), var(--toc-edge));
+      position: sticky;
+      inset-block-start: calc(var(--lds-header-height) + var(--space-4));
+      grid-area: 1 / 1;
+      align-self: start;
+      justify-self: start;
+      inline-size: var(--toc-width);
+      max-block-size: calc(100vh - var(--lds-header-height) - var(--space-8));
+      margin: var(--space-6) 0 0;
+      margin-inline-start: calc(var(--toc-edge) - var(--toc-width));
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
   }
 }
 @media (max-height: /* @token:breakpoint.shortViewport */) {

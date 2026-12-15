@@ -60,7 +60,7 @@
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
 
-所有容器同轴。桌面目录贴近 Reading；当 Wide/Workbench 进入目录的垂直范围，目录向外让位，不移动内容或改动焦点。只有两侧无法同时容纳宽内容、安全间距和目录时才限制宽内容；无 JS 时固定目录位置并使用保守宽度。紧凑和短视口不施加此限制。
+所有容器同轴。桌面目录内侧边界固定在 Reading 左缘外一个 `layout.tocGap`，仅沿纵向吸附。Wide 和 Workbench 从中心向两侧对称预留目录占用空间和同等安全间距，因此在侧栏模式下以 Reading 为宽度上限。开合目录、滚动或禁用脚本均不改变这一上限。内部内容优先重排。紧凑、短视口或放大文字后容不下侧栏时，目录回到文档流。流式布局和无目录页面使用各容器自身上限。
 
 - 桌面宽断点由 `breakpoint.wideNavigation` 控制；`breakpoint.compactNavigation` 控制流内目录宽度；`breakpoint.narrow` 控制窄屏 gutter。共享 CSS 和 JS 的媒体查询在构建时从 Token 解析。独立内嵌见 [Shell 接入方式](docs/integration.md#内嵌阅读页壳)。
 - 断点代表内容布局阶段，不是设备型号；阈值由实际内容承压复核。

@@ -156,7 +156,7 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
     await page.waitForFunction(() => {
       const wide = document.querySelector('.lds-wide').getBoundingClientRect();
       const rail = document.querySelector('.lds-toc').getBoundingClientRect();
-      return wide.width > 640 && wide.top < rail.bottom && wide.bottom > rail.top && wide.left - rail.right >= 39;
+      return wide.width === 640 && rail.right === innerWidth / 2 - 360 && wide.top < rail.bottom && wide.bottom > rail.top && wide.left - rail.right >= 39;
     });
     await link.press('Enter');
     assert(await link.isVisible(), 'desktop navigation must keep the directory open');

@@ -28,6 +28,8 @@ assert.match(controlsCss, /:disabled/, 'Controls must style native disabled stat
 assert.match(controlsCss, /\[aria-busy="true"\]/, 'Controls must expose loading state');
 assert.match(controlsCss, /@media \(hover: hover\)[\s\S]*?:hover/, 'Hover feedback must require a hover-capable pointer');
 assert.match(controlsCss, /@media \(max-width: \/\* @token:breakpoint\.narrow \*\/\)[\s\S]*?font-size: var\(--font-size-body\)/, 'Narrow inputs and selects must use at least 16px');
+const shellRuntime = await readFile(new URL('../runtime/page-shell.js', import.meta.url), 'utf8');
+assert.doesNotMatch(layoutCss + shellRuntime, /--lds-adjacent-width|data-lds-wide-avoidance|avoidWide/, 'Scrolling must not drive directory layout');
 assert(!layoutCss.includes('@token:'), 'Shared layout CSS must resolve build-time breakpoints');
 assert.match(layoutCss, /@media \(min-width: 75rem\) and \(height > 40rem\)/, 'Sticky desktop navigation needs enough viewport height');
 // Keep naming and reference oracles independent from build.mjs to catch generator drift.

@@ -125,7 +125,9 @@ test('the native directory does not shift the four container axes in either stat
         const rail = document.querySelector('.lds-toc').getBoundingClientRect();
         return wide.top < rail.bottom && wide.bottom > rail.top && wide.left - rail.right >= 39;
       });
-      if (width >= 1920) assert.equal((await page.locator('#diagrams').boundingBox()).width, 1120);
+      assert.equal((await page.locator('#diagrams').boundingBox()).width, 640);
+      await page.setViewportSize({ width, height: 640 });
+      assert.equal((await page.locator('#diagrams').boundingBox()).width, 1120, 'flow directory allows full Wide width');
     }
   }
 });
