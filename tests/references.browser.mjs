@@ -226,34 +226,40 @@ for (const slug of references) test(`${slug}: directory stays beside Reading thr
         if (width >= 1200) assert.equal((await page.locator('#experiment').boundingBox()).width, 1120);
         continue;
       }
+      const supplements = 'main :is(.lds-workbench-matrix, .lds-answer, .lds-source)';
       if (!javaScriptEnabled) {
         const initial = await toc.boundingBox();
-        for (const selector of ['#experiment', '#introduction']) {
-          await page.locator(selector).evaluate(el => el.scrollIntoView());
+        const targets = await page.locator(`#experiment, ${supplements}, #review`).all();
+        for (const target of [...targets, page.locator('#introduction')]) {
+          await target.evaluate(el => el.scrollIntoView());
           const rail = await toc.boundingBox();
-          const block = await page.locator(selector).boundingBox();
-          assert(Math.abs(rail.x - initial.x) <= 1 && Math.abs(block.x - rail.x - rail.width - 40) <= 1, label);
+          const block = await target.boundingBox();
+          const gap = block.x - rail.x - rail.width;
+          assert(Math.abs(rail.x - initial.x) <= 1 && gap >= 39, label);
+          if (await target.evaluate(el => el.matches('.lds-section'))) assert(Math.abs(gap - 40) <= 1, label);
         }
         continue;
       }
-      const frames = await toc.evaluate(async el => {
+      const frames = await toc.evaluate(async (el, supplements) => {
         await document.fonts.ready;
         const blocks = [...document.querySelectorAll('main :is(.lds-reading, .lds-wide, .lds-workbench, .lds-figure)')];
         const data = [];
-        const end = document.querySelector('#experiment').getBoundingClientRect().top + scrollY + 100;
+        const extras = [...document.querySelectorAll(supplements)];
+        const end = document.documentElement.scrollHeight - innerHeight;
         for (let i = 0; i <= 32; i++) {
           scrollTo(0, end * (1 - Math.abs(i - 16) / 16));
           await new Promise(requestAnimationFrame);
           const rail = el.getBoundingClientRect();
           const rects = blocks.map(block => block.getBoundingClientRect());
+          const extraRects = extras.map(block => block.getBoundingClientRect());
           data.push({
             left: rail.left,
-            gap: Math.min(...rects.map(rect => rect.left - rail.right)),
+            gap: Math.min(...[...rects, ...extraRects].map(rect => rect.left - rail.right)),
             deviation: Math.max(...rects.map(rect => Math.abs((rect.left + rect.right - document.documentElement.clientWidth) / 2))),
           });
         }
         return data;
-      });
+      }, supplements);
       const lefts = frames.map(frame => frame.left);
       assert(Math.max(...lefts) - Math.min(...lefts) <= 1, label);
       assert(frames.every(frame => frame.deviation <= 1 && Math.abs(frame.gap - 40) <= 1), label);
