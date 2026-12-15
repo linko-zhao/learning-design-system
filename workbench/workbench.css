@@ -1,9 +1,10 @@
+.lds-workbench, .lds-workbench-panel { overflow-wrap: anywhere; }
 .lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
 .lds-workbench-panel > h3:first-child { margin-top: 0; }
 .lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
 .lds-workbench-section > h4 { margin-top: 0; }
 .lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
-.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); min-inline-size: 0; }
 .lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
 .lds-workbench-field input, .lds-workbench-field select {
   min-inline-size: 0;
@@ -17,8 +18,11 @@
   font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
 }
 .lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-panel :is(button, input, select) { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
 .lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .lds-workbench-controls button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-block-size: var(--control-min);
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--border-control);
@@ -49,5 +53,6 @@
 .lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .lds-workbench-explanation { margin-block: var(--space-4) 0; }
 .lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-local-scroll > .lds-workbench-matrix { min-inline-size: 27rem; }
 .lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
 .lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }

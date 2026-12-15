@@ -507,12 +507,13 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-lesson-nav a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }
 
+.lds-workbench, .lds-workbench-panel { overflow-wrap: anywhere; }
 .lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
 .lds-workbench-panel > h3:first-child { margin-top: 0; }
 .lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
 .lds-workbench-section > h4 { margin-top: 0; }
 .lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
-.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); min-inline-size: 0; }
 .lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
 .lds-workbench-field input, .lds-workbench-field select {
   min-inline-size: 0;
@@ -526,8 +527,11 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
 }
 .lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-panel :is(button, input, select) { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
 .lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .lds-workbench-controls button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-block-size: var(--control-min);
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--border-control);
@@ -558,6 +562,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .lds-workbench-explanation { margin-block: var(--space-4) 0; }
 .lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-local-scroll > .lds-workbench-matrix { min-inline-size: 27rem; }
 .lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
 .lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 
@@ -591,9 +596,9 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 <section id="experiment" class="lds-section lds-workbench" aria-labelledby="experiment-title"><h2 id="experiment-title">快照实验：容量如何改变结果？</h2><p class="lds-reading">先选一条预制轨迹并记录预测，再逐步查看本页的合成快照。此 Workbench 不计算队列或模拟真实基础设施。</p><section id="queue-workbench" class="lds-workbench-panel" aria-labelledby="queue-workbench-title" data-state="initial"><h3 id="queue-workbench-title">研究问题：输入抵达已满队列时会留下什么结果？</h3><p>选择等待后成功、拒绝、空输入或未知结果轨迹；每个场景的步骤都预先给出。</p><noscript><p>JavaScript 未启用：交互控制不可用。初始画布、状态矩阵和轨迹说明仍可阅读。</p></noscript>
 <form class="lds-workbench-section" data-workbench-parameters><h4>场景</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="queue-scenario">合成快照轨迹</label><select id="queue-scenario" name="scenario" disabled><option value="success">排队后完成</option><option value="error">容量已满 · 拒绝</option><option value="empty">没有输入 · 空状态</option><option value="unknown">结果未报告 · 未知</option></select><span class="lds-meta">场景切换会复位到初始快照。</span></div></div></form>
 <form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 步进前作答</h4><div class="lds-workbench-field"><label for="queue-prediction">最终结果</label><select id="queue-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功完成</option><option value="wait">等待后完成</option><option value="error">拒绝请求</option><option value="empty">没有结果</option><option value="unknown">未知</option></select></div></form>
-<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="快照控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" role="group" aria-label="快照控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
 <div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>队列快照 · 合成状态</h4><ol data-workbench-canvas><li>初始：队列占用 2 / 3 个位置；新请求尚未到达。</li></ol><figcaption>条目由静态示例提供，不代表现场数据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="快照计数"><div><dt>队列中</dt><dd data-workbench-processed>2</dd></div><div><dt>剩余输入</dt><dd data-workbench-pending>1</dd></div></dl></div><div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始快照：队列占用 2 / 3 个位置；一个新请求尚未到达。</p></div></section>
-<section class="lds-workbench-section" aria-labelledby="queue-matrix-title"><h3 id="queue-matrix-title">预制状态与后备说明</h3><table class="lds-workbench-matrix"><thead><tr><th scope="col">轨迹</th><th scope="col">快照变化</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">排队后完成</th><td>请求进入第 3 个位置并等待；服务后队列清空</td><td>成功完成</td></tr><tr><th scope="row">容量已满</th><td>新请求未进入队列</td><td>拒绝，不推断重试</td></tr><tr><th scope="row">没有输入</th><td>队列保持为空</td><td>空状态，无输出</td></tr><tr><th scope="row">结果未报告</th><td>只显示已知的处理记录</td><td>未知，不猜测结果</td></tr></tbody></table><p>脚本关闭或交互初始化不可用时，页面仍保留本表、引导、机制、图和连续讲义。状态不因缺少运行时而被隐藏。</p></section></section>
+<section class="lds-workbench-section" aria-labelledby="queue-matrix-title"><h3 id="queue-matrix-title">预制状态与后备说明</h3><div class="lds-table-scroll lds-local-scroll" tabindex="0" role="region" aria-labelledby="queue-matrix-title"><table class="lds-workbench-matrix"><thead><tr><th scope="col">轨迹</th><th scope="col">快照变化</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">排队后完成</th><td>请求进入第 3 个位置并等待；服务后队列清空</td><td>成功完成</td></tr><tr><th scope="row">容量已满</th><td>新请求未进入队列</td><td>拒绝，不推断重试</td></tr><tr><th scope="row">没有输入</th><td>队列保持为空</td><td>空状态，无输出</td></tr><tr><th scope="row">结果未报告</th><td>只显示已知的处理记录</td><td>未知，不猜测结果</td></tr></tbody></table></div><p>脚本关闭或交互初始化不可用时，页面仍保留本表、引导、机制、图和连续讲义。状态不因缺少运行时而被隐藏。</p></section></section>
 <article id="handout" class="lds-section lds-handout lds-handout-article" aria-labelledby="handout-title"><h2 id="handout-title">连续讲义：有限容量不等于稳定服务</h2><p>设想一个只容纳三个请求的缓冲区。若当前有两个请求在队列中，新到请求仍有位置；若已有三个请求，新到请求则无法被缓冲。图和实验把这一边界画成可读的步骤，但它们没有为到达率、服务率或延迟提供真实数值。</p><p>等待描述的是请求已被接纳、尚未服务的状态。拒绝描述的是请求没有进入队列。两者不可互换：如果把被拒绝请求也当作队列中的等待项，计数就会超过容量；如果把仍在等待的项标为完成，又会夸大服务结果。</p><p>因此评估过载时，应先说清容量边界以及满载策略，再讨论可观察结果。这个示例只选择“满时拒绝”作为便于观察的合成策略，不建议任何特定系统采用它。真实设计还需结合重试、超时、背压、优先级及服务目标；本页没有这些数据，也不据此做性能或可靠性结论。</p>
 <details class="lds-source"><summary>查看本页合成输入与规则</summary><div class="lds-disclosure-content"><p>容量示例为三个槽位；成功、等待、拒绝、空输入和未知结果均由固定教学快照表示。轨迹不读取网络、系统配置或外部服务。</p><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="合成队列规则" aria-describedby="queue-code-cue"><code>if queue.length &lt; capacity:
   accept(request)
@@ -635,10 +640,16 @@ else:
       step.textContent = `${index} / ${steps.length - 1} 步`;
       explanation.textContent = snapshot.explanation;
       feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      const focused = document.activeElement;
       controls.previous.disabled = index === 0 || playback === 'running';
       controls.next.disabled = index === steps.length - 1 || playback === 'running';
       controls.play.disabled = index === steps.length - 1 || motion.matches;
       controls.play.textContent = playback === 'running' ? '暂停' : '播放';
+      // Native buttons lose focus when disabled at a playback boundary.
+      if (Object.values(controls).includes(focused) && focused.disabled) {
+        const target = [controls.next, controls.previous, controls.reset].find(button => !button.disabled);
+        target?.focus();
+      }
       onChange(snapshot, { index, state });
     }
     function stopPlayback() {

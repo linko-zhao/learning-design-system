@@ -31,10 +31,16 @@
       step.textContent = `${index} / ${steps.length - 1} 步`;
       explanation.textContent = snapshot.explanation;
       feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      const focused = document.activeElement;
       controls.previous.disabled = index === 0 || playback === 'running';
       controls.next.disabled = index === steps.length - 1 || playback === 'running';
       controls.play.disabled = index === steps.length - 1 || motion.matches;
       controls.play.textContent = playback === 'running' ? '暂停' : '播放';
+      // Native buttons lose focus when disabled at a playback boundary.
+      if (Object.values(controls).includes(focused) && focused.disabled) {
+        const target = [controls.next, controls.previous, controls.reset].find(button => !button.disabled);
+        target?.focus();
+      }
       onChange(snapshot, { index, state });
     }
     function stopPlayback() {

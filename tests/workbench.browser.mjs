@@ -29,7 +29,7 @@ after(async () => {
     }
     await writeFile(fileURLToPath(new URL('../docs/audit/workbench-browser-check.json', import.meta.url)), `${JSON.stringify({
       verification: {
-        executed: 'Headless Chromium; offline file://; keyboard; seven viewports; 320px with 200% root text; reduced-motion.',
+        executed: 'Headless Chromium; offline file://; keyboard; seven widths; both references paused at 1200, 1199, 320 and 1440px; 320px with 200% root text; reduced-motion.',
         unverified: 'Safari, Firefox, physical screen readers, full WCAG conformance and course-domain regressions.',
       },
       ...audit,
@@ -244,4 +244,113 @@ test('narrow 200% state geometry remains visible and unclipped', async () => {
   await workbench.getByRole('button', { name: '下一步' }).click();
   await capture('empty');
   audit.stateGeometry = { width: 320, textZoom: 200, states };
+});
+
+for (const slug of ['agent-runtime', 'infrastructure']) {
+  test(`${slug}: paused snapshots and keyboard focus survive rail and grid transitions`, async () => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(new URL(`${slug}.html`, showcaseUrl).href);
+    const experiment = page.locator('#experiment');
+    const rail = page.locator('.lds-toc');
+    const next = experiment.locator('[data-workbench-next]');
+    const play = experiment.locator('[data-workbench-play]');
+    const reset = experiment.locator('[data-workbench-reset]');
+    const prediction = experiment.locator('[name=prediction]');
+    const left = async () => (await rail.boundingBox()).x;
+    const start = await left();
+    await prediction.selectOption({ index: 1 });
+    await next.press('Enter');
+    await play.press('Enter');
+    await page.keyboard.press('Enter');
+    assert.match(await experiment.locator('[data-workbench-status]').innerText(), /暂停/);
+    assert.equal(await left(), start);
+    const snapshot = await experiment.innerText();
+    const frames = [];
+    for (const width of [1200, 1199, 320, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await play.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const frame = await experiment.evaluate(async el => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const box = el.getBoundingClientRect();
+        const rail = document.querySelector('.lds-toc').getBoundingClientRect();
+        const canvas = el.querySelector('figure').getBoundingClientRect();
+        const metrics = el.querySelector('dl').getBoundingClientRect();
+        return {
+          width: innerWidth, available: box.width, center: box.left + box.width / 2,
+          railLeft: rail.left, clear: rail.right <= box.left || rail.bottom <= box.top,
+          stacked: metrics.top >= canvas.bottom, overflow: document.documentElement.scrollWidth - innerWidth,
+          focused: el.querySelector('[data-workbench-play]').matches(':focus-visible'),
+        };
+      });
+      assert(frame.clear && frame.focused && frame.overflow <= 0, JSON.stringify(frame));
+      assert(Math.abs(frame.center - width / 2) <= 1);
+      assert.equal(frame.stacked, width !== 1199);
+      assert.equal(await experiment.innerText(), snapshot);
+      assert(await prediction.inputValue());
+      if (updateArtifacts && width !== 1440) {
+        await page.screenshot({ path: fileURLToPath(new URL(`../docs/audit/screenshots/workbench-${slug}-${width}.png`, import.meta.url)) });
+      }
+      frames.push(frame);
+    }
+    audit[slug] = frames;
+    await reset.press('Enter');
+    assert(await reset.evaluate(button => button.matches(':focus-visible')));
+    assert.equal(await prediction.inputValue(), '');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    assert.equal(await left(), start);
+  });
+}
+
+test('disabled step controls transfer focus locally and playback respects external focus', async t => {
+  const page = await browser.newPage({ offline: true });
+  t.after(() => page.close());
+  await page.clock.install();
+  await page.goto(showcaseUrl);
+  const panel = page.locator('#workbench-demo');
+  const next = panel.locator('[data-workbench-next]');
+  const previous = panel.locator('[data-workbench-previous]');
+  await next.press('Enter');
+  await previous.press('Enter');
+  assert(await next.evaluate(button => button.matches(':focus-visible')));
+  for (let step = 0; step < 3; step++) await page.keyboard.press('Enter');
+  assert(await previous.evaluate(button => button.matches(':focus-visible')));
+  await panel.locator('[data-workbench-reset]').press('Enter');
+  await panel.locator('[data-workbench-play]').press('Enter');
+  const outside = page.locator('.lds-toc summary');
+  await outside.focus();
+  await page.clock.runFor(4000);
+  assert.match(await panel.locator('[data-workbench-status]').innerText(), /成功/);
+  assert(await outside.evaluate(element => element === document.activeElement));
+});
+
+test('long identifiers wrap while code and comparison tables scroll locally', async () => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(showcaseUrl);
+  const section = page.locator('#workbench');
+  await section.locator('[name=scenario]').selectOption('long');
+  await section.locator('[data-workbench-next]').press('Enter');
+  assert.equal(await section.locator('[data-workbench-canvas] li').count(), 12);
+  await section.evaluate(el => {
+    const token = 'trace_' + 'x'.repeat(180);
+    for (const node of el.querySelectorAll('dt, dd, label, button, [data-workbench-status]')) node.textContent = token;
+    const code = document.createElement('pre');
+    code.className = 'lds-code lds-local-scroll';
+    code.tabIndex = 0;
+    code.setAttribute('role', 'region');
+    code.setAttribute('aria-label', '轨迹代码');
+    code.textContent = token;
+    el.querySelector('figure').append(code);
+  });
+  const regions = section.locator('.lds-local-scroll');
+  assert.equal(await regions.count(), 2);
+  for (const scroll of await regions.all()) {
+    await scroll.focus();
+    assert(await scroll.evaluate(el => {
+      el.scrollLeft = el.scrollWidth;
+      return el === document.activeElement && el.scrollLeft > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+    }));
+  }
+  assert(await section.evaluate(el => document.documentElement.scrollWidth <= innerWidth &&
+    [...el.querySelectorAll('figure, dl, button, .lds-workbench-field, .lds-workbench-status')].every(node => node.scrollWidth <= node.clientWidth + 1)));
 });

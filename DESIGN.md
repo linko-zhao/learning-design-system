@@ -131,6 +131,8 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 
 Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
 
+字段和结果分别按自身可用宽度自动分列，容不下两列及间距时改为单列。操作按钮按文档顺序换行。重排沿用原控件与快照，若当前按钮在步进边界被禁用，焦点转到可用的步进按钮或复位。轨迹和指标中的连续标识符允许折行。保留行结构的代码使用 `.lds-code.lds-local-scroll`，状态矩阵使用 `.lds-table-scroll.lds-local-scroll` 包裹，均提供可访问名称、region 角色和键盘焦点。
+
 实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, feedback, onChange })` 提供有序快照、默认反馈和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
 
 - 状态使用 `initial/running/paused/wait/success/error/empty/changed/unknown`，状态文字与符号始终可见；预测表单与执行结果分区，教学模拟不得标为真实证据。

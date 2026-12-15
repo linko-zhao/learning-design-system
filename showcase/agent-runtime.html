@@ -507,12 +507,13 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-lesson-nav a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-inline-size: 0; overflow-wrap: anywhere; }
 .lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }
 
+.lds-workbench, .lds-workbench-panel { overflow-wrap: anywhere; }
 .lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
 .lds-workbench-panel > h3:first-child { margin-top: 0; }
 .lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
 .lds-workbench-section > h4 { margin-top: 0; }
 .lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
-.lds-workbench-field { display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; }
+.lds-workbench-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); min-inline-size: 0; }
 .lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
 .lds-workbench-field input, .lds-workbench-field select {
   min-inline-size: 0;
@@ -526,8 +527,11 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   font: var(--font-weight-regular) var(--font-size-body)/var(--font-leading-ui) var(--font-text);
 }
 .lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-panel :is(button, input, select) { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
 .lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 .lds-workbench-controls button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-block-size: var(--control-min);
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--border-control);
@@ -558,6 +562,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .lds-workbench-explanation { margin-block: var(--space-4) 0; }
 .lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+.lds-local-scroll > .lds-workbench-matrix { min-inline-size: 27rem; }
 .lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
 .lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 
@@ -626,10 +631,10 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 <h4>场景</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="runtime-scenario">合成快照场景</label><select id="runtime-scenario" name="scenario" disabled><option value="complete">有待处理工作 · 最终成功</option><option value="error">约束错误</option><option value="empty">空输入</option><option value="unknown">结果未报告</option></select><span class="lds-meta" id="runtime-scenario-current">当前场景：有待处理工作 · 最终成功</span></div></div>
 </form>
 <form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="runtime-prediction">快照最终状态预测</label><select id="runtime-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功：可定稿</option><option value="wait">等待：继续观察</option><option value="error">错误：不能定稿</option><option value="empty">空：无待处理项目</option><option value="unknown">未知：证据不足</option></select></div><p class="lds-meta">预测为学习者记录，不会改变快照。</p></form>
-<div class="lds-workbench-section"><div class="lds-workbench-controls" aria-label="快照播放控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite">静态初始快照；启用脚本后可步进或播放。</p></div>
+<div class="lds-workbench-section"><div class="lds-workbench-controls" role="group" aria-label="快照播放控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite">静态初始快照；启用脚本后可步进或播放。</p></div>
 <div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>观察轨迹 · 固定教学快照</h4><ol data-workbench-canvas><li>观察 1：部分进展已记录。</li><li>观察 2：仍待处理。</li></ol><figcaption>快照文本始终可读；状态同时以文字呈现，不仅依赖颜色。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="合成快照计数"><div><dt>已观察</dt><dd data-workbench-processed>1</dd></div><div><dt>待观察</dt><dd data-workbench-pending>1</dd></div></dl></div>
 <div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>已有观察尚未覆盖所有工作；不能定稿。</p></div></section>
-<section class="lds-workbench-section" aria-labelledby="runtime-scenarios-title"><h3 id="runtime-scenarios-title">场景对照与无脚本回退</h3><p>场景名称和典型结果在下表静态可见；禁用 JavaScript 时可直接阅读，不依赖模拟器。</p><div class="lds-table-scroll" tabindex="0" role="region" aria-label="合成场景状态对照"><table class="lds-workbench-matrix"><thead><tr><th scope="col">场景</th><th scope="col">观察内容</th><th scope="col">合成结论</th></tr></thead><tbody><tr><th scope="row">有待处理工作 · 最终成功</th><td>先有部分观察，随后收到完成信号</td><td>等待后成功；最终可以定稿</td></tr><tr><th scope="row">约束错误</th><td>抽象输入未满足示例约束</td><td>错误；不定稿</td></tr><tr><th scope="row">空输入</th><td>没有可处理对象</td><td>空；明确说明无结果</td></tr><tr><th scope="row">结果未报告</th><td>观察记录未提供终态或完成信号</td><td>未知；不推断成功</td></tr></tbody></table></div>
+<section class="lds-workbench-section" aria-labelledby="runtime-scenarios-title"><h3 id="runtime-scenarios-title">场景对照与无脚本回退</h3><p>场景名称和典型结果在下表静态可见；禁用 JavaScript 时可直接阅读，不依赖模拟器。</p><div class="lds-table-scroll lds-local-scroll" tabindex="0" role="region" aria-label="合成场景状态对照"><table class="lds-workbench-matrix"><thead><tr><th scope="col">场景</th><th scope="col">观察内容</th><th scope="col">合成结论</th></tr></thead><tbody><tr><th scope="row">有待处理工作 · 最终成功</th><td>先有部分观察，随后收到完成信号</td><td>等待后成功；最终可以定稿</td></tr><tr><th scope="row">约束错误</th><td>抽象输入未满足示例约束</td><td>错误；不定稿</td></tr><tr><th scope="row">空输入</th><td>没有可处理对象</td><td>空；明确说明无结果</td></tr><tr><th scope="row">结果未报告</th><td>观察记录未提供终态或完成信号</td><td>未知；不推断成功</td></tr></tbody></table></div>
 <details class="lds-answer"><summary>答案：四种状态为何不能互换</summary><p>成功需要明确完成信号和可用结果；等待说明任务尚未完成；错误说明约束未满足；空输入说明没有可处理对象。观察不足以判断终态时，应标为未知并保留不确定性，而不是把它并入成功。</p></details>
 <details class="lds-source"><summary>固定快照源码</summary><div class="lds-disclosure-content"><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="固定教学快照伪代码" aria-describedby="runtime-code-cue"><code>complete = [initial, wait, success]
 error = [initial, error]
@@ -679,10 +684,16 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
       step.textContent = `${index} / ${steps.length - 1} 步`;
       explanation.textContent = snapshot.explanation;
       feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      const focused = document.activeElement;
       controls.previous.disabled = index === 0 || playback === 'running';
       controls.next.disabled = index === steps.length - 1 || playback === 'running';
       controls.play.disabled = index === steps.length - 1 || motion.matches;
       controls.play.textContent = playback === 'running' ? '暂停' : '播放';
+      // Native buttons lose focus when disabled at a playback boundary.
+      if (Object.values(controls).includes(focused) && focused.disabled) {
+        const target = [controls.next, controls.previous, controls.reset].find(button => !button.disabled);
+        target?.focus();
+      }
       onChange(snapshot, { index, state });
     }
     function stopPlayback() {
