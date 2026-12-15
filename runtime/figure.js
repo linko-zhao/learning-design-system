@@ -66,7 +66,16 @@
     return image.naturalWidth;
   }
 
+  function figureSource(figure) {
+    for (let owner = figure; owner; owner = owner.parentElement?.closest('.lds-figure')) {
+      const source = owner.querySelector(':scope > .lds-figure-source');
+      if (source) return source.textContent.trim();
+    }
+  }
+
+  let activeViewer;
   function openViewer(trigger, image, title, description) {
+    if (activeViewer?.open) return;
     const { scrollX, scrollY, innerWidth, innerHeight } = window;
     const dialog = document.createElement('dialog');
     dialog.className = 'lds-viewer';
@@ -118,6 +127,9 @@
     dialog.onclose = () => {
       observer.disconnect();
       dialog.remove();
+      // A new viewer may already be open when the queued close event arrives.
+      if (activeViewer !== dialog) return;
+      activeViewer = null;
       document.documentElement.classList.remove('lds-viewing', 'lds-viewing-gutter');
       trigger.focus({ preventScroll: true });
       if (innerWidth === window.innerWidth && innerHeight === window.innerHeight) {
@@ -130,6 +142,7 @@
     if (document.documentElement.clientWidth < innerWidth) document.documentElement.classList.add('lds-viewing-gutter');
     document.documentElement.classList.add('lds-viewing');
     resize(true);
+    activeViewer = dialog;
     dialog.showModal();
     observer.observe(caption);
   }
@@ -141,7 +154,6 @@
     const caption = figure.querySelector(':scope > figcaption')?.textContent.trim();
     const title = figure.querySelector('.lds-figure-header :is(h3,h4)')?.textContent.trim()
       || image.alt || image.querySelector('title')?.textContent || caption || '图解';
-    const source = figure.querySelector('.lds-figure-source') || figure.parentElement.closest('.lds-figure')?.querySelector('.lds-figure-source');
 
     const trigger = button('放大查看');
     trigger.classList.add('lds-figure-open');
@@ -149,7 +161,7 @@
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.onclick = () => {
       const current = media.querySelector(':scope > :is(img, svg)');
-      if (current) openViewer(trigger, current, title, [caption, source?.textContent].filter(Boolean).join(' '));
+      if (current) openViewer(trigger, current, title, [caption, figureSource(figure)].filter(Boolean).join(' '));
     };
     media.after(trigger);
   }

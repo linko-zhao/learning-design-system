@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import { chromium } from 'playwright';
 
@@ -60,6 +61,43 @@ test('offline viewer isolates each figure, cycles focus and restores reading pos
       assert(Math.abs(y - before[1]) <= 1);
     }
   }
+});
+
+test('comparison figures inherit only their own or enclosing source', async t => {
+  const page = await offline(t);
+  const html = await readFile(new URL(url('index')), 'utf8');
+  const start = '<figure class="lds-figure" aria-labelledby="comparison-a-title">';
+  await page.setContent(html.replace(start, start + '<p class="lds-figure-source">A-only</p>'));
+  const group = page.locator('#figure-comparison');
+  const sources = ['A-only', await group.locator(':scope > .lds-figure-source').textContent()];
+  for (const [index, source] of sources.entries()) {
+    const figure = group.locator('.lds-figure').nth(index);
+    await figure.locator('.lds-figure-open').click();
+    const caption = await figure.locator('figcaption').textContent();
+    assert.equal(await page.locator('.lds-viewer-caption').textContent(), caption + ' ' + source);
+    await page.keyboard.press('Escape');
+    await page.locator('.lds-viewer').waitFor({ state: 'detached' });
+  }
+});
+
+test('a queued close cannot unlock or refocus a newly opened viewer', async t => {
+  const page = await offline(t);
+  await page.goto(url('index'));
+  const buttons = page.locator('#figure-comparison .lds-figure-open');
+  await buttons.evaluateAll(async ([a, b]) => {
+    a.click();
+    const first = document.querySelector('.lds-viewer');
+    const closed = new Promise(resolve => first.addEventListener('close', () => resolve(), { once: true }));
+    first.close();
+    b.click();
+    await closed;
+  });
+  assert(await page.getByRole('dialog').evaluate(node =>
+    node.contains(document.activeElement) && getComputedStyle(document.documentElement).overflowY === 'hidden'));
+  await page.keyboard.press('Escape');
+  await page.locator('.lds-viewer').waitFor({ state: 'detached' });
+  assert(await buttons.nth(1).evaluate(node => node === document.activeElement));
+  assert.equal(await page.locator('html.lds-viewing').count(), 0);
 });
 
 test('touch, local scrolling, rotation, backdrop and repeated opening at 200% text', async t => {
