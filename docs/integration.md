@@ -60,7 +60,7 @@
 
 ## 升级与回滚
 
-0.2.0 仍在候选阶段。用同一 ZIP 和同一摘要分别构建 [MAR 首课](https://github.com/linko-zhao/mini-agent-runtime/issues/39) 和 [MBI 首课](https://github.com/linko-zhao/modern-backend-infrastructure/issues/23) 隔离预览。R4 历史记录不能替代本轮首课验收。
+从 0.2.0 升至 0.3.0 时，同步更新模板、CSS 和运行脚本。参照[升级说明](releases/v0.3.0.md)核对目录、图注与工作台结构。用同一 ZIP 和同一摘要分别构建 [MAR 首课](https://github.com/linko-zhao/mini-agent-runtime/issues/39) 和 [MBI 首课](https://github.com/linko-zhao/modern-backend-infrastructure/issues/23) 隔离预览。R4 历史记录不能替代本轮首课验收。
 
 从 0.1.0 升级时一并切换布局 CSS、页壳脚本与模板，清除旧的目录横移规则。只保留一个目录控制器，保留项目专属的内容展开逻辑，验证中文锚点和浏览器前进后退。普通图改用媒体容器后仍须按上节实测标注字号，放大功能不能替代正文可读性。桌面侧栏旁的工作台须在 Reading 宽度内验证操作和焦点。回退时同步还原模板与脚本引用，移除旧包没有的放大脚本入口。
 

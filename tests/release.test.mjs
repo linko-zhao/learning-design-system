@@ -79,7 +79,7 @@ test('a pinned vendor ZIP verifies reproducibly and supports offline upgrade and
   await writeFile(tamperedPath, tampered);
   rejects(lockPath, tamperedPath, /SHA-256 mismatch/);
   for (const path of [
-    `docs/releases/v${version}.md`, 'docs/audit/v0.2.0-scroll.md',
+    `docs/releases/v${version}.md`, 'docs/audit/v0.2.0-scroll.md', 'docs/releases/v0.2.0.md',
     'CHANGELOG.md', 'DESIGN.md', 'docs/integration.md', 'docs/audit/r5-regression.md', 'docs/audit/r5-visual-review.md',
     'diagrams/figure.css', 'learning/learning.css', 'runtime/controls.js', 'runtime/figure.js', 'runtime/page-shell.js',
     'showcase/infrastructure.html', 'showcase/agent-runtime.html',

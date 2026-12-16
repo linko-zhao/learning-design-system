@@ -2,7 +2,7 @@
 
 面向技术学习项目的共享 UI 设计系统。统一视觉与交互，不统一课程内容、专业知识组织或领域运行逻辑。
 
-**v0.2.0 候选，未发布**。桌面目录保持固定横坐标，普通图随正文缩放并支持离线放大，工作台按可用宽度重排。见[候选说明](docs/releases/v0.2.0.md)和[双参考页连续滚动验收](docs/audit/v0.2.0-scroll.md)。上一版见 [v0.1.0 发布说明](docs/releases/v0.1.0.md)。
+**v0.3.0** 更新阅读排版、章节导航与实验工作台。查看[发布说明与升级指引](docs/releases/v0.3.0.md)、[双参考页视觉验收](docs/audit/p1-visual-acceptance-accepted.md)和[上一版说明](docs/releases/v0.2.0.md)。
 
 ## 查看
 

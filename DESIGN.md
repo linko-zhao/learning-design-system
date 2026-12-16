@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.2.0 候选（未发布）。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.3.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
