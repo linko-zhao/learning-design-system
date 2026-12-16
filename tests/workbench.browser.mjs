@@ -46,24 +46,24 @@ test('workbench steps, plays, pauses and resets through native controls', async 
 
   await workbench.waitFor();
   assert.equal((await status.textContent()).trim(), '○ 初始');
-  assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '0 / 3 步');
+  assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '第 0 / 3 步');
   assert(await workbench.locator('[data-workbench-predictions]').isVisible(), 'prediction must stay separate from outcomes');
 
   await workbench.getByRole('button', { name: '下一步' }).click();
   assert.equal((await status.textContent()).trim(), '◷ 等待');
-  assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '1 / 3 步');
+  assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '第 1 / 3 步');
 
   await workbench.getByRole('button', { name: '播放' }).click();
   assert.equal((await status.textContent()).trim(), '● 执行中 · ◷ 等待');
   await workbench.getByRole('button', { name: '暂停' }).click();
   assert.equal((await status.textContent()).trim(), 'Ⅱ 已暂停');
   const pausedStep = await workbench.locator('[data-workbench-step]').textContent();
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(2000);
   assert.equal(await workbench.locator('[data-workbench-step]').textContent(), pausedStep, 'pause must stop playback');
 
   await workbench.getByRole('button', { name: '复位' }).click();
   assert.equal((await status.textContent()).trim(), '○ 初始');
-  assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '0 / 3 步');
+  assert.equal(await workbench.locator('[data-workbench-step]').textContent(), '第 0 / 3 步');
 });
 
 test('all result states and parameter changes are operable and keep predictions separate', async () => {
@@ -273,17 +273,17 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const box = el.getBoundingClientRect();
         const rail = document.querySelector('.lds-toc').getBoundingClientRect();
-        const canvas = el.querySelector('figure').getBoundingClientRect();
-        const metrics = el.querySelector('dl').getBoundingClientRect();
+        const canvas = el.querySelector('[data-workbench-canvas]').getBoundingClientRect();
+        const forms = [...el.querySelectorAll('.lds-workbench-panel > form')].map(form => form.getBoundingClientRect());
         return {
           width: innerWidth, available: box.width, center: box.left + box.width / 2,
           railLeft: rail.left, clear: rail.right <= box.left || rail.bottom <= box.top,
-          stacked: metrics.top >= canvas.bottom, overflow: document.documentElement.scrollWidth - innerWidth,
+          stacked: forms[1].top >= forms[0].bottom, canvasVisible: canvas.width > 0 && canvas.height > 0, overflow: document.documentElement.scrollWidth - innerWidth,
           scrollY, playTop: el.querySelector('[data-workbench-play]').getBoundingClientRect().top,
           focused: el.querySelector('[data-workbench-play]').matches(':focus-visible'),
         };
       });
-      assert(frame.clear && frame.focused && frame.overflow <= 0, JSON.stringify(frame));
+      assert(frame.clear && frame.focused && frame.canvasVisible && frame.overflow <= 0, JSON.stringify(frame));
       assert(Math.abs(frame.center - width / 2) <= 1);
       assert.equal(frame.stacked, width === 320, JSON.stringify(frame));
       assert.equal(await experiment.innerText(), snapshot);
@@ -311,6 +311,118 @@ for (const slug of ['agent-runtime', 'infrastructure']) {
     assert.equal(await left(), start);
   });
 }
+
+for (const slug of ['agent-runtime', 'infrastructure']) {
+  test(`${slug}: predictions lock on start and compare only at the terminal snapshot`, async t => {
+    const page = await browser.newPage({ offline: true });
+    t.after(() => page.close());
+    await page.clock.install();
+    await page.goto(new URL(`${slug}.html`, showcaseUrl).href);
+    const panel = page.locator('.lds-workbench-panel');
+    const scenario = panel.locator('[name=scenario]');
+    const prediction = panel.locator('[name=prediction]');
+    const next = panel.locator('[data-workbench-next]');
+    const feedback = panel.locator('[data-workbench-feedback]');
+    await prediction.selectOption('wait');
+    await panel.locator('[data-workbench-play]').click();
+    assert(await prediction.isDisabled());
+    await page.clock.runFor(1000);
+    assert.match(await panel.locator('[data-workbench-step]').innerText(), /^第 0 /);
+    assert.doesNotMatch(await feedback.innerText(), /预测与结果/);
+    await page.clock.runFor(1000);
+    assert.match(await panel.locator('[data-workbench-status]').innerText(), /等待/);
+    assert.doesNotMatch(await feedback.innerText(), /预测与结果/);
+    await page.clock.runFor(2000);
+    assert.match(await feedback.innerText(), slug === 'infrastructure' ? /预测与结果一致/ : /预测与结果不同/);
+    await panel.locator('[data-workbench-reset]').click();
+    assert.equal(await prediction.inputValue(), '');
+    assert(await prediction.isEnabled());
+    await prediction.selectOption('success');
+    await scenario.selectOption('unknown');
+    assert.equal(await prediction.inputValue(), '');
+    assert.match(await panel.locator('[data-workbench-step]').innerText(), /^第 0 /);
+    await prediction.selectOption('success');
+    await next.click();
+    assert.match(await panel.locator('[data-workbench-status]').innerText(), /未知/);
+    assert.match(await feedback.innerText(), /预测与结果不同/);
+    await panel.locator('[data-workbench-reset]').click();
+    assert.equal(await scenario.inputValue(), 'unknown');
+  });
+}
+
+test('infrastructure: four queue snapshots retain their distinct visuals and semantics', async () => {
+  await page.goto(new URL('infrastructure.html', showcaseUrl).href);
+  const panel = page.locator('#queue-workbench');
+  const scenario = panel.locator('[name=scenario]');
+  const nodes = panel.locator('.lds-workbench-node');
+  assert.deepEqual(await scenario.locator('option').allTextContents(), ['剩余一位', '队列已满', '没有输入', '缺少回执']);
+  assert.deepEqual(await nodes.allTextContents(), ['C', 'A', 'B', '空', '–']);
+  await panel.locator('[data-workbench-next]').click();
+  assert.deepEqual(await nodes.allTextContents(), ['–', 'A', 'B', 'C', '…']);
+  assert.equal(await nodes.nth(3).evaluate(node => getComputedStyle(node).borderStyle), 'dashed');
+  assert.equal(await panel.locator('.lds-workbench-flow-part:last-child small').innerText(), '等待');
+  await panel.locator('[data-workbench-next]').click();
+  assert.equal(await nodes.last().textContent(), '✓');
+  assert(await nodes.evaluateAll(items => items.slice(1, 4).every(item => getComputedStyle(item).borderStyle === 'dashed')));
+  assert.equal(await panel.locator('.lds-workbench-flow-part:last-child small').innerText(), '已完成');
+  for (const [value, outcome, text, label] of [['error', '×', '未能入队', '已拒绝'], ['empty', '∅', '没有请求', '无输入'], ['unknown', '?', '缺少完成回执', '未知']]) {
+    await scenario.selectOption(value);
+    if (value === 'unknown') assert.deepEqual(await nodes.allTextContents(), ['?', '?', '?', '?', '?']);
+    await panel.locator('[data-workbench-next]').click();
+    assert.equal(await nodes.last().textContent(), outcome);
+    assert.equal(await panel.locator('.lds-workbench-flow-part:last-child small').innerText(), label);
+    if (value !== 'unknown') assert.equal(await nodes.first().textContent(), '–');
+    assert.match(await panel.locator('[data-workbench-explanation]').innerText(), new RegExp(text));
+  }
+});
+
+test('reference workbench forms and controls follow preview geometry', async () => {
+  for (const slug of ['agent-runtime', 'infrastructure']) {
+    for (const width of [1366, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(new URL(`${slug}.html`, showcaseUrl).href);
+      const geometry = await page.locator('.lds-workbench-panel').evaluate(panel => {
+        const forms = [...panel.querySelectorAll(':scope > form')].map(el => el.getBoundingClientRect());
+        const controls = [...panel.querySelectorAll('.lds-workbench-controls button')].map(el => el.getBoundingClientRect());
+        const canvas = panel.querySelector('[data-workbench-canvas]').getBoundingClientRect();
+        const numberHeight = getComputedStyle(document.querySelector('#experiment h2'), '::before').height;
+        const questionLine = getComputedStyle(document.querySelector('#experiment > p')).lineHeight;
+        return { panel: panel.getBoundingClientRect().width, stacked: forms[1].top >= forms[0].bottom, forms: forms.map(rect => rect.width), controls: controls.map(rect => ({ width: rect.width, height: rect.height })), canvas: canvas.width, numberHeight: parseFloat(numberHeight), questionLine: parseFloat(questionLine), overflow: document.documentElement.scrollWidth > innerWidth };
+      });
+      assert(geometry.panel <= 696 && geometry.canvas > 0 && !geometry.overflow, JSON.stringify({ slug, width, geometry }));
+      assert(geometry.numberHeight <= (width <= 700 ? 22 : 24) && Math.abs(geometry.questionLine - 30.6) <= 0.01, JSON.stringify({ slug, width, geometry }));
+      assert.equal(geometry.stacked, width <= 360);
+      if (!geometry.stacked) assert(Math.abs(geometry.forms[0] - geometry.forms[1]) < 1);
+      assert(geometry.controls.every(control => control.height >= 44 && Math.abs(control.width - geometry.controls[0].width) < 1));
+    }
+  }
+});
+
+test('reference status labels and controls stay stable across mobile snapshots', async () => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [slug, scenarios] of [['infrastructure', ['success', 'error', 'empty', 'unknown']], ['agent-runtime', ['complete', 'error', 'empty', 'unknown']]]) {
+    await page.goto(new URL(`${slug}.html`, showcaseUrl).href);
+    const panel = page.locator('.lds-workbench-panel');
+    for (const value of scenarios) {
+      await panel.locator('[name=scenario]').selectOption(value);
+      const controls = panel.locator('.lds-workbench-controls');
+      const expectedY = await controls.evaluate(element => element.getBoundingClientRect().top + scrollY);
+      for (let step = 0; step < 3; step++) {
+        const label = panel.locator('[data-workbench-status]');
+        const geometry = await label.evaluate(element => ({
+          height: element.getBoundingClientRect().height,
+          width: element.clientWidth,
+          scrollWidth: element.scrollWidth,
+        }));
+        assert(geometry.height <= 28 && geometry.scrollWidth <= geometry.width + 1, JSON.stringify({ slug, value, step, geometry }));
+        assert.equal(await controls.evaluate(element => element.getBoundingClientRect().top + scrollY), expectedY, `${slug}: ${value} step ${step}`);
+        const next = panel.locator('[data-workbench-next]');
+        if (await next.isDisabled()) break;
+        await next.click();
+      }
+    }
+  }
+});
 
 for (const slug of ['index', 'agent-runtime', 'infrastructure']) {
   test(`${slug}: finishing playback keeps the reader at the end of the page`, async t => {
@@ -350,7 +462,7 @@ test('disabled step controls transfer focus locally and playback respects extern
   await panel.locator('[data-workbench-play]').press('Enter');
   const outside = page.locator('.lds-toc summary');
   await outside.focus();
-  await page.clock.runFor(4000);
+  await page.clock.runFor(6000);
   assert.match(await panel.locator('[data-workbench-status]').innerText(), /成功/);
   assert(await outside.evaluate(element => element === document.activeElement));
 });

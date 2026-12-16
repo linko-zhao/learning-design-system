@@ -33,7 +33,7 @@ test('figure trigger keeps contrasting hover and pressed colors', async t => {
   });
   assert.deepEqual(await colors(), ['rgb(64, 87, 167)', 'rgb(238, 242, 255)']);
   await page.mouse.down();
-  assert.deepEqual(await colors(), ['rgb(255, 255, 255)', 'rgb(47, 47, 47)']);
+  assert.deepEqual(await colors(), ['rgb(255, 255, 255)', 'rgb(37, 56, 111)']);
   await page.mouse.move(0, 0);
   await page.mouse.up();
 });
@@ -153,9 +153,12 @@ test('Shift+Tab reveals the figure trigger below the sticky header and Escape ke
     const button = page.locator('.lds-figure-open').first();
     await button.focus();
     await page.keyboard.press('Tab');
-    await button.evaluate(node => scrollBy(0, node.getBoundingClientRect().top - 8));
     const header = page.locator('.lds-page-header');
     const edge = await header.evaluate(node => node.getBoundingClientRect().bottom);
+    await button.evaluate((node, edge) => {
+      const rect = node.getBoundingClientRect();
+      scrollBy(0, rect.top - Math.max(0, edge - rect.height - 1));
+    }, edge);
     assert(await button.evaluate((node, edge) =>
       node !== document.activeElement && node.getBoundingClientRect().bottom <= edge, edge), slug);
     const visibleFocus = () => button.evaluate((node, edge) => {
@@ -163,6 +166,11 @@ test('Shift+Tab reveals the figure trigger below the sticky header and Escape ke
       return node === document.activeElement && top > edge && bottom <= innerHeight;
     }, edge);
     await page.keyboard.press('Shift+Tab');
+    await page.waitForFunction(({ selector, edge }) => {
+      const node = document.querySelector(selector);
+      const { top, bottom } = node.getBoundingClientRect();
+      return node === document.activeElement && top > edge && bottom <= innerHeight;
+    }, { selector: '.lds-figure-open', edge });
     assert(await visibleFocus(), slug);
     const y = await page.evaluate(() => scrollY);
     await page.keyboard.press('Enter');

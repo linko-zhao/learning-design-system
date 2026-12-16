@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const tokens = JSON.parse(await readFile(new URL('../tokens/tokens.json', import.meta.url), 'utf8'));
 const fixed = {
-  '--bg-page': '#FCFCFD', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F4F4F4', '--bg-hover': '#EEEEEE',
+  '--bg-page': '#FAFAFA', '--bg-surface': '#FFFFFF', '--bg-subtle': '#F4F4F4', '--bg-hover': '#EEEEEE',
   '--text-heading': '#20242B', '--text-primary': '#373B42', '--text-secondary': '#626B77', '--text-disabled': '#A3A3A3',
   '--border-default': '#DFE3EB', '--border-strong': '#D4D4D4',
   '--theory-bg': '#EFF2EF', '--theory-border': '#DCE3DC', '--theory-text': '#536B58',
@@ -13,16 +13,19 @@ const fixed = {
   '--extension-bg': '#F0EDF3', '--extension-border': '#E2DCE8', '--extension-text': '#71617F'
 };
 const css = await readFile(new URL('../styles/tokens.css', import.meta.url), 'utf8');
-for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must match the P0 color contract`);
+for (const [name, value] of Object.entries(fixed)) assert(css.includes(`${name}: ${value};`), `${name} must match the P1 color contract`);
 const visualColors = {
   '--text-secondary-tinted': '#60697A', '--link-text': '#4057A7',
-  '--toc-text': '#596173', '--toc-border': '#DFE3EB', '--toc-current': '#374E9F', '--toc-marker': '#4057A7', '--toc-hover': '#F2F4FA',
-  '--guide-line': '#A6B4E5', '--guide-marker': '#647ABF',
-  '--takeaway-bg': '#EFF3FC', '--takeaway-border': '#536BBD', '--takeaway-label': '#3B519E', '--takeaway-key': '#243767',
+  '--toc-text': '#596173', '--toc-border': '#DFE3EB', '--toc-current': '#4057A7', '--toc-marker': '#4057A7', '--toc-hover': '#F2F4FA',
+  '--guide-line': '#4057A7', '--guide-marker': '#647ABF',
+  '--takeaway-bg': '#F0F3FC', '--takeaway-border': '#536BBD', '--takeaway-label': '#3B519E', '--takeaway-key': '#243767',
   '--diagram-node': '#919BAB', '--diagram-flow': '#788398', '--diagram-marker': '#666666', '--diagram-decision-bg': '#EEF2FF', '--diagram-decision-border': '#5268B1', '--diagram-decision-text': '#3B51A0',
-  '--figure-caption': '#47536B', '--figure-alternative': '#5A6682', '--figure-hover': '#EEF2FF'
+  '--figure-caption': '#47536B', '--figure-alternative': '#5A6682', '--figure-hover': '#EEF2FF', '--figure-border': '#E2E6EF',
+  '--action-bg': '#4057A7', '--action-hover': '#334889', '--action-active': '#25386F', '--focus-ring': '#4057A7',
+  '--state-success-text': '#287457', '--state-wait-text': '#906018', '--state-error-text': '#AD4141',
+  '--workbench-node-success-border': '#BADFCE'
 };
-for (const [name, value] of Object.entries(visualColors)) assert(css.includes(`${name}: ${value};`), `${name} must match P0`);
+for (const [name, value] of Object.entries(visualColors)) assert(css.includes(`${name}: ${value};`), `${name} must match P1`);
 assert(!/^\s*--(?:name|version):/m.test(css), 'Metadata must not become CSS variables');
 const showcase = await readFile(new URL('../showcase/index.html', import.meta.url), 'utf8');
 const layoutCss = await readFile(new URL('../styles/layout.css', import.meta.url), 'utf8');
@@ -147,6 +150,8 @@ for (const [foreground, background] of textPairs) {
 const nonTextPairs = [
   ...['color.bg.page', 'color.bg.subtle'].flatMap(bg => [['color.reading.emphasis', bg], ['color.focus.ring', bg]]),
   ...['color.bg.page', 'color.bg.surface'].flatMap(bg => [['color.border.control', bg], ['color.focus.ring', bg]]),
+  ['color.workbench.controlBorder', 'color.bg.surface'],
+  ['color.workbench.selectBorder', 'color.bg.surface'],
   ...tones.map(tone => [`color.${tone}.text`, `color.${tone}.bg`]),
   ['color.graph.neutral', 'color.bg.page'],
   ['color.graph.neutral', 'color.bg.surface'],
@@ -161,9 +166,9 @@ const nonTextPairs = [
 for (const [foreground, background] of nonTextPairs) {
   assert(ratio(value(foreground), value(background)) >= 3, `Non-text contrast failed: ${foreground} / ${background}`);
 }
-assert.equal(tokens.font.size.section, '1.5rem');
-assert.equal(tokens.font.size.subsection, '1.25rem');
-assert.equal(tokens.font.size.detailHeading, '1.0625rem');
+assert.equal(tokens.font.size.section, '1.625rem');
+assert.equal(tokens.font.size.subsection, '1.28rem');
+assert.equal(tokens.font.size.detailHeading, '1.1rem');
 assert.equal(tokens.control.inputFont, '1rem');
 assert.equal(tokens.space['4'], '1rem');
 assert.equal(tokens.space['8'], '2rem');
@@ -207,4 +212,4 @@ assert(/<div class="lds-table-scroll lds-local-scroll" id="demo-table-scroll" ta
 assert(showcase.includes('id="demo-code-cue"') && showcase.includes('id="demo-table-cue"'), 'Overflow regions must have visible scrolling cues');
 const demoTables = [...showcase.matchAll(/<table class="lds-table">[\s\S]*?<\/table>/g)].map(match => match[0]);
 assert(demoTables.some(table => (table.match(/<th scope="col">/g) ?? []).length >= 5), 'Showcase table must exercise at least five columns');
-console.log(`PASS: P0 color contract (${Object.keys(fixed).length} base and ${Object.keys(visualColors).length} visual roles), ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);
+console.log(`PASS: P1 color contract (${Object.keys(fixed).length} base and ${Object.keys(visualColors).length} visual roles), ${textPairs.length} text pairs, ${nonTextPairs.length} non-text pairs, ${renderedRules.length + tones.length} rendered color bindings, layout and control contracts.`);

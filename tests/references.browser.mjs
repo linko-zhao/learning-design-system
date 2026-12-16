@@ -14,6 +14,38 @@ async function capture(page, slug, state) {
   });
 }
 
+async function assertP1Reading(page, width) {
+  const compact = width <= 700;
+  const result = await page.evaluate(() => {
+    const style = selector => getComputedStyle(document.querySelector(selector));
+    const number = getComputedStyle(document.querySelector('#introduction-title'), '::before');
+    return {
+      body: parseFloat(style('#introduction').fontSize),
+      h1: parseFloat(style('#page-title').fontSize),
+      h2: parseFloat(style('#introduction-title').fontSize),
+      number: parseFloat(number.fontSize),
+      numberColor: number.color,
+      guideColor: style('.lds-guide').borderInlineStartColor,
+      takeaway: style('.lds-takeaway').backgroundColor,
+      mediaBackground: style('.lds-figure-media').backgroundColor,
+      mediaBorder: style('.lds-figure-media').borderColor,
+      mediaPadding: parseFloat(style('.lds-figure-media').paddingTop),
+      captionAlign: style('.lds-figure-caption').textAlign,
+    };
+  });
+  assert.equal(result.body, 17);
+  assert.equal(result.h1, compact ? 28 : 36);
+  assert(Math.abs(result.h2 - (compact ? 21.6 : 26)) <= 0.01);
+  assert(Math.abs(result.number - (compact ? 14 : 15.36)) <= 0.01);
+  assert.equal(result.numberColor, 'rgb(64, 87, 167)');
+  assert.equal(result.guideColor, 'rgb(64, 87, 167)');
+  assert.equal(result.takeaway, 'rgb(240, 243, 252)');
+  assert.equal(result.mediaBackground, 'rgb(255, 255, 255)');
+  assert.equal(result.mediaBorder, 'rgb(226, 230, 239)');
+  assert.equal(result.mediaPadding, compact ? 14 : 24);
+  assert.equal(result.captionAlign, compact ? 'start' : 'center');
+}
+
 for (const slug of references) test(`${slug}: offline reference reading and experiment`, async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
@@ -32,63 +64,11 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
     await page.setViewportSize({ width, height: 900 });
     await page.goto(url);
     const open = width >= 1200;
-    for (const visible of [open, !open]) {
-      if (visible === open) {
-        const typography = await page.evaluate(() => {
-          const css = selector => getComputedStyle(document.querySelector(selector));
-          return ['#introduction header > p:last-child', '.lds-handout p', '.lds-figure-caption', '#mechanism code, main pre code', 'h1', '#experiment select', '#mechanism > p']
-            .map(selector => {
-              const style = css(selector);
-              return [parseFloat(style.fontSize), parseFloat(style.lineHeight)];
-            });
-        });
-        assert.deepEqual(typography.slice(0, 4).map(([size]) => size), [15, width < 768 ? 17 : 18, 15, 15]);
-        assert.equal(typography[0][1], 27.75);
-        assert.equal(typography[1][1], width < 768 ? 31.45 : 33.3);
-        assert(typography[4][0] >= 28 && typography[4][0] <= 34);
-        assert.equal(typography[5][0], 16);
-        assert.deepEqual(typography[6], [17, 31.45]);
-        const visual = await page.evaluate(() => {
-          const style = selector => getComputedStyle(document.querySelector(selector));
-          const guide = style('.lds-guide'), takeaway = style('.lds-takeaway'), figure = style('.lds-figure');
-          const decision = style('.lds-diagram-decision > rect');
-          const label = document.querySelector('.lds-takeaway-label');
-          const key = document.querySelector('.lds-takeaway strong');
-          const explanation = key.parentElement;
-          return {
-            page: style('body').backgroundColor, heading: style('h1').color,
-            introMargin: style('.lds-intro').marginTop,
-            guide: [guide.borderLeftColor, guide.borderLeftWidth, guide.paddingLeft, guide.marginTop],
-            takeaway: [takeaway.backgroundColor, takeaway.borderLeftColor, takeaway.paddingTop],
-            label: [label.tagName, getComputedStyle(label).color, getComputedStyle(label).fontSize, getComputedStyle(label).fontWeight],
-            key: [getComputedStyle(key).color, getComputedStyle(key).fontSize, getComputedStyle(key).fontWeight],
-            explanation: [explanation.tagName, getComputedStyle(explanation).color, getComputedStyle(explanation).fontSize, getComputedStyle(explanation).fontWeight, [...explanation.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0)],
-            figure: [figure.borderTopColor, figure.paddingTop, figure.marginTop],
-            figureNumberMargin: style('.lds-figure-number').marginBottom,
-            figureCaptionMargin: style('.lds-figure > figcaption').marginTop,
-            decision: [decision.fill, decision.stroke, style('.lds-diagram-decision text').fill],
-            caption: [style('.lds-figure-caption').color, style('.lds-figure-caption').textAlign],
-            alternative: [style('.lds-figure-alternative').lineHeight, style('.lds-figure-alternative summary').textAlign],
-          };
-        });
-        assert.deepEqual(visual, {
-          page: 'rgb(252, 252, 253)', heading: 'rgb(32, 36, 43)',
-          introMargin: width <= 600 ? '26px' : '48px',
-          guide: ['rgb(166, 180, 229)', '2px', '18px', '24px'],
-          takeaway: ['rgb(239, 243, 252)', 'rgb(83, 107, 189)', width <= 600 ? '14px' : '15px'],
-          label: ['P', 'rgb(59, 81, 158)', '14px', '650'],
-          key: ['rgb(36, 55, 103)', '17px', '650'],
-          explanation: ['P', 'rgb(55, 59, 66)', '17px', '400', true],
-          figure: ['rgb(223, 227, 235)', '22px', '36px'],
-          figureNumberMargin: '8px',
-          figureCaptionMargin: '0px',
-          decision: ['rgb(238, 242, 255)', 'rgb(82, 104, 177)', 'rgb(59, 81, 160)'],
-          caption: ['rgb(71, 83, 107)', width <= 600 ? 'start' : 'center'],
-          alternative: ['25.2px', 'center'],
-        });
-      }
+    for (const visible of open ? [true, false] : [false]) {
       assert.equal(await directory.isVisible(), visible, `${slug}: ${width}px directory`);
+      assert.equal(await page.locator('.lds-compact-nav').isVisible(), !open, `${slug}: ${width}px compact navigation`);
       assert(await reflows(page), `${slug}: ${width}px page overflow`);
+      if ([1440, 320].includes(width)) await assertP1Reading(page, width);
       const geometry = await page.locator('main .lds-reading, main .lds-handout, main .lds-wide, main .lds-workbench').evaluateAll(items =>
         items.map(item => {
           const { left, right } = item.getBoundingClientRect();
@@ -96,7 +76,7 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
         }));
       assert(geometry.length >= 4 && geometry.every(({ center, expected }) => Math.abs(center - expected) <= 1), `${slug}: ${width}px shared axis`);
       if ([1440, 320].includes(width)) await capture(page, slug, `${width}-${visible ? 'open' : 'closed'}`);
-      if (visible === open) await summary.press('Space');
+      if (open && visible) await summary.press('Space');
     }
   }
 
@@ -130,11 +110,17 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   for (const width of widths) {
     await page.setViewportSize({ width, height: 480 });
     await page.goto(url);
-    assert(await summary.evaluate(el => el.parentElement.getBoundingClientRect().bottom
-      <= document.querySelector('main').getBoundingClientRect().top));
     assert.equal(await page.locator('.lds-page-header').evaluate(el => getComputedStyle(el).position), 'static');
-    if (!(await directory.isVisible())) await summary.press('Space');
-    await directory.locator('a[href="#experiment"]').press('Enter');
+    if (width < 1200) {
+      assert(!(await page.locator('.lds-toc').isVisible()));
+      await page.locator('.lds-compact-nav').focus();
+      await page.locator('.lds-compact-nav').selectOption('experiment');
+    } else {
+      assert(await summary.evaluate(el => el.parentElement.getBoundingClientRect().bottom
+        <= document.querySelector('main').getBoundingClientRect().top));
+      if (!(await directory.isVisible())) await summary.press('Space');
+      await directory.locator('a[href="#experiment"]').press('Enter');
+    }
     await page.waitForFunction(() => document.activeElement.id === 'experiment');
     assert(await reflows(page));
   }
@@ -165,9 +151,8 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   assert.notEqual(await page.locator('.lds-toc [aria-current="location"]').getAttribute('href'), '#experiment');
   assert.equal(new URL(page.url()).hash, '#experiment');
 
-  await summary.press('Enter');
-  const experimentLink = directory.locator('a[href="#experiment"]');
-  await experimentLink.press('Enter');
+  await page.locator('.lds-compact-nav').focus();
+  await page.locator('.lds-compact-nav').selectOption('experiment');
   await page.waitForFunction(() => document.activeElement.id === 'experiment');
   await page.waitForFunction(activeFragment);
   assert(!(await directory.isVisible()), 'narrow directory must close after navigation');
@@ -186,8 +171,7 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   await next.press('Enter');
   assert.match(await status.innerText(), /等待/);
   if (slug === 'infrastructure') {
-    const metrics = page.getByRole('term').filter({ hasText: /^剩余输入$/ });
-    assert.equal(await metrics.locator('xpath=following-sibling::dd[1]').innerText(), '0', 'an admitted request is no longer incoming');
+    assert.equal(await page.locator('#queue-workbench .lds-workbench-flow-part').first().locator('.lds-workbench-node').innerText(), '–', 'an admitted request is no longer incoming');
   }
   assert(await prediction.inputValue());
   await previous.press('Enter');
@@ -204,10 +188,10 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   assert.match(await status.innerText(), /成功/);
   assert(await next.isDisabled());
   for (const [index, state] of [[1, /失败/], [2, /空数据/], [3, /未知/]]) {
-    await prediction.selectOption({ index: 1 });
     await scenario.selectOption({ index });
     assert.match(await status.innerText(), /参数已变化/);
     assert.equal(await prediction.inputValue(), '');
+    await prediction.selectOption({ index: 1 });
     await next.press('Enter');
     assert.match(await status.innerText(), state);
   }
@@ -284,6 +268,9 @@ for (const slug of references) test(`${slug}: offline reference reading and expe
   await staticPage.goto(url);
   assert(await staticPage.getByRole('heading', { level: 1 }).isVisible());
   assert(await staticPage.locator('article.lds-handout').isVisible());
+  await capture(staticPage, slug, '320-open');
+  await staticPage.locator('.lds-toc summary').press('Space');
+  await capture(staticPage, slug, '320-closed');
   const answer = staticPage.locator('.lds-answer summary').first();
   await answer.press('Enter');
   assert(await answer.locator('..').evaluate(details => details.open));
@@ -304,12 +291,15 @@ for (const slug of references) test(`${slug}: directory stays beside Reading thr
       const sticky = width >= 1200 && height > 640;
       const label = `${width}×${height} scripting=${javaScriptEnabled}`;
       const toc = page.locator('.lds-toc');
+      const compact = javaScriptEnabled && width < 1200;
+      assert.equal(await page.locator('.lds-compact-nav').isVisible(), compact, label);
+      assert.equal(await toc.isVisible(), !compact, label);
+      assert(await reflows(page), label);
+      if (compact) continue;
       if (!await toc.evaluate(el => el.open)) await toc.locator('summary').press('Enter');
       assert.equal(await toc.evaluate(el => getComputedStyle(el).position === 'sticky'), sticky, label);
-      assert(await reflows(page), label);
       if (!sticky) {
         assert(await toc.evaluate(el => el.getBoundingClientRect().bottom <= document.querySelector('main').getBoundingClientRect().top), label);
-        if (width >= 1200) assert.equal((await page.locator('#experiment').boundingBox()).width, 1120);
         continue;
       }
       const supplements = 'main :is(.lds-workbench-matrix, .lds-answer, .lds-source)';
@@ -352,4 +342,32 @@ for (const slug of references) test(`${slug}: directory stays beside Reading thr
     }
     await page.close();
   }
+});
+
+for (const slug of references) test(`${slug}: experiment navigation reveals the canvas and controls`, async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  for (const [width, height] of [[1366, 768], [390, 844]]) {
+    const page = await browser.newPage({ offline: true, viewport: { width, height } });
+    await page.goto(urlFor(slug));
+    if (width < 1200) {
+      const lab = page.locator('.lds-header-lab');
+      assert(await lab.evaluate(el => el.getBoundingClientRect().height >= 44));
+      await lab.press('Enter');
+    } else {
+      await page.locator('.lds-toc a[href="#experiment"]').press('Enter');
+    }
+    await page.waitForFunction(() => location.hash === '#experiment');
+    for (const selector of ['.lds-workbench-flow[data-workbench-canvas]', '.lds-workbench-controls']) {
+      assert(await page.locator(selector).evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.top >= document.querySelector('.lds-page-header').getBoundingClientRect().bottom && rect.bottom <= innerHeight;
+      }), `${slug}: ${width}px ${selector} is in the first screen after navigation`);
+    }
+    await page.close();
+  }
+  const staticPage = await browser.newPage({ offline: true, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await staticPage.goto(urlFor(slug));
+  await staticPage.locator('.lds-header-lab').press('Enter');
+  assert.equal(new URL(staticPage.url()).hash, '#experiment');
 });

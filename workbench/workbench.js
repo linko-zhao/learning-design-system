@@ -5,7 +5,7 @@
   };
 
   function create(root, options) {
-    const { interval = 800, onChange = () => {}, feedback: defaultFeedback = '可步进、播放或复位。' } = options;
+    const { interval = 1750, onChange = () => {}, comparePrediction = () => '', feedback: defaultFeedback = '可步进、播放或复位。' } = options;
     let steps = options.steps;
     const controls = Object.fromEntries(['previous', 'next', 'play', 'reset'].map(name => [name, root.querySelector(`[data-workbench-${name}]`)]));
     const status = root.querySelector('[data-workbench-status]');
@@ -18,6 +18,7 @@
     let index = 0;
     let timer;
     let playback = 'stopped';
+    let started = false;
 
     function current() { return steps[index]; }
     function render(message = '') {
@@ -28,9 +29,12 @@
       status.textContent = playback === 'running' && snapshotState !== 'initial'
         ? `${labels.running} · ${labels[snapshotState]}`
         : labels[state];
-      step.textContent = `${index} / ${steps.length - 1} 步`;
+      step.textContent = `第 ${index} / ${steps.length - 1} 步`;
       explanation.textContent = snapshot.explanation;
-      feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      const prediction = predictions?.elements.namedItem('prediction');
+      if (prediction) prediction.disabled = started;
+      const comparison = index === steps.length - 1 && prediction?.value ? comparePrediction(prediction.value, snapshot) : '';
+      feedback.textContent = comparison || message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
       const focused = document.activeElement;
       controls.previous.disabled = index === 0 || playback === 'running';
       controls.next.disabled = index === steps.length - 1 || playback === 'running';
@@ -54,6 +58,7 @@
       render(message);
     }
     function move(nextIndex) {
+      if (nextIndex > index) started = true;
       stopPlayback();
       index = Math.max(0, Math.min(nextIndex, steps.length - 1));
       playback = 'stopped';
@@ -62,6 +67,7 @@
     function play() {
       if (playback === 'running') return pause();
       if (motion.matches || index === steps.length - 1) return;
+      started = true;
       playback = 'running';
       render('自动播放中；暂停或页面隐藏会停止推进。');
       timer = setInterval(() => {
@@ -79,6 +85,7 @@
       stopPlayback();
       if (nextSteps) steps = nextSteps;
       index = 0;
+      started = false;
       playback = 'changed';
       predictions?.reset();
       render(message);
@@ -87,6 +94,7 @@
       stopPlayback();
       index = 0;
       playback = 'stopped';
+      started = false;
       predictions?.reset();
       render('已复位：保留参数，清空预测与轨迹。');
     }

@@ -1,7 +1,7 @@
 .lds-guide, .lds-takeaway, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
   min-inline-size: 0;
-  margin-block: var(--space-8);
 }
+:where(.lds-guide, .lds-takeaway, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav):not(.lds-section) { margin-block: var(--space-8); }
 .lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
 .lds-guide { margin-block: var(--space-6) var(--space-8); padding-inline-start: 1.125rem; border-inline-start: 2px solid var(--guide-line); }
 .lds-guide > h3:first-child { color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
@@ -43,7 +43,8 @@
 .lds-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
 .lds-comparison-grid > section { min-inline-size: 0; padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-strong); }
 .lds-comparison-grid > section > h4 { margin-top: 0; }
-.lds-handout-article { padding-block: var(--space-4); border-block: var(--border-width) solid var(--border-default); }
+.lds-mechanism > p, .lds-handout p { margin-block-end: var(--space-5); }
+.lds-handout-article { padding: 0; border: 0; }
 .lds-review li + li { margin-block-start: var(--space-4); }
 .lds-answer { margin-block: var(--space-3); }
 .lds-lesson-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }

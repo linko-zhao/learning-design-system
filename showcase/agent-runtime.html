@@ -8,7 +8,7 @@
 <style>
 :root {
   color-scheme: light;
-  --bg-page: #FCFCFD;
+  --bg-page: #FAFAFA;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F4F4F4;
   --bg-hover: #EEEEEE;
@@ -35,11 +35,11 @@
   --extension-bg: #F0EDF3;
   --extension-border: #E2DCE8;
   --extension-text: #71617F;
-  --action-bg: #454545;
-  --action-hover: #20242B;
-  --action-active: #2F2F2F;
+  --action-bg: #4057A7;
+  --action-hover: #334889;
+  --action-active: #25386F;
   --action-text: #FFFFFF;
-  --focus-ring: #495967;
+  --focus-ring: #4057A7;
   --link-text: #4057A7;
   --reading-body: #373B42;
   --reading-heading: #20242B;
@@ -47,12 +47,12 @@
   --graph-neutral: #666666;
   --toc-text: #596173;
   --toc-border: #DFE3EB;
-  --toc-current: #374E9F;
+  --toc-current: #4057A7;
   --toc-marker: #4057A7;
   --toc-hover: #F2F4FA;
-  --guide-line: #A6B4E5;
+  --guide-line: #4057A7;
   --guide-marker: #647ABF;
-  --takeaway-bg: #EFF3FC;
+  --takeaway-bg: #F0F3FC;
   --takeaway-border: #536BBD;
   --takeaway-label: #3B519E;
   --takeaway-key: #243767;
@@ -65,25 +65,43 @@
   --figure-caption: #47536B;
   --figure-alternative: #5A6682;
   --figure-hover: #EEF2FF;
+  --figure-border: #E2E6EF;
+  --workbench-panel-border: #DCE1EE;
+  --workbench-canvas-bg: #F5F7FC;
+  --workbench-control-border: #777777;
+  --workbench-select-border: #777777;
+  --workbench-title: #27334E;
+  --workbench-canvas-label: #55617B;
+  --workbench-flow-arrow: #677BA9;
+  --workbench-node-empty-border: #AAB5CC;
+  --workbench-node-empty-text: #626B77;
+  --workbench-node-busy-bg: #E4EAFF;
+  --workbench-node-busy-border: #C1CBEF;
+  --workbench-node-success-bg: #E6F5EF;
+  --workbench-node-success-border: #BADFCE;
+  --workbench-node-error-bg: #FBEAEA;
+  --workbench-node-error-border: #EDC1BE;
   --state-success-bg: #EFF2EF;
-  --state-success-text: #536B58;
+  --state-success-text: #287457;
   --state-wait-bg: #F3F0EB;
-  --state-wait-text: #77674F;
+  --state-wait-text: #906018;
   --state-error-bg: #F4EEEC;
-  --state-error-text: #8B6159;
+  --state-error-text: #AD4141;
   --state-unknown-bg: #F4F4F4;
   --state-unknown-text: #373B42;
   --state-running-bg: #EDF1F4;
   --state-running-text: #536979;
   --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-code: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
-  --font-size-page-title: clamp(1.75rem, 3vw, 2.125rem);
-  --font-size-section: 1.5rem;
-  --font-size-subsection: 1.25rem;
-  --font-size-detail-heading: 1.0625rem;
+  --font-size-page-title: clamp(1.8rem, 3.1vw, 2.25rem);
+  --font-size-section: 1.625rem;
+  --font-size-section-number: .96rem;
+  --font-size-subsection: 1.28rem;
+  --font-size-detail-heading: 1.1rem;
   --font-size-body: 1.0625rem;
   --font-size-article: 1.125rem;
   --font-size-support: 0.875rem;
+  --font-size-feedback: .8125rem;
   --font-size-meta: 0.875rem;
   --font-size-code: 0.9375rem;
   --font-size-toc: 0.9375rem;
@@ -103,6 +121,7 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
@@ -110,6 +129,8 @@
   --radius-small: 0.375rem;
   --radius-control: 0.5rem;
   --radius-panel: 0.75rem;
+  --radius-workbench: 1rem;
+  --radius-canvas: .625rem;
   --border-width: 1px;
   --control-min: 2.75rem;
   --control-compact-min: 2.5rem;
@@ -126,12 +147,16 @@
   --layout-toc: 14.5rem;
   --layout-toc-gap: 2.5rem;
   --layout-gutter: 2rem;
-  --layout-gutter-compact: 1rem;
+  --layout-gutter-compact: 1.125rem;
+  --layout-header: 3.5rem;
+  --layout-header-compact: 3.125rem;
   --breakpoint-wide-navigation: 75rem;
   --breakpoint-compact-navigation: 48rem;
-  --breakpoint-preview-compact: 37.5rem;
+  --breakpoint-preview-compact: 43.75rem;
+  --breakpoint-workbench-compact: 22.5rem;
   --breakpoint-narrow: 30rem;
   --breakpoint-short-viewport: 40rem;
+  --shadow-workbench: 0 5px 16px #20336A06;
   --motion-feedback: 120ms;
   --motion-state: 200ms;
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);
@@ -149,8 +174,10 @@ body {
   overflow-wrap: break-word;
 }
 h1, h2, h3, h4 { color: var(--reading-heading); font-weight: var(--font-weight-heading); line-height: var(--font-leading-heading); margin: 0 0 var(--space-4); }
-h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -0.01em; text-wrap: balance; }
-h2 { font-size: var(--font-size-section); margin-top: var(--space-12); }
+h1 { font-size: var(--font-size-page-title); font-weight: var(--font-weight-page); line-height: var(--font-leading-page); letter-spacing: -.03em; text-wrap: pretty; }
+h2 { font-size: var(--font-size-section); margin: var(--space-12) 0 1.375rem; letter-spacing: -.02em; }
+h2[data-n] { display: flex; align-items: baseline; gap: .875rem; }
+h2[data-n]::before { content: attr(data-n); flex: none; color: var(--reading-emphasis); font: 600 var(--font-size-section-number)/1.5 var(--font-code); letter-spacing: .04em; white-space: nowrap; }
 h3 { font-size: var(--font-size-subsection); margin-top: var(--space-8); }
 h4 { font-size: var(--font-size-detail-heading); margin-top: var(--space-4); }
 .lds-section > h2:first-child { margin-top: 0; }
@@ -164,9 +191,11 @@ figure { margin: var(--space-8) 0; }
 figure pre { margin-bottom: 0; }
 figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); font-size: var(--font-size-support); font-weight: var(--font-weight-medium); line-height: var(--font-leading-ui); }
 :focus-visible { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
-.lds-section { margin-block: var(--space-12); }
+.lds-section { margin-block: 3.75rem; }
+#introduction { margin-block-start: 2.625rem; }
+#introduction h2 { margin-block-start: 3.375rem; }
 .lds-meta { color: var(--text-secondary-tinted); font-size: var(--font-size-meta); line-height: var(--font-leading-ui); }
-#introduction > header > .lds-meta { color: var(--reading-emphasis); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
+#introduction > header > .lds-meta { color: var(--reading-emphasis); font-weight: var(--font-weight-page); letter-spacing: .08em; margin-block-end: .875rem; }
 #introduction > header > p:last-child { color: var(--text-secondary-tinted); font-size: var(--font-size-toc); }
 .lds-callout { padding: var(--space-4); border-inline-start: 3px solid var(--border-strong); }
 .lds-callout[data-tone="theory"] { background: var(--theory-bg); border-color: var(--theory-text); }
@@ -174,6 +203,16 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-callout[data-tone="practice"] { background: var(--practice-bg); border-color: var(--practice-text); }
 .lds-callout[data-tone="warning"] { background: var(--warning-bg); border-color: var(--warning-text); }
 .lds-callout[data-tone="extension"] { background: var(--extension-bg); border-color: var(--extension-text); }
+@media (max-width: 43.75rem) {
+  h1 { font-size: 1.75rem; text-wrap: balance; }
+  .lds-title-break { display: block; font-size: clamp(1.25rem, 6.8vw, 1.75rem); }
+  h2 { font-size: 1.35rem; margin-block-end: 1.125rem; }
+  h2[data-n] { gap: .5625rem; }
+  h2[data-n]::before { font-size: .875rem; }
+  .lds-section { margin-block: var(--space-12); }
+  #introduction { margin-block-start: 1.75rem; }
+  #introduction h2 { margin-block-start: 2.375rem; }
+}
 @media (hover: hover) {
   a:hover { text-decoration-thickness: 2px; }
 }
@@ -181,7 +220,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-:root { --lds-header-height: 4rem; }
+:root { --lds-header-height: var(--layout-header); }
 :root[data-lds-anchored] { overflow-anchor: none; }
 .lds-page-header {
   position: sticky;
@@ -196,10 +235,47 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  min-block-size: 4rem;
+  min-block-size: var(--layout-header);
   max-inline-size: var(--layout-wide);
   margin-inline: auto;
   padding-inline: var(--layout-gutter);
+}
+.lds-brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-min);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.lds-brand strong {
+  margin-inline-end: 0.3125rem;
+  color: var(--link-text);
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+}
+.lds-header-tools { display: flex; align-items: center; gap: 0.875rem; }
+.lds-header-lab, .lds-compact-nav { display: none; }
+.lds-header-lab {
+  align-items: center;
+  min-block-size: var(--control-min);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.lds-compact-nav {
+  inline-size: 5rem;
+  min-inline-size: var(--control-min);
+  min-block-size: var(--control-min);
+  max-inline-size: 100%;
+  color: var(--link-text);
+  font-size: 1rem;
+}
+@media (width < 75rem) {
+  .lds-header-lab { display: inline-flex; }
+  :root[data-lds-compact-nav] .lds-compact-nav { display: block; }
+  :root[data-lds-compact-nav] .lds-toc { display: none; }
 }
 .lds-skip-link {
   position: fixed;
@@ -309,17 +385,19 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 }
 .lds-wide { --container-max: var(--layout-wide); }
 .lds-workbench { --container-max: var(--layout-workbench); }
-@media (width < 48rem) {
+@media (max-width: 43.75rem) {
+  :root { --lds-header-height: var(--layout-header-compact); }
   .lds-handout { font-size: var(--font-size-body); }
+  .lds-header-inner { min-block-size: var(--layout-header-compact); gap: var(--space-1); }
+  .lds-header-tools { gap: var(--space-1); }
+  .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
 }
-@media (max-width: 37.5rem) {
-  h2 { font-size: 1.375rem; }
-  .lds-intro.lds-intro { margin-block-start: 1.625rem; }
+@media (max-width: 43.75rem) {
   .lds-takeaway.lds-takeaway { padding: 0.875rem; }
   .lds-figure .lds-figure-caption { text-align: start; }
 }
-@media (max-width: 30rem) {
-  .lds-page-shell, .lds-header-inner { padding-inline: var(--layout-gutter-compact); }
+@media (max-width: 22.5rem) {
+  .lds-brand strong { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 .lds-button, .lds-icon-button, .lds-input, .lds-select, .lds-segmented label {
@@ -462,7 +540,7 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--font-size-article); line-height: 1.55; overflow-wrap: anywhere; }
 .lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0 0 var(--space-2); color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
-.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; padding-block: 0.625rem 1.125rem; }
+.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; padding-block: var(--space-6); margin-block-end: .875rem; background: var(--bg-surface); border: var(--border-width) solid var(--figure-border); border-radius: var(--radius-panel); }
 .lds-figure-media > img,
 .lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
 .lds-figure-scroll { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
@@ -478,6 +556,10 @@ figcaption { margin-top: var(--space-2); color: var(--text-secondary-tinted); fo
 .lds-figure-source { margin: var(--space-2) 0 0; }
 .lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
 .lds-figure-grid > .lds-figure { margin: 0; padding-block-start: 0; border-block-start: 0; }
+@media (max-width: 43.75rem) {
+  .lds-figure-media { padding: .875rem .3125rem; }
+  .lds-figure-caption { text-align: start; }
+}
 
 /* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }
@@ -553,8 +635,8 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 
 .lds-guide, .lds-takeaway, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav {
   min-inline-size: 0;
-  margin-block: var(--space-8);
 }
+:where(.lds-guide, .lds-takeaway, .lds-objectives, .lds-mechanism, .lds-source, .lds-evidence, .lds-comparison, .lds-handout-article, .lds-review, .lds-lesson-nav):not(.lds-section) { margin-block: var(--space-8); }
 .lds-guide > h3:first-child, .lds-objectives > h3:first-child, .lds-mechanism > h3:first-child, .lds-evidence > h3:first-child, .lds-handout-article > h3:first-child, .lds-review > h3:first-child { margin-top: 0; }
 .lds-guide { margin-block: var(--space-6) var(--space-8); padding-inline-start: 1.125rem; border-inline-start: 2px solid var(--guide-line); }
 .lds-guide > h3:first-child { color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); margin-block-end: var(--space-2); }
@@ -596,7 +678,8 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 .lds-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
 .lds-comparison-grid > section { min-inline-size: 0; padding-block-start: var(--space-3); border-block-start: var(--border-width) solid var(--border-strong); }
 .lds-comparison-grid > section > h4 { margin-top: 0; }
-.lds-handout-article { padding-block: var(--space-4); border-block: var(--border-width) solid var(--border-default); }
+.lds-mechanism > p, .lds-handout p { margin-block-end: var(--space-5); }
+.lds-handout-article { padding: 0; border: 0; }
 .lds-review li + li { margin-block-start: var(--space-4); }
 .lds-answer { margin-block: var(--space-3); }
 .lds-lesson-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; padding-block-start: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
@@ -604,69 +687,76 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 .lds-lesson-nav a[rel="next"] { margin-inline-start: auto; text-align: end; }
 
 .lds-workbench, .lds-workbench-panel { overflow-wrap: anywhere; }
-.lds-workbench-panel { min-inline-size: 0; margin-block: var(--space-8); }
-.lds-workbench-panel > h3:first-child { margin-top: 0; }
-.lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
-.lds-workbench-section > h4 { margin-top: 0; }
-.lds-workbench-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-4); }
+.lds-workbench-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); min-inline-size: 0; margin: 0 0 2.25rem; padding: 22px; border: var(--border-width) solid var(--workbench-panel-border); border-radius: var(--radius-workbench); background: var(--bg-surface); box-shadow: var(--shadow-workbench); line-height: 1.8; }
+.lds-workbench-panel > * { grid-column: 1 / -1; min-inline-size: 0; }
+.lds-workbench-panel > form { grid-column: auto; }
+.lds-workbench > .lds-reading { margin-block-start: -.5rem; margin-block-end: var(--space-5); line-height: 1.8; }
+.lds-workbench > .lds-workbench-section { padding-block: var(--space-4); border-block-start: var(--border-width) solid var(--border-default); }
+.lds-workbench > .lds-workbench-section > h3:first-child { margin-block-start: .625rem; font-size: var(--font-size-article); }
+.lds-workbench-actions { display: grid; gap: 10px; }
+.lds-workbench-section { min-inline-size: 0; }
+.lds-workbench-fields { display: grid; gap: var(--space-4); }
 .lds-workbench-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); min-inline-size: 0; }
 .lds-workbench-field > label { font-size: var(--font-size-support); font-weight: var(--font-weight-medium); }
-.lds-workbench-field input, .lds-workbench-field select {
-  min-inline-size: 0;
-  min-block-size: var(--control-min);
-  inline-size: 100%;
-  padding: var(--space-2) var(--space-3);
-  border: var(--border-width) solid var(--border-control);
-  border-radius: var(--radius-control);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font: var(--font-weight-regular) var(--control-input-font)/var(--font-leading-ui) var(--font-text);
-}
-.lds-workbench-prediction { padding: var(--space-4); border-block-start: 0; border-inline-start: 3px solid var(--practice-border); background: var(--practice-bg); }
+.lds-workbench-field input, .lds-workbench-field select { min-inline-size: 0; min-block-size: var(--control-min); inline-size: 100%; padding: var(--space-2); border: var(--border-width) solid var(--workbench-select-border); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: var(--font-weight-regular) var(--control-input-font)/var(--font-leading-ui) var(--font-text); }
 .lds-workbench-panel :is(button, input, select) { scroll-margin-block-start: calc(var(--lds-header-height) + var(--space-4)); }
-.lds-workbench-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
-.lds-workbench-controls button {
-  max-inline-size: 100%;
-  overflow-wrap: anywhere;
-  min-block-size: var(--control-min);
-  padding: var(--space-2) var(--space-4);
-  border: var(--border-width) solid var(--border-control);
-  border-radius: var(--radius-control);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font: var(--font-weight-medium) var(--control-font)/var(--font-leading-ui) var(--font-text);
-  cursor: pointer;
-}
+.lds-workbench-observation { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: var(--font-size-support); color: var(--text-secondary); }
+.lds-workbench-observation strong { color: var(--workbench-title); font-size: 1rem; }
+.lds-workbench-observation [data-workbench-step] { font-variant-numeric: tabular-nums; }
+.lds-workbench-flow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-inline-size: 0; padding: 24px 18px; border-radius: var(--radius-canvas); background: var(--workbench-canvas-bg); text-align: center; }
+.lds-workbench-flow-part { flex: 1; min-inline-size: 0; }
+.lds-workbench-flow-part[data-wide] { flex: 2.6; }
+.lds-workbench-example { display: block; margin: 0; text-align: start; }
+.lds-workbench-example ol, .lds-workbench-example dl { min-inline-size: 0; margin: 0; }
+.lds-workbench-example dl div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lds-workbench-example dd { margin: 0; }
+.lds-workbench-slots { display: flex; gap: 8px; }
+.lds-workbench-node { display: grid; place-items: center; flex: 1; min-inline-size: 0; min-block-size: 54px; border: 1px dashed var(--workbench-node-empty-border); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--workbench-node-empty-text); font-size: 18px; font-weight: var(--font-weight-heading); line-height: 1.3; }
+.lds-workbench-node[data-node-state=""] { border: 1px dashed var(--workbench-node-empty-border); }
+.lds-workbench-node[data-node-state="busy"] { color: var(--action-bg); border: 1px solid var(--workbench-node-busy-border); background: var(--workbench-node-busy-bg); }
+.lds-workbench-node[data-node-state="fresh"] { color: var(--action-text); border-color: var(--action-bg); background: var(--action-bg); }
+.lds-workbench-node[data-node-state="success"] { color: var(--state-success-text); border: 1px solid var(--workbench-node-success-border); background: var(--workbench-node-success-bg); }
+.lds-workbench-node[data-node-state="error"] { color: var(--state-error-text); border: 1px solid var(--workbench-node-error-border); background: var(--workbench-node-error-bg); }
+.lds-workbench-flow small { display: block; margin-top: 8px; color: var(--workbench-canvas-label); font-size: 13px; }
+.lds-workbench-arrow { padding-bottom: 29px; color: var(--workbench-flow-arrow); font-size: 22px; }
+.lds-workbench-line { display: flex; align-items: baseline; gap: 10px; min-block-size: 36px; font-size: 15px; }
+.lds-workbench-line strong { flex: none; max-inline-size: calc(100% - var(--space-8)); min-inline-size: 0; color: var(--action-bg); word-break: keep-all; }
+.lds-workbench-line p { min-inline-size: 0; }
+.lds-workbench-panel[data-state="wait"] .lds-workbench-line strong { color: var(--state-wait-text); }
+.lds-workbench-panel[data-state="success"] .lds-workbench-line strong { color: var(--state-success-text); }
+.lds-workbench-panel[data-state="error"] .lds-workbench-line strong { color: var(--state-error-text); }
+.lds-workbench-line p { margin: 0; }
+.lds-workbench-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.lds-workbench-controls button { min-inline-size: 0; min-block-size: var(--control-min); padding: 4px; overflow-wrap: anywhere; border: var(--border-width) solid var(--workbench-control-border); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--workbench-title); font: var(--font-weight-medium) 15px/var(--font-leading-ui) var(--font-text); cursor: pointer; }
 .lds-workbench-controls button[data-workbench-play] { background: var(--action-bg); color: var(--action-text); }
 .lds-workbench-controls button:disabled { border-color: var(--border-default); background: var(--bg-subtle); color: var(--text-disabled); cursor: not-allowed; }
-@media (hover: hover) {
-  .lds-workbench-controls button:not(:disabled):hover { background: var(--bg-hover); }
-  .lds-workbench-controls button[data-workbench-play]:not(:disabled):hover { background: var(--action-hover); }
-}
-.lds-workbench-controls button:active:not(:disabled), .lds-workbench-controls button[data-workbench-play]:active:not(:disabled) { background: var(--action-active); color: var(--action-text); }
-.lds-workbench-status { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; margin-block: var(--space-3); }
-.lds-workbench-status [data-workbench-status] { padding-inline: var(--space-2); border-radius: var(--radius-small); background: var(--state-unknown-bg); color: var(--state-unknown-text); font-weight: var(--font-weight-heading); }
-.lds-workbench-status [data-workbench-step] { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
-.lds-workbench-panel[data-state="running"] [data-workbench-status] { background: var(--state-running-bg); color: var(--state-running-text); }
-.lds-workbench-panel[data-state="wait"] [data-workbench-status] { background: var(--state-wait-bg); color: var(--state-wait-text); }
-.lds-workbench-panel[data-state="success"] [data-workbench-status] { background: var(--state-success-bg); color: var(--state-success-text); }
-.lds-workbench-panel[data-state="error"] [data-workbench-status] { background: var(--state-error-bg); color: var(--state-error-text); }
-.lds-workbench-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6); }
-.lds-workbench-canvas, .lds-workbench-metrics { min-inline-size: 0; margin: 0; }
-.lds-workbench-canvas { padding: var(--space-4); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--bg-surface); }
-.lds-workbench-metrics div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); }
-.lds-workbench-metrics dd { margin: 0; font-family: var(--font-code); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.lds-workbench-explanation { margin-block: var(--space-4) 0; }
-.lds-workbench-feedback { min-block-size: 1.5em; margin-block: var(--space-2) 0; color: var(--text-secondary-tinted); font-size: var(--font-size-support); }
+@media (hover: hover) { .lds-workbench-controls button:not(:disabled):hover { background: var(--bg-hover); } .lds-workbench-controls button[data-workbench-play]:not(:disabled):hover { background: var(--action-hover); } }
+.lds-workbench-controls button:active:not(:disabled) { background: var(--action-active); color: var(--action-text); }
+.lds-workbench-feedback { min-block-size: 1.5em; margin: 0; color: var(--text-secondary); font-size: var(--font-size-feedback); }
 .lds-local-scroll > .lds-workbench-matrix { min-inline-size: 27rem; }
 .lds-workbench-matrix { inline-size: 100%; border-collapse: collapse; font-size: var(--font-size-support); }
-.lds-workbench-matrix th, .lds-workbench-matrix td { padding: var(--space-2); border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.lds-workbench-matrix thead { background: var(--takeaway-bg); }
+.lds-workbench-matrix th, .lds-workbench-matrix td { padding: 12px 10px; border-block-end: var(--border-width) solid var(--border-default); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+@media (max-width: 43.75rem) {
+  .lds-workbench-panel { padding: 14px; gap: 12px; border-radius: 12px; }
+  .lds-workbench-flow { margin-block: 4px; padding: 16px 8px; gap: 5px; }
+  .lds-workbench-node { min-block-size: 44px; font-size: 16px; }
+  .lds-workbench-flow small { font-size: 12px; }
+  .lds-workbench-arrow { font-size: 17px; }
+  .lds-workbench-slots { gap: 4px; }
+  .lds-workbench-line { min-block-size: 54px; }
+  .lds-workbench-controls { gap: 5px; }
+  .lds-workbench-controls button { padding: 2px; font-size: 14px; }
+  .lds-workbench-field :is(input, select) { font-size: 16px; }
+  .lds-workbench-matrix :is(th, td) { padding: 8px 5px; }
+}
+@media (max-width: 22.5rem) { .lds-workbench-panel > form { grid-column: 1 / -1; } }
 
 </style>
 </head>
 <body>
 <a class="lds-skip-link" href="#introduction">跳到导读</a>
-<header class="lds-page-header"><div class="lds-header-inner"><a href="index.html">Learning Design System</a><span class="lds-meta">Fictional reference · Agent runtime</span></div></header>
+<header class="lds-page-header"><div class="lds-header-inner"><a class="lds-brand" href="index.html" aria-label="Learning Design System：Agent 运行时"><strong>LDS</strong><span>Agent 运行时</span></a><div class="lds-header-tools"><a class="lds-header-lab" href="#experiment">去实验 ↓</a><select class="lds-compact-nav" aria-label="章节定位" disabled><option value="">目录</option><option value="introduction">01 导读与目标</option><option value="mechanism">02 观察与定稿</option><option value="handout">03 连续讲义</option><option value="experiment">04 快照实验</option><option value="review">05 复习与导航</option></select></div></div></header>
 <div class="lds-page-shell">
 <details class="lds-toc" open>
 <summary>页面目录</summary>
@@ -681,12 +771,12 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 <main class="lds-page-content" tabindex="-1">
 <section id="introduction" class="lds-section lds-reading lds-intro" aria-labelledby="introduction-title">
 <header><p class="lds-meta">Agent Runtime · 观察与定稿 · 虚构参考</p><h1 id="page-title">观察之后，何时可以定稿？</h1><p>所有场景与状态均为固定合成教学快照，不代表真实运行记录或产品承诺。</p></header>
-<h2 id="introduction-title">问题与目标</h2>
+<h2 data-n="01" id="introduction-title">问题与目标</h2>
 <aside class="lds-guide"><h3>引导问题</h3><p>看到一条观察后，还缺什么才能结束任务？先用连续讲义核对定稿条件，再到快照 Workbench 预测并检查四种教学场景。</p></aside>
 <section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>解释观察记录如何进入当前状态，而不把部分进展误当成最终结果。</li><li>辨认成功、等待、错误、空输入与未知结果的不同含义。</li><li>说明定稿需要明确的完成信号；资料不足时应保留未知，而不是猜测。</li></ul></section>
 </section>
 <section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title">
-<h2 id="mechanism-title">机制：观察是输入，定稿是判断</h2>
+<h2 data-n="02" id="mechanism-title">机制：观察是输入，定稿是判断</h2>
 <p>设想一个虚构执行器按序接收任务、收集观察，再形成回答。错误表示某个抽象约束未满足；空输入则是没有可处理对象，并不等于失败。</p>
 <div class="lds-takeaway"><p class="lds-takeaway-label">关键结论</p><p><strong>观察记录更新已知事实，不等于满足定稿条件。</strong> 只有没有待处理工作、完成信号明确且结果可用，才可以定稿。</p></div>
 <figure class="lds-figure" aria-labelledby="observation-figure-title" aria-describedby="observation-figure-caption">
@@ -713,26 +803,23 @@ html.lds-viewing-gutter { scrollbar-gutter: stable; }
 </figure>
 </section>
 <article id="handout" class="lds-section lds-handout" aria-labelledby="handout-title">
-<h2 id="handout-title">连续讲义：证据边界与安全定稿</h2>
+<h2 data-n="03" id="handout-title">连续讲义：证据边界与安全定稿</h2>
 <p>观察通常是局部的：它能说明某个时点看到什么，却不能单独证明后续工作已经结束。模型应将当前已知事实、仍待观察的事项和最终结论分开记录。等待不是失败，未报告结果也不是成功；当快照没有明确的完成信号时，最诚实的状态是暂不定稿。</p>
 <p>定稿前可以逐项核对：输入是否存在、每个必要步骤是否有可用观察、是否出现错误，以及终止条件是否明确。空集合应说明“没有可处理项目”；错误应保留可读原因；等待应指出下一步仍需什么。这样的区分让读者知道结论来自哪些观察，也知道哪里仍有不确定性。</p>
 <p>下方实验只演示这些区分如何呈现。场景中的数量、标签和轨迹均为手写合成快照，控制器只播放快照，不运行代理、不连接服务，也不生成课程证据。</p>
 <details class="lds-source"><summary>合成快照的来源说明</summary><p>示例状态由本页随附的内联教学数据提供，属于为说明成功、等待、错误、空输入与未知结果而构造的虚构记录。它们不来自用户、外部服务或真实执行日志。</p></details>
 </article>
 <section id="experiment" class="lds-section lds-workbench" aria-labelledby="experiment-title">
-<h2 id="experiment-title">快照 Workbench：判断是否可以定稿</h2>
-<p class="lds-reading">选择场景后先选择预测，再按步观察。每个步骤均来自固定合成快照；Workbench 负责展示，不推导领域结论。</p>
-<section id="agent-runtime-workbench" class="lds-workbench-panel" aria-labelledby="runtime-workbench-title" data-state="initial">
-<h3 id="runtime-workbench-title">研究问题：当前观察足以支持定稿吗？</h3>
-<p>成功表示完成条件明确；等待表示尚有工作；错误和空输入各有不同解释。没有明确结果时不要仅凭进展推断成功。</p>
-<noscript><p>此交互需要 JavaScript；静态初始状态与场景说明仍可阅读。场景数据为固定教学快照。</p></noscript>
-<form class="lds-workbench-section" data-workbench-parameters>
-<h4>场景</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="runtime-scenario">合成快照场景</label><select id="runtime-scenario" name="scenario" disabled><option value="complete">有待处理工作 · 最终成功</option><option value="error">约束错误</option><option value="empty">空输入</option><option value="unknown">结果未报告</option></select><span class="lds-meta" id="runtime-scenario-current">当前场景：有待处理工作 · 最终成功</span></div></div>
-</form>
-<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 执行前填写</h4><div class="lds-workbench-field"><label for="runtime-prediction">快照最终状态预测</label><select id="runtime-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功：可定稿</option><option value="wait">等待：继续观察</option><option value="error">错误：不能定稿</option><option value="empty">空：无待处理项目</option><option value="unknown">未知：证据不足</option></select></div><p class="lds-meta">预测为学习者记录，不会改变快照。</p></form>
-<div class="lds-workbench-section"><div class="lds-workbench-controls" role="group" aria-label="快照播放控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite">静态初始快照；启用脚本后可步进或播放。</p></div>
-<div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>观察轨迹 · 固定教学快照</h4><ol data-workbench-canvas><li>观察 1：部分进展已记录。</li><li>观察 2：仍待处理。</li></ol><figcaption>快照文本始终可读；状态同时以文字呈现，不仅依赖颜色。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="合成快照计数"><div><dt>已观察</dt><dd data-workbench-processed>1</dd></div><div><dt>待观察</dt><dd data-workbench-pending>1</dd></div></dl></div>
-<div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>已有观察尚未覆盖所有工作；不能定稿。</p></div></section>
+<h2 data-n="04" id="experiment-title">快照 Workbench：判断是否可以定稿</h2>
+<p class="lds-reading">当前观察足以支持定稿吗？选择场景并逐步检查。</p>
+<section id="agent-runtime-workbench" class="lds-workbench-panel" aria-labelledby="experiment-title" data-state="initial">
+<noscript><p>此交互需要 JavaScript；静态初始状态与场景说明仍可阅读。</p></noscript>
+<div class="lds-workbench-observation"><strong>观察与定稿</strong><span data-workbench-step>第 0 / 2 步</span></div>
+<div class="lds-workbench-flow" data-workbench-canvas aria-hidden="true"><div class="lds-workbench-flow-part"><b class="lds-workbench-node" data-node-state="busy">1</b><small>已观察</small></div><span class="lds-workbench-arrow">→</span><div class="lds-workbench-flow-part"><b class="lds-workbench-node">1</b><small>待观察</small></div><span class="lds-workbench-arrow">→</span><div class="lds-workbench-flow-part"><b class="lds-workbench-node">–</b><small>定稿判断</small></div></div>
+<div class="lds-workbench-line" role="status" aria-live="polite"><strong data-workbench-status>○ 初始</strong><p data-workbench-explanation>已有一项观察，仍有一项待处理；不能定稿。</p></div>
+<form class="lds-workbench-section" data-workbench-parameters><div class="lds-workbench-field"><label for="runtime-scenario">实验场景</label><select id="runtime-scenario" name="scenario" disabled><option value="complete">有待处理工作</option><option value="error">约束错误</option><option value="empty">空输入</option><option value="unknown">结果未报告</option></select></div></form>
+<form class="lds-workbench-section" data-workbench-predictions><div class="lds-workbench-field"><label for="runtime-prediction">预测结果</label><select id="runtime-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功：可定稿</option><option value="wait">等待：继续观察</option><option value="error">错误：不能定稿</option><option value="empty">空：无待处理项目</option><option value="unknown">未知：证据不足</option></select></div></form>
+<div class="lds-workbench-actions"><div class="lds-workbench-controls" role="group" aria-label="快照播放控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite">静态初始快照；启用脚本后可步进或播放。</p></div></section>
 <section class="lds-workbench-section" aria-labelledby="runtime-scenarios-title"><h3 id="runtime-scenarios-title">场景对照与无脚本回退</h3><p>场景名称和典型结果在下表静态可见；禁用 JavaScript 时可直接阅读，不依赖模拟器。</p><div class="lds-table-scroll lds-local-scroll" tabindex="0" role="region" aria-label="合成场景状态对照" aria-describedby="runtime-matrix-cue"><table class="lds-workbench-matrix"><thead><tr><th scope="col">场景</th><th scope="col">观察内容</th><th scope="col">合成结论</th></tr></thead><tbody><tr><th scope="row">有待处理工作 · 最终成功</th><td>先有部分观察，随后收到完成信号</td><td>等待后成功；最终可以定稿</td></tr><tr><th scope="row">约束错误</th><td>抽象输入未满足示例约束</td><td>错误；不定稿</td></tr><tr><th scope="row">空输入</th><td>没有可处理对象</td><td>空；明确说明无结果</td></tr><tr><th scope="row">结果未报告</th><td>观察记录未提供终态或完成信号</td><td>未知；不推断成功</td></tr></tbody></table></div><p class="lds-scroll-cue" id="runtime-matrix-cue">表格超出时可横向滚动，聚焦后可用左右方向键。</p>
 <details class="lds-answer"><summary>答案：四种状态为何不能互换</summary><p>成功需要明确完成信号和可用结果；等待说明任务尚未完成；错误说明约束未满足；空输入说明没有可处理对象。观察不足以判断终态时，应标为未知并保留不确定性，而不是把它并入成功。</p></details>
 <details class="lds-source"><summary>固定快照源码</summary><div class="lds-disclosure-content"><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="固定教学快照伪代码" aria-describedby="runtime-code-cue"><code>complete = [initial, wait, success]
@@ -742,7 +829,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
 </section>
 </section>
 <section id="review" class="lds-section lds-reading" aria-labelledby="review-title">
-<h2 id="review-title">复习：观察、等待与定稿</h2>
+<h2 data-n="05" id="review-title">复习：观察、等待与定稿</h2>
 <ol><li>为什么一条局部观察不足以证明任务完成？</li><li>等待、错误和空输入各表示什么？</li><li>当快照没有明确终止信号时，应如何表达结论边界？</li></ol>
 <aside class="lds-callout" data-tone="architecture"><h3>要点</h3><p>只在完成条件明确且结果可用时定稿；其余情况应保留对应状态与不确定性。</p></aside>
 <nav class="lds-lesson-nav" aria-label="参考页导航"><a rel="prev" href="index.html"><span class="lds-meta">上一页</span><span>Showcase 首页</span></a><a rel="next" href="infrastructure.html"><span class="lds-meta">下一页</span><span>Infrastructure Reference</span></a></nav>
@@ -757,7 +844,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
   };
 
   function create(root, options) {
-    const { interval = 800, onChange = () => {}, feedback: defaultFeedback = '可步进、播放或复位。' } = options;
+    const { interval = 1750, onChange = () => {}, comparePrediction = () => '', feedback: defaultFeedback = '可步进、播放或复位。' } = options;
     let steps = options.steps;
     const controls = Object.fromEntries(['previous', 'next', 'play', 'reset'].map(name => [name, root.querySelector(`[data-workbench-${name}]`)]));
     const status = root.querySelector('[data-workbench-status]');
@@ -770,6 +857,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
     let index = 0;
     let timer;
     let playback = 'stopped';
+    let started = false;
 
     function current() { return steps[index]; }
     function render(message = '') {
@@ -780,9 +868,12 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
       status.textContent = playback === 'running' && snapshotState !== 'initial'
         ? `${labels.running} · ${labels[snapshotState]}`
         : labels[state];
-      step.textContent = `${index} / ${steps.length - 1} 步`;
+      step.textContent = `第 ${index} / ${steps.length - 1} 步`;
       explanation.textContent = snapshot.explanation;
-      feedback.textContent = message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
+      const prediction = predictions?.elements.namedItem('prediction');
+      if (prediction) prediction.disabled = started;
+      const comparison = index === steps.length - 1 && prediction?.value ? comparePrediction(prediction.value, snapshot) : '';
+      feedback.textContent = comparison || message || (motion.matches ? '减少动态效果：自动播放不可用，请使用下一步。' : defaultFeedback);
       const focused = document.activeElement;
       controls.previous.disabled = index === 0 || playback === 'running';
       controls.next.disabled = index === steps.length - 1 || playback === 'running';
@@ -806,6 +897,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
       render(message);
     }
     function move(nextIndex) {
+      if (nextIndex > index) started = true;
       stopPlayback();
       index = Math.max(0, Math.min(nextIndex, steps.length - 1));
       playback = 'stopped';
@@ -814,6 +906,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
     function play() {
       if (playback === 'running') return pause();
       if (motion.matches || index === steps.length - 1) return;
+      started = true;
       playback = 'running';
       render('自动播放中；暂停或页面隐藏会停止推进。');
       timer = setInterval(() => {
@@ -831,6 +924,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
       stopPlayback();
       if (nextSteps) steps = nextSteps;
       index = 0;
+      started = false;
       playback = 'changed';
       predictions?.reset();
       render(message);
@@ -839,6 +933,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
       stopPlayback();
       index = 0;
       playback = 'stopped';
+      started = false;
       predictions?.reset();
       render('已复位：保留参数，清空预测与轨迹。');
     }
@@ -872,34 +967,38 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
   const scenario = root.querySelector('#runtime-scenario');
   const tracks = {
     complete: [
-      { status: 'initial', explanation: '已有观察尚未覆盖所有工作；不能定稿。', processed: 1, pending: 1, items: ['观察 1：部分进展已记录。', '观察 2：仍待处理。'] },
-      { status: 'wait', explanation: '仍有一项工作待处理；当前状态是等待。', processed: 1, pending: 1, items: ['观察 1：部分进展已记录。', '观察 2：等待处理。'] },
-      { status: 'success', explanation: '收到明确完成信号且结果可用，可以定稿。', processed: 2, pending: 0, items: ['✓ 成功：完成信号明确，结果可用。'] },
+      { status: 'initial', explanation: '已有一项观察，仍有一项待处理；不能定稿。', processed: 1, pending: 1 },
+      { status: 'wait', explanation: '已有一项观察，仍有一项待处理；当前等待。', processed: 1, pending: 1 },
+      { status: 'success', explanation: '两项观察已记录，无待处理工作；完成信号明确、结果可用，可以定稿。', processed: 2, pending: 0 },
     ],
     error: [
-      { status: 'initial', explanation: '尚未检查抽象输入约束。', processed: 0, pending: 1, items: ['初始：尚未检查。'] },
-      { status: 'error', explanation: '抽象约束未满足；该快照不能定稿为成功。', processed: 0, pending: 0, items: ['× 错误：示例输入未满足抽象约束。'] },
+      { status: 'initial', explanation: '尚未检查抽象输入约束；已观察 0 项，待观察 1 项。', processed: 0, pending: 1 },
+      { status: 'error', explanation: '抽象约束未满足；已观察 0 项，待观察 0 项，不能定稿。', processed: 0, pending: 0 },
     ],
     empty: [
-      { status: 'initial', explanation: '输入集合为空；没有可观察项目。', processed: 0, pending: 0, items: ['初始：没有输入。'] },
-      { status: 'empty', explanation: '没有待处理对象或结果；明确报告空输入。', processed: 0, pending: 0, items: ['○ 空：没有可处理项目。'] },
+      { status: 'initial', explanation: '输入集合为空；已观察 0 项，待观察 0 项。', processed: 0, pending: 0 },
+      { status: 'empty', explanation: '已观察 0 项，待观察 0 项；没有待处理对象或结果。', processed: 0, pending: 0 },
     ],
     unknown: [
-      { status: 'initial', explanation: '观察记录尚未给出终态。', processed: 0, pending: '未知', items: ['尚未收到可判定结果的观察。'] },
-      { status: 'unknown', explanation: '没有明确完成信号；保留未知，不推断成功。', processed: 1, pending: '未知', items: ['? 未知：结果未报告，不能定稿。'] },
+      { status: 'initial', explanation: '已观察 0 项，待观察数量未知；尚无终态。', processed: 0, pending: '未知' },
+      { status: 'unknown', explanation: '已观察 1 项，待观察未知；没有完成信号，不推断成功。', processed: 1, pending: '未知' },
     ],
   };
   const controller = window.LearningWorkbench.create(root, {
     steps: tracks[scenario.value],
     feedback: '固定教学快照；不是生产数据或测量结果。',
+    comparePrediction(prediction, snapshot) {
+      const matches = prediction === snapshot.status;
+      return matches ? '预测与结果一致。' : '预测与结果不同，请对照上方快照。';
+    },
     onChange(snapshot) {
-      root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
-      root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
-      root.querySelector('[data-workbench-canvas]').replaceChildren(...snapshot.items.map(text => {
-        const item = document.createElement('li');
-        item.textContent = text;
-        return item;
-      }));
+      const nodes = root.querySelectorAll('[data-workbench-canvas] .lds-workbench-node');
+      nodes[0].textContent = snapshot.processed;
+      nodes[1].textContent = snapshot.pending;
+      const outcomes = { success: ['✓', 'success'], error: ['×', 'error'], empty: ['空', ''], unknown: ['?', ''] };
+      const [text, state] = outcomes[snapshot.status] || ['–', ''];
+      nodes[2].textContent = text;
+      nodes[2].dataset.nodeState = state;
     },
   });
   scenario.disabled = false;
@@ -907,7 +1006,6 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
   root.querySelector('[data-workbench-reset]').disabled = false;
   scenario.addEventListener('change', event => {
     event.stopPropagation();
-    root.querySelector('#runtime-scenario-current').textContent = `当前场景：${scenario.selectedOptions[0].textContent}`;
     controller.replaceSteps(tracks[scenario.value]);
   });
 })();
@@ -933,6 +1031,7 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
   for (const { target } of entries) target.tabIndex = -1;
   const desktop = matchMedia('(min-width: 75rem)');
   const header = document.querySelector('.lds-page-header');
+  const compactNav = header?.querySelector('.lds-compact-nav');
   const viewport = document.documentElement;
   function hashTarget() {
     const element = fragmentTarget(location.hash);
@@ -957,6 +1056,11 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
     for (const { link, target } of entries) {
       if (target.id === id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
+    }
+    if (compactNav) {
+      compactNav.value = '';
+      const option = [...compactNav.options].find(option => option.value === id);
+      compactNav.title = option ? `当前章节：${option.textContent}` : '';
     }
   }
 
@@ -1008,10 +1112,14 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
 
   toc.open = desktop.matches;
   desktop.addEventListener('change', event => {
-    const hadFocus = toc.contains(document.activeElement);
+    const tocFocused = toc.contains(document.activeElement);
+    const navFocused = document.activeElement === compactNav;
     toc.open = event.matches;
-    if (!event.matches && hadFocus) {
+    if (!event.matches && tocFocused) {
       track(undefined);
+      if (compactNav) compactNav.focus();
+      else summary.focus();
+    } else if (event.matches && navFocused) {
       summary.focus();
     }
     scheduleReflow();
@@ -1031,11 +1139,20 @@ unknown = [initial, unreported_outcome]</code></pre><p class="lds-scroll-cue" id
       scheduleReflow();
       requestAnimationFrame(() => {
         // Native fragment navigation may already have focused the target; never reclaim focus after Tab.
-        if (document.activeElement === link || document.activeElement === document.body) {
+        if (document.activeElement === link || document.activeElement === compactNav || document.activeElement === document.body) {
           target.focus({ preventScroll: true });
         }
       });
     });
+  }
+  if (compactNav) {
+    compactNav.addEventListener('change', () => {
+      const entry = entries.find(({ target }) => target.id === compactNav.value);
+      if (entry) entry.link.click();
+      compactNav.value = '';
+    });
+    compactNav.disabled = false;
+    viewport.setAttribute('data-lds-compact-nav', '');
   }
   window.addEventListener('popstate', () => {
     // Same-fragment navigation can scroll without a hashchange. Record the native

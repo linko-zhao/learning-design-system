@@ -99,8 +99,11 @@ test('Reading fits fixed and viewBox-only SVGs inline and via img', async () => 
             }
             const rect = media.firstElementChild.getBoundingClientRect();
             const reading = media.closest('.lds-reading').getBoundingClientRect();
+            const style = getComputedStyle(media);
+            const contentLeft = media.getBoundingClientRect().left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft);
+            const contentWidth = media.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
             results.push({ w, h, fixed, type, readingWidth: reading.width, width: rect.width, height: rect.height,
-              aligned: Math.abs(rect.left - reading.left) < 1 && Math.abs(rect.right - reading.right) < 1,
+              aligned: Math.abs(rect.left - contentLeft) < 1 && Math.abs(rect.width - contentWidth) < 1,
               overflow: media.scrollWidth > media.clientWidth || document.documentElement.scrollWidth > innerWidth,
               labelSize: 14 * rect.width / w });
           }

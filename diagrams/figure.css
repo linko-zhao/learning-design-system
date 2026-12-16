@@ -3,7 +3,7 @@
 .lds-figure-header :is(h3, h4) { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--font-size-article); line-height: 1.55; overflow-wrap: anywhere; }
 .lds-figure-number { max-inline-size: 33%; min-inline-size: 0; margin: 0 0 var(--space-2); color: var(--reading-emphasis); font-size: var(--font-size-support); font-weight: var(--font-weight-page); overflow-wrap: anywhere; }
 /* Reading images shrink proportionally. Only explicit, named wide regions scroll. */
-.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; padding-block: 0.625rem 1.125rem; }
+.lds-figure-media { min-inline-size: 0; max-inline-size: 100%; padding-block: var(--space-6); margin-block-end: .875rem; background: var(--bg-surface); border: var(--border-width) solid var(--figure-border); border-radius: var(--radius-panel); }
 .lds-figure-media > img,
 .lds-figure-media > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
 .lds-figure-scroll { min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
@@ -19,6 +19,10 @@
 .lds-figure-source { margin: var(--space-2) 0 0; }
 .lds-figure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-6); }
 .lds-figure-grid > .lds-figure { margin: 0; padding-block-start: 0; border-block-start: 0; }
+@media (max-width: 43.75rem) {
+  .lds-figure-media { padding: .875rem .3125rem; }
+  .lds-figure-caption { text-align: start; }
+}
 
 /* rem-sized SVGs scale the whole viewBox; these tokens use its coordinate units. */
 .lds-diagram { color: var(--graph-neutral); font-family: var(--font-text); font-size: var(--font-size-diagram); }

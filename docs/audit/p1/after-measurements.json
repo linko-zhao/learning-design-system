@@ -1,0 +1,3108 @@
+{
+  "overflow-infrastructure-1920": {
+    "clientWidth": 1920,
+    "scrollWidth": 1920
+  },
+  "overflow-agent-runtime-1920": {
+    "clientWidth": 1920,
+    "scrollWidth": 1920
+  },
+  "overflow-index-1920": {
+    "clientWidth": 1920,
+    "scrollWidth": 1920
+  },
+  "overflow-infrastructure-1440": {
+    "clientWidth": 1440,
+    "scrollWidth": 1440
+  },
+  "overflow-agent-runtime-1440": {
+    "clientWidth": 1440,
+    "scrollWidth": 1440
+  },
+  "overflow-index-1440": {
+    "clientWidth": 1440,
+    "scrollWidth": 1440
+  },
+  "overflow-infrastructure-1366": {
+    "clientWidth": 1366,
+    "scrollWidth": 1366
+  },
+  "overflow-agent-runtime-1366": {
+    "clientWidth": 1366,
+    "scrollWidth": 1366
+  },
+  "overflow-index-1366": {
+    "clientWidth": 1366,
+    "scrollWidth": 1366
+  },
+  "overflow-infrastructure-768": {
+    "clientWidth": 768,
+    "scrollWidth": 768
+  },
+  "overflow-agent-runtime-768": {
+    "clientWidth": 768,
+    "scrollWidth": 768
+  },
+  "overflow-index-768": {
+    "clientWidth": 768,
+    "scrollWidth": 768
+  },
+  "overflow-infrastructure-390": {
+    "clientWidth": 390,
+    "scrollWidth": 390
+  },
+  "overflow-agent-runtime-390": {
+    "clientWidth": 390,
+    "scrollWidth": 390
+  },
+  "overflow-index-390": {
+    "clientWidth": 390,
+    "scrollWidth": 390
+  },
+  "overflow-infrastructure-375": {
+    "clientWidth": 375,
+    "scrollWidth": 375
+  },
+  "overflow-agent-runtime-375": {
+    "clientWidth": 375,
+    "scrollWidth": 375
+  },
+  "overflow-index-375": {
+    "clientWidth": 375,
+    "scrollWidth": 375
+  },
+  "overflow-infrastructure-320": {
+    "clientWidth": 320,
+    "scrollWidth": 320
+  },
+  "overflow-agent-runtime-320": {
+    "clientWidth": 320,
+    "scrollWidth": 320
+  },
+  "overflow-index-320": {
+    "clientWidth": 320,
+    "scrollWidth": 320
+  },
+  "overflow-infrastructure-1199": {
+    "clientWidth": 1199,
+    "scrollWidth": 1199
+  },
+  "overflow-agent-runtime-1199": {
+    "clientWidth": 1199,
+    "scrollWidth": 1199
+  },
+  "overflow-index-1199": {
+    "clientWidth": 1199,
+    "scrollWidth": 1199
+  },
+  "overflow-infrastructure-1200": {
+    "clientWidth": 1200,
+    "scrollWidth": 1200
+  },
+  "overflow-agent-runtime-1200": {
+    "clientWidth": 1200,
+    "scrollWidth": 1200
+  },
+  "overflow-index-1200": {
+    "clientWidth": 1200,
+    "scrollWidth": 1200
+  },
+  "overflow-infrastructure-1201": {
+    "clientWidth": 1201,
+    "scrollWidth": 1201
+  },
+  "overflow-agent-runtime-1201": {
+    "clientWidth": 1201,
+    "scrollWidth": 1201
+  },
+  "overflow-index-1201": {
+    "clientWidth": 1201,
+    "scrollWidth": 1201
+  },
+  "preview-p1-1366": {
+    "className": "p0 p1",
+    "pressed": "P1"
+  },
+  "anchor-preview-1366": {
+    "#experiment": {
+      "x": 335,
+      "y": 72.875,
+      "width": 696,
+      "height": 963.875,
+      "bottom": 1036.75,
+      "visible": false
+    },
+    "[data-workbench-canvas]": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0,
+      "visible": true
+    },
+    ".lab-flow": {
+      "x": 358,
+      "y": 241.65625,
+      "width": 650,
+      "height": 133.390625,
+      "bottom": 375.046875,
+      "visible": true
+    },
+    "[data-workbench-parameters]": {
+      "x": 358,
+      "y": 443.046875,
+      "width": 317,
+      "height": 77.1875,
+      "bottom": 520.234375,
+      "visible": true
+    },
+    "[data-workbench-predictions]": {
+      "x": 691,
+      "y": 443.046875,
+      "width": 317,
+      "height": 77.1875,
+      "bottom": 520.234375,
+      "visible": true
+    },
+    ".lds-workbench-controls": {
+      "x": 358,
+      "y": 536.234375,
+      "width": 650,
+      "height": 44,
+      "bottom": 580.234375,
+      "visible": true
+    },
+    "[data-workbench-previous]": {
+      "x": 358,
+      "y": 536.234375,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 580.234375,
+      "visible": true
+    },
+    "[data-workbench-next]": {
+      "x": 522.5,
+      "y": 536.234375,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 580.234375,
+      "visible": true
+    },
+    "[data-workbench-play]": {
+      "x": 687,
+      "y": 536.234375,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 580.234375,
+      "visible": true
+    },
+    "[data-workbench-reset]": {
+      "x": 851.5,
+      "y": 536.234375,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 580.234375,
+      "visible": true
+    }
+  },
+  "preview-1366-initial": {
+    ".lds-page-header": {
+      "text": "LDS 有界队列\n去实验 ↓\nP0\nP1",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 57
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-header-inner": {
+      "text": "LDS 有界队列\n去实验 ↓\nP0\nP1",
+      "box": {
+        "x": 123,
+        "y": 0,
+        "width": 1120,
+        "height": 56
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 123px",
+      "padding": "0px 32px",
+      "gap": "6px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "h1": {
+      "text": "当队列已满：有界缓冲如何处理新请求？",
+      "box": {
+        "x": 335,
+        "y": -1594,
+        "width": 696,
+        "height": 50.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "36px",
+      "lineHeight": "50.4px",
+      "fontWeight": "650",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h2": {
+      "text": "问题与目标",
+      "box": {
+        "x": 335,
+        "y": -1418.109375,
+        "width": 696,
+        "height": 36.390625
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "26px",
+      "lineHeight": "36.4px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "54px 0px 22px",
+      "padding": "0px",
+      "gap": "14px",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h3": {
+      "text": "引导问题",
+      "box": {
+        "x": 355,
+        "y": -1357.71875,
+        "width": 676,
+        "height": 19.59375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 8px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    "h4": {
+      "text": "场景",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "none",
+      "position": "static",
+      "fontSize": "17.6px",
+      "lineHeight": "24.64px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "p": {
+      "text": "基础设施 · 有界队列 · 过载路径",
+      "box": {
+        "x": 335,
+        "y": -1629,
+        "width": 696,
+        "height": 21
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 14px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lds-toc": {
+      "text": "页面目录\n问题与目标\n机制与边界\n队列路径图\n快照实验\n连续讲义\n复习与导航",
+      "box": {
+        "x": 63,
+        "y": 73,
+        "width": 232,
+        "height": 320
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(250, 250, 250)",
+      "margin": "24px 0px 0px 31px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-guide": {
+      "text": "引导问题\n\n当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？",
+      "box": {
+        "x": 335,
+        "y": -1357.71875,
+        "width": 696,
+        "height": 90.46875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 32px",
+      "padding": "0px 0px 0px 18px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".takeaway": {
+      "text": "因此，“队列长度有限”是约束，不是吞吐量承诺。若输入持续快于服务，容量只能限制积压规模；它本身不会提高服务速度，也不会保证请求成功。",
+      "box": {
+        "x": 335,
+        "y": -667.578125,
+        "width": 696,
+        "height": 122.765625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(240, 243, 252)",
+      "margin": "28px 0px 20px",
+      "padding": "15px 20px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-figure-media": {
+      "text": "请求到达\n检查容量\n未满\n已满\n有限队列 · C=3\nA\nB\nC\n服务完成\n× 拒绝\n不入队",
+      "box": {
+        "x": 335,
+        "y": -429.8125,
+        "width": 696,
+        "height": 354
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 14px",
+      "padding": "24px 0px",
+      "gap": "normal",
+      "border": "1px solid rgb(226, 230, 239)",
+      "borderRadius": "12px"
+    },
+    "figcaption": {
+      "text": "实线表示请求入队，虚线表示请求被拒绝。图中队列最多容纳 3 个等待请求。",
+      "box": {
+        "x": 335,
+        "y": -61.8125,
+        "width": 696,
+        "height": 25.5
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "15px",
+      "lineHeight": "25.5px",
+      "fontWeight": "500",
+      "color": "rgb(71, 83, 107)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(71, 83, 107)",
+      "borderRadius": "0px"
+    },
+    "#queue-workbench": {
+      "text": "有界队列\n第 0 / 2 步\nC\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果\n初始\n队列还有一个空位，请求 C 即将到达。\n实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执\n预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知\n上一步\n下一步\n播放\n复位\n\n本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 335,
+        "y": 173.859375,
+        "width": 696,
+        "height": 462.765625
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 36px",
+      "padding": "22px",
+      "gap": "16px",
+      "border": "1px solid rgb(220, 225, 238)",
+      "borderRadius": "16px"
+    },
+    ".lab": {
+      "text": "有界队列\n第 0 / 2 步\nC\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果\n初始\n队列还有一个空位，请求 C 即将到达。",
+      "box": {
+        "x": 358,
+        "y": 196.859375,
+        "width": 650,
+        "height": 230.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lab-flow": {
+      "text": "C\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果",
+      "box": {
+        "x": 358,
+        "y": 241.65625,
+        "width": 650,
+        "height": 133.390625
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(245, 247, 252)",
+      "margin": "16px 0px",
+      "padding": "24px 18px",
+      "gap": "12px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "10px"
+    },
+    ".lab-line": {
+      "text": "初始\n队列还有一个空位，请求 C 即将到达。",
+      "box": {
+        "x": 358,
+        "y": 391.046875,
+        "width": 650,
+        "height": 36
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "15px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "10px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-parameters]": {
+      "text": "实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执",
+      "box": {
+        "x": 358,
+        "y": 443.046875,
+        "width": 317,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-predictions]": {
+      "text": "预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知",
+      "box": {
+        "x": 691,
+        "y": 443.046875,
+        "width": 317,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-controls": {
+      "text": "上一步\n下一步\n播放\n复位",
+      "box": {
+        "x": 358,
+        "y": 536.234375,
+        "width": 650,
+        "height": 44
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "8px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-feedback]": {
+      "text": "本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 358,
+        "y": 590.234375,
+        "width": 650,
+        "height": 23.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "13px",
+      "lineHeight": "23.4px",
+      "fontWeight": "400",
+      "color": "rgb(98, 107, 119)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "10px 0px 0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(98, 107, 119)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-matrix": {
+      "text": "轨迹\t快照变化\t结果\n排队后完成\t请求进入第 3 个位置并等待；服务后队列清空\t成功完成\n容量已满\t新请求未进入队列\t拒绝，不推断重试\n没有输入\t队列保持为空\t空状态，无输出\n结果未报告\t只显示已知的处理记录\t未知，不猜测结果",
+      "box": {
+        "x": 335,
+        "y": 740.8125,
+        "width": 696,
+        "height": 250.9375
+      },
+      "display": "table",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.2px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "#jump": {
+      "text": "目录01 问题与目标02 机制与边界队列路径图03 快照实验04 连续讲义05 复习与导航",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "none",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "normal",
+      "fontWeight": "400",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lablink": {
+      "text": "去实验 ↓",
+      "box": {
+        "x": 1028.390625,
+        "y": 15.40625,
+        "width": 58.609375,
+        "height": 25.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.2px",
+      "fontWeight": "600",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    }
+  },
+  "positions-preview-1366": {
+    "initial": {
+      "x": 358,
+      "y": 2264.234375,
+      "width": 650,
+      "height": 44
+    },
+    "wait": {
+      "x": 358,
+      "y": 2264.234375,
+      "width": 650,
+      "height": 44
+    },
+    "success": {
+      "x": 358,
+      "y": 2264.234375,
+      "width": 650,
+      "height": 44
+    },
+    "error": {
+      "x": 358,
+      "y": 2264.234375,
+      "width": 650,
+      "height": 44
+    },
+    "empty": {
+      "x": 358,
+      "y": 2264.234375,
+      "width": 650,
+      "height": 44
+    },
+    "unknown": {
+      "x": 358,
+      "y": 2264.234375,
+      "width": 650,
+      "height": 44
+    }
+  },
+  "anchor-infrastructure-1366": {
+    "#experiment": {
+      "x": 335,
+      "y": 72.875,
+      "width": 696,
+      "height": 968.234375,
+      "bottom": 1041.109375,
+      "visible": false
+    },
+    "[data-workbench-canvas]": {
+      "x": 358,
+      "y": 242.5,
+      "width": 650,
+      "height": 133.390625,
+      "bottom": 375.890625,
+      "visible": true
+    },
+    ".lab-flow": null,
+    "[data-workbench-parameters]": {
+      "x": 358,
+      "y": 443.890625,
+      "width": 317,
+      "height": 77.1875,
+      "bottom": 521.078125,
+      "visible": true
+    },
+    "[data-workbench-predictions]": {
+      "x": 691,
+      "y": 443.890625,
+      "width": 317,
+      "height": 77.1875,
+      "bottom": 521.078125,
+      "visible": true
+    },
+    ".lds-workbench-controls": {
+      "x": 358,
+      "y": 537.078125,
+      "width": 650,
+      "height": 44,
+      "bottom": 581.078125,
+      "visible": true
+    },
+    "[data-workbench-previous]": {
+      "x": 358,
+      "y": 537.078125,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.078125,
+      "visible": true
+    },
+    "[data-workbench-next]": {
+      "x": 522.5,
+      "y": 537.078125,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.078125,
+      "visible": true
+    },
+    "[data-workbench-play]": {
+      "x": 687,
+      "y": 537.078125,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.078125,
+      "visible": true
+    },
+    "[data-workbench-reset]": {
+      "x": 851.5,
+      "y": 537.078125,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.078125,
+      "visible": true
+    }
+  },
+  "infrastructure-1366-initial": {
+    ".lds-page-header": {
+      "text": "LDS\n有界队列",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 57
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-header-inner": {
+      "text": "LDS\n有界队列",
+      "box": {
+        "x": 123,
+        "y": 0,
+        "width": 1120,
+        "height": 56
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 123px",
+      "padding": "0px 32px",
+      "gap": "16px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "h1": {
+      "text": "当队列已满：有界缓冲如何处理新请求？",
+      "box": {
+        "x": 335,
+        "y": -1596,
+        "width": 696,
+        "height": 50.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "36px",
+      "lineHeight": "50.4px",
+      "fontWeight": "650",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h2": {
+      "text": "问题与目标",
+      "box": {
+        "x": 335,
+        "y": -1420.109375,
+        "width": 696,
+        "height": 36.390625
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "26px",
+      "lineHeight": "36.4px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "54px 0px 22px",
+      "padding": "0px",
+      "gap": "14px",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h3": {
+      "text": "引导问题",
+      "box": {
+        "x": 355,
+        "y": -1359.71875,
+        "width": 676,
+        "height": 19.59375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 8px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    "h4": null,
+    "p": {
+      "text": "基础设施 · 有界队列 · 过载路径",
+      "box": {
+        "x": 335,
+        "y": -1631,
+        "width": 696,
+        "height": 21
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 14px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lds-toc": {
+      "text": "页面目录\n问题与目标\n机制与边界\n队列路径图\n快照实验\n连续讲义\n复习与导航",
+      "box": {
+        "x": 63,
+        "y": 73,
+        "width": 232,
+        "height": 320
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 0px 31px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-guide": {
+      "text": "引导问题\n\n当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？",
+      "box": {
+        "x": 335,
+        "y": -1359.71875,
+        "width": 696,
+        "height": 90.46875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 32px",
+      "padding": "0px 0px 0px 18px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".takeaway": null,
+    ".lds-figure-media": {
+      "text": "请求到达\n检查容量\n未满\n已满\n有限队列 · C=3\nA\nB\nC\n服务完成\n× 拒绝\n不入队",
+      "box": {
+        "x": 335,
+        "y": -429.8125,
+        "width": 696,
+        "height": 354
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 14px",
+      "padding": "24px 0px",
+      "gap": "normal",
+      "border": "1px solid rgb(226, 230, 239)",
+      "borderRadius": "12px"
+    },
+    "figcaption": {
+      "text": "实线表示请求入队，虚线表示请求被拒绝。图中队列最多容纳 3 个等待请求。\n\n文字说明与来源",
+      "box": {
+        "x": 335,
+        "y": -61.8125,
+        "width": 696,
+        "height": 74.6875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "500",
+      "color": "rgb(96, 105, 122)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(96, 105, 122)",
+      "borderRadius": "0px"
+    },
+    "#queue-workbench": {
+      "text": "有界队列\n第 0 / 2 步\nC\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果\n○ 初始\n\n队列还有一个空位，请求 C 即将到达。\n\n实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执\n预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知\n上一步\n下一步\n播放\n复位\n\n本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 335,
+        "y": 174.703125,
+        "width": 696,
+        "height": 462.765625
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 36px",
+      "padding": "22px",
+      "gap": "16px",
+      "border": "1px solid rgb(220, 225, 238)",
+      "borderRadius": "16px"
+    },
+    ".lab": null,
+    ".lab-flow": null,
+    ".lab-line": null,
+    "[data-workbench-parameters]": {
+      "text": "实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执",
+      "box": {
+        "x": 358,
+        "y": 443.890625,
+        "width": 317,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-predictions]": {
+      "text": "预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知",
+      "box": {
+        "x": 691,
+        "y": 443.890625,
+        "width": 317,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-controls": {
+      "text": "上一步\n下一步\n播放\n复位",
+      "box": {
+        "x": 358,
+        "y": 537.078125,
+        "width": 650,
+        "height": 44
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "8px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-feedback]": {
+      "text": "本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 358,
+        "y": 591.078125,
+        "width": 650,
+        "height": 23.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "13px",
+      "lineHeight": "23.4px",
+      "fontWeight": "400",
+      "color": "rgb(98, 107, 119)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(98, 107, 119)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-matrix": {
+      "text": "轨迹\t快照变化\t结果\n排队后完成\t请求进入第 3 个位置并等待；服务后队列清空\t成功完成\n容量已满\t新请求未进入队列\t拒绝，不推断重试\n没有输入\t队列保持为空\t空状态，无输出\n结果未报告\t只显示已知的处理记录\t未知，不猜测结果",
+      "box": {
+        "x": 335,
+        "y": 741.65625,
+        "width": 696,
+        "height": 254.453125
+      },
+      "display": "table",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.9px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "#jump": null,
+    ".lablink": null
+  },
+  "positions-infrastructure-1366": {
+    "initial": {
+      "x": 358,
+      "y": 2267.078125,
+      "width": 650,
+      "height": 44
+    },
+    "wait": {
+      "x": 358,
+      "y": 2267.078125,
+      "width": 650,
+      "height": 44
+    },
+    "success": {
+      "x": 358,
+      "y": 2267.078125,
+      "width": 650,
+      "height": 44
+    },
+    "error": {
+      "x": 358,
+      "y": 2267.078125,
+      "width": 650,
+      "height": 44
+    },
+    "empty": {
+      "x": 358,
+      "y": 2267.078125,
+      "width": 650,
+      "height": 44
+    },
+    "unknown": {
+      "x": 358,
+      "y": 2267.078125,
+      "width": 650,
+      "height": 44
+    }
+  },
+  "anchor-agent-runtime-1366": {
+    "#experiment": {
+      "x": 335,
+      "y": 73.0625,
+      "width": 696,
+      "height": 1206.546875,
+      "bottom": 1279.609375,
+      "visible": false
+    },
+    "[data-workbench-canvas]": {
+      "x": 358,
+      "y": 242.6875,
+      "width": 650,
+      "height": 133.390625,
+      "bottom": 376.078125,
+      "visible": true
+    },
+    ".lab-flow": null,
+    "[data-workbench-parameters]": {
+      "x": 358,
+      "y": 444.078125,
+      "width": 317,
+      "height": 77.1875,
+      "bottom": 521.265625,
+      "visible": true
+    },
+    "[data-workbench-predictions]": {
+      "x": 691,
+      "y": 444.078125,
+      "width": 317,
+      "height": 77.1875,
+      "bottom": 521.265625,
+      "visible": true
+    },
+    ".lds-workbench-controls": {
+      "x": 358,
+      "y": 537.265625,
+      "width": 650,
+      "height": 44,
+      "bottom": 581.265625,
+      "visible": true
+    },
+    "[data-workbench-previous]": {
+      "x": 358,
+      "y": 537.265625,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.265625,
+      "visible": true
+    },
+    "[data-workbench-next]": {
+      "x": 522.5,
+      "y": 537.265625,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.265625,
+      "visible": true
+    },
+    "[data-workbench-play]": {
+      "x": 687,
+      "y": 537.265625,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.265625,
+      "visible": true
+    },
+    "[data-workbench-reset]": {
+      "x": 851.5,
+      "y": 537.265625,
+      "width": 156.5,
+      "height": 44,
+      "bottom": 581.265625,
+      "visible": true
+    }
+  },
+  "agent-runtime-1366-initial": {
+    ".lds-page-header": {
+      "text": "LDS\nAgent 运行时",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 57
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-header-inner": {
+      "text": "LDS\nAgent 运行时",
+      "box": {
+        "x": 123,
+        "y": 0,
+        "width": 1120,
+        "height": 56
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 123px",
+      "padding": "0px 32px",
+      "gap": "16px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "h1": {
+      "text": "观察之后，何时可以定稿？",
+      "box": {
+        "x": 335,
+        "y": -1871,
+        "width": 696,
+        "height": 50.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "36px",
+      "lineHeight": "50.4px",
+      "fontWeight": "650",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h2": {
+      "text": "问题与目标",
+      "box": {
+        "x": 335,
+        "y": -1722.859375,
+        "width": 696,
+        "height": 36.390625
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "26px",
+      "lineHeight": "36.4px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "54px 0px 22px",
+      "padding": "0px",
+      "gap": "14px",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h3": {
+      "text": "引导问题",
+      "box": {
+        "x": 355,
+        "y": -1662.46875,
+        "width": 676,
+        "height": 19.59375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 8px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    "h4": null,
+    "p": {
+      "text": "Agent Runtime · 观察与定稿 · 虚构参考",
+      "box": {
+        "x": 335,
+        "y": -1906,
+        "width": 696,
+        "height": 21
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 14px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lds-toc": {
+      "text": "页面目录\n导读与目标\n观察与定稿机制\n连续讲义：边界与证据\n快照 Workbench\n复习与导航",
+      "box": {
+        "x": 63,
+        "y": 73,
+        "width": 232,
+        "height": 276
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 0px 31px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-guide": {
+      "text": "引导问题\n\n看到一条观察后，还缺什么才能结束任务？先用连续讲义核对定稿条件，再到快照 Workbench 预测并检查四种教学场景。",
+      "box": {
+        "x": 335,
+        "y": -1662.46875,
+        "width": 696,
+        "height": 90.46875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 32px",
+      "padding": "0px 0px 0px 18px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".takeaway": null,
+    ".lds-figure-media": {
+      "text": "记录观察\n无待处理工作\n完成信号明确\n结果可用\n全部满足\n未全满足\n✓ 可以定稿\n暂不定稿",
+      "box": {
+        "x": 335,
+        "y": -934.984375,
+        "width": 696,
+        "height": 310
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 14px",
+      "padding": "24px 0px",
+      "gap": "normal",
+      "border": "1px solid rgb(226, 230, 239)",
+      "borderRadius": "12px"
+    },
+    "figcaption": {
+      "text": "三项条件必须同时满足，否则暂不定稿。\n\n文字说明与来源",
+      "box": {
+        "x": 335,
+        "y": -610.984375,
+        "width": 696,
+        "height": 74.6875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "500",
+      "color": "rgb(96, 105, 122)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(96, 105, 122)",
+      "borderRadius": "0px"
+    },
+    "#queue-workbench": null,
+    ".lab": null,
+    ".lab-flow": null,
+    ".lab-line": null,
+    "[data-workbench-parameters]": {
+      "text": "实验场景\n有待处理工作\n约束错误\n空输入\n结果未报告",
+      "box": {
+        "x": 358,
+        "y": 444.078125,
+        "width": 317,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-predictions]": {
+      "text": "预测结果\n暂不预测\n成功：可定稿\n等待：继续观察\n错误：不能定稿\n空：无待处理项目\n未知：证据不足",
+      "box": {
+        "x": 691,
+        "y": 444.078125,
+        "width": 317,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-controls": {
+      "text": "上一步\n下一步\n播放\n复位",
+      "box": {
+        "x": 358,
+        "y": 537.265625,
+        "width": 650,
+        "height": 44
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "8px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-feedback]": {
+      "text": "固定教学快照；不是生产数据或测量结果。",
+      "box": {
+        "x": 358,
+        "y": 591.265625,
+        "width": 650,
+        "height": 23.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "13px",
+      "lineHeight": "23.4px",
+      "fontWeight": "400",
+      "color": "rgb(98, 107, 119)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(98, 107, 119)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-matrix": {
+      "text": "场景\t观察内容\t合成结论\n有待处理工作 · 最终成功\t先有部分观察，随后收到完成信号\t等待后成功；最终可以定稿\n约束错误\t抽象输入未满足示例约束\t错误；不定稿\n空输入\t没有可处理对象\t空；明确说明无结果\n结果未报告\t观察记录未提供终态或完成信号\t未知；不推断成功",
+      "box": {
+        "x": 335,
+        "y": 789.28125,
+        "width": 696,
+        "height": 254.453125
+      },
+      "display": "table",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.9px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "#jump": null,
+    ".lablink": null
+  },
+  "positions-agent-runtime-1366": {
+    "initial": {
+      "x": 358,
+      "y": 2542.265625,
+      "width": 650,
+      "height": 44
+    },
+    "wait": {
+      "x": 358,
+      "y": 2542.265625,
+      "width": 650,
+      "height": 44
+    },
+    "success": {
+      "x": 358,
+      "y": 2542.265625,
+      "width": 650,
+      "height": 44
+    }
+  },
+  "preview-p1-390": {
+    "className": "p0 p1",
+    "pressed": "P1"
+  },
+  "anchor-preview-390": {
+    "#experiment": {
+      "x": 18,
+      "y": 66.5,
+      "width": 354,
+      "height": 935.6875,
+      "bottom": 1002.1875,
+      "visible": false
+    },
+    "[data-workbench-canvas]": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0,
+      "visible": true
+    },
+    ".lab-flow": {
+      "x": 33,
+      "y": 247.703125,
+      "width": 324,
+      "height": 105.59375,
+      "bottom": 353.296875,
+      "visible": true
+    },
+    "[data-workbench-parameters]": {
+      "x": 33,
+      "y": 435.296875,
+      "width": 156,
+      "height": 77.1875,
+      "bottom": 512.484375,
+      "visible": true
+    },
+    "[data-workbench-predictions]": {
+      "x": 201,
+      "y": 435.296875,
+      "width": 156,
+      "height": 77.1875,
+      "bottom": 512.484375,
+      "visible": true
+    },
+    ".lds-workbench-controls": {
+      "x": 33,
+      "y": 524.484375,
+      "width": 324,
+      "height": 44,
+      "bottom": 568.484375,
+      "visible": true
+    },
+    "[data-workbench-previous]": {
+      "x": 33,
+      "y": 524.484375,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 568.484375,
+      "visible": true
+    },
+    "[data-workbench-next]": {
+      "x": 115.25,
+      "y": 524.484375,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 568.484375,
+      "visible": true
+    },
+    "[data-workbench-play]": {
+      "x": 197.5,
+      "y": 524.484375,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 568.484375,
+      "visible": true
+    },
+    "[data-workbench-reset]": {
+      "x": 279.75,
+      "y": 524.484375,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 568.484375,
+      "visible": true
+    }
+  },
+  "preview-390-initial": {
+    ".lds-page-header": {
+      "text": "LDS 有界队列\n去实验 ↓\n目录\n01 问题与目标\n02 机制与边界\n队列路径图\n03 快照实验\n04 连续讲义\n05 复习与导航\nP0\nP1",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 51
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-header-inner": {
+      "text": "LDS 有界队列\n去实验 ↓\n目录\n01 问题与目标\n02 机制与边界\n队列路径图\n03 快照实验\n04 连续讲义\n05 复习与导航\nP0\nP1",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 50
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px 14px",
+      "gap": "3px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "h1": {
+      "text": "当队列已满：\n有界缓冲如何处理新请求？",
+      "box": {
+        "x": 18,
+        "y": -1947,
+        "width": 354,
+        "height": 76.296875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "28px",
+      "lineHeight": "39.2px",
+      "fontWeight": "650",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h2": {
+      "text": "问题与目标",
+      "box": {
+        "x": 18,
+        "y": -1733.453125,
+        "width": 354,
+        "height": 30.21875
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "21.6px",
+      "lineHeight": "30.24px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "38px 0px 18px",
+      "padding": "0px",
+      "gap": "9px",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h3": {
+      "text": "引导问题",
+      "box": {
+        "x": 38,
+        "y": -1679.234375,
+        "width": 334,
+        "height": 19.59375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 8px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    "h4": {
+      "text": "场景",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "none",
+      "position": "static",
+      "fontSize": "17.6px",
+      "lineHeight": "24.64px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "p": {
+      "text": "基础设施 · 有界队列 · 过载路径",
+      "box": {
+        "x": 18,
+        "y": -1982,
+        "width": 354,
+        "height": 21
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 14px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lds-toc": {
+      "text": "页面目录\n问题与目标机制与边界队列路径图快照实验连续讲义复习与导航\n",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "none",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(250, 250, 250)",
+      "margin": "0px auto 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-guide": {
+      "text": "引导问题\n\n当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？",
+      "box": {
+        "x": 18,
+        "y": -1679.234375,
+        "width": 354,
+        "height": 121.90625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 32px",
+      "padding": "0px 0px 0px 18px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".takeaway": {
+      "text": "因此，“队列长度有限”是约束，不是吞吐量承诺。若输入持续快于服务，容量只能限制积压规模；它本身不会提高服务速度，也不会保证请求成功。",
+      "box": {
+        "x": 18,
+        "y": -728.328125,
+        "width": 354,
+        "height": 183.640625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(240, 243, 252)",
+      "margin": "28px 0px 20px",
+      "padding": "14px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-figure-media": {
+      "text": "请求到达\n检查容量\n未满\n已满\n有限队列 · C=3\nA\nB\nC\n服务完成\n× 拒绝\n不入队",
+      "box": {
+        "x": 18,
+        "y": -429.6875,
+        "width": 354,
+        "height": 334
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 14px",
+      "padding": "14px 5px",
+      "gap": "normal",
+      "border": "1px solid rgb(226, 230, 239)",
+      "borderRadius": "12px"
+    },
+    "figcaption": {
+      "text": "实线表示请求入队，虚线表示请求被拒绝。图中队列最多容纳 3 个等待请求。",
+      "box": {
+        "x": 18,
+        "y": -81.6875,
+        "width": 354,
+        "height": 51
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "15px",
+      "lineHeight": "25.5px",
+      "fontWeight": "500",
+      "color": "rgb(71, 83, 107)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(71, 83, 107)",
+      "borderRadius": "0px"
+    },
+    "#queue-workbench": {
+      "text": "有界队列\n第 0 / 2 步\nC\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果\n初始\n队列还有一个空位，请求 C 即将到达。\n实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执\n预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知\n上一步\n下一步\n播放\n复位\n\n本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 18,
+        "y": 187.90625,
+        "width": 354,
+        "height": 428.96875
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 36px",
+      "padding": "14px",
+      "gap": "12px",
+      "border": "1px solid rgb(220, 225, 238)",
+      "borderRadius": "12px"
+    },
+    ".lab": {
+      "text": "有界队列\n第 0 / 2 步\nC\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果\n初始\n队列还有一个空位，请求 C 即将到达。",
+      "box": {
+        "x": 33,
+        "y": 202.90625,
+        "width": 324,
+        "height": 220.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lab-flow": {
+      "text": "C\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果",
+      "box": {
+        "x": 33,
+        "y": 247.703125,
+        "width": 324,
+        "height": 105.59375
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(245, 247, 252)",
+      "margin": "16px 0px",
+      "padding": "16px 8px",
+      "gap": "5px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "10px"
+    },
+    ".lab-line": {
+      "text": "初始\n队列还有一个空位，请求 C 即将到达。",
+      "box": {
+        "x": 33,
+        "y": 369.296875,
+        "width": 324,
+        "height": 54
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "15px",
+      "lineHeight": "27px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "10px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-parameters]": {
+      "text": "实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执",
+      "box": {
+        "x": 33,
+        "y": 435.296875,
+        "width": 156,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-predictions]": {
+      "text": "预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知",
+      "box": {
+        "x": 201,
+        "y": 435.296875,
+        "width": 156,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-controls": {
+      "text": "上一步\n下一步\n播放\n复位",
+      "box": {
+        "x": 33,
+        "y": 524.484375,
+        "width": 324,
+        "height": 44
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "16px",
+      "lineHeight": "28.8px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "5px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-feedback]": {
+      "text": "本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 33,
+        "y": 578.484375,
+        "width": 324,
+        "height": 23.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "13px",
+      "lineHeight": "23.4px",
+      "fontWeight": "400",
+      "color": "rgb(98, 107, 119)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "10px 0px 0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(98, 107, 119)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-matrix": {
+      "text": "轨迹\t快照变化\t结果\n排队后完成\t请求进入第 3 个位置并等待；服务后队列清空\t成功完成\n容量已满\t新请求未进入队列\t拒绝，不推断重试\n没有输入\t队列保持为空\t空状态，无输出\n结果未报告\t只显示已知的处理记录\t未知，不猜测结果",
+      "box": {
+        "x": 18,
+        "y": 721.0625,
+        "width": 432,
+        "height": 236.125
+      },
+      "display": "table",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.2px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "#jump": {
+      "text": "目录\n01 问题与目标\n02 机制与边界\n队列路径图\n03 快照实验\n04 连续讲义\n05 复习与导航",
+      "box": {
+        "x": 218,
+        "y": 16,
+        "width": 65,
+        "height": 18
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "normal",
+      "fontWeight": "400",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lablink": {
+      "text": "去实验 ↓",
+      "box": {
+        "x": 154.390625,
+        "y": 12.40625,
+        "width": 58.609375,
+        "height": 25.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.2px",
+      "fontWeight": "600",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    }
+  },
+  "positions-preview-390": {
+    "initial": {
+      "x": 33,
+      "y": 2585.484375,
+      "width": 324,
+      "height": 44
+    },
+    "wait": {
+      "x": 33,
+      "y": 2585.484375,
+      "width": 324,
+      "height": 44
+    },
+    "success": {
+      "x": 33,
+      "y": 2585.484375,
+      "width": 324,
+      "height": 44
+    },
+    "error": {
+      "x": 33,
+      "y": 2585.484375,
+      "width": 324,
+      "height": 44
+    },
+    "empty": {
+      "x": 33,
+      "y": 2585.484375,
+      "width": 324,
+      "height": 44
+    },
+    "unknown": {
+      "x": 33,
+      "y": 2585.484375,
+      "width": 324,
+      "height": 44
+    }
+  },
+  "anchor-infrastructure-390": {
+    "#experiment": {
+      "x": 18,
+      "y": 67.140625,
+      "width": 354,
+      "height": 1011.265625,
+      "bottom": 1078.40625,
+      "visible": false
+    },
+    "[data-workbench-canvas]": {
+      "x": 33,
+      "y": 246.03125,
+      "width": 324,
+      "height": 105.59375,
+      "bottom": 351.625,
+      "visible": true
+    },
+    ".lab-flow": null,
+    "[data-workbench-parameters]": {
+      "x": 33,
+      "y": 429.625,
+      "width": 156,
+      "height": 77.1875,
+      "bottom": 506.8125,
+      "visible": true
+    },
+    "[data-workbench-predictions]": {
+      "x": 201,
+      "y": 429.625,
+      "width": 156,
+      "height": 77.1875,
+      "bottom": 506.8125,
+      "visible": true
+    },
+    ".lds-workbench-controls": {
+      "x": 33,
+      "y": 518.8125,
+      "width": 324,
+      "height": 44,
+      "bottom": 562.8125,
+      "visible": true
+    },
+    "[data-workbench-previous]": {
+      "x": 33,
+      "y": 518.8125,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 562.8125,
+      "visible": true
+    },
+    "[data-workbench-next]": {
+      "x": 115.25,
+      "y": 518.8125,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 562.8125,
+      "visible": true
+    },
+    "[data-workbench-play]": {
+      "x": 197.5,
+      "y": 518.8125,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 562.8125,
+      "visible": true
+    },
+    "[data-workbench-reset]": {
+      "x": 279.75,
+      "y": 518.8125,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 562.8125,
+      "visible": true
+    }
+  },
+  "infrastructure-390-initial": {
+    ".lds-page-header": {
+      "text": "LDS\n有界队列\n去实验 ↓\n目录\n01 问题与目标\n02 机制与边界\n队列路径图\n03 快照实验\n04 连续讲义\n05 复习与导航",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 51
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-header-inner": {
+      "text": "LDS\n有界队列\n去实验 ↓\n目录\n01 问题与目标\n02 机制与边界\n队列路径图\n03 快照实验\n04 连续讲义\n05 复习与导航",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 50
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px 18px",
+      "gap": "4px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "h1": {
+      "text": "当队列已满：\n有界缓冲如何处理新请求？",
+      "box": {
+        "x": 18,
+        "y": -1919,
+        "width": 354,
+        "height": 78.375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "28px",
+      "lineHeight": "39.2px",
+      "fontWeight": "650",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h2": {
+      "text": "问题与目标",
+      "box": {
+        "x": 18,
+        "y": -1703.375,
+        "width": 354,
+        "height": 30.21875
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "21.6px",
+      "lineHeight": "30.24px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "38px 0px 18px",
+      "padding": "0px",
+      "gap": "9px",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h3": {
+      "text": "引导问题",
+      "box": {
+        "x": 38,
+        "y": -1649.15625,
+        "width": 334,
+        "height": 19.59375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 8px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    "h4": null,
+    "p": {
+      "text": "基础设施 · 有界队列 · 过载路径",
+      "box": {
+        "x": 18,
+        "y": -1954,
+        "width": 354,
+        "height": 21
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 14px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lds-toc": {
+      "text": "页面目录\n问题与目标机制与边界队列路径图快照实验连续讲义复习与导航\n",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "none",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px auto 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-guide": {
+      "text": "引导问题\n\n当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？",
+      "box": {
+        "x": 18,
+        "y": -1649.15625,
+        "width": 354,
+        "height": 121.90625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 32px",
+      "padding": "0px 0px 0px 18px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".takeaway": null,
+    ".lds-figure-media": {
+      "text": "请求到达\n检查容量\n未满\n已满\n有限队列 · C=3\nA\nB\nC\n服务完成\n× 拒绝\n不入队",
+      "box": {
+        "x": 18,
+        "y": -429.046875,
+        "width": 354,
+        "height": 334
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 14px",
+      "padding": "14px 5px",
+      "gap": "normal",
+      "border": "1px solid rgb(226, 230, 239)",
+      "borderRadius": "12px"
+    },
+    "figcaption": {
+      "text": "实线表示请求入队，虚线表示请求被拒绝。图中队列最多容纳 3 个等待请求。\n\n文字说明与来源",
+      "box": {
+        "x": 18,
+        "y": -81.046875,
+        "width": 354,
+        "height": 100.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "500",
+      "color": "rgb(96, 105, 122)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(96, 105, 122)",
+      "borderRadius": "0px"
+    },
+    "#queue-workbench": {
+      "text": "有界队列\n第 0 / 2 步\nC\n新请求\n→\nA\nB\n空\n已占用 2 / 3\n→\n–\n结果\n○ 初始\n\n队列还有一个空位，请求 C 即将到达。\n\n实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执\n预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知\n上一步\n下一步\n播放\n复位\n\n本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 18,
+        "y": 190.234375,
+        "width": 354,
+        "height": 420.96875
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 36px",
+      "padding": "14px",
+      "gap": "12px",
+      "border": "1px solid rgb(220, 225, 238)",
+      "borderRadius": "12px"
+    },
+    ".lab": null,
+    ".lab-flow": null,
+    ".lab-line": null,
+    "[data-workbench-parameters]": {
+      "text": "实验场景\n剩余一位\n队列已满\n没有输入\n缺少回执",
+      "box": {
+        "x": 33,
+        "y": 429.625,
+        "width": 156,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-predictions]": {
+      "text": "预测结果\n暂不预测\n成功完成\n等待后完成\n拒绝请求\n没有结果\n未知",
+      "box": {
+        "x": 201,
+        "y": 429.625,
+        "width": 156,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-controls": {
+      "text": "上一步\n下一步\n播放\n复位",
+      "box": {
+        "x": 33,
+        "y": 518.8125,
+        "width": 324,
+        "height": 44
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "5px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-feedback]": {
+      "text": "本实验使用预设教学快照。可逐步查看或自动播放。",
+      "box": {
+        "x": 33,
+        "y": 572.8125,
+        "width": 324,
+        "height": 23.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "13px",
+      "lineHeight": "23.4px",
+      "fontWeight": "400",
+      "color": "rgb(98, 107, 119)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(98, 107, 119)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-matrix": {
+      "text": "轨迹\t快照变化\t结果\n排队后完成\t请求进入第 3 个位置并等待；服务后队列清空\t成功完成\n容量已满\t新请求未进入队列\t拒绝，不推断重试\n没有输入\t队列保持为空\t空状态，无输出\n结果未报告\t只显示已知的处理记录\t未知，不猜测结果",
+      "box": {
+        "x": 18,
+        "y": 715.390625,
+        "width": 432,
+        "height": 318.015625
+      },
+      "display": "table",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.9px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "#jump": null,
+    ".lablink": null
+  },
+  "positions-infrastructure-390": {
+    "initial": {
+      "x": 33,
+      "y": 2551.8125,
+      "width": 324,
+      "height": 44
+    },
+    "wait": {
+      "x": 33,
+      "y": 2551.8125,
+      "width": 324,
+      "height": 44
+    },
+    "success": {
+      "x": 33,
+      "y": 2551.8125,
+      "width": 324,
+      "height": 44
+    },
+    "error": {
+      "x": 33,
+      "y": 2551.8125,
+      "width": 324,
+      "height": 44
+    },
+    "empty": {
+      "x": 33,
+      "y": 2551.8125,
+      "width": 324,
+      "height": 44
+    },
+    "unknown": {
+      "x": 33,
+      "y": 2551.8125,
+      "width": 324,
+      "height": 44
+    }
+  },
+  "anchor-agent-runtime-390": {
+    "#experiment": {
+      "x": 18,
+      "y": 66.625,
+      "width": 354,
+      "height": 1259.453125,
+      "bottom": 1326.078125,
+      "visible": false
+    },
+    "[data-workbench-canvas]": {
+      "x": 33,
+      "y": 275.734375,
+      "width": 324,
+      "height": 105.59375,
+      "bottom": 381.328125,
+      "visible": true
+    },
+    ".lab-flow": null,
+    "[data-workbench-parameters]": {
+      "x": 33,
+      "y": 459.328125,
+      "width": 156,
+      "height": 77.1875,
+      "bottom": 536.515625,
+      "visible": true
+    },
+    "[data-workbench-predictions]": {
+      "x": 201,
+      "y": 459.328125,
+      "width": 156,
+      "height": 77.1875,
+      "bottom": 536.515625,
+      "visible": true
+    },
+    ".lds-workbench-controls": {
+      "x": 33,
+      "y": 548.515625,
+      "width": 324,
+      "height": 44,
+      "bottom": 592.515625,
+      "visible": true
+    },
+    "[data-workbench-previous]": {
+      "x": 33,
+      "y": 548.515625,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 592.515625,
+      "visible": true
+    },
+    "[data-workbench-next]": {
+      "x": 115.25,
+      "y": 548.515625,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 592.515625,
+      "visible": true
+    },
+    "[data-workbench-play]": {
+      "x": 197.5,
+      "y": 548.515625,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 592.515625,
+      "visible": true
+    },
+    "[data-workbench-reset]": {
+      "x": 279.75,
+      "y": 548.515625,
+      "width": 77.25,
+      "height": 44,
+      "bottom": 592.515625,
+      "visible": true
+    }
+  },
+  "agent-runtime-390-initial": {
+    ".lds-page-header": {
+      "text": "LDS\nAgent 运行时\n去实验 ↓\n目录\n01 导读与目标\n02 观察与定稿\n03 连续讲义\n04 快照实验\n05 复习与导航",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 51
+      },
+      "display": "block",
+      "position": "sticky",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".lds-header-inner": {
+      "text": "LDS\nAgent 运行时\n去实验 ↓\n目录\n01 导读与目标\n02 观察与定稿\n03 连续讲义\n04 快照实验\n05 复习与导航",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 50
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px 18px",
+      "gap": "4px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "h1": {
+      "text": "观察之后，何时可以定稿？",
+      "box": {
+        "x": 18,
+        "y": -2215,
+        "width": 354,
+        "height": 39.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "28px",
+      "lineHeight": "39.2px",
+      "fontWeight": "650",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h2": {
+      "text": "问题与目标",
+      "box": {
+        "x": 18,
+        "y": -2066.3125,
+        "width": 354,
+        "height": 30.21875
+      },
+      "display": "flex",
+      "position": "static",
+      "fontSize": "21.6px",
+      "lineHeight": "30.24px",
+      "fontWeight": "600",
+      "color": "rgb(32, 36, 43)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "38px 0px 18px",
+      "padding": "0px",
+      "gap": "9px",
+      "border": "0px none rgb(32, 36, 43)",
+      "borderRadius": "0px"
+    },
+    "h3": {
+      "text": "引导问题",
+      "box": {
+        "x": 38,
+        "y": -2012.09375,
+        "width": 334,
+        "height": 19.59375
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "19.6px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 8px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    "h4": null,
+    "p": {
+      "text": "Agent Runtime · 观察与定稿 · 虚构参考",
+      "box": {
+        "x": 18,
+        "y": -2250,
+        "width": 354,
+        "height": 21
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "650",
+      "color": "rgb(64, 87, 167)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px 0px 14px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(64, 87, 167)",
+      "borderRadius": "0px"
+    },
+    ".lds-toc": {
+      "text": "\n页面目录\n\n导读与目标\n观察与定稿机制\n连续讲义：边界与证据\n快照 Workbench\n复习与导航\n\n",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "none",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px auto 16px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-guide": {
+      "text": "引导问题\n\n看到一条观察后，还缺什么才能结束任务？先用连续讲义核对定稿条件，再到快照 Workbench 预测并检查四种教学场景。",
+      "box": {
+        "x": 18,
+        "y": -2012.09375,
+        "width": 354,
+        "height": 121.90625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "24px 0px 32px",
+      "padding": "0px 0px 0px 18px",
+      "gap": "normal",
+      "border": "",
+      "borderRadius": "0px"
+    },
+    ".takeaway": null,
+    ".lds-figure-media": {
+      "text": "记录观察\n无待处理工作\n完成信号明确\n结果可用\n全部满足\n未全满足\n✓ 可以定稿\n暂不定稿",
+      "box": {
+        "x": 18,
+        "y": -1088.71875,
+        "width": 354,
+        "height": 290
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "31.45px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgb(255, 255, 255)",
+      "margin": "0px 0px 14px",
+      "padding": "14px 5px",
+      "gap": "normal",
+      "border": "1px solid rgb(226, 230, 239)",
+      "borderRadius": "12px"
+    },
+    "figcaption": {
+      "text": "三项条件必须同时满足，否则暂不定稿。\n\n文字说明与来源",
+      "box": {
+        "x": 18,
+        "y": -784.71875,
+        "width": 354,
+        "height": 74.6875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontWeight": "500",
+      "color": "rgb(96, 105, 122)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(96, 105, 122)",
+      "borderRadius": "0px"
+    },
+    "#queue-workbench": null,
+    ".lab": null,
+    ".lab-flow": null,
+    ".lab-line": null,
+    "[data-workbench-parameters]": {
+      "text": "实验场景\n有待处理工作\n约束错误\n空输入\n结果未报告",
+      "box": {
+        "x": 33,
+        "y": 459.328125,
+        "width": 156,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-predictions]": {
+      "text": "预测结果\n暂不预测\n成功：可定稿\n等待：继续观察\n错误：不能定稿\n空：无待处理项目\n未知：证据不足",
+      "box": {
+        "x": 201,
+        "y": 459.328125,
+        "width": 156,
+        "height": 77.1875
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-controls": {
+      "text": "上一步\n下一步\n播放\n复位",
+      "box": {
+        "x": 33,
+        "y": 548.515625,
+        "width": 324,
+        "height": 44
+      },
+      "display": "grid",
+      "position": "static",
+      "fontSize": "17px",
+      "lineHeight": "30.6px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "5px",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "[data-workbench-feedback]": {
+      "text": "固定教学快照；不是生产数据或测量结果。",
+      "box": {
+        "x": 33,
+        "y": 602.515625,
+        "width": 324,
+        "height": 23.390625
+      },
+      "display": "block",
+      "position": "static",
+      "fontSize": "13px",
+      "lineHeight": "23.4px",
+      "fontWeight": "400",
+      "color": "rgb(98, 107, 119)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(98, 107, 119)",
+      "borderRadius": "0px"
+    },
+    ".lds-workbench-matrix": {
+      "text": "场景\t观察内容\t合成结论\n有待处理工作 · 最终成功\t先有部分观察，随后收到完成信号\t等待后成功；最终可以定稿\n约束错误\t抽象输入未满足示例约束\t错误；不定稿\n空输入\t没有可处理对象\t空；明确说明无结果\n结果未报告\t观察记录未提供终态或完成信号\t未知；不推断成功",
+      "box": {
+        "x": 18,
+        "y": 823.96875,
+        "width": 432,
+        "height": 266.234375
+      },
+      "display": "table",
+      "position": "static",
+      "fontSize": "14px",
+      "lineHeight": "25.9px",
+      "fontWeight": "400",
+      "color": "rgb(55, 59, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "margin": "0px",
+      "padding": "0px",
+      "gap": "normal",
+      "border": "0px none rgb(55, 59, 66)",
+      "borderRadius": "0px"
+    },
+    "#jump": null,
+    ".lablink": null
+  },
+  "positions-agent-runtime-390": {
+    "initial": {
+      "x": 33,
+      "y": 2877.515625,
+      "width": 324,
+      "height": 44
+    },
+    "wait": {
+      "x": 33,
+      "y": 2877.515625,
+      "width": 324,
+      "height": 44
+    },
+    "success": {
+      "x": 33,
+      "y": 2904.515625,
+      "width": 324,
+      "height": 44
+    }
+  },
+  "zoom200-infrastructure": {
+    "clientWidth": 1366,
+    "scrollWidth": 1366
+  },
+  "zoom200-agent-runtime": {
+    "clientWidth": 1366,
+    "scrollWidth": 1366
+  },
+  "zoom200-index": {
+    "clientWidth": 1366,
+    "scrollWidth": 1366
+  }
+}

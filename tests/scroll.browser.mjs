@@ -143,12 +143,9 @@ async function checkReference(t, slug) {
       }, target);
       await page.screenshot({ path: fileURLToPath(audit('screenshots/scroll-' + slug + '-' + width + '.png')) });
     }
-    const toc = page.locator('.lds-toc');
     if (width < 1200) {
-      assert(!await toc.evaluate(el => el.open));
-      await toc.locator('summary').press('Enter');
-      await toc.locator('a[href="#experiment"]').press('Enter');
-      await page.waitForFunction(() => !document.querySelector('.lds-toc').open &&
+      await page.locator('.lds-compact-nav').selectOption('experiment');
+      await page.waitForFunction(() =>
         document.activeElement.id === 'experiment' &&
         Math.abs(document.activeElement.getBoundingClientRect().top - parseFloat(getComputedStyle(document.activeElement).scrollMarginTop)) <= 1 &&
         location.hash === '#experiment' &&

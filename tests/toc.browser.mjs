@@ -51,10 +51,10 @@ async function traverse(page, items, key) {
   }
 }
 
-test('inline TOC keeps forward and reverse keyboard focus clear of the sticky header', async t => {
+test('no-script inline TOC keeps forward and reverse keyboard focus clear of the sticky header', async t => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
-  const page = await browser.newPage({ offline: true, viewport: { width: 768, height: 1024 } });
+  const page = await browser.newPage({ offline: true, javaScriptEnabled: false, viewport: { width: 768, height: 1024 } });
   await page.goto(new URL('../showcase/index.html', import.meta.url).href);
   await page.evaluate(() => document.fonts.ready);
   const summary = page.locator('.lds-toc summary');
@@ -63,7 +63,7 @@ test('inline TOC keeps forward and reverse keyboard focus clear of the sticky he
     if (await summary.evaluate(element => element === document.activeElement)) break;
   }
   await checkFocus(summary);
-  await page.keyboard.press('Enter');
+  if (!await page.locator('.lds-toc').evaluate(element => element.open)) await page.keyboard.press('Enter');
   const links = await page.locator('.lds-toc a').all();
   assert(links.length >= 11);
   await traverse(page, links, 'Tab');
@@ -101,14 +101,13 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: continuou
   assert.deepEqual(await linkMetrics(link), { ...initial, background: 'rgb(242, 244, 250)' });
   await link.click();
   await page.waitForFunction(() => document.activeElement.id === 'mechanism');
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   await current(page, '#mechanism');
   const active = await linkMetrics(link);
   assert.equal(active.textLeft, initial.textLeft);
   assert.equal(active.width, initial.width);
   assert.equal(active.border, '2px');
   assert.equal(active.borderColor, 'rgb(64, 87, 167)');
-  assert.equal(active.color, 'rgb(55, 78, 159)');
+  assert.equal(active.color, 'rgb(64, 87, 167)');
   assert.equal(active.paddingLeft, '15px');
   assert.equal(active.paddingRight, '12px');
   assert.equal(active.weight, 650);
@@ -155,12 +154,14 @@ for (const slug of ['agent-runtime', 'infrastructure']) test(`${slug}: continuou
 
   await page.setViewportSize({ width: 320, height: 568 });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  await summary.press('Enter');
-  await link.waitFor({ state: 'visible' });
-  assert((await linkMetrics(link)).fits);
-  await link.press('Enter');
+  const compact = page.locator('.lds-compact-nav');
+  assert(await compact.isVisible());
+  assert(await compact.evaluate(el => el === document.activeElement));
+  assert(!(await toc.isVisible()));
+  await compact.selectOption('mechanism');
   await current(page, '#mechanism');
-  assert.equal(await link.isVisible(), false);
+  await page.waitForFunction(() => document.activeElement.id === 'mechanism');
+  assert.equal(new URL(page.url()).hash, '#mechanism');
 });
 
 for (const [slug, previous] of [['agent-runtime', '#experiment'], ['infrastructure', '#handout']]) {
@@ -185,3 +186,60 @@ for (const [slug, previous] of [['agent-runtime', '#experiment'], ['infrastructu
     assert.equal(await page.evaluate(() => scrollY), bottom);
   });
 }
+
+
+for (const slug of ['index', 'agent-runtime', 'infrastructure']) test(`${slug}: compact navigation and no-script fallback`, async t => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const url = new URL(`../showcase/${slug}.html`, import.meta.url).href;
+  for (const javaScriptEnabled of [true, false]) {
+    const page = await browser.newPage({ offline: true, javaScriptEnabled });
+    for (const width of [1199, 1200, 1201, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      const toc = page.locator('.lds-toc');
+      const select = page.locator('.lds-compact-nav');
+      const compact = javaScriptEnabled && width < 1200;
+      assert.equal(await select.isVisible(), compact);
+      assert.equal(await toc.isVisible(), !compact);
+      assert.equal(await page.locator('.lds-header-lab').isVisible(), slug !== 'index' && width < 1200);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
+      if (compact) {
+        assert.equal(await select.getAttribute('aria-label'), '章节定位');
+        assert(await select.isEnabled());
+        assert(await select.evaluate(el => el.getBoundingClientRect().width >= 44 && el.getBoundingClientRect().height >= 44));
+        const id = await toc.locator('a[href^="#"]').nth(1).evaluate(a => a.hash.slice(1));
+        await select.focus();
+        await select.selectOption(id);
+        await current(page, `#${id}`);
+        await page.waitForFunction(expected => document.activeElement.id === expected, id);
+        assert.equal(await select.inputValue(), '');
+        assert.match(await select.getAttribute('title'), /当前章节：/);
+        await page.evaluate(() => scrollBy(0, 100));
+        await select.selectOption(id);
+        await page.waitForFunction(expected => Math.abs(document.getElementById(expected).getBoundingClientRect().top - parseFloat(getComputedStyle(document.getElementById(expected)).scrollMarginTop)) <= 1, id);
+        assert.equal(await select.inputValue(), '');
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        await page.waitForFunction(() => {
+          const select = document.querySelector('.lds-compact-nav');
+          const id = document.querySelector('.lds-toc [aria-current]')?.hash.slice(1);
+          const option = [...select.options].find(option => option.value === id);
+          return option && select.title === `当前章节：${option.textContent}`;
+        });
+      } else if (!javaScriptEnabled && width < 1200) {
+        assert(await select.isDisabled());
+        if (!await toc.evaluate(element => element.open)) await toc.locator('summary').press('Enter');
+        await toc.locator('a[href^="#"]').nth(1).press('Enter');
+        assert(new URL(page.url()).hash);
+      }
+    }
+    if (javaScriptEnabled) {
+      await page.setViewportSize({ width: 320, height: 900 });
+      await page.goto(url);
+      await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
+      assert(await page.locator('.lds-compact-nav').isVisible());
+    }
+    await page.close();
+  }
+});

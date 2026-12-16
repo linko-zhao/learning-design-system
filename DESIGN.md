@@ -12,7 +12,7 @@
 
 ## 2. 色彩
 
-基础 25 色及扩展语义色以当前 P0 为准，具体值只读 Token JSON。`bg-*`、`text-*`、`border-*` 是基础角色；theory、architecture、practice、warning、extension 是教学内容语义，不是重要程度。
+基础 25 色及 P1 扩展语义色以当前 Token 为准，具体值只读 Token JSON。`bg-*`、`text-*`、`border-*` 是基础角色；theory、architecture、practice、warning、extension 是教学内容语义，不是重要程度。P1 主动作、链接、焦点、当前目录、章节编号统一使用靛蓝强调色；成功、等待、错误状态文字使用独立状态角色，正文与教学语义色保持不变。
 
 - `bg-page` 是页面底色，`bg-surface` 是独立表面，`bg-subtle` 是次级表面，`bg-hover` 只表示悬停反馈。
 - `text-heading`、`text-primary` 用于组件内强调和常规文字；阅读标题和正文用本节的阅读角色。`text-secondary` 是保留的次级文字角色，当前仅展示于色板；现有辅助文字使用 `text-secondary-tinted`。`text-disabled` 只用于真正不可操作的控件，不用于必要信息。
@@ -20,17 +20,17 @@
 - `border-default` 用于普通表面分隔，`border-strong` 用于需要强调的单条边界，`border-control` 用于可操作控件的必要边界；不以装饰边界单独表达状态。
 - success（成功）复用 theory，wait（等待）复用 practice，error（错误）复用 warning，running（运行）复用 architecture；unknown（未知）使用中性 subtle 背景和 primary 文字。背景与文字成对使用；状态必须另有文字或符号，颜色不是唯一线索。
 - `action-*` 区分主动作默认、悬停、按下与前景；`link-text` 配下划线；`focus-ring` 只表示可见焦点。`toc-*`、`guide-*`、`takeaway-*`、`diagram-*` 和 `figure-*` 服务各自的共享组件；图解中成功、等待、错误仍保持独立语义。
-- 不新增渐变、装饰阴影、高饱和主题色或全局绿色。新增语义角色必须有真实消费者，并验证实际渲染对比度；普通文字至少 4.5:1，必要非文字至少 3:1，装饰线不独自表达状态。
+- 不新增渐变、高饱和主题色或全局绿色。P1 仅 Workbench 面板使用 `shadow.workbench` 的极轻阴影；其他组件不使用装饰阴影。`workbench-*` 定义面板、画布和节点角色，控件必要边界仍使用对比达标的 `border-control`。新增语义角色必须有真实消费者，并验证实际渲染对比度；普通文字至少 4.5:1，必要非文字至少 3:1，装饰线不独自表达状态。
 - P0 普通节点边线 `diagram-node` 对页面背景约 2.74:1，未达必要非文字 3:1；不得作为唯一状态线索或文字替代。保留该预览色并另用文字、形状或其他足够对比的线索，此限制尚未解决，不代表 WCAG 通过。
-- 阅读角色 `reading-body`、`reading-heading`、`reading-emphasis` 分别使用正文、标题和链接强调色，与 P0 预览一致。
+- 阅读角色 `reading-body`、`reading-heading`、`reading-emphasis` 分别使用正文、标题和链接强调色；正文与标题保留 P0 中性色，强调角色使用 P1 靛蓝。
 
 ## 3. Typography
 
 系统无衬线用于正文和 UI，系统等宽用于代码、日志和变化数值。不加载远程字体，根字号 100%，不禁止缩放。`font.size.*`、`font.weight.*`、`font.leading.*` 的具体值只在 Token JSON 定义。
 
-- Page title：单一 H1，`clamp(1.75rem, 3vw, 2.125rem)`、行高 1.4、平衡换行；导读元信息 14px/650，简介 15px。`.lds-intro` 在不超过 600px 时上间距 26px。
-- Section、Subsection、Detail heading：H2 表示章节，视口不超过 600px 时为 22px；H3 表示研究问题/机制，H4 只表示局部对象/约束/异常；局部机制标签不得升为 H3 与研究问题竞争。
-- Reading body：连续技术正文，默认 17px、行高 1.85；英文行长以真实字体实测为准。
+- Page title：单一 H1，`clamp(1.8rem, 3.1vw, 2.25rem)`、行高 1.4、字距 -0.03em；导读元信息 14px/650、字距 0.08em，简介 15px。`#introduction` 桌面上间距 42px，紧凑视口 28px；作者可用通用 `.lds-title-break` 显式标记紧凑视口换行，不按课名写断行规则。
+- Section、Subsection、Detail heading：H2 为 26px，H3 为 20.48px，H4 为 17.6px；紧凑视口 H1/H2 为 28px/21.6px。顶层章节可由作者在 H2 提供 `data-n="01"` 等两位编号；编号使用等宽字体、15.36px/600 和 14px 间距，紧凑视口 14px 和 9px。未提供 `data-n` 的 H2 不生成编号，图号与工作台内部标题不计入章节。
+- Reading body：连续技术正文，默认 17px、行高 1.85；大章节纵向间距 60px、首章节 42px，正文段落间距 20px，H2 下间距 22px；紧凑视口章节 48px、H2 下间距 18px。英文行长以真实字体实测为准。
 - Handout：独立连续文章，同一行高，桌面默认 18px，紧凑视口回到 17px。
 - Support 与 Meta 默认 14px；短图注为 15px/1.7，不进入标题层级。Meta 用于版本、日期等，不承载必要解释。
 - Code：默认 15px，保留 `pre` 空白；等宽字体和等宽数字用于源码、日志、指标与计时。
@@ -41,8 +41,8 @@
 
 ## 4. Spacing、形状、图标
 
-- `space.4` 用于段落间距，`space.8` 用于小节分隔，`space.12` 用于章节分组；留白按层级递增，不以多层边框替代分组。
-- `radius.small`、`radius.control`、`radius.panel` 分别用于小型表面、控件和面板。`border.width` 是基础边界宽度；不使用装饰阴影，嵌套表面先考虑删除边界。
+- `space.5` 用于 P1 正文段落间距，`space.8` 用于小节分隔；章节使用 60px 分组，紧凑视口使用 `space.12`。留白按层级递增，不以多层边框替代分组。
+- `radius.small`、`radius.control`、`radius.panel` 分别用于小型表面、控件和 Figure 媒体；Workbench 使用 `radius.workbench`，内部画布使用 `radius.canvas`。`border.width` 是基础边界宽度；除 Workbench 的轻阴影外不使用装饰阴影，嵌套表面先考虑删除边界。
 - `control.min` 是触控尺寸基线；`control.compactMin` 仅是需审查的紧凑候选；`control.font` 是控件文字角色。桌面紧凑控件仍不得低于 WCAG 最小目标尺寸。
 - `icon.sm`、`icon.md`、`icon.lg` 和 `icon.stroke` 定义图标尺寸与线宽。SVG 使用 currentColor；装饰图标隐藏于辅助技术，独立图标按钮有可访问名称。无 emoji 图标和在线图标依赖。
 
@@ -56,8 +56,8 @@
 - Workbench（`layout.workbench`）：局部实验工作台；内部可按可用宽度双栏。
 - `layout.toc` 与 `layout.tocGap` 只约束独立目录的宽度和安全间距。目录使用原生 `details.lds-toc`，与 `main.lds-page-content` 同为 `div.lds-page-shell` 的直接子元素；`runtime/page-shell.js` 提供唯一 `aria-current="location"`、反向/快速滚动跟踪与深链接同步。Canvas 需真实内容校准，不设虚构实现。
 - 目录透明且无外框，summary 为 14px/600；链接默认 15px、保留整行 44px 点击热区，左右内距分别为 16px/12px。悬停仅加极浅底色；当前项使用 2px 标记和 650 字重，起始内距减为 15px 以固定文字起点。键盘焦点另用内收描边，与标记同时可见，不被滚动容器裁切。正文链接保留下划线。
-- 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，Hero 保留单一 H1。移动模式采用 MAR 式原生 `details`，不采用 MBI 覆盖式面板：前者无需遮罩、焦点圈禁和额外面板状态即可保留 Enter/Space、无 JS 阅读与焦点返回，是本共享场景的最简单完整方案。桌面目录与正文同网格区域并 sticky，紧凑视口在正文前原生重排；初始桌面展开、紧凑收起，跨断点恢复对应默认状态，不保存跨会话状态。Esc 关闭目录并把焦点返回 `summary`；断点收起若隐藏目录内焦点，也返回 `summary`。紧凑视口选择链接后关闭，链接保留原生 hash/history，目标标题可编程聚焦。
-  当前深链在断点或缩放重排后保持目标与目录当前位置；读者滚离目标后以实际阅读位置为准，保留原 hash 但不重新跳转。
+- 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，桌面高 56px、紧凑视口 50px，Hero 保留单一 H1。`.lds-brand` 显示短课名；有实验的页面可提供 `.lds-header-lab` 直达锚点。宽屏目录与正文同网格区域并 sticky；小于 75rem 时，运行时启用原生 `select.lds-compact-nav` 并隐藏原目录，通过对应目录链接触发同一套 hash、当前项与焦点逻辑。Select 保持“目录”占位以允许重复跳回当前章节，当前章节写入 `title`；不同时展示两套目录。无 JS 时 Select 保持隐藏和禁用，原生 `details.lds-toc` 留在正文前，目录与实验链接仍可离线使用。
+  初始桌面展开、紧凑收起；Esc 关闭桌面目录并返回 `summary`，断点切换把隐藏目录内焦点移到紧凑 Select 或 `summary`。目标保留原生 hash/history 并可编程聚焦。当前深链在断点或缩放重排后保持目标与目录当前位置；读者滚离目标后以实际阅读位置为准，保留原 hash 但不重新跳转。
 - 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时，Header 取消 sticky，目录回到正文前的文档流并取消高度限制。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。
@@ -111,7 +111,7 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 
 编号与 H3 放在 `.lds-figure-header` 同排，标题可自然换行，放大按钮位于右上。顶层 Figure 用 1px 顶线、22px 上内距及 36px 纵向间距；对照网格内子 Figure 不重复顶线。末尾 `figcaption` 先放短图注 `.lds-figure-caption`，再放默认收起的 `details.lds-figure-alternative`（“文字说明与来源”）；`aria-describedby` 指向短图注，不指向整个折叠内容。
 
-- 正文图放在 Reading，`.lds-figure-media` 直接包裹 `img` 或内联 `svg`，最大宽度 100%，高度自动；短图注桌面居中、不超过 600px 左对齐，说明摘要始终居中，说明行高 1.8。普通图无需滚动区或 Tab 停靠点。
+- 正文图放在 Reading，`.lds-figure-media` 直接包裹 `img` 或内联 `svg`，最大宽度 100%，高度自动。P1 媒体容器使用白色背景、1px `figure-border`、12px 圆角、桌面 24px 上下内距，并与图注相隔 14px；紧凑视口为 14px 上下、5px 左右内距。短图注桌面居中、紧凑视口左对齐，说明摘要始终居中，说明行高 1.8。普通图无需滚动区或 Tab 停靠点。
 - 只有必须保留原尺寸和空间关系的复杂图才在 Wide 使用 `.lds-figure-scroll`，提供 `tabindex="0"`、`role="region"`、具体 `aria-label` 和包含完整等价文字的原生 `details`。Wide 本身不保证足够宽，保持固定目录的安全间距。
 - SVG 保留正确的 viewBox。按实际显示宽度复核标注、箭头、连线和图例。密集图优先拆分阶段、分行或改用纵向流程，见[插图接入](docs/integration.md#正文插图)。
 - 离线放大是可选增强。引入 `styles/controls.css` 和 `runtime/figure.js` 后，图头尾端提供带可访问名称和可见焦点的“放大查看”本地 SVG 图标按钮，热区至少 44×44px。原生 dialog 默认适屏，显示本图图注和来源，切到原始尺寸后用方向键或触控在图内滚动。关闭、Esc 或点遮罩返回触发按钮，视口不变时恢复原阅读位置。没有脚本或浏览器不支持 dialog 时保留正文图和文字替代。
@@ -135,11 +135,13 @@ Figure 共享壳包括：研究问题/标题、可选编号、图本体、图注
 - Comparison 使用自然重排的网格，复杂对照进入 Wide；Handout 使用 `article.lds-handout` 保持连续文章节奏；Review 使用列表组织问题，不与 Answer 强绑定固定数量。
 - Lesson Navigation 使用有名称的 `nav` 和真实 `a href`；`rel=prev/next` 可选，不实现路由、历史存储或课程 manifest。
 
-Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 → 步进/播放/复位及当前步骤 → 运行画布/状态/指标 → 当前解释 → 对照/进阶。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
+Workbench 表现层顺序：实验章节标题与简短问题 → 实验对象和当前步数 → 可视化运行画布 → 当前状态与解释 → 场景与可选预测 → 上一步/下一步/播放或暂停/复位 → 操作与预测反馈 → 场景对照表。进入实验首先看到观察对象，不显示重复研究标题、场景回显或冗余表单层级。默认静止，可暂停，改变参数和复位的语义清楚；真实证据与教学模拟分开。共享层不实现通用实验引擎，不拥有课程算法、状态定义或数据。
 
-字段和结果分别按自身可用宽度自动分列，容不下两列及间距时改为单列。操作按钮按文档顺序换行。重排沿用原控件与快照，若当前按钮在步进边界被禁用，焦点转到可用的步进按钮或复位。轨迹和指标中的连续标识符允许折行。保留行结构的代码使用 `.lds-code.lds-local-scroll`，状态矩阵使用 `.lds-table-scroll.lds-local-scroll` 包裹，均提供可访问名称、region 角色和键盘焦点，并通过 `aria-describedby` 关联可见提示 `.lds-scroll-cue`。
+P1 面板与 Reading 同宽，使用单层轻边界、16px 桌面圆角、22px 内距和 16px 区域间距；紧凑视口为 12px 圆角、14px 内距和 12px 区域间距。画布使用 `workbench-canvas-bg`，对象横向排列，状态另有文字或符号。场景与预测优先双栏，小于等于 22.5rem 时单列；四个操作按钮等宽且保持 44px 目标，播放为主操作。解释和反馈保留稳定最小高度，状态切换不得移动操作区。表现层不为领域节点增加嵌套卡片。
 
-实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, feedback, onChange })` 提供有序快照、默认反馈和画布渲染；`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。
+重排沿用原控件与快照，若当前按钮在步进边界被禁用，焦点转到可用的步进按钮或复位。轨迹和指标中的连续标识符允许折行，但正常中文状态词不得逐字断行。保留行结构的代码使用 `.lds-code.lds-local-scroll`，状态矩阵使用 `.lds-table-scroll.lds-local-scroll` 包裹，均提供可访问名称、region 角色和键盘焦点，并通过 `aria-describedby` 关联可见提示 `.lds-scroll-cue`。
+
+实现入口为 `workbench/workbench.css` 与 `workbench/workbench.js`。课程通过 `LearningWorkbench.create(root, { steps, interval, feedback, comparePrediction, onChange })` 提供有序快照、默认反馈、课程自己的预测匹配规则和画布渲染；`comparePrediction` 可选，只在终态且学习者已预测时调用。`steps` 只包含通用 `status`、`explanation` 及课程自有字段，共享控制器不解释课程字段。控制器只拥有上一步、下一步、播放/暂停、复位和 `replaceSteps` 快照替换，不执行课程算法。默认播放间隔为 1750ms。
 
 - 状态使用 `initial/running/paused/wait/success/error/empty/changed/unknown`，状态文字与符号始终可见；预测表单与执行结果分区，教学模拟不得标为真实证据。
 - 修改参数停止播放、回到第 0 步并清空预测；课程在场景变化时调用 `replaceSteps` 提供新快照。复位保留参数、清空预测与轨迹。
@@ -149,6 +151,8 @@ Workbench 表现层顺序：目标/假设 → 场景与必要参数 → 预测 �
 ## 9. Showcase 与验收
 
 Showcase 本身使用共享系统，不做营销首页。组件页与两个完整参考页可独立离线打开：[Infrastructure](showcase/infrastructure.html) 与 [Agent Runtime](showcase/agent-runtime.html) 用不同教学抽象和章节组织展示组件组合，不是正式课程或固定课件模板。组件状态、压力用例和截图见 [Showcase 状态与压力索引](docs/audit/showcase-verification.md)。
+
+Issue #28 的预览/修改前基准、独立代码审查和最终 Chromium 双参考页验收分别记录于 `docs/audit/p1-preview-audit.md`、`docs/audit/p1-code-review.md` 与 `docs/audit/p1-visual-acceptance-accepted.md`。这些仓库审计及截图不进入课程 Release 资产；历史 FAIL 记录仅用于追踪修复，不作为最终通过证据。
 
 本轮按[双参考页连续滚动记录](docs/audit/v0.2.0-scroll.md)逐帧验证。固定视口下桌面目录 left 极差与各正文中心偏差均不得超过 1 CSS px。逐帧检查目录不遮挡内容、插图保持比例且位于正文内、当前项唯一且符合阅读位置。保留 [R5 综合验收与独立审查](docs/audit/r5-acceptance.md) 作为历史记录。
 

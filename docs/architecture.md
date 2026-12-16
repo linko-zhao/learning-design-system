@@ -5,7 +5,8 @@
 ```text
 tokens/tokens.json          唯一 Token 来源
 styles/tokens.css           生成产物，不手改
-styles/foundations.css      基础排版、提示与全局可访问性
+styles/foundations.template.css 基础排版、提示与全局可访问性源（构建时 Token 占位）
+styles/foundations.css      生成的基础排版 CSS，不手改
 styles/layout.template.css Page Shell 与容器源（构建时 Token 占位）
 styles/layout.css           生成的共享布局 CSS，不手改
 styles/controls.template.css 基础控件与交互状态源
@@ -16,9 +17,11 @@ runtime/page-shell.template.js Header/TOC 源（构建时 Token 占位）
 runtime/page-shell.js       生成的共享 Header/TOC JS，不手改
 runtime/controls.js         aria-disabled 激活阻断与 Select 当前值全文同步
 runtime/figure.js           可选的离线放大、局部滚动与焦点恢复
-diagrams/figure.css         Figure 壳、局部滚动、图例与多图布局
+diagrams/figure.template.css Figure 源（构建时 Token 占位）
+diagrams/figure.css         生成的 Figure 壳、局部滚动、图例与多图布局，不手改
 learning/learning.css       教材组件、折叠、对照与课程导航表现层
-workbench/workbench.css    Workbench 分组、控件、状态与响应式表现层
+workbench/workbench.template.css Workbench 源（构建时 Token 占位）
+workbench/workbench.css    生成的分组、控件、状态与响应式表现层，不手改
 workbench/workbench.js     通用快照步进、播放、暂停与复位控制
 showcase/index.template.html Showcase 源
 showcase/index.html         内嵌 Token/CSS/JS 的离线产物

@@ -34,8 +34,12 @@ test('TOC resolves Unicode, encoded and literal percent fragments offline', asyn
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   async function check(id) {
-    await page.waitForFunction(id => document.documentElement.hasAttribute('data-lds-anchored')
-      && Math.abs(document.getElementById(id).getBoundingClientRect().top - 32) <= 1, id);
+    await page.waitForFunction(id => {
+      const target = document.getElementById(id);
+      const expectedTop = Math.min(32, target.getBoundingClientRect().top + scrollY);
+      return document.documentElement.hasAttribute('data-lds-anchored')
+        && Math.abs(target.getBoundingClientRect().top - expectedTop) <= 1;
+    }, id);
     assert.deepEqual(await page.locator('a[aria-current="location"]').allTextContents(), [id]);
   }
   await page.goto(pathToFileURL(file).href + '#第二章');

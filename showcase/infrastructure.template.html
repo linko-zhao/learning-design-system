@@ -18,16 +18,16 @@
 </head>
 <body>
 <a class="lds-skip-link" href="#introduction">跳到正文</a>
-<header class="lds-page-header"><div class="lds-header-inner"><a href="index.html">Learning Design System</a><span class="lds-meta">合成参考 · 基础设施</span></div></header>
+<header class="lds-page-header"><div class="lds-header-inner"><a class="lds-brand" href="index.html" aria-label="Learning Design System：有界队列"><strong>LDS</strong><span>有界队列</span></a><div class="lds-header-tools"><a class="lds-header-lab" href="#experiment">去实验 ↓</a><select class="lds-compact-nav" aria-label="章节定位" disabled><option value="">目录</option><option value="introduction">01 问题与目标</option><option value="mechanism">02 机制与边界</option><option value="figure">队列路径图</option><option value="experiment">03 快照实验</option><option value="handout">04 连续讲义</option><option value="review">05 复习与导航</option></select></div></div></header>
 <div class="lds-page-shell">
 <details class="lds-toc" open><summary>页面目录</summary><nav aria-label="页面目录"><ul>
 <li><a href="#introduction">问题与目标</a></li><li><a href="#mechanism">机制与边界</a></li><li><a href="#figure">队列路径图</a></li><li><a href="#experiment">快照实验</a></li><li><a href="#handout">连续讲义</a></li><li><a href="#review">复习与导航</a></li>
 </ul></nav></details>
 <main class="lds-page-content" tabindex="-1">
-<section id="introduction" class="lds-section lds-reading lds-intro" aria-labelledby="introduction-title"><header><p class="lds-meta">基础设施 · 有界队列 · 过载路径</p><h1 id="page-title">当队列已满：有界缓冲如何处理新请求？</h1><p>这是一份关于抽象请求队列的完整参考页。队列容量、服务速率和结果都是合成教学参数，不是课程内容、生产配置或实测证据。</p></header><h2 id="introduction-title">问题与目标</h2><aside class="lds-guide"><h3>引导问题</h3><p>当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？</p></aside><section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>用队列容量、到达和服务描述一个有界缓冲模型。</li><li>区分请求等待、正常完成、拒绝和没有输入四种结果。</li><li>根据快照指出何时应停止接收，而不是把队列假设成无限增长。</li></ul></section></section>
-<section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title"><h2 id="mechanism-title">机制：容量是明确的边界</h2><p>把队列看作最多容纳 <code>C</code> 个待处理请求的缓冲区。新请求到达时，如果有空位，它可以入队；如果服务端取走一个请求，队列腾出一个位置。以下抽象只关注入队、等待、服务和满载时的拒绝，不规定重试、超时或真实系统的实现。</p><h3>满载时会发生什么？</h3><p>当队列长度等于容量，新的请求没有可用槽位。这个模型把结果标记为“拒绝”，以便和已入队但尚未服务的“等待”区分。实际系统可以采用其他策略；本页不把某一种策略声称为通用做法。</p>
+<section id="introduction" class="lds-section lds-reading lds-intro" aria-labelledby="introduction-title"><header><p class="lds-meta">基础设施 · 有界队列 · 过载路径</p><h1 id="page-title">当队列已满：<span class="lds-title-break">有界缓冲如何处理新请求？</span></h1><p>这是一份关于抽象请求队列的完整参考页。队列容量、服务速率和结果都是合成教学参数，不是课程内容、生产配置或实测证据。</p></header><h2 data-n="01" id="introduction-title">问题与目标</h2><aside class="lds-guide"><h3>引导问题</h3><p>当到达速率暂时高于服务速率，且缓冲区已达到容量上限时，系统如何避免把“等待”误当成“无限接收”？</p></aside><section class="lds-objectives" aria-labelledby="objectives-title"><h3 id="objectives-title">学习目标</h3><ul><li>用队列容量、到达和服务描述一个有界缓冲模型。</li><li>区分请求等待、正常完成、拒绝和没有输入四种结果。</li><li>根据快照指出何时应停止接收，而不是把队列假设成无限增长。</li></ul></section></section>
+<section id="mechanism" class="lds-section lds-reading lds-mechanism" aria-labelledby="mechanism-title"><h2 data-n="02" id="mechanism-title">机制：容量是明确的边界</h2><p>把队列看作最多容纳 <code>C</code> 个待处理请求的缓冲区。新请求到达时，如果有空位，它可以入队；如果服务端取走一个请求，队列腾出一个位置。以下抽象只关注入队、等待、服务和满载时的拒绝，不规定重试、超时或真实系统的实现。</p><h3>满载时会发生什么？</h3><p>当队列长度等于容量，新的请求没有可用槽位。这个模型把结果标记为“拒绝”，以便和已入队但尚未服务的“等待”区分。实际系统可以采用其他策略；本页不把某一种策略声称为通用做法。</p>
 <div class="lds-takeaway"><p class="lds-takeaway-label">关键结论</p><p><strong>队列容量限制积压规模，不决定吞吐量。</strong> 若输入持续快于服务，增加容量不会提高服务速度，也不会保证请求成功。</p></div>
-<figure id="figure" class="lds-figure lds-reading" aria-labelledby="figure-title" aria-describedby="figure-caption"><header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 1</p><h3 id="figure-title">研究问题：容量已满时，新请求从哪里退出？</h3></header><div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 304" role="img" aria-labelledby="queue-svg-title queue-svg-desc"><title id="queue-svg-title">有界队列的接收与过载路径</title><desc id="queue-svg-desc">请求到达后检查容量。未满时请求进入有三个槽位的有限队列，随后由服务端取出并完成；已满时新请求走拒绝路径，不进入队列。两个结果明确分开。</desc><defs><marker id="queue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0L10 5L0 10z"/></marker><marker id="queue-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker-error" d="M0 0L10 5L0 10z"/></marker></defs>
+<figure id="figure" class="lds-figure lds-reading" aria-labelledby="figure-title" aria-describedby="figure-caption"><header class="lds-figure-header"><p class="lds-figure-number lds-meta">图 01</p><h3 id="figure-title">队列已满时，新请求会去哪里？</h3></header><div class="lds-figure-media"><svg class="lds-diagram" width="17rem" viewBox="0 0 272 304" role="img" aria-labelledby="queue-svg-title queue-svg-desc"><title id="queue-svg-title">有界队列的接收与过载路径</title><desc id="queue-svg-desc">请求到达后检查容量。未满时请求进入有三个槽位的有限队列，随后由服务端取出并完成；已满时新请求走拒绝路径，不进入队列。两个结果明确分开。</desc><defs><marker id="queue-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker" d="M0 0L10 5L0 10z"/></marker><marker id="queue-error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="lds-diagram-marker-error" d="M0 0L10 5L0 10z"/></marker></defs>
 <g text-anchor="middle">
 <g class="lds-diagram-node"><rect x="72" y="4" width="128" height="40" rx="6"/><text x="136" y="30">请求到达</text></g>
 <path class="lds-diagram-flow" d="M136 44V68" marker-end="url(#queue-arrow)"/>
@@ -41,19 +41,22 @@
 <g class="lds-diagram-node" data-state="success"><rect x="2" y="260" width="144" height="40" rx="6"/><text x="74" y="286">服务完成</text></g>
 <g class="lds-diagram-node" data-state="error"><rect x="158" y="160" width="112" height="72" rx="6"/><text x="214" y="190">× 拒绝</text><text x="214" y="214">不入队</text></g>
 </g>
-</svg></div><figcaption><p id="figure-caption" class="lds-figure-caption">实线表示接收路径，点线表示拒绝路径。三个槽位仅用于说明有限容量。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><ol><li>请求先到达容量检查点。</li><li>若队列未满，请求进入最多三个槽位的队列，再由服务端取出并完成。</li><li>若队列已满，请求沿独立路径被拒绝，不占用队列位置。</li></ol><p class="lds-figure-source">来源：本页合成教学模型 · 非真实部署或测量。</p></details></figcaption></figure></section>
-<section id="experiment" class="lds-section lds-workbench" aria-labelledby="experiment-title"><h2 id="experiment-title">快照实验：容量如何改变结果？</h2><p class="lds-reading">先选一条预制轨迹并记录预测，再逐步查看本页的合成快照。此 Workbench 不计算队列或模拟真实基础设施。</p><section id="queue-workbench" class="lds-workbench-panel" aria-labelledby="queue-workbench-title" data-state="initial"><h3 id="queue-workbench-title">研究问题：输入抵达已满队列时会留下什么结果？</h3><p>选择等待后成功、拒绝、空输入或未知结果轨迹；每个场景的步骤都预先给出。</p><noscript><p>JavaScript 未启用：交互控制不可用。初始画布、状态矩阵和轨迹说明仍可阅读。</p></noscript>
-<form class="lds-workbench-section" data-workbench-parameters><h4>场景</h4><div class="lds-workbench-fields"><div class="lds-workbench-field"><label for="queue-scenario">合成快照轨迹</label><select id="queue-scenario" name="scenario" disabled><option value="success">排队后完成</option><option value="error">容量已满 · 拒绝</option><option value="empty">没有输入 · 空状态</option><option value="unknown">结果未报告 · 未知</option></select><span class="lds-meta">场景切换会复位到初始快照。</span></div></div></form>
-<form class="lds-workbench-section lds-workbench-prediction" data-workbench-predictions><h4>预测 · 步进前作答</h4><div class="lds-workbench-field"><label for="queue-prediction">最终结果</label><select id="queue-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功完成</option><option value="wait">等待后完成</option><option value="error">拒绝请求</option><option value="empty">没有结果</option><option value="unknown">未知</option></select></div></form>
-<div class="lds-workbench-section"><div class="lds-workbench-controls" role="group" aria-label="快照控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><div class="lds-workbench-status"><strong data-workbench-status role="status" aria-live="polite">○ 初始</strong><span data-workbench-step role="status" aria-live="polite">0 / 2 步</span></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div>
-<div class="lds-workbench-section lds-workbench-stage"><figure class="lds-workbench-canvas"><h4>队列快照 · 合成状态</h4><ol data-workbench-canvas><li>初始：队列占用 2 / 3 个位置；新请求尚未到达。</li></ol><figcaption>条目由静态示例提供，不代表现场数据。</figcaption></figure><dl class="lds-workbench-metrics" aria-label="快照计数"><div><dt>队列中</dt><dd data-workbench-processed>2</dd></div><div><dt>剩余输入</dt><dd data-workbench-pending>1</dd></div></dl></div><div class="lds-workbench-section"><h4>当前解释</h4><p class="lds-workbench-explanation" data-workbench-explanation>初始快照：队列占用 2 / 3 个位置；一个新请求尚未到达。</p></div></section>
-<section class="lds-workbench-section" aria-labelledby="queue-matrix-title"><h3 id="queue-matrix-title">预制状态与后备说明</h3><div class="lds-table-scroll lds-local-scroll" tabindex="0" role="region" aria-labelledby="queue-matrix-title" aria-describedby="queue-matrix-cue"><table class="lds-workbench-matrix"><thead><tr><th scope="col">轨迹</th><th scope="col">快照变化</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">排队后完成</th><td>请求进入第 3 个位置并等待；服务后队列清空</td><td>成功完成</td></tr><tr><th scope="row">容量已满</th><td>新请求未进入队列</td><td>拒绝，不推断重试</td></tr><tr><th scope="row">没有输入</th><td>队列保持为空</td><td>空状态，无输出</td></tr><tr><th scope="row">结果未报告</th><td>只显示已知的处理记录</td><td>未知，不猜测结果</td></tr></tbody></table></div><p class="lds-scroll-cue" id="queue-matrix-cue">表格超出时可横向滚动，聚焦后可用左右方向键。</p><p>脚本关闭或交互初始化不可用时，页面仍保留本表、引导、机制、图和连续讲义。状态不因缺少运行时而被隐藏。</p></section></section>
-<article id="handout" class="lds-section lds-handout lds-handout-article" aria-labelledby="handout-title"><h2 id="handout-title">连续讲义：有限容量不等于稳定服务</h2><p>设想一个只容纳三个请求的缓冲区。若当前有两个请求在队列中，新到请求仍有位置；若已有三个请求，新到请求则无法被缓冲。图和实验把这一边界画成可读的步骤，但它们没有为到达率、服务率或延迟提供真实数值。</p><p>等待描述的是请求已被接纳、尚未服务的状态。拒绝描述的是请求没有进入队列。两者不可互换：如果把被拒绝请求也当作队列中的等待项，计数就会超过容量；如果把仍在等待的项标为完成，又会夸大服务结果。</p><p>因此评估过载时，应先说清容量边界以及满载策略，再讨论可观察结果。这个示例只选择“满时拒绝”作为便于观察的合成策略，不建议任何特定系统采用它。真实设计还需结合重试、超时、背压、优先级及服务目标；本页没有这些数据，也不据此做性能或可靠性结论。</p>
+</svg></div><figcaption><p id="figure-caption" class="lds-figure-caption">实线表示请求入队，虚线表示请求被拒绝。图中队列最多容纳 3 个等待请求。</p><details class="lds-figure-alternative"><summary>文字说明与来源</summary><ol><li>请求先到达容量检查点。</li><li>若队列未满，请求进入最多三个槽位的队列，再由服务端取出并完成。</li><li>若队列已满，请求沿独立路径被拒绝，不占用队列位置。</li></ol><p class="lds-figure-source">来源：本页合成教学模型 · 非真实部署或测量。</p></details></figcaption></figure></section>
+<section id="experiment" class="lds-section lds-workbench" aria-labelledby="experiment-title"><h2 data-n="03" id="experiment-title">观察请求如何入队</h2><p class="lds-reading">队列只剩一个空位时，新请求能进入吗？换成满载场景再试一次。</p><section id="queue-workbench" class="lds-workbench-panel" aria-labelledby="experiment-title" data-state="initial">
+<noscript><p>JavaScript 未启用：交互控制不可用。初始快照和场景对照仍可阅读。</p></noscript>
+<div class="lds-workbench-observation"><strong>有界队列</strong><span data-workbench-step>第 0 / 2 步</span></div>
+<div class="lds-workbench-flow" data-workbench-canvas aria-hidden="true"><div class="lds-workbench-flow-part"><b class="lds-workbench-node" data-node-state="busy">C</b><small>新请求</small></div><span class="lds-workbench-arrow">→</span><div class="lds-workbench-flow-part" data-wide><div class="lds-workbench-slots"><b class="lds-workbench-node" data-node-state="busy">A</b><b class="lds-workbench-node" data-node-state="busy">B</b><b class="lds-workbench-node">空</b></div><small>已占用 2 / 3</small></div><span class="lds-workbench-arrow">→</span><div class="lds-workbench-flow-part"><b class="lds-workbench-node">–</b><small>结果</small></div></div>
+<div class="lds-workbench-line" role="status" aria-live="polite"><strong data-workbench-status>○ 初始</strong><p data-workbench-explanation>队列还有一个空位，请求 C 即将到达。</p></div>
+<form class="lds-workbench-section" data-workbench-parameters><div class="lds-workbench-field"><label for="queue-scenario">实验场景</label><select id="queue-scenario" name="scenario" disabled><option value="success">剩余一位</option><option value="error">队列已满</option><option value="empty">没有输入</option><option value="unknown">缺少回执</option></select></div></form>
+<form class="lds-workbench-section" data-workbench-predictions><div class="lds-workbench-field"><label for="queue-prediction">预测结果</label><select id="queue-prediction" name="prediction" disabled><option value="">暂不预测</option><option value="success">成功完成</option><option value="wait">等待后完成</option><option value="error">拒绝请求</option><option value="empty">没有结果</option><option value="unknown">未知</option></select></div></form>
+<div class="lds-workbench-actions"><div class="lds-workbench-controls" role="group" aria-label="快照控制"><button type="button" data-workbench-previous disabled>上一步</button><button type="button" data-workbench-next disabled>下一步</button><button type="button" data-workbench-play disabled>播放</button><button type="button" data-workbench-reset disabled>复位</button></div><p class="lds-workbench-feedback" data-workbench-feedback role="status" aria-live="polite"></p></div></section>
+<section class="lds-workbench-section" aria-labelledby="queue-matrix-title"><h3 id="queue-matrix-title">四种场景对照</h3><div class="lds-table-scroll lds-local-scroll" tabindex="0" role="region" aria-labelledby="queue-matrix-title" aria-describedby="queue-matrix-cue"><table class="lds-workbench-matrix"><thead><tr><th scope="col">轨迹</th><th scope="col">快照变化</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">排队后完成</th><td>请求进入第 3 个位置并等待；服务后队列清空</td><td>成功完成</td></tr><tr><th scope="row">容量已满</th><td>新请求未进入队列</td><td>拒绝，不推断重试</td></tr><tr><th scope="row">没有输入</th><td>队列保持为空</td><td>空状态，无输出</td></tr><tr><th scope="row">结果未报告</th><td>只显示已知的处理记录</td><td>未知，不猜测结果</td></tr></tbody></table></div><p class="lds-scroll-cue" id="queue-matrix-cue">表格超出时可横向滚动，聚焦后可用左右方向键。</p></section></section>
+<article id="handout" class="lds-section lds-handout lds-handout-article" aria-labelledby="handout-title"><h2 data-n="04" id="handout-title">连续讲义：有限容量不等于稳定服务</h2><p>设想一个只容纳三个请求的缓冲区。若当前有两个请求在队列中，新到请求仍有位置；若已有三个请求，新到请求则无法被缓冲。图和实验把这一边界画成可读的步骤，但它们没有为到达率、服务率或延迟提供真实数值。</p><p>等待描述的是请求已被接纳、尚未服务的状态。拒绝描述的是请求没有进入队列。两者不可互换：如果把被拒绝请求也当作队列中的等待项，计数就会超过容量；如果把仍在等待的项标为完成，又会夸大服务结果。</p><p>因此评估过载时，应先说清容量边界以及满载策略，再讨论可观察结果。这个示例只选择“满时拒绝”作为便于观察的合成策略，不建议任何特定系统采用它。真实设计还需结合重试、超时、背压、优先级及服务目标；本页没有这些数据，也不据此做性能或可靠性结论。</p>
 <details class="lds-source"><summary>查看本页合成输入与规则</summary><div class="lds-disclosure-content"><p>容量示例为三个槽位；成功、等待、拒绝、空输入和未知结果均由固定教学快照表示。轨迹不读取网络、系统配置或外部服务。</p><pre class="lds-code lds-local-scroll" tabindex="0" role="region" aria-label="合成队列规则" aria-describedby="queue-code-cue"><code>if queue.length &lt; capacity:
   accept(request)
 else:
   reject(request)</code></pre><p class="lds-scroll-cue" id="queue-code-cue">代码超出时可横向滚动，聚焦后可用方向键。</p></div></details></article>
-<section id="review" class="lds-section lds-review lds-reading" aria-labelledby="review-title"><h2 id="review-title">复习：把边界说清楚</h2><ol><li><p>当队列长度等于容量时，新请求在本页模型中会发生什么？</p><details class="lds-answer"><summary>查看参考答案</summary><p>新请求被拒绝，不进入队列；此模型不推断重试、服务完成或后续恢复。</p></details></li><li><p>为什么等待与拒绝必须分开描述？</p><details class="lds-answer"><summary>查看参考答案</summary><p>等待项已被接纳并占据队列状态；被拒绝的请求没有占用队列位置。</p></details></li></ol><nav class="lds-lesson-nav" aria-label="参考页导航"><a rel="prev" href="index.html"><span class="lds-meta">上一页</span><span>组件与基础语言</span></a><a rel="next" href="agent-runtime.html"><span class="lds-meta">下一页</span><span>Agent 运行时参考</span></a></nav></section>
+<section id="review" class="lds-section lds-review lds-reading" aria-labelledby="review-title"><h2 data-n="05" id="review-title">复习：把边界说清楚</h2><ol><li><p>当队列长度等于容量时，新请求在本页模型中会发生什么？</p><details class="lds-answer"><summary>查看参考答案</summary><p>新请求被拒绝，不进入队列；此模型不推断重试、服务完成或后续恢复。</p></details></li><li><p>为什么等待与拒绝必须分开描述？</p><details class="lds-answer"><summary>查看参考答案</summary><p>等待项已被接纳并占据队列状态；被拒绝的请求没有占用队列位置。</p></details></li></ol><nav class="lds-lesson-nav" aria-label="参考页导航"><a rel="prev" href="index.html"><span class="lds-meta">上一页</span><span>组件与基础语言</span></a><a rel="next" href="agent-runtime.html"><span class="lds-meta">下一页</span><span>Agent 运行时参考</span></a></nav></section>
 </main></div>
 <script>
 /* @workbench-script */
@@ -62,35 +65,39 @@ else:
   const scenario = root.querySelector('#queue-scenario');
   const tracks = {
     success: [
-      { status: 'initial', explanation: '队列占用 2 / 3 个位置；一个新请求尚未到达。', processed: 2, pending: 1, items: ['初始：队列占用 2 / 3 个位置；新请求尚未到达。'] },
-      { status: 'wait', explanation: '新请求已被接纳，队列占用 3 / 3 个位置；它在队列中等待服务。', processed: 3, pending: 0, items: ['队列：3 / 3 个位置已占用。', '新请求：已入队，等待服务。'] },
-      { status: 'success', explanation: '服务已完成已入队请求（包括新请求）；本次快照中的队列已清空。', processed: 0, pending: 0, items: ['✓ 成功：已入队请求（包括新请求）完成服务。'] },
+      { status: 'initial', explanation: '队列还有一个空位，请求 C 即将到达。', nodes: [['C','busy'],['A','busy'],['B','busy'],['空',''],['–','']], capacity: '已占用 2 / 3' },
+      { status: 'wait', explanation: '请求 C 占据最后一个空位，正在等待服务。', nodes: [['–',''],['A','busy'],['B','busy'],['C','fresh'],['…','']], capacity: '已占用 3 / 3' },
+      { status: 'success', explanation: 'A、B、C 均已完成服务，队列已清空。', nodes: [['–',''],['空',''],['空',''],['空',''],['✓','success']], capacity: '已占用 0 / 3' },
     ],
     error: [
-      { status: 'initial', explanation: '三个槽位已满；尚未处理新请求。', processed: 3, pending: 1, items: ['队列：3 / 3 个位置已占用。'] },
-      { status: 'error', explanation: '满载策略为拒绝；请求未入队，不推断重试。', processed: 3, pending: 0, items: ['× 拒绝：队列已满，新请求未进入队列。'] },
+      { status: 'initial', explanation: '三个位置都已占用，请求 D 即将到达。', nodes: [['D','busy'],['A','busy'],['B','busy'],['C','busy'],['–','']], capacity: '已占用 3 / 3' },
+      { status: 'error', explanation: '请求 D 未能入队。原有的三个请求仍在等待。', nodes: [['–',''],['A','busy'],['B','busy'],['C','busy'],['×','error']], capacity: '已占用 3 / 3' },
     ],
     empty: [
-      { status: 'initial', explanation: '没有输入；队列和输出均为空。', processed: 0, pending: 0, items: ['初始：没有输入。'] },
-      { status: 'empty', explanation: '没有可处理的请求，也没有输出结果。', processed: 0, pending: 0, items: ['○ 空：没有输入或输出。'] },
+      { status: 'initial', explanation: '队列为空，也没有新请求到达。', nodes: [['–',''],['空',''],['空',''],['空',''],['–','']], capacity: '已占用 0 / 3' },
+      { status: 'empty', explanation: '没有请求需要处理，因此没有输出。', nodes: [['–',''],['空',''],['空',''],['空',''],['∅','']], capacity: '已占用 0 / 3' },
     ],
     unknown: [
-      { status: 'initial', explanation: '队列记录了请求，但没有提供最终结果。', processed: 2, pending: '未知', items: ['记录：2 个请求已离开队列。', '结果：尚未报告。'] },
-      { status: 'unknown', explanation: '快照未报告请求是否完成；不根据离队记录推断结果。', processed: 2, pending: '未知', items: ['? 未知：没有可用的完成或拒绝结果。'] },
+      { status: 'initial', explanation: '记录只显示两个请求已离队，当前占用未知。', nodes: [['?',''],['?',''],['?',''],['?',''],['?','']], capacity: '占用未知' },
+      { status: 'unknown', explanation: '缺少完成回执，无法判断这两个请求是否成功。', nodes: [['?',''],['?',''],['?',''],['?',''],['?','']], capacity: '占用未知' },
     ],
   };
+  const resultLabels = { initial: '结果', wait: '等待', success: '已完成', error: '已拒绝', empty: '无输入', unknown: '未知' };
   const controller = window.LearningWorkbench.create(root, {
     steps: tracks[scenario.value],
-    feedback: '固定教学快照；不是生产数据或测量结果。',
+    feedback: '本实验使用预设教学快照。可逐步查看或自动播放。',
+    comparePrediction(prediction, snapshot) {
+      const matches = prediction === snapshot.status || (prediction === 'wait' && snapshot.status === 'success');
+      return matches ? '预测与结果一致。' : '预测与结果不同，请对照上方快照。';
+    },
     onChange(snapshot) {
-      root.querySelector('[data-workbench-processed]').textContent = snapshot.processed;
-      root.querySelector('[data-workbench-pending]').textContent = snapshot.pending;
       const canvas = root.querySelector('[data-workbench-canvas]');
-      canvas.replaceChildren(...snapshot.items.map(text => {
-        const item = document.createElement('li');
-        item.textContent = text;
-        return item;
-      }));
+      canvas.querySelectorAll('.lds-workbench-node').forEach((node, index) => {
+        node.textContent = snapshot.nodes[index][0];
+        node.dataset.nodeState = snapshot.nodes[index][1];
+      });
+      canvas.querySelector('[data-wide] small').textContent = snapshot.capacity;
+      canvas.querySelector('.lds-workbench-flow-part:last-child small').textContent = resultLabels[snapshot.status];
     },
   });
   scenario.disabled = false;

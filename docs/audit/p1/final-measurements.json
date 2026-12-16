@@ -1,0 +1,3474 @@
+{
+  "environment": "Chromium headless, fresh offline context, file URLs, deviceScaleFactor 1, 100% default zoom",
+  "sizes": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      320,
+      568
+    ]
+  ],
+  "overflow": {
+    "infrastructure-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920
+    },
+    "agent-runtime-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920
+    },
+    "index-1920": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920
+    },
+    "infrastructure-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "agent-runtime-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "index-1440": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "infrastructure-1366": {
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    "agent-runtime-1366": {
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    "index-1366": {
+      "clientWidth": 1366,
+      "scrollWidth": 1366
+    },
+    "infrastructure-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    "agent-runtime-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    "index-768": {
+      "clientWidth": 768,
+      "scrollWidth": 768
+    },
+    "infrastructure-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390
+    },
+    "agent-runtime-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390
+    },
+    "index-390": {
+      "clientWidth": 390,
+      "scrollWidth": 390
+    },
+    "infrastructure-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    "agent-runtime-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    "index-375": {
+      "clientWidth": 375,
+      "scrollWidth": 375
+    },
+    "infrastructure-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    "agent-runtime-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    "index-320": {
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    "infrastructure-1199": {
+      "clientWidth": 1199,
+      "scrollWidth": 1199
+    },
+    "agent-runtime-1199": {
+      "clientWidth": 1199,
+      "scrollWidth": 1199
+    },
+    "index-1199": {
+      "clientWidth": 1199,
+      "scrollWidth": 1199
+    },
+    "infrastructure-1200": {
+      "clientWidth": 1200,
+      "scrollWidth": 1200
+    },
+    "agent-runtime-1200": {
+      "clientWidth": 1200,
+      "scrollWidth": 1200
+    },
+    "index-1200": {
+      "clientWidth": 1200,
+      "scrollWidth": 1200
+    },
+    "infrastructure-1201": {
+      "clientWidth": 1201,
+      "scrollWidth": 1201
+    },
+    "agent-runtime-1201": {
+      "clientWidth": 1201,
+      "scrollWidth": 1201
+    },
+    "index-1201": {
+      "clientWidth": 1201,
+      "scrollWidth": 1201
+    }
+  },
+  "states": {
+    "preview-1366-initial": {
+      "canvas": {
+        "x": 358,
+        "y": 241.65625,
+        "documentY": 1969.65625,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.046875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "C新请求→AB空已占用 2 / 3→–结果"
+      },
+      "controls": {
+        "x": 358,
+        "y": 536.234375,
+        "documentY": 2264.234375,
+        "width": 650,
+        "height": 44,
+        "bottom": 580.234375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.046875,
+        "documentY": 2119.046875,
+        "width": 30,
+        "height": 27,
+        "bottom": 418.046875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "初始"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 533.46875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 635.8125,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 738.171875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 874.96875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "结果",
+      "html": "p0 p1"
+    },
+    "preview-1366-wait": {
+      "canvas": {
+        "x": 358,
+        "y": 241.65625,
+        "documentY": 1969.65625,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.046875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→…等待"
+      },
+      "controls": {
+        "x": 358,
+        "y": 536.234375,
+        "documentY": 2264.234375,
+        "width": 650,
+        "height": 44,
+        "bottom": 580.234375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.046875,
+        "documentY": 2119.046875,
+        "width": 30,
+        "height": 27,
+        "bottom": 418.046875,
+        "color": "rgb(144, 96, 24)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(144, 96, 24)",
+        "text": "等待"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 635.8125,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 738.171875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(64, 87, 167)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(64, 87, 167)",
+          "text": "C"
+        },
+        {
+          "x": 874.96875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "…"
+        }
+      ],
+      "caption": "等待",
+      "html": "p0 p1"
+    },
+    "preview-1366-success": {
+      "canvas": {
+        "x": 358,
+        "y": 241.65625,
+        "documentY": 1969.65625,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.046875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→✓已完成"
+      },
+      "controls": {
+        "x": 358,
+        "y": 536.234375,
+        "documentY": 2264.234375,
+        "width": 650,
+        "height": 44,
+        "bottom": 580.234375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.046875,
+        "documentY": 2119.046875,
+        "width": 45,
+        "height": 27,
+        "bottom": 418.046875,
+        "color": "rgb(40, 116, 87)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(40, 116, 87)",
+        "text": "已完成"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 635.8125,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 738.171875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 874.96875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(40, 116, 87)",
+          "background": "rgb(230, 245, 239)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(186, 223, 206)",
+          "text": "✓"
+        }
+      ],
+      "caption": "已完成",
+      "html": "p0 p1"
+    },
+    "preview-1366-error": {
+      "canvas": {
+        "x": 358,
+        "y": 241.65625,
+        "documentY": 1969.65625,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.046875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→×已拒绝"
+      },
+      "controls": {
+        "x": 358,
+        "y": 536.234375,
+        "documentY": 2264.234375,
+        "width": 650,
+        "height": 44,
+        "bottom": 580.234375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.046875,
+        "documentY": 2119.046875,
+        "width": 45,
+        "height": 27,
+        "bottom": 418.046875,
+        "color": "rgb(173, 65, 65)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(173, 65, 65)",
+        "text": "已拒绝"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 635.8125,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 738.171875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 874.96875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(173, 65, 65)",
+          "background": "rgb(251, 234, 234)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(237, 193, 190)",
+          "text": "×"
+        }
+      ],
+      "caption": "已拒绝",
+      "html": "p0 p1"
+    },
+    "preview-1366-empty": {
+      "canvas": {
+        "x": 358,
+        "y": 241.65625,
+        "documentY": 1969.65625,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.046875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→∅无输入"
+      },
+      "controls": {
+        "x": 358,
+        "y": 536.234375,
+        "documentY": 2264.234375,
+        "width": 650,
+        "height": 44,
+        "bottom": 580.234375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.046875,
+        "documentY": 2119.046875,
+        "width": 45,
+        "height": 27,
+        "bottom": 418.046875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "无输入"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 635.8125,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 738.171875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 874.96875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "∅"
+        }
+      ],
+      "caption": "无输入",
+      "html": "p0 p1"
+    },
+    "preview-1366-unknown": {
+      "canvas": {
+        "x": 358,
+        "y": 241.65625,
+        "documentY": 1969.65625,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.046875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "?新请求→???占用未知→?未知"
+      },
+      "controls": {
+        "x": 358,
+        "y": 536.234375,
+        "documentY": 2264.234375,
+        "width": 650,
+        "height": 44,
+        "bottom": 580.234375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.046875,
+        "documentY": 2119.046875,
+        "width": 30,
+        "height": 27,
+        "bottom": 418.046875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "未知"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 533.46875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 635.8125,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 738.171875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 874.96875,
+          "y": 265.65625,
+          "documentY": 1993.65625,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 319.65625,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        }
+      ],
+      "caption": "未知",
+      "html": "p0 p1"
+    },
+    "infrastructure-1366-initial": {
+      "canvas": {
+        "x": 358,
+        "y": 242.5,
+        "documentY": 1972.5,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.890625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "C新请求→AB空已占用 2 / 3→–结果"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.078125,
+        "documentY": 2267.078125,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.890625,
+        "documentY": 2121.890625,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 418.890625,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "○ 初始"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 533.46875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 635.8125,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 738.171875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 874.96875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "结果",
+      "html": ""
+    },
+    "infrastructure-1366-wait": {
+      "canvas": {
+        "x": 358,
+        "y": 242.5,
+        "documentY": 1972.5,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.890625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→…等待"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.078125,
+        "documentY": 2267.078125,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.890625,
+        "documentY": 2121.890625,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 418.890625,
+        "color": "rgb(144, 96, 24)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(144, 96, 24)",
+        "text": "◷ 等待"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 635.8125,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 738.171875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(64, 87, 167)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(64, 87, 167)",
+          "text": "C"
+        },
+        {
+          "x": 874.96875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "…"
+        }
+      ],
+      "caption": "等待",
+      "html": ""
+    },
+    "infrastructure-1366-success": {
+      "canvas": {
+        "x": 358,
+        "y": 242.5,
+        "documentY": 1972.5,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.890625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→✓已完成"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.078125,
+        "documentY": 2267.078125,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.890625,
+        "documentY": 2121.890625,
+        "width": 47.796875,
+        "height": 27,
+        "bottom": 418.890625,
+        "color": "rgb(40, 116, 87)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(40, 116, 87)",
+        "text": "✓ 成功"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 635.8125,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 738.171875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 874.96875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(40, 116, 87)",
+          "background": "rgb(230, 245, 239)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(186, 221, 206)",
+          "text": "✓"
+        }
+      ],
+      "caption": "已完成",
+      "html": ""
+    },
+    "infrastructure-1366-error": {
+      "canvas": {
+        "x": 358,
+        "y": 242.5,
+        "documentY": 1972.5,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.890625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→×已拒绝"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.078125,
+        "documentY": 2267.078125,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.890625,
+        "documentY": 2121.890625,
+        "width": 47.796875,
+        "height": 27,
+        "bottom": 418.890625,
+        "color": "rgb(173, 65, 65)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(173, 65, 65)",
+        "text": "× 失败"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 635.8125,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 738.171875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 874.96875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(173, 65, 65)",
+          "background": "rgb(251, 234, 234)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(237, 193, 190)",
+          "text": "×"
+        }
+      ],
+      "caption": "已拒绝",
+      "html": ""
+    },
+    "infrastructure-1366-empty": {
+      "canvas": {
+        "x": 358,
+        "y": 242.5,
+        "documentY": 1972.5,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.890625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→∅无输入"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.078125,
+        "documentY": 2267.078125,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.890625,
+        "documentY": 2121.890625,
+        "width": 63.3125,
+        "height": 27,
+        "bottom": 418.890625,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "○ 空数据"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 533.46875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 635.8125,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 738.171875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 874.96875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "∅"
+        }
+      ],
+      "caption": "无输入",
+      "html": ""
+    },
+    "infrastructure-1366-unknown": {
+      "canvas": {
+        "x": 358,
+        "y": 242.5,
+        "documentY": 1972.5,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 375.890625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "?新请求→???占用未知→?未知"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.078125,
+        "documentY": 2267.078125,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 391.890625,
+        "documentY": 2121.890625,
+        "width": 43.9375,
+        "height": 27,
+        "bottom": 418.890625,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "? 未知"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 533.46875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.34375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 635.8125,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 738.171875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 94.359375,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 874.96875,
+          "y": 266.5,
+          "documentY": 1996.5,
+          "width": 115.03125,
+          "height": 54,
+          "bottom": 320.5,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        }
+      ],
+      "caption": "未知",
+      "html": ""
+    },
+    "agent-runtime-1366-initial": {
+      "canvas": {
+        "x": 358,
+        "y": 242.6875,
+        "documentY": 2247.6875,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 376.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "1已观察→1待观察→–定稿判断"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.265625,
+        "documentY": 2542.265625,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.265625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 392.078125,
+        "documentY": 2397.078125,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 419.078125,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "○ 初始"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "1"
+        },
+        {
+          "x": 594.8125,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "1"
+        },
+        {
+          "x": 813.625,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "定稿判断",
+      "html": ""
+    },
+    "agent-runtime-1366-wait": {
+      "canvas": {
+        "x": 358,
+        "y": 242.6875,
+        "documentY": 2247.6875,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 376.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "1已观察→1待观察→–定稿判断"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.265625,
+        "documentY": 2542.265625,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.265625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 392.078125,
+        "documentY": 2397.078125,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 419.078125,
+        "color": "rgb(144, 96, 24)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(144, 96, 24)",
+        "text": "◷ 等待"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "1"
+        },
+        {
+          "x": 594.8125,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "1"
+        },
+        {
+          "x": 813.625,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "定稿判断",
+      "html": ""
+    },
+    "agent-runtime-1366-success": {
+      "canvas": {
+        "x": 358,
+        "y": 242.6875,
+        "documentY": 2247.6875,
+        "width": 650,
+        "height": 133.390625,
+        "bottom": 376.078125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "2已观察→0待观察→✓定稿判断"
+      },
+      "controls": {
+        "x": 358,
+        "y": 537.265625,
+        "documentY": 2542.265625,
+        "width": 650,
+        "height": 44,
+        "bottom": 581.265625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 358,
+        "y": 392.078125,
+        "documentY": 2397.078125,
+        "width": 47.796875,
+        "height": 27,
+        "bottom": 419.078125,
+        "color": "rgb(40, 116, 87)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(40, 116, 87)",
+        "text": "✓ 成功"
+      },
+      "nodes": [
+        {
+          "x": 376,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "2"
+        },
+        {
+          "x": 594.8125,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "0"
+        },
+        {
+          "x": 813.625,
+          "y": 266.6875,
+          "documentY": 2271.6875,
+          "width": 176.375,
+          "height": 54,
+          "bottom": 320.6875,
+          "color": "rgb(40, 116, 87)",
+          "background": "rgb(230, 245, 239)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(186, 221, 206)",
+          "text": "✓"
+        }
+      ],
+      "caption": "定稿判断",
+      "html": ""
+    },
+    "preview-390-initial": {
+      "canvas": {
+        "x": 33,
+        "y": 247.703125,
+        "documentY": 2308.703125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 353.296875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "C新请求→AB空已占用 2 / 3→–结果"
+      },
+      "controls": {
+        "x": 33,
+        "y": 524.484375,
+        "documentY": 2585.484375,
+        "width": 324,
+        "height": 44,
+        "bottom": 568.484375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 369.296875,
+        "documentY": 2430.296875,
+        "width": 30,
+        "height": 27,
+        "bottom": 396.296875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "初始"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 121.671875,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 171.890625,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 222.125,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 292.59375,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "结果",
+      "html": "p0 p1"
+    },
+    "preview-390-wait": {
+      "canvas": {
+        "x": 33,
+        "y": 247.703125,
+        "documentY": 2308.703125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 353.296875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→…等待"
+      },
+      "controls": {
+        "x": 33,
+        "y": 524.484375,
+        "documentY": 2585.484375,
+        "width": 324,
+        "height": 44,
+        "bottom": 568.484375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 369.296875,
+        "documentY": 2430.296875,
+        "width": 30,
+        "height": 27,
+        "bottom": 396.296875,
+        "color": "rgb(144, 96, 24)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(144, 96, 24)",
+        "text": "等待"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 171.890625,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 222.125,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(64, 87, 167)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(64, 87, 167)",
+          "text": "C"
+        },
+        {
+          "x": 292.59375,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "…"
+        }
+      ],
+      "caption": "等待",
+      "html": "p0 p1"
+    },
+    "preview-390-success": {
+      "canvas": {
+        "x": 33,
+        "y": 247.703125,
+        "documentY": 2308.703125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 353.296875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→✓已完成"
+      },
+      "controls": {
+        "x": 33,
+        "y": 524.484375,
+        "documentY": 2585.484375,
+        "width": 324,
+        "height": 44,
+        "bottom": 568.484375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 369.296875,
+        "documentY": 2430.296875,
+        "width": 45,
+        "height": 27,
+        "bottom": 396.296875,
+        "color": "rgb(40, 116, 87)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(40, 116, 87)",
+        "text": "已完成"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 171.890625,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 222.125,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 292.59375,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(40, 116, 87)",
+          "background": "rgb(230, 245, 239)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(186, 223, 206)",
+          "text": "✓"
+        }
+      ],
+      "caption": "已完成",
+      "html": "p0 p1"
+    },
+    "preview-390-error": {
+      "canvas": {
+        "x": 33,
+        "y": 247.703125,
+        "documentY": 2308.703125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 353.296875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→×已拒绝"
+      },
+      "controls": {
+        "x": 33,
+        "y": 524.484375,
+        "documentY": 2585.484375,
+        "width": 324,
+        "height": 44,
+        "bottom": 568.484375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 369.296875,
+        "documentY": 2430.296875,
+        "width": 45,
+        "height": 27,
+        "bottom": 396.296875,
+        "color": "rgb(173, 65, 65)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(173, 65, 65)",
+        "text": "已拒绝"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 171.890625,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 222.125,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 292.59375,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(173, 65, 65)",
+          "background": "rgb(251, 234, 234)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(237, 193, 190)",
+          "text": "×"
+        }
+      ],
+      "caption": "已拒绝",
+      "html": "p0 p1"
+    },
+    "preview-390-empty": {
+      "canvas": {
+        "x": 33,
+        "y": 247.703125,
+        "documentY": 2308.703125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 353.296875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→∅无输入"
+      },
+      "controls": {
+        "x": 33,
+        "y": 524.484375,
+        "documentY": 2585.484375,
+        "width": 324,
+        "height": 44,
+        "bottom": 568.484375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 369.296875,
+        "documentY": 2430.296875,
+        "width": 45,
+        "height": 27,
+        "bottom": 396.296875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "无输入"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 171.890625,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 222.125,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 292.59375,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "∅"
+        }
+      ],
+      "caption": "无输入",
+      "html": "p0 p1"
+    },
+    "preview-390-unknown": {
+      "canvas": {
+        "x": 33,
+        "y": 247.703125,
+        "documentY": 2308.703125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 353.296875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "?新请求→???占用未知→?未知"
+      },
+      "controls": {
+        "x": 33,
+        "y": 524.484375,
+        "documentY": 2585.484375,
+        "width": 324,
+        "height": 44,
+        "bottom": 568.484375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 369.296875,
+        "documentY": 2430.296875,
+        "width": 30,
+        "height": 27,
+        "bottom": 396.296875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "未知"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 121.671875,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 171.890625,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 222.125,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 292.59375,
+          "y": 263.703125,
+          "documentY": 2324.703125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 307.703125,
+          "color": "rgb(119, 130, 155)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        }
+      ],
+      "caption": "未知",
+      "html": "p0 p1"
+    },
+    "infrastructure-390-initial": {
+      "canvas": {
+        "x": 33,
+        "y": 249.953125,
+        "documentY": 2280.953125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 355.546875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "C新请求→AB空已占用 2 / 3→–结果"
+      },
+      "controls": {
+        "x": 33,
+        "y": 526.734375,
+        "documentY": 2557.734375,
+        "width": 324,
+        "height": 44,
+        "bottom": 570.734375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 371.546875,
+        "documentY": 2402.546875,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 398.546875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "○ 初始"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 121.671875,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 171.890625,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 222.125,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 292.59375,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "结果",
+      "html": ""
+    },
+    "infrastructure-390-wait": {
+      "canvas": {
+        "x": 33,
+        "y": 249.953125,
+        "documentY": 2280.953125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 355.546875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→…等待"
+      },
+      "controls": {
+        "x": 33,
+        "y": 526.734375,
+        "documentY": 2557.734375,
+        "width": 324,
+        "height": 44,
+        "bottom": 570.734375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 371.546875,
+        "documentY": 2402.546875,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 398.546875,
+        "color": "rgb(144, 96, 24)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(144, 96, 24)",
+        "text": "◷ 等待"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 171.890625,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 222.125,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(64, 87, 167)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(64, 87, 167)",
+          "text": "C"
+        },
+        {
+          "x": 292.59375,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "…"
+        }
+      ],
+      "caption": "等待",
+      "html": ""
+    },
+    "infrastructure-390-success": {
+      "canvas": {
+        "x": 33,
+        "y": 249.953125,
+        "documentY": 2280.953125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 355.546875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→✓已完成"
+      },
+      "controls": {
+        "x": 33,
+        "y": 526.734375,
+        "documentY": 2557.734375,
+        "width": 324,
+        "height": 44,
+        "bottom": 570.734375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 371.546875,
+        "documentY": 2402.546875,
+        "width": 47.796875,
+        "height": 27,
+        "bottom": 398.546875,
+        "color": "rgb(40, 116, 87)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(40, 116, 87)",
+        "text": "✓ 成功"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 171.890625,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 222.125,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 292.59375,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(40, 116, 87)",
+          "background": "rgb(230, 245, 239)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(186, 221, 206)",
+          "text": "✓"
+        }
+      ],
+      "caption": "已完成",
+      "html": ""
+    },
+    "infrastructure-390-error": {
+      "canvas": {
+        "x": 33,
+        "y": 249.953125,
+        "documentY": 2280.953125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 355.546875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→ABC已占用 3 / 3→×已拒绝"
+      },
+      "controls": {
+        "x": 33,
+        "y": 526.734375,
+        "documentY": 2557.734375,
+        "width": 324,
+        "height": 44,
+        "bottom": 570.734375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 371.546875,
+        "documentY": 2402.546875,
+        "width": 47.796875,
+        "height": 27,
+        "bottom": 398.546875,
+        "color": "rgb(173, 65, 65)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(173, 65, 65)",
+        "text": "× 失败"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "A"
+        },
+        {
+          "x": 171.890625,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "B"
+        },
+        {
+          "x": 222.125,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "C"
+        },
+        {
+          "x": 292.59375,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(173, 65, 65)",
+          "background": "rgb(251, 234, 234)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(237, 193, 190)",
+          "text": "×"
+        }
+      ],
+      "caption": "已拒绝",
+      "html": ""
+    },
+    "infrastructure-390-empty": {
+      "canvas": {
+        "x": 33,
+        "y": 249.953125,
+        "documentY": 2280.953125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 355.546875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "–新请求→空空空已占用 0 / 3→∅无输入"
+      },
+      "controls": {
+        "x": 33,
+        "y": 526.734375,
+        "documentY": 2557.734375,
+        "width": 324,
+        "height": 44,
+        "bottom": 570.734375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 371.546875,
+        "documentY": 2402.546875,
+        "width": 63.3125,
+        "height": 27,
+        "bottom": 398.546875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "○ 空数据"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        },
+        {
+          "x": 121.671875,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 171.890625,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 222.125,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "空"
+        },
+        {
+          "x": 292.59375,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "∅"
+        }
+      ],
+      "caption": "无输入",
+      "html": ""
+    },
+    "infrastructure-390-unknown": {
+      "canvas": {
+        "x": 33,
+        "y": 249.953125,
+        "documentY": 2280.953125,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 355.546875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "?新请求→???占用未知→?未知"
+      },
+      "controls": {
+        "x": 33,
+        "y": 526.734375,
+        "documentY": 2557.734375,
+        "width": 324,
+        "height": 44,
+        "bottom": 570.734375,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 371.546875,
+        "documentY": 2402.546875,
+        "width": 43.9375,
+        "height": 27,
+        "bottom": 398.546875,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "? 未知"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.421875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 121.671875,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 171.890625,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.234375,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 222.125,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 46.21875,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        },
+        {
+          "x": 292.59375,
+          "y": 265.953125,
+          "documentY": 2296.953125,
+          "width": 56.40625,
+          "height": 44,
+          "bottom": 309.953125,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "?"
+        }
+      ],
+      "caption": "未知",
+      "html": ""
+    },
+    "agent-runtime-390-initial": {
+      "canvas": {
+        "x": 33,
+        "y": 279.734375,
+        "documentY": 2608.734375,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 385.328125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "1已观察→1待观察→–定稿判断"
+      },
+      "controls": {
+        "x": 33,
+        "y": 556.515625,
+        "documentY": 2885.515625,
+        "width": 324,
+        "height": 44,
+        "bottom": 600.515625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 401.328125,
+        "documentY": 2730.328125,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 428.328125,
+        "color": "rgb(64, 87, 167)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(64, 87, 167)",
+        "text": "○ 初始"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "1"
+        },
+        {
+          "x": 151.75,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "1"
+        },
+        {
+          "x": 262.5,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "定稿判断",
+      "html": ""
+    },
+    "agent-runtime-390-wait": {
+      "canvas": {
+        "x": 33,
+        "y": 279.734375,
+        "documentY": 2608.734375,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 385.328125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "1已观察→1待观察→–定稿判断"
+      },
+      "controls": {
+        "x": 33,
+        "y": 556.515625,
+        "documentY": 2885.515625,
+        "width": 324,
+        "height": 44,
+        "bottom": 600.515625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 401.328125,
+        "documentY": 2730.328125,
+        "width": 48.3125,
+        "height": 27,
+        "bottom": 428.328125,
+        "color": "rgb(144, 96, 24)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(144, 96, 24)",
+        "text": "◷ 等待"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "1"
+        },
+        {
+          "x": 151.75,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "1"
+        },
+        {
+          "x": 262.5,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "–"
+        }
+      ],
+      "caption": "定稿判断",
+      "html": ""
+    },
+    "agent-runtime-390-success": {
+      "canvas": {
+        "x": 33,
+        "y": 279.734375,
+        "documentY": 2608.734375,
+        "width": 324,
+        "height": 105.59375,
+        "bottom": 385.328125,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(245, 247, 252)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "2已观察→0待观察→✓定稿判断"
+      },
+      "controls": {
+        "x": 33,
+        "y": 556.515625,
+        "documentY": 2885.515625,
+        "width": 324,
+        "height": 44,
+        "bottom": 600.515625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(55, 59, 66)",
+        "text": "上一步下一步播放复位"
+      },
+      "status": {
+        "x": 33,
+        "y": 401.328125,
+        "documentY": 2730.328125,
+        "width": 47.796875,
+        "height": 27,
+        "bottom": 428.328125,
+        "color": "rgb(40, 116, 87)",
+        "background": "rgba(0, 0, 0, 0)",
+        "borderStyle": "none",
+        "borderColor": "rgb(40, 116, 87)",
+        "text": "✓ 成功"
+      },
+      "nodes": [
+        {
+          "x": 41,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(64, 87, 167)",
+          "background": "rgb(228, 234, 255)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(193, 203, 239)",
+          "text": "2"
+        },
+        {
+          "x": 151.75,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(98, 107, 119)",
+          "background": "rgb(255, 255, 255)",
+          "borderStyle": "dashed",
+          "borderColor": "rgb(170, 181, 204)",
+          "text": "0"
+        },
+        {
+          "x": 262.5,
+          "y": 295.734375,
+          "documentY": 2624.734375,
+          "width": 86.5,
+          "height": 44,
+          "bottom": 339.734375,
+          "color": "rgb(40, 116, 87)",
+          "background": "rgb(230, 245, 239)",
+          "borderStyle": "solid",
+          "borderColor": "rgb(186, 221, 206)",
+          "text": "✓"
+        }
+      ],
+      "caption": "定稿判断",
+      "html": ""
+    }
+  },
+  "initial": {
+    "preview-1366": {
+      "h1": {
+        "x": 335,
+        "y": 134,
+        "width": 696,
+        "height": 50.390625,
+        "color": "rgb(32, 36, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(32, 36, 43)",
+        "fontSize": "36px"
+      },
+      "panel": {
+        "x": 335,
+        "y": 1901.859375,
+        "width": 696,
+        "height": 462.765625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(220, 225, 238)",
+        "fontSize": "16px"
+      }
+    },
+    "infrastructure-1366": {
+      "h1": {
+        "x": 335,
+        "y": 134,
+        "width": 696,
+        "height": 50.390625,
+        "color": "rgb(32, 36, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(32, 36, 43)",
+        "fontSize": "36px"
+      },
+      "panel": {
+        "x": 335,
+        "y": 1904.703125,
+        "width": 696,
+        "height": 462.765625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(220, 225, 238)",
+        "fontSize": "17px"
+      }
+    },
+    "agent-runtime-1366": {
+      "h1": {
+        "x": 335,
+        "y": 134,
+        "width": 696,
+        "height": 50.390625,
+        "color": "rgb(32, 36, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(32, 36, 43)",
+        "fontSize": "36px"
+      },
+      "panel": {
+        "x": 335,
+        "y": 2179.890625,
+        "width": 696,
+        "height": 462.765625,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(220, 225, 238)",
+        "fontSize": "17px"
+      }
+    },
+    "preview-390": {
+      "h1": {
+        "x": 18,
+        "y": 114,
+        "width": 354,
+        "height": 76.296875,
+        "color": "rgb(32, 36, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(32, 36, 43)",
+        "fontSize": "28px"
+      },
+      "panel": {
+        "x": 18,
+        "y": 2248.90625,
+        "width": 354,
+        "height": 428.96875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(220, 225, 238)",
+        "fontSize": "16px"
+      }
+    },
+    "infrastructure-390": {
+      "h1": {
+        "x": 18,
+        "y": 114,
+        "width": 354,
+        "height": 76.296875,
+        "color": "rgb(32, 36, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(32, 36, 43)",
+        "fontSize": "28px"
+      },
+      "panel": {
+        "x": 18,
+        "y": 2221.15625,
+        "width": 354,
+        "height": 428.96875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(220, 225, 238)",
+        "fontSize": "17px"
+      }
+    },
+    "agent-runtime-390": {
+      "h1": {
+        "x": 18,
+        "y": 114,
+        "width": 354,
+        "height": 39.1875,
+        "color": "rgb(32, 36, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(32, 36, 43)",
+        "fontSize": "28px"
+      },
+      "panel": {
+        "x": 18,
+        "y": 2548.9375,
+        "width": 354,
+        "height": 428.96875,
+        "color": "rgb(55, 59, 66)",
+        "background": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(220, 225, 238)",
+        "fontSize": "17px"
+      }
+    }
+  },
+  "previewP1": {
+    "390": {
+      "classes": "p0 p1",
+      "pressed": "P1"
+    },
+    "1366": {
+      "classes": "p0 p1",
+      "pressed": "P1"
+    }
+  },
+  "markers": {
+    "preview": {
+      "text": "快照实验：容量如何改变结果？观察请求如何入队",
+      "pseudo": "\"03\"",
+      "pseudoWidth": "17.9844px",
+      "pseudoHeight": "21px",
+      "fontSize": "14px",
+      "display": "block",
+      "headingHeight": 30.21875
+    },
+    "infrastructure": {
+      "text": "观察请求如何入队",
+      "pseudo": "\"03\"",
+      "pseudoWidth": "17.9844px",
+      "pseudoHeight": "21px",
+      "fontSize": "14px",
+      "display": "block",
+      "headingHeight": 30.21875
+    },
+    "agent-runtime": {
+      "text": "快照 Workbench：判断是否可以定稿",
+      "pseudo": "\"04\"",
+      "pseudoWidth": "15.7031px",
+      "pseudoHeight": "42px",
+      "fontSize": "14px",
+      "display": "block",
+      "headingHeight": 60.4375
+    }
+  }
+}

@@ -19,6 +19,7 @@
   for (const { target } of entries) target.tabIndex = -1;
   const desktop = matchMedia('(min-width: /* @token:breakpoint.wideNavigation */)');
   const header = document.querySelector('.lds-page-header');
+  const compactNav = header?.querySelector('.lds-compact-nav');
   const viewport = document.documentElement;
   function hashTarget() {
     const element = fragmentTarget(location.hash);
@@ -43,6 +44,11 @@
     for (const { link, target } of entries) {
       if (target.id === id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
+    }
+    if (compactNav) {
+      compactNav.value = '';
+      const option = [...compactNav.options].find(option => option.value === id);
+      compactNav.title = option ? `当前章节：${option.textContent}` : '';
     }
   }
 
@@ -94,10 +100,14 @@
 
   toc.open = desktop.matches;
   desktop.addEventListener('change', event => {
-    const hadFocus = toc.contains(document.activeElement);
+    const tocFocused = toc.contains(document.activeElement);
+    const navFocused = document.activeElement === compactNav;
     toc.open = event.matches;
-    if (!event.matches && hadFocus) {
+    if (!event.matches && tocFocused) {
       track(undefined);
+      if (compactNav) compactNav.focus();
+      else summary.focus();
+    } else if (event.matches && navFocused) {
       summary.focus();
     }
     scheduleReflow();
@@ -117,11 +127,20 @@
       scheduleReflow();
       requestAnimationFrame(() => {
         // Native fragment navigation may already have focused the target; never reclaim focus after Tab.
-        if (document.activeElement === link || document.activeElement === document.body) {
+        if (document.activeElement === link || document.activeElement === compactNav || document.activeElement === document.body) {
           target.focus({ preventScroll: true });
         }
       });
     });
+  }
+  if (compactNav) {
+    compactNav.addEventListener('change', () => {
+      const entry = entries.find(({ target }) => target.id === compactNav.value);
+      if (entry) entry.link.click();
+      compactNav.value = '';
+    });
+    compactNav.disabled = false;
+    viewport.setAttribute('data-lds-compact-nav', '');
   }
   window.addEventListener('popstate', () => {
     // Same-fragment navigation can scroll without a hashchange. Record the native

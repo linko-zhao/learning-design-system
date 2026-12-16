@@ -37,7 +37,7 @@ test('Foundations tokens reach rendered text and background', async () => {
     const { backgroundColor, color } = getComputedStyle(element);
     return [backgroundColor, color];
   });
-  assert.deepEqual(colors, ['rgb(252, 252, 253)', 'rgb(55, 59, 66)']);
+  assert.deepEqual(colors, ['rgb(250, 250, 250)', 'rgb(55, 59, 66)']);
 });
 
 test('choice controls center on the first label line', async () => {
@@ -118,7 +118,7 @@ test('buttons and input expose a recoverable empty submission at 320px and 200% 
 });
 
 test('the native directory does not shift the four container axes in either state', async () => {
-  for (const width of widths) {
+  for (const width of widths.filter(width => width >= 1200)) {
     await open(width);
     const summary = page.locator('.lds-toc summary');
     const nav = page.getByRole('navigation', { name: 'Showcase 章节' });
@@ -132,15 +132,8 @@ test('the native directory does not shift the four container axes in either stat
       }));
       assert.equal(geometry.length, 4);
       assert(geometry.every(({ center, viewportCenter }) => Math.abs(center - viewportCenter) <= 1), `${width}px: each container must stay centered`);
-      if (width === 1440 || width === 320) await capture(page.locator('.lds-toc'), `directory-${width}-${open ? 'open' : 'closed'}`);
+      if (width === 1440) await capture(page.locator('.lds-toc'), `directory-${width}-${open ? 'open' : 'closed'}`);
       if (open === initiallyOpen) await summary.press('Space');
-    }
-    if (width === 320) {
-      await nav.getByRole('link', { name: '反馈与边界' }).press('Enter');
-      await page.waitForFunction(() => document.activeElement === document.getElementById('motion-title'));
-      assert.equal(new URL(page.url()).hash, '#motion-title');
-      assert(!(await nav.isVisible()));
-      assert.equal(await page.getByRole('heading', { name: '反馈与边界' }).count(), 1);
     }
     if (initiallyOpen) {
       await page.locator('#diagrams').evaluate(block => block.scrollIntoView({ block: 'center' }));
@@ -156,25 +149,45 @@ test('the native directory does not shift the four container axes in either stat
   }
 });
 
+test('the no-script native directory stays centered at 320px in both states', async () => {
+  const mobile = await browser.newPage({ offline: true, javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
+  try {
+    await mobile.goto(url);
+    const toc = mobile.locator('.lds-toc');
+    const summary = toc.locator('summary');
+    const nav = toc.getByRole('navigation', { name: 'Showcase 章节' });
+    for (const open of [true, false]) {
+      assert.equal(await nav.isVisible(), open);
+      assert(await mobile.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth));
+      await capture(toc, `directory-320-${open ? 'open' : 'closed'}`);
+      if (open) await summary.press('Space');
+    }
+  } finally {
+    await mobile.close();
+  }
+});
+
 test('the directory tracks deep links and restores keyboard focus when closed or collapsed', async () => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${url}#layout-title`);
   const nav = page.getByRole('navigation', { name: 'Showcase 章节' });
   const summary = page.locator('.lds-toc summary');
-  const layout = nav.getByRole('link', { name: '共享中心轴与布局宽度' });
-  const current = nav.locator('[aria-current="location"]');
+  const layout = page.locator('.lds-toc a[href="#layout-title"]');
+  const current = page.locator('.lds-toc [aria-current="location"]');
   await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current="location"]')?.hash === '#layout-title');
   assert.equal(await current.count(), 1);
   const heading = page.getByRole('heading', { name: '共享中心轴与布局宽度' });
+  await page.waitForFunction(() => document.getElementById('layout-title').getBoundingClientRect().top >= document.querySelector('.lds-page-header').getBoundingClientRect().bottom);
   assert((await heading.boundingBox()).y >= (await page.getByRole('banner').boundingBox()).height, 'sticky header must not cover a deep link');
 
+  if (!await page.locator('.lds-toc').evaluate(element => element.open)) await summary.press('Space');
   await layout.press('Escape');
   assert(!(await nav.isVisible()));
   assert(await summary.evaluate(element => element === document.activeElement && element.matches(':focus-visible')));
   await summary.press('Space');
   await layout.focus();
   await page.setViewportSize({ width: 390, height: 900 });
-  await page.waitForFunction(() => document.activeElement === document.querySelector('.lds-toc summary'));
+  await page.waitForFunction(() => document.activeElement === document.querySelector('.lds-compact-nav'));
   assert(!(await nav.isVisible()));
   await page.setViewportSize({ width: 1440, height: 500 });
   await nav.waitFor();
@@ -265,7 +278,7 @@ test('the long workbench snapshot is reachable by keyboard at 320px and 200% tex
     await prediction.selectOption('unknown');
     assert(await workbench.getByRole('button', { name: '播放' }).isDisabled());
     await workbench.getByRole('button', { name: '下一步' }).press('Enter');
-    const canvas = workbench.getByRole('figure').filter({ has: page.getByText('运行画布 · 教学模拟') });
+    const canvas = workbench.locator('.lds-workbench-example');
     assert.equal(await canvas.getByRole('listitem').count(), 12);
     const last = canvas.getByText(/第 12 项/);
     await last.scrollIntoViewIfNeeded();
