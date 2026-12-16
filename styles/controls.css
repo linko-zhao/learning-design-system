@@ -53,7 +53,7 @@
   border-radius: 50%;
 }
 .lds-choice { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-block-size: var(--control-min); min-inline-size: var(--control-min); padding-block: var(--space-2); cursor: pointer; }
-.lds-choice input { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; margin: 0; accent-color: var(--action-bg); cursor: pointer; }
+.lds-choice input { inline-size: var(--icon-md); block-size: var(--icon-md); flex: none; margin: 0; margin-block-start: calc((1lh - var(--icon-md)) / 2); font: inherit; accent-color: var(--action-bg); cursor: pointer; }
 .lds-choice:has(input:disabled) { color: var(--text-disabled); cursor: not-allowed; }
 .lds-choice input:disabled { cursor: not-allowed; }
 .lds-segmented { display: flex; flex-wrap: wrap; gap: var(--space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }

@@ -40,6 +40,30 @@ test('Foundations tokens reach rendered text and background', async () => {
   assert.deepEqual(colors, ['rgb(252, 252, 253)', 'rgb(55, 59, 66)']);
 });
 
+test('choice controls center on the first label line', async () => {
+  for (const width of [1440, 390]) {
+    await open(width);
+    const choices = page.locator('.choice-demo .lds-choice');
+    for (let index = 0; index < await choices.count(); index++) {
+      const geometry = await choices.nth(index).evaluate(label => {
+        const input = label.querySelector('input');
+        const span = label.querySelector('span');
+        const range = document.createRange();
+        range.selectNodeContents(span);
+        const inputRect = input.getBoundingClientRect();
+        const firstLine = range.getClientRects()[0];
+        return {
+          controlCenter: (inputRect.top + inputRect.bottom) / 2,
+          textCenter: (firstLine.top + firstLine.bottom) / 2,
+          lineCount: range.getClientRects().length,
+        };
+      });
+      assert(Math.abs(geometry.controlCenter - geometry.textCenter) <= 1, `${width}px choice ${index}: ${JSON.stringify(geometry)}`);
+      if (width === 390 && index === 0) assert(geometry.lineCount > 1, 'mobile checkbox label must wrap');
+    }
+  }
+});
+
 test('buttons and input expose a recoverable empty submission at 320px and 200% text', async () => {
   await open(320, 600);
   await page.emulateMedia({ reducedMotion: 'reduce' });
