@@ -59,6 +59,7 @@
 - 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，桌面高 56px、紧凑视口 50px，Hero 保留单一 H1。`.lds-brand` 显示短课名；有实验的页面可提供 `.lds-header-lab` 直达锚点。宽屏目录与正文同网格区域并 sticky；小于 75rem 时，运行时启用原生 `select.lds-compact-nav` 并隐藏原目录，通过对应目录链接触发同一套 hash、当前项与焦点逻辑。Select 保持“目录”占位以允许重复跳回当前章节，当前章节写入 `title`；不同时展示两套目录。无 JS 时 Select 保持隐藏和禁用，原生 `details.lds-toc` 留在正文前，目录与实验链接仍可离线使用。
   初始桌面展开、紧凑收起；Esc 关闭桌面目录并返回 `summary`，断点切换把隐藏目录内焦点移到紧凑 Select 或 `summary`。目标保留原生 hash/history 并可编程聚焦。当前深链在断点或缩放重排后保持目标与目录当前位置；读者滚离目标后以实际阅读位置为准，保留原 hash 但不重新跳转。
   刷新或跨文档历史返回时，等待浏览器恢复位置。可见目标与实际位置对齐时，用该目标更新目录，包括页末无法顶对齐时的合法夹紧。恢复位置与旧目标不对齐时，目录按实际可读位置更新。刷新与历史恢复沿用浏览器的滚动与焦点行为。
+  已记录读者滚离锚点时，在该浏览器历史条目内保留实际阅读语义。之后自然滚回页末并刷新，目录仍跟随最后一章。重新选择锚点可以恢复跟踪。放弃跟踪的记录依赖浏览器历史条目标识及会话存储，缺少这些能力时按恢复后的几何位置判断。
 - 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时，Header 取消 sticky，目录回到正文前的文档流并取消高度限制。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。

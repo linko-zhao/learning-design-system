@@ -3,6 +3,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { test } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -52,10 +53,14 @@ ${header ? `<header class="lds-page-header"><div class="lds-header-inner">
   return pathToFileURL(file).href;
 }
 
-async function position(page, id = 'sample') {
-  return page.evaluate(async id => {
-    await document.fonts.ready;
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+async function position(page, id = 'sample', script = true) {
+  if (script) {
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+  }
+  return page.evaluate(id => {
     const root = document.documentElement;
     const target = document.getElementById(id);
     const rect = target.getBoundingClientRect();
@@ -95,6 +100,12 @@ async function choose(page, id) {
     await toc.locator(`a[href="#${id}"]`).press('Enter');
   }
   await page.waitForFunction(id => location.hash === '#' + id && document.activeElement.id === id, id);
+}
+
+async function visitAnotherFile(page, url) {
+  const other = new URL('other.html', url);
+  await writeFile(other, '<!doctype html><title>Another document</title>');
+  await page.goto(other.href);
 }
 
 for (const [header, width] of [[false, 320], [false, 1280], [true, 390], [true, 1440]]) {
@@ -174,7 +185,7 @@ test('browser history preserves the saved reading position and current chapter',
   await choose(page, 'sample');
   const clampedPosition = await position(page);
   clamped(clampedPosition);
-  await page.goto(new URL('../showcase/index.html', import.meta.url).href);
+  await visitAnotherFile(page, url);
   await page.goBack();
   const returned = await position(page);
   t.diagnostic(JSON.stringify({ clampedPosition, returned }));
@@ -182,7 +193,70 @@ test('browser history preserves the saved reading position and current chapter',
   assert(Math.abs(returned.y - clampedPosition.y) <= 2);
 });
 
-test('empty and invalid fragments, unscrollable page, and native no-script navigation', async t => {
+test('a detached anchor stays detached at the same geometry after reload and history traversal', { timeout: 45000 }, async t => {
+  const url = await fixture(t, { header: true });
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ offline: true, viewport: { width: 390, height: 500 } });
+  page.setDefaultTimeout(5000);
+  await page.goto(url);
+  await choose(page, 'sample');
+  const selected = await position(page);
+  clamped(selected);
+  await page.mouse.move(195, 250);
+  await page.mouse.wheel(0, -120);
+  await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current]')?.hash === '#detail');
+  await page.keyboard.press('End');
+  await page.waitForFunction(() => document.querySelector('.lds-toc [aria-current]')?.hash === '#review');
+
+  // replaceState must preserve the marker for this entry and the caller's own state.
+  await page.evaluate(() => history.replaceState(['caller', 1], ''));
+  const naturalEnd = await position(page);
+  assert.equal(naturalEnd.y, selected.y, 'legitimate clamping and natural scrolling have the same geometry');
+  const detached = async () => {
+    const state = await position(page);
+    assert.equal(state.hash, '#sample');
+    assert.equal(state.y, naturalEnd.y);
+    assert.deepEqual(state.current, ['#review']);
+    assert.equal(state.compact, '当前章节：Review');
+    assert.deepEqual(await page.evaluate(() => history.state), ['caller', 1]);
+    return state;
+  };
+  await page.reload();
+  const refreshed = await detached();
+  await visitAnotherFile(page, url);
+  await page.goBack();
+  const returned = await detached();
+
+  // Navigation to the same fragment makes a fresh history entry.
+  await page.goto(url + '#sample');
+  clamped(await position(page));
+  await page.goBack();
+  const sameDocumentBack = await detached();
+  await page.goForward();
+  clamped(await position(page));
+
+  // Choosing the old entry's fragment again explicitly reattaches it.
+  await page.goBack();
+  await detached();
+  await choose(page, 'sample');
+  const selectedAgain = await position(page);
+  clamped(selectedAgain);
+  await page.reload();
+  clamped(await position(page));
+  t.diagnostic(JSON.stringify({ selected, naturalEnd, refreshed, returned, sameDocumentBack, selectedAgain }));
+});
+
+async function nativePosition(page) {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const state = await position(page, 'sample', false);
+    if (state.hash === '#sample' && state.max > 2 && state.y === state.max) return state;
+    await delay(50);
+  }
+  assert.fail('Native fragment position did not settle at the page end');
+}
+
+test('empty and invalid fragments, unscrollable page, and native no-script navigation', { timeout: 45000 }, async t => {
   const url = await fixture(t);
   const short = await fixture(t, { short: true });
   const browser = await chromium.launch();
@@ -211,11 +285,12 @@ test('empty and invalid fragments, unscrollable page, and native no-script navig
 
   const native = await browser.newPage({ offline: true, javaScriptEnabled: false, viewport: { width: 320, height: 500 } });
   await native.goto(url);
-  await choose(native, 'sample');
-  const before = await position(native);
+  await native.locator('.lds-toc a[href="#sample"]').press('Enter');
+  const before = await nativePosition(native);
   clamped(before, false);
+  assert.equal(before.focus, 'sample');
   await native.reload();
-  const after = await position(native);
+  const after = await nativePosition(native);
   t.diagnostic(JSON.stringify({ before, after }));
   clamped(after, false);
   assert(Math.abs(after.y - before.y) <= 2);
