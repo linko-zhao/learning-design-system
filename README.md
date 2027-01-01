@@ -4,6 +4,8 @@
 
 **v0.3.0** 更新阅读排版、章节导航与实验工作台。查看[发布说明与升级指引](docs/releases/v0.3.0.md)、[双参考页视觉验收](docs/audit/p1-visual-acceptance-accepted.md)和[上一版说明](docs/releases/v0.2.0.md)。
 
+**0.3.1 候选**修复页末锚点刷新后的目录当前项。查看[候选说明与回退步骤](docs/releases/v0.3.1.md)。
+
 ## 查看
 
 直接用浏览器打开 [组件 Showcase](showcase/index.html)、[Infrastructure 参考页](showcase/infrastructure.html) 或 [Agent Runtime 参考页](showcase/agent-runtime.html)。CSS 和交互脚本均内嵌，无网络、字体或框架依赖。

@@ -1,6 +1,6 @@
 # Learning Design System · DESIGN
 
-状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现，版本 0.3.0。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
+状态：R2 Layout + UI Components 与 R3 教材组件、Figure 容器、Workbench 公共表现层已实现。0.3.1 候选包含页壳导航修复。当前实现 Foundations、Page Shell/Layout、基础 UI 控件、Disclosure、Code Block、Table、Figure、Learning 与 Workbench；通用实验执行引擎和课程领域模型不属于共享实现。唯一机器可读来源为 [`tokens/tokens.json`](tokens/tokens.json)。本文说明角色与使用约束，不复制色值或尺度表。
 
 ## 1. 定位与优先级
 
@@ -58,6 +58,7 @@
 - 目录透明且无外框，summary 为 14px/600；链接默认 15px、保留整行 44px 点击热区，左右内距分别为 16px/12px。悬停仅加极浅底色；当前项使用 2px 标记和 650 字重，起始内距减为 15px 以固定文字起点。键盘焦点另用内收描边，与标记同时可见，不被滚动容器裁切。正文链接保留下划线。
 - 轻 Header 使用 `.lds-page-header` 与 `.lds-header-inner`，桌面高 56px、紧凑视口 50px，Hero 保留单一 H1。`.lds-brand` 显示短课名；有实验的页面可提供 `.lds-header-lab` 直达锚点。宽屏目录与正文同网格区域并 sticky；小于 75rem 时，运行时启用原生 `select.lds-compact-nav` 并隐藏原目录，通过对应目录链接触发同一套 hash、当前项与焦点逻辑。Select 保持“目录”占位以允许重复跳回当前章节，当前章节写入 `title`；不同时展示两套目录。无 JS 时 Select 保持隐藏和禁用，原生 `details.lds-toc` 留在正文前，目录与实验链接仍可离线使用。
   初始桌面展开、紧凑收起；Esc 关闭桌面目录并返回 `summary`，断点切换把隐藏目录内焦点移到紧凑 Select 或 `summary`。目标保留原生 hash/history 并可编程聚焦。当前深链在断点或缩放重排后保持目标与目录当前位置；读者滚离目标后以实际阅读位置为准，保留原 hash 但不重新跳转。
+  刷新或跨文档历史返回时，等待浏览器恢复位置。可见目标与实际位置对齐时，用该目标更新目录，包括页末无法顶对齐时的合法夹紧。恢复位置与旧目标不对齐时，目录按实际可读位置更新。刷新与历史恢复沿用浏览器的滚动与焦点行为。
 - 桌面目录最大高度受视口约束并可独立滚动；视口高度不超过 40rem 时，Header 取消 sticky，目录回到正文前的文档流并取消高度限制。锚点与目标焦点使用 Header 高度加安全间距的 `scroll-margin`。
 
 `styles/layout.css` 提供 `.lds-page-shell`、`.lds-page-content`、`.lds-reading`、`.lds-handout`、`.lds-wide`、`.lds-workbench` 与 `.lds-local-scroll`。Page Shell 只提供对称 gutter 和定位上下文，不以最大宽度包裹正文；四类容器自身使用 `margin-inline: auto` 居中。局部滚动区域必须有可访问名称并支持键盘聚焦。

@@ -29,6 +29,7 @@
   let anchored;
   let pinnedScroll;
   let realign = false;
+  let checkRestoredFragment = false;
   let pendingFrameId = 0;
   let currentId;
 
@@ -36,6 +37,11 @@
     anchored = target;
     pinnedScroll = undefined;
     viewport.toggleAttribute('data-lds-anchored', Boolean(target));
+  }
+
+  function fragmentDistance(target, max, top = target.getBoundingClientRect().top) {
+    const destination = scrollY + top - offset(target);
+    return Math.abs(scrollY - Math.min(max, Math.max(0, destination)));
   }
 
   function setCurrent(id) {
@@ -54,13 +60,23 @@
 
   function updateCurrent() {
     pendingFrameId = 0;
+    const max = Math.max(0, viewport.scrollHeight - innerHeight);
+    if (checkRestoredFragment) {
+      checkRestoredFragment = false;
+      const target = hashTarget();
+      const rect = target?.getBoundingClientRect();
+      // A restored scroll position can be the clamped end of a fragment jump.
+      // Keep that fragment only when the browser actually restored its destination.
+      const aligned = max > 2 && rect && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0
+        && fragmentDistance(target, max, rect.top) <= 2;
+      track(aligned ? target : undefined);
+      realign = false;
+    }
     if (anchored) {
-      const max = Math.max(0, viewport.scrollHeight - innerHeight);
       const moved = pinnedScroll !== undefined && Math.abs(scrollY - Math.min(max, pinnedScroll)) > 2;
       // Native fragment scrolling can follow a layout shift after the first frame.
       // Keep that new position only if the target is still aligned.
-      const destination = scrollY + anchored.getBoundingClientRect().top - offset(anchored);
-      const away = Math.abs(scrollY - Math.min(max, Math.max(0, destination))) > 2;
+      const away = fragmentDistance(anchored, max) > 2;
       if (away && (moved || (pinnedScroll === undefined && !realign))) {
         track(undefined);
       } else {
@@ -73,7 +89,7 @@
     let current = entries[0]?.target;
     if (anchored) {
       current = anchored;
-    } else if (viewport.scrollHeight > innerHeight + 2 && innerHeight + scrollY >= viewport.scrollHeight - 2) {
+    } else if (max > 2 && scrollY >= max - 2) {
       current = entries.at(-1)?.target;
     } else {
       for (const { target } of entries) {
@@ -94,7 +110,9 @@
   }
 
   function updateHeaderHeight() {
-    viewport.style.setProperty('--lds-header-height', `${header.getBoundingClientRect().height}px`);
+    const height = `${header.getBoundingClientRect().height}px`;
+    if (viewport.style.getPropertyValue('--lds-header-height') === height) return;
+    viewport.style.setProperty('--lds-header-height', height);
     scheduleReflow();
   }
 
@@ -165,10 +183,17 @@
   window.addEventListener('resize', scheduleReflow);
   // Content can grow or shrink at the bottom of the page without a scroll event.
   new ResizeObserver(scheduleUpdate).observe(shell);
-  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  if (navigationType === 'navigate') {
     track(hashTarget());
     realign = Boolean(anchored);
   }
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted && navigationType !== 'reload' && navigationType !== 'back_forward') return;
+    checkRestoredFragment = true;
+    // Sample on the next frame, after the browser has restored the scroll position.
+    scheduleUpdate();
+  });
   if (header) {
     updateHeaderHeight();
     new ResizeObserver(updateHeaderHeight).observe(header);
