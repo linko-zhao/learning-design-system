@@ -4,4 +4,7 @@
 
 在仓库根目录执行以下命令，即可在独立工作区按原路径查看附件。
 
-
+```sh
+git fetch origin tag history/pre-cleanup-2027-01
+git worktree add --detach ../history-review history/pre-cleanup-2027-01
+```
