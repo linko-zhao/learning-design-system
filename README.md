@@ -4,7 +4,7 @@
 
 **v0.3.0** 更新阅读排版、章节导航与实验工作台。查看[发布说明与升级指引](docs/releases/v0.3.0.md)、[双参考页视觉验收](docs/audit/p1-visual-acceptance-accepted.md)和[上一版说明](docs/releases/v0.2.0.md)。
 
-**0.3.1 候选**修复页末锚点刷新后的目录当前项。查看[候选说明与回退步骤](docs/releases/v0.3.1.md)。
+**v0.3.1**修复页末锚点刷新后的目录当前项。查看[发行说明与回退步骤](docs/releases/v0.3.1.md)。
 
 ## 查看
 
